@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: Doodler
+summary: >-
+  Generative MIDI sequencer with 16 tracks that each run a pad, drone or motif engine following one shared harmony. It sends MIDI only; the only sound it makes is the metronome click.
+description: >-
+  Doodler turns the FM-1 into a MIDI source rather than a synthesizer. Sixteen tracks each run a PAD, DRONE or MOTIF engine, and all of them follow one shared harmony. The firmware has pages for harmony, a chord sequencer, a song, pattern and rhythm editors, LFOs and a modulation matrix, a clock page, MIDI input, SysEx, preset libraries and per-track output settings. Presets can be backed up and restored from a computer over SysEx with the repository's Python tool, and the first save erases whatever stock firmware left in the flash sectors Doodler uses for its records. The project site has a help guide with screens captured from the device, a printable cheat sheet and a flash page. It is built on M-VAVE's FM1 Open SDK with the same build system, flasher and screen layer as the author's FM-1 MIDI Processor.
+status: active
+authors:
+- name: MidiHax
+  url: https://github.com/MidiHax
+source: https://github.com/MidiHax/fm1-doodler
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  src/LICENSE.md is M-VAVE's FM1 APP licence: GPL-3.0 only with an added permission to link the binary SDK, whose engine library keeps M-VAVE's separate terms (THIRD_PARTY.md). The repository root has no licence file. src/sdk/firmware/FM-1_015.fwsc matches M-VAVE's FM-1 V15 image licensed Apache-2.0 (git blob ce49cc1595b67347c68a3ac7463017f9fa8c19dd).
+homepage: https://midihax.github.io/fm1-doodler/html/
+distribution: browser-installer
+install_notes: >-
+  Use the flash page on the project site in desktop Chrome or Edge over USB, or the Doodler-Updater.html page attached to the release, which the README says also embeds the stock V15 image for rollback. The Doodler.fwsc package can go through another flasher that supports FM1 Open firmware, and tools/fm1_flash.py builds and flashes from source. The first save erases whatever stock firmware left in Doodler's flash sectors, and the README says to use it at your own risk.
+brick_risk: false
+tags: [midi, sequencer, generative, chords, drums, lfo, usb-midi, sysex, web]
+image:
+  url: https://raw.githubusercontent.com/MidiHax/fm1-doodler/main/html/img/screens/perform.png
+  alt: Doodler Perform page on the FM-1 screen, showing tempo 120.0 and RUN above sixteen track rows labelled PAD, DRN and MOT with their play markers, and the K1 to K4 labels POS, RNG, CLOSE and ST
+  credit: MidiHax
+  source_url: https://github.com/MidiHax/fm1-doodler
+  first_party: true
+versions:
+- version: v0.1.0
+  date: 2026-11-28
+  url: https://github.com/MidiHax/fm1-doodler/releases/tag/v0.1.0
+  notes: First release, with the firmware package and a stand-alone updater page.

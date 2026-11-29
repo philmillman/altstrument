@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: Neural Johnny
+summary: >-
+  Generative techno player for the FM-1: play 1 to 16 notes and a small on-device neural network continues the melody, a second one continues tapped drum grooves, with knobs, mute and solo and neural light waves.
+description: >-
+  Neural Johnny replaces the FM-1 firmware with a player that carries a melody on. After a start screen, the first key press starts a 132 BPM clock and the notes played, one to sixteen, are snapped to sixteenths. An int8 network of about 8,400 weights then writes an answer of the same length in the key and range of the melody and changes a step or two on every repeat. After eight bars one more sound joins every eight bars (kick, bass, hats, drone, clap, echo, perc), with rests and occasional breakdowns. The 11 buttons from FX to REC are drum pads: tap a one or two bar groove and a second network of about 4,400 weights continues it as an extra layer. PRESETS morphs the melody through 8 FM timbres in 64 steps, K1 sets a filter, K2 drive, K3 how much the model mutates, K4 how busy it plays, SELECT the tempo from 118 to 140 BPM and ALGORITHM the note length. OCT- and OCT+ mute and bring back sounds one by one. The screen shows one oscillator line per sound on an 80 by 80 two-tone phone-style LCD, and all 41 key and button lights fire in time with the music. Neural Johnny plays its own small synth and saves nothing to the FM-1. The changelog says both networks were trained on rule-built hypnotic techno material and not on recordings, and the training scripts can be run on your own loops. A browser version plays without hardware. The README says it was tested on an original FM-1.
+status: active
+authors:
+- name: orion-musica
+  url: https://github.com/orion-musica
+source: https://github.com/orion-musica/NEURAL-JOHNNY-FM-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GitHub shows no standard licence for the repository, but LICENSE.md states GNU GPL version 3 only with M-VAVE's additional permission to link the FM1 binary SDK, inherited from FM1 Open. The repository holds M-VAVE's sdk/lib/libfm1_engine.a under M-VAVE's separate terms for FM-1 devices, and sdk/firmware/FM-1_015.fwsc, which is the V15 image M-VAVE publishes under Apache-2.0 (git blob ce49cc15, identical to the one in m-vave/fm1_open). Other parts are listed in THIRD_PARTY.md.
+homepage: https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/
+based_on: m-vave-fm-1/fm1-open
+distribution: browser-installer
+requires_stock: stock V15 or any FM1 Open build
+install_notes: >-
+  Use the web installer on the project site in desktop Chrome or Edge over USB, and back up projects, voices and samples first. From stock V15 the first install needs the installer's force-flash option. The installer has the original V15 built in, so it can put the stock firmware back. The release also attaches NeuralJohnny.fwsc and the installer page.
+brick_risk: false
+tags: [generative, ai, sequencer, drums, performance, ui, web]
+image:
+  url: https://raw.githubusercontent.com/orion-musica/NEURAL-JOHNNY-FM-1/main/docs/assets/full.png
+  alt: "Neural Johnny screen with seven overlapping oscillator lines, one per sound, drawn in dark green square pixels on a pale green two-tone LCD"
+  credit: orion-musica
+  source_url: https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/manual/
+  first_party: true
+versions:
+- version: 1.0.0
+  date: 2026-11-27
+  url: https://github.com/orion-musica/NEURAL-JOHNNY-FM-1/releases/tag/v1.0.0
+  notes: First stable release, tested on an original FM-1.

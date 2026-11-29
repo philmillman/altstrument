@@ -3,19 +3,23 @@ name: Modwerk
 kind: tool
 summary: Module SDK and web mod shop (formerly Octamod) built on octabam, for writing DSP56300 and ColdFire modules and assembling Octatrack firmware from them.
 description: >-
-  Write DSP effects in DSP56300 assembly or playback and system patches in
-  ColdFire assembly, with Python manifests describing controls, placement and
-  compatibility; the site and shop assemble modules into an image from your own
-  OS. As of 2026-11-28 the author's GitHub account, the source repository and the modwerk.app site
-  (a GitHub Pages 404) are all offline, so nothing public is left to read or download from here; the
-  modules other people wrote for it name Modwerk in their own READMEs. The SDK was marked experimental and native builds need a locally prepared
-  toolchain. The project states that original and generated images must not be
-  shared and that flashing can leave a device unusable.
-status: unknown
+  Rights warning: since 2026-11-29 the site serves a prebuilt Octatrack base
+  image, which is built from Elektron's OS 1.40C and so contains Elektron's
+  firmware, to signed-in members; the repository says the maker agreed to this,
+  keeps the agreement private and does not publish the image in Git. Write DSP
+  effects in DSP56300 assembly or playback and system patches in ColdFire
+  assembly, with Python manifests describing controls, placement and
+  compatibility; the site and shop assemble modules into an image, either from
+  that base or in the browser from your own OS file. The SDK is marked
+  experimental and native builds need a locally prepared toolchain. The project
+  states that original and generated images must not be shared and that
+  flashing can leave a device unusable.
+status: active
 authors:
   - name: repeat98
     url: https://github.com/repeat98
-source_status: closed
+source: https://github.com/repeat98/modwerk
+source_status: open
 license: GPL-3.0-or-later
 license_notes: >-
   Mixed. The backend (server/, functions/, migrations/, worker.ts) is
@@ -27,8 +31,14 @@ homepage: https://modwerk.app/
 distribution: patch-your-own
 requires_stock: 1.40C
 install_notes: >-
-  Needs Git, Node.js 24 and Python 3.10+. Images are built locally from your own OS file. The flashing
-  guide's recovery path is to hold FUNC at power-on, press TRIG 3 for MIDI UPGRADE and send the official
+  Needs Git, Node.js 24 and Python 3.12+ for the SDK. A signed-in member installs the site's prebuilt base without
+  an OS file; otherwise the browser builds the base from your own OS 1.40C file. The first install needs a
+  CompactFlash card. The flashing guide's recovery path is to hold FUNC at power-on, press TRIG 3 for MIDI UPGRADE and send the official
   OS over DIN MIDI; it says recovery is not guaranteed if the startup menu cannot complete an update.
 brick_risk: false
 tags: [sdk, fx, machines, editor]
+versions:
+  - version: main @ 1ceda6c
+    date: 2026-11-29
+    url: https://github.com/repeat98/modwerk/commit/1ceda6cc82b843e91177302ef9e27f65cfac46e5
+    notes: No tagged releases; this is the latest commit.

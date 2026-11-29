@@ -1,0 +1,30 @@
+device: m-vave-ir-box
+name: IR-BOX-SAX
+kind: tool
+summary: 32 generated impulse-response presets for the IR Box that turn it into a tone processor for alto sax played through a Shure SM57, with a Windows script that backs up the pedal and writes them to its slots. README in Portuguese.
+description: >-
+  Each of the 32 IRs is a mono, 44.1 kHz, 24-bit, 2048-sample WAV, the format the IR Box uses, made by make_sax_irs.py from the published frequency-response curves of target microphones and typical console EQ settings, combined with an EQ
+  that cleans up a sax played into an SM57. The set has eight microphone voicings, console, preamp and tape EQs (SSL, Neve, API, Helios, Studer), stage, small-room and lo-fi effects, and presets named after saxophonists that the README says are inspired by their recorded sound,
+  not their sound. The README lists the limits: only on-axis magnitude curves, no saturation or compression, only 46 ms of room reflections and no octave or harmonizer effects. It says the IR Box has no microphone preamp, so a preamp or small mixer goes before its instrument input.
+  The IRs can be loaded slot by slot in M-VAVE's CubeSuite app, or written by instalar_presets.ps1 using the open-source mvave-irbox-tools: it backs up all 32 slots first, uploads each IR with a name, turns the slot's own EQ off, sets the volume to 100 and saves, and prints the restore command.
+  The README warns that the backup holds M-VAVE's factory presets and should not be published, and says the project has no relation to the microphone, console or artist brands it names.
+status: active
+authors:
+  - name: RubensLuteroDev
+    url: https://github.com/RubensLuteroDev
+source: https://github.com/RubensLuteroDev/IR-BOX-SAX
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no licence file and its README states none. The IRs are generated from published frequency-response curves by the included script, and the README says they use brand and artist names only as timbre references.
+distribution: download
+install_notes: >-
+  Download IR-BOX-SAX-presets.zip from the release, or the WAV files from IRs_SAX, and load each into the slot with the same number in CubeSuite. On Windows, instalar_presets.ps1 does it over USB with mvave-irbox-tools; close CubeSuite first.
+  It backs up the 32 slots before writing and the README shows the restore command. Set LOW CUT and HI CUT fully left, the app EQ off and the preset volume to 100.
+brick_risk: false
+tags: [ir, presets, sax, cab-sim, midi]
+versions:
+  - version: v1.0
+    date: 2026-11-29
+    url: https://github.com/RubensLuteroDev/IR-BOX-SAX/releases/tag/v1.0
+    notes: First release with the 32 IR WAV files, the list and presets.json as a zip.

@@ -1,0 +1,57 @@
+device: polyend-tracker
+name: tracker-ff
+summary: Community fork of Polyend's Tracker Community Edition for the original Tracker that adds open synth engines, patch slots, master insert plugins, USB audio and lower audio CPU use.
+description: >-
+  Polyend's own synth engines run only on the Tracker+ and the Mini because they sit in a closed library built for a
+  different processor. tracker-ff replaces that layer on the original Tracker with an open one in the repository's
+  synth-open folder, and never links Polyend's libPolySynth or libPolyDSP. Five engines (ACD, FAT, VAP, WTFM, PERC) are
+  built into the image and fourteen more load from the SD card as plugins, most of them from OpenTracker and
+  opentracker-synths. Other additions are patch slots switched from the pattern, synth automation, master insert plugins,
+  USB audio and a USB drive mode, parts in the Song screen, extra step FX, scale snap, chord and macro tools, and MOD and
+  IT import and extra Sample Editor effects as card plugins. The README reports about 14 KB of the original's flash free in
+  the 1.4.0 image. A 2.0.0 beta line adds builds for the Tracker+ and the Tracker Mini, and its notes say none of them has
+  yet been run on real hardware.
+status: active
+authors:
+  - name: sbialy
+    url: https://github.com/sbialy
+source: https://github.com/sbialy/tracker-ff
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is Polyend's Tracker Community Edition licence, MIT with a Wholesale Commercial Clone Restriction: builds
+  and clones of the complete firmware may not be sold, while music made with it and reuse of individual components are
+  allowed. The repository still holds Polyend's precompiled synth/lib archives, which stay proprietary and are not linked
+  into the tracker-ff image. Third-party parts, among them OpenTracker (Apache-2.0) and opentracker-synths (MIT), are listed
+  in NOTICE.md.
+distribution: download
+requires_stock: Any firmware with the Config > Firmware update menu
+install_notes: >-
+  Back up the Projects folder first, because Community Edition saves patterns in a format older firmware cannot read.
+  Unzip the release zip onto the root of the SD card, then pick PolyendTracker_FF_1.4.0.ptf in Config > Firmware > Firmware
+  update. Do not rename the .ptf. Plugins and effects live in the zip under Plugins and Effects, and a part whose engine
+  plugin is missing shows Missing and keeps its settings. If a build does not boot, the recessed reset button reflashes a
+  .ptf from the Firmware folder, as in the upstream README.
+brick_risk: false
+tags: [tracker, synth-engine, sequencer, fx, sampler, fork, plugins]
+versions:
+  - version: "1.4.0"
+    date: 2026-11-18
+    url: https://github.com/sbialy/tracker-ff/releases/tag/tracker-ff-v1.4.0
+    notes: Adds parts in the Song screen, two more FX slots per step, an 8+3 mono USB audio mode, a USB drive mode, Chance, Snap and Tape FX, a synth play page and card plugins for MOD and IT import.
+  - version: "1.3.0"
+    date: 2026-11-13
+    url: https://github.com/sbialy/tracker-ff/releases/tag/tracker-ff-v1.3.0
+    notes: Builds in USB audio, adds a Glue master insert and paraphony on ACD, and cuts audio CPU use.
+  - version: "1.2.0"
+    date: 2026-11-09
+    url: https://github.com/sbialy/tracker-ff/releases/tag/tracker-ff-v1.2.0
+    notes: Adds master insert plugins, synth automation and synth engines as card plugins. Re-issued on 2026-11-09 after the first build could hang at power off.
+  - version: "1.1.0"
+    date: 2026-11-05
+    url: https://github.com/sbialy/tracker-ff/releases/tag/tracker-ff-v1.1.0
+    notes: Adds patch slots with a Patch step FX and 16 synth engines.
+  - version: "1.0.0"
+    date: 2026-11-04
+    url: https://github.com/sbialy/tracker-ff/releases/tag/tracker-ff-v1.0.0
+    notes: First release, with 17 synth engines in one image.

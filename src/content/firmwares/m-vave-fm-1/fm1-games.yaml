@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: FM-1 Games
+kind: firmware
+summary: >-
+  Games for the FM-1's screen, backlit keys and audio, built on M-VAVE's open firmware kit. FM1 Arcade puts eight of them in one image with a startup chooser: Invaders, Pulsefall, Blackout, Ricochet, Echo Chamber, Coil, Stackfall and Afterburn.
+description: >-
+  The firmware replaces the synth, so the unit plays games instead of music apart from the game audio. Invaders is a shooter with waves, shields and bombs, Pulsefall a four-lane rhythm game with four original tracks on Normal and Hard charts, Blackout a Lights Out puzzle across all 27 piano keys with 20 circuits and undo, Ricochet a brick breaker played with KNOB4, Echo Chamber a memory game of lit keys and tones, Coil a snake game that grows a musical loop, Stackfall a falling-block game and Afterburn a traffic-dodging game. SELECT picks a game in the chooser, PLAY opens it, and holding HOME returns to the chooser. Keys and buttons light where they apply, and a battery gauge shows on every screen. Scores and progress last until power-off. Invaders, Pulsefall and Blackout can also be built on their own, and each game directory carries its own copy of M-VAVE's SDK kit and a simulator that runs in the browser. The README says it was installed on a connected FM-1 on 2026-11-29 and that physical gameplay and listening were not verified by the coding agent that made it.
+status: active
+authors:
+- name: nucleoid
+  url: https://github.com/nucleoid
+source: https://github.com/nucleoid/fm1-games
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md gives GPL-3.0-only for the collection's own code with M-VAVE's FM1 SDK linking exception, as in M-VAVE's fm1_open, and the kits keep their component licences in THIRD_PARTY.md. The kits include M-VAVE's binary SDK library (libfm1_engine.a), which M-VAVE permits to be redistributed in binary form for FM-1 devices, and the licensed FM-1 V15 recovery image (FM-1_015.fwsc, blob ce49cc15, 699,956 bytes, Apache-2.0 from m-vave/fm1_open). The GitHub API reports the licence as NOASSERTION because LICENSE.md combines several texts.
+homepage: https://github.com/nucleoid/fm1-games
+based_on: m-vave-fm-1/fm1-open
+distribution: source-only
+install_notes: >-
+  There is no release package. Build the image in games/arcade with sdk/Build.ps1 and the JieLi 2.5.3 toolchain on Windows, then install it with tools/device-maintenance.cjs, which drives M-VAVE's own updater, pins the package hash and checks the identity after the reboot. The README suggests asking a coding agent to do the install. The bundled V15 image is the recovery firmware that the kit's workbench documents for returning to stock, and the README gives no recovery steps of its own.
+brick_risk: false
+tags: [game, chiptune, sdk]
+image:
+  url: https://raw.githubusercontent.com/nucleoid/fm1-games/main/docs/screenshots/arcade-chooser.png
+  alt: FM1 Arcade game chooser on the FM-1 screen listing Invaders, Pulsefall and Blackout, with a battery gauge at top right and a hint to hold HOME to return
+  credit: nucleoid
+  source_url: https://github.com/nucleoid/fm1-games
+  first_party: true
+versions:
+- version: main @ dd6808d
+  date: 2026-11-29
+  url: https://github.com/nucleoid/fm1-games/commit/dd6808daefd65acd101f3611f5aa176ac70a1842
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: REEL-1
+summary: >-
+  Tape-reel sampler that records audio sent from a phone or computer over USB, cuts it into splices and plays them as overlapping grains on four drifting tracks, with a sequencer, note loop, ARP, effects and a full backup tool.
+description: >-
+  The FM-1 shows up as a USB audio output, and whatever the host plays is monitored and recorded into a reel of 120,000 samples, which is 2.7 seconds at 44.1 kHz or longer at the lower 22 and 11 kHz rates. The reel is cut into splices, each with its own speed, size, slide and morph settings and envelope. Four tracks play splices and drift against each other in TAPE or GRAIN pitch mode, driven by per-track sequences, an ARP with chords and scales, or a recorded note loop. Delay, a reverb with freeze and a graphic EQ come at the end of the chain, with four LFOs, two modulation envelopes, macros, six steps of undo and a screensaver. Holding SAVE keeps the reel and settings in flash, which another firmware may overwrite. A Python tool backs up the whole reel, its splices and sequences over USB MIDI, writes the splices as WAV files and restores them with a check. The repository also keeps the three earlier packages, v1 to v3, and the submodule copies of fm1-base and felucca-bsp that add the USB audio input hook and a resampler; the author notes that an AI assistant wrote much of the code.
+status: active
+authors:
+- name: Ruben Bass
+  url: https://github.com/rubenbass
+source: https://github.com/rubenbass/fm1-reel1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text. The README credits fm1-base and felucca-bsp, both MPL-2.0, and says the SAVE scene's wrestler mascot is used with its owners' permission.
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Download reel-4.0.fwsc from the release and install it like any FM-1 package, with a web installer, M-Flasher or base/tools/fm1_install.py over USB. The README says the update loader is inside the package, an install cut off finishes the next time, and M-VAVE's own V15 or any other FM-1 firmware can be installed to go back. The reel and settings live in the unit's flash and another firmware may overwrite them, so take a backup with tools/reel_backup.py first.
+brick_risk: false
+tags: [sampler, granular, sequencer, arpeggiator, fx, reverb, delay, looper, usb-audio, backup, performance]
+image:
+  url: https://raw.githubusercontent.com/rubenbass/fm1-reel1/main/docs/card.png
+  alt: REEL-1 title card with the name in glowing pink above a blue globe seen on the FM-1 screen, crossed by splice waveforms in grey, blue and orange and ringed by pixel-art clouds
+  credit: Ruben Bass
+  source_url: https://github.com/rubenbass/fm1-reel1
+  first_party: true
+versions:
+- version: v4.0
+  date: 2026-11-29
+  url: https://github.com/rubenbass/fm1-reel1/releases/tag/v4.0
+  notes: First public release. Four drifting tracks with TAPE or GRAIN pitch, the full backup to the computer and everything added since the v3 package.

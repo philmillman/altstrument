@@ -1,0 +1,35 @@
+device: m-vave-smk-37
+name: SIR BROCCOLI
+summary: >-
+  Rights warning: port of Xfer Records' closed SHRUB V1.33 wavetable synth from the FM-1 to the SMK-37 Elite, with 37 velocity keys, four pad modes and mapped knobs. Not tested on the Pro.
+description: >-
+  Rights warning: the release package contains Xfer Records' SHRUB V1.33 code, which is closed software and not covered by the repository's licence, patched with 30 binary patches. The repository itself holds no SHRUB code, and its build script needs the
+  user's own SHRUB and SMK-37 Elite 016 packages, checked by SHA-256.
+
+  SIR BROCCOLI replaces SHRUB's FM-1 hardware layer with one for the Elite, so the engine, presets, screens, sequencer, arpeggiator and saves are SHRUB's own. Keys send real velocity, 16 pads switch between keys, high, bass and drum modes
+  with pad aftertouch and a crosstalk filter, and eight knobs map to SHRUB's controls, with a shift layer for effects. Pitch and mod wheels and the pedal work. Faders 1 to 4 are disabled because they share an analog multiplexer with the pads,
+  and the outer keys and bass and drum pads do not reach the arpeggiator or sequencer. The Elite has no key lights and no MIDI input jack. The SMK-37 Pro is untested. The authors call it a base for others to build on and ask for SHRUB to be supported officially.
+  The release also carries a self-playing demo build.
+status: active
+authors:
+  - name: Pacificp1r4te
+    url: https://github.com/Pacificp1r4te
+source: https://github.com/Pacificp1r4te/SIR-BROCCOLI
+source_status: patcher-only
+license: GPL-3.0-only
+license_notes: >-
+  The port layer, tools and docs are GPL-3.0-only with the same linking permission as M-VAVE's smk37_open, whose scanner code is included under its own licence. SHRUB is Xfer Records' closed software, copyright Xfer Inc., and is not covered.
+  SIR BROCCOLI is stated to be a non-commercial fan project, not an Xfer Records or M-VAVE product.
+based_on: m-vave-fm-1/shrub
+distribution: download
+requires_stock: SMK-37 Elite 016
+install_notes: >-
+  The README recommends installing m-bootloader first, then taking a full flash backup with M-Flasher and flashing the .fwsc from the release. The install plan should write 9 sectors from 0x04000 to 0x91FFF and leave the bootloader,
+  factory calibration (USRTRIM) and chip key and MAC untouched; the authors checked it against a backup. Going back means restoring the backup or flashing the stock Elite firmware. Do not use the shrub.audio installer on an Elite.
+brick_risk: false
+tags: [synth-engine, wavetable, sequencer, arpeggiator, fx, midi, usb-midi, pads]
+versions:
+  - version: 1.33.8
+    date: 2026-11-28
+    url: https://github.com/Pacificp1r4te/SIR-BROCCOLI/releases/tag/SHRUB
+    notes: First public release, tested by the author on an SMK-37 Elite; includes a demo build and a source zip.

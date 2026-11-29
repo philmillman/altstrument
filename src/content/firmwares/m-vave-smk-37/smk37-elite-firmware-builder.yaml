@@ -1,0 +1,30 @@
+device: m-vave-smk-37
+name: SMK37 Elite Firmware Builder
+kind: tool
+summary: >-
+  Claude Code skill for writing, building, checking and installing custom SMK-37 Elite firmware, with a package checker and a flash-dump verifier. No README, no licence file.
+description: >-
+  The repository holds one agent skill, smk37-elite-firmware-builder. Its SKILL.md and reference notes cover the SMK-37 hardware, package identity, the JieLi pi32v2 toolchain in WSL2, building Elite, Pro and MKE-P37 packages,
+  writing a new firmware from the community skeletons, backups, installing, returning to stock and recovery. The notes were written from the community hub, the fm1-to-smk37 port kit and the community firmwares as of 2026-11-28.
+  Its safety rules protect the boot area, the factory calibration, the chip key and the stock resources, require a verified full flash backup before the first install and say the owner does every hardware action.
+  Two Python scripts are bundled. fwsc_check.py reads a .fwsc package without touching hardware and reports its size, SHA-256, identity, model, update loader and flash layout, and can check it against an expected model.
+  verify_dump.py checks full flash backups. Evaluation cases carry three Felucca-loader test packages (an Elite, a Pro and an FM-1 build), none of them stock images. The repository also holds a committed Python bytecode file and the evaluation workspace.
+status: active
+authors:
+  - name: ohadmanor
+    url: https://github.com/ohadmanor
+source: https://github.com/ohadmanor/SMK37
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no README. fwsc_check.py carries an SPDX GPL-3.0-only header and says its package parsing is ported from Felucca and SLOOP tools, but nothing states a licence for the rest.
+distribution: source-only
+install_notes: >-
+  Copy the .claude/skills/smk37-elite-firmware-builder folder into a project's skills directory for Claude Code. The skill writes nothing to a keyboard itself; the scripts only read files.
+brick_risk: false
+tags: [sdk, python, utility, research]
+versions:
+  - version: main @ 891e1cb
+    date: 2026-11-28
+    url: https://github.com/ohadmanor/SMK37/commit/891e1cb68952af847fc56cf144cac79ddb9a5802
+    notes: No tagged releases; this is the latest commit.

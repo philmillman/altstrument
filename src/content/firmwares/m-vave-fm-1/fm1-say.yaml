@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+name: fm1 say
+kind: tool
+summary: >-
+  Python command line that turns a text description into a DX7 voice with a local language model and sends it to the FM-1 as a standard DX7 single-voice SysEx dump, with a song player and a speaking-piano text-to-notes mode. No custom firmware is needed.
+description: >-
+  fm1 say sends a description to an OpenAI-compatible endpoint, by default a local Ollama model, checks the returned voice and saves it as JSON and .syx before pushing it to the synth. The other commands list and dump the 128 factory voices, send a patch, make a variation of one, bundle up to 32 patches into a DX7 bank, play a multi-track song file over MIDI channels 1 to 7 and 10, and make the unit speak. The speak command renders text with macOS speech, then plays the strongest semitone bins of each 30 ms frame as notes of a sine voice, after Peter Ablinger's speaking piano. The README reports that stock V15 accepts the voices on channel 1 without a reflash, verified on 2026-11-28, and that FM1 Open from V14 does too; V16 is untested. A firmware directory ports the build of M-VAVE's FM1 Open to Linux and Docker, which the notes say has not yet produced a verified image.
+status: active
+authors:
+- name: Magnus-Gille
+  url: https://github.com/Magnus-Gille
+source: https://github.com/Magnus-Gille/synth
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README gives GPL-3.0-only, with parts derived from M-VAVE's fm1_open (GPL-3.0). The bundled V15 factory DX7 bank (src/fm1/data/factory_v15.vmem) was extracted from fm1_open, where M-VAVE licenses it under Apache-2.0 (NOTICE). No firmware image is committed.
+homepage: https://github.com/Magnus-Gille/synth
+distribution: source-only
+requires_stock: M-VAVE FM-1 V15 or FM1 Open V14 or later
+install_notes: >-
+  Run it with uv from a clone, with the FM-1 connected over USB-C and an OpenAI-compatible endpoint set through the FM1_LLM environment variables. It writes nothing to the FM-1's flash, only voices and notes over MIDI. The speak command needs macOS for its speech step, or a WAV file elsewhere.
+brick_risk: false
+tags: [sysex, patch, python, cli, fm, presets, midi, usb-midi, speech, generative]
+versions:
+- version: main @ 6112b08
+  date: 2026-11-28
+  url: https://github.com/Magnus-Gille/synth/commit/6112b082aab707ad391c6d55b55ec2c56168082e
+  notes: No tagged releases; this is the latest commit.

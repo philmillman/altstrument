@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: DOOMed
+kind: firmware
+summary: >-
+  Five-track step sequencer and five-part MIDI sound module whose only sound is an emulated OPL2 playing the instrument bank from Doom's GENMIDI lump, with a status bar in the style of an old shooter. A fork of OPLBOX.
+description: >-
+  The firmware plays 128 melodic and 47 percussion patches the way Doom's DMX sound library did, on nine voices by default and up to 27 from the menu. Its voice engine follows Chocolate Doom's OPL music code and writes the same chip registers for the same notes, which the project's host tests compare. The sequencer has five tracks of up to 64 steps with their own lengths, 16 patterns per project, swing, mutes, live recording and a song mode, and ten projects fit in flash. MIDI comes in over USB and the TRS jack on five channels in a row, and the sequencer can follow external clock. The screen shows tempo, pattern, voice meter and step beside a face that nods on the beat and looks more beaten as voices fill up. A web page patches a release package with a Doom WAD's bank, face and 26 sound effects in the browser and installs it over WebMIDI, so no id Software data is in the repository. This is a fork of OPLBOX that is not marked as a GitHub fork: it drops OPLBOX's songs, tracker and editors and keeps its OPL2 audio path. The author has tested it on one FM-1, which has the newer flash chip.
+status: active
+authors:
+- name: robertknutzen
+  url: https://github.com/robertknutzen
+source: https://github.com/robertknutzen/doom-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md gives GPL-3.0-only, with the board layer (felucca-bsp) as MPL-2.0 and the Chocolate Doom and DOSBox derived files as GPL-2.0-or-later used under GPL-3.0. No GENMIDI data or sound is in the repository: a build takes the bank from a WAD given at build time. Freedoom's and DMXOPL's banks can be redistributed, while a firmware built from id Software's WADs holds id's instrument data and its author asks that such a build stays private; the release build refuses any WAD that is not Freedoom's. The repository holds no stock M-VAVE image.
+homepage: https://github.com/robertknutzen/doom-fm1
+based_on: m-vave-fm-1/oplbox
+distribution: download
+install_notes: >-
+  Install doomed-0.1.fwsc from the release with tools/fm1_install.py or the FM-1 Firmware Hub, or patch it with your own WAD in the browser patcher (served locally with tools/serve_web.py). Back up projects first, because the six project slots share flash with OPLBOX and other firmwares' data. Holding OCT- at power-on opens DOOMed's USB rescue. The README recommends installing m-bootloader first, and it describes going back to M-VAVE's firmware with M-VAVE's alternative updater and its Update Preset step. DOOMed never writes the boot area. It is built on OPLBOX's update loader, and the package identity is FM-1_951.
+brick_risk: false
+tags: [sequencer, synth-engine, emulator, midi, usb-midi, game, fork]
+image:
+  url: https://raw.githubusercontent.com/robertknutzen/doom-fm1/main/docs/views.png
+  alt: "Four DOOMed screens: track list, step grid, scope and menu, each above a status bar with tempo, pattern, voice meter, step and a pixel face"
+  credit: robertknutzen
+  source_url: https://github.com/robertknutzen/doom-fm1
+  first_party: true
+versions:
+- version: v0.1
+  date: 2026-11-29
+  url: https://github.com/robertknutzen/doom-fm1/releases/tag/v0.1
+  notes: First release, forked from OPLBOX at commit cd008e1, built with Freedoom's data.

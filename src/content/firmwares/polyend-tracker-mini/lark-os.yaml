@@ -1,0 +1,54 @@
+device: polyend-tracker-mini
+name: LarkOS
+summary: Binary-only community firmware for the Polyend Tracker Mini, built on Tracker Community Edition, that puts the project key under every note and adds chord tools, Beads granular and Cassette tape master effects and nine synth plugins.
+description: >-
+  Rights warning: the repository publishes only the compiled firmware image, a plug-in zip and a PDF guide, with no source.
+  The site calls it a fork of Polyend's Tracker Community Edition, whose source tree includes Polyend's precompiled synth
+  libraries, which stay proprietary; whether the image contains them was not checked.
+
+  With a scale and root set in Project Settings, notes and chord steps move along the scale and notes from a MIDI keyboard
+  snap to the key. Chord steps use an extended chord library, with a chord page for the key's seven chords, colours and
+  voicings on the value keys, secondary dominants and a suggestion function that looks 32 steps along the track. Beads, an
+  implementation of Mutable Instruments' granular module, is a fourth send that also works on the audio input, and Cassette
+  is a tape insert on the master bus. Nine synth plugins go in /System/Synths, among them a dual wavetable synth, a ROM
+  sample player fed by a JV-880 ROM converter on the project site, an 808 and 909 drum synth and physically modelled
+  instruments. The site says projects open in stock Community Edition, which plays the extra chord entries as shorter ones.
+  A 2.x beta line is mentioned but is not in the download.
+status: active
+authors:
+  - name: lark-tracker
+    url: https://github.com/lark-tracker
+source: https://github.com/lark-tracker/lark-os
+source_status: binary-only
+license: MIT
+license_notes: >-
+  The repository's LICENSE file is an MIT licence with the copyright line "lark-os", while the firmware's own System/info.txt
+  repeats Polyend's Community Edition notice (MIT with the Wholesale Commercial Clone Restriction). The demo projects and
+  samples in the zip are marked CC BY-NC 4.0. Polyend's proprietary synth libraries are not covered by either.
+homepage: https://lark-tracker.github.io/lark-os/
+based_on: polyend-tracker/tracker-ce
+distribution: download
+requires_stock: Tracker Mini
+install_notes: >-
+  Unzip LarkOS-1.0.1.zip onto the root of the SD card and update from the Firmware menu; the release notes say to install
+  it over the top of 1.0.0. The synth plugins come in a second zip. The site says going back to stock is the same firmware
+  update with nothing to undo first. The bootloader is separate from the firmware, and Polyend's Community Edition README
+  describes the recessed reset button reflashing a .ptf from /Firmware for a build that does not boot.
+brick_risk: false
+tags: [tracker, synth-engine, fx, sampler, harmony, fork]
+video:
+  url: https://www.youtube.com/watch?v=DbWYuDt4IwE
+  title: LarkOS v1.0 for Polyend Tracker Mini is released!
+  credit: "-Lark"
+  first_party: true
+  found_via: https://lark-tracker.github.io/lark-os/
+  version: "1.0.0"
+versions:
+  - version: "1.0.1"
+    date: 2026-11-29
+    url: https://github.com/lark-tracker/lark-os/commit/c8cada7f8b6b1bd2aa9a6a34dd19bb5cd57881fc
+    notes: Reworks the LarkOS synths to use less processor time, adds twelve presets each to June and Hexa and adds more detail to the crash note on the card. No GitHub release page; the zip is committed to the repository.
+  - version: "1.0.0"
+    date: 2026-11-28
+    url: https://github.com/lark-tracker/lark-os/commit/ce0ad3477e0b93fd736d13f3c4349eaed4434f04
+    notes: First stable release. The zip was later moved to releasearchive/ in the repository.

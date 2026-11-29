@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: VizardFM
+summary: >-
+  Visual-only firmware that turns the FM-1 into an audio-reactive visual synthesizer with nine built-in scenes and a custom shader mode, paired with a browser app for projection, shader editing and MP4 recording.
+description: >-
+  The 240 by 240 screen shows full-frame visuals that react to audio, with the knobs, function buttons and 27 keys selecting scenes, options and palettes and the white keys triggering momentary effects such as invert, glitch, mosaic and RGB split. The nine built-in scenes are Vizard Hat, Horizon World, Zenith World, Talking Head, EYESY Orbit, Tek P31 Scope, Atari C240, LZX Rasterizer and DX7 Wireframe, and a tenth preset streams a custom GLSL shader written in the browser app to the screen. Audio comes in over USB-C from another UAC1 class device with USB MIDI clock and notes, or from the browser app, and an auto-randomiser can change presets, options and colours every few bars. The unit hosts the browser app itself over a Wi-Fi hotspot or a local network, and the app can also connect over USB WebMIDI, full-screen the visuals for a projector and record clean MP4 files. Up to 24 presets and custom palettes are saved in the unit's flash. The project site offers a web flasher and a browser playground. It targets the FM-1 B hardware revision and builds on felucca-bsp.
+status: active
+authors:
+- name: grownseed
+  url: https://github.com/grownseed
+source: https://github.com/grownseed/vizardfm
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text. The README adds that flashable images link felucca-bsp (MPL-2.0) and JieLi boot and config blobs from the AC79 AIoT SDK (Apache-2.0).
+homepage: https://vizardfm.com/
+based_on: m-vave-fm-1/felucca-bsp
+distribution: browser-installer
+install_notes: >-
+  Flash from the web flasher on the project site, or install the .fwsc from a release with fm1_install.py over USB MIDI. The README says the build keeps M-UPGRADE USB MIDI update support, so stock or Felucca firmware can be flashed back at any time, and that two failed boots drop the unit into the update loader. It is made for the FM-1 B revision.
+brick_risk: false
+tags: [visuals, performance, generative, emulator, web, usb-audio, usb-midi, midi, ui, editor]
+image:
+  url: https://raw.githubusercontent.com/grownseed/vizardfm/main/docs/screenshots/bench-workspace.png
+  alt: VizardFM bench view with a virtual FM-1 showing a wizard-hat equaliser beside the browser app, whose panels cover audio input, recording, waveform and a control deck of encoders and keys
+  credit: grownseed
+  source_url: https://github.com/grownseed/vizardfm
+  first_party: true
+versions:
+- version: v0.3.4
+  date: 2026-11-28
+  url: https://github.com/grownseed/vizardfm/releases/tag/v0.3.4
+  notes: Adds a verification code for The Firmware Hub. The firmware identity changed to FM-1_5891 in v0.3.3 for the same listing.
+- version: v0.3.1
+  date: 2026-11-28
+  url: https://github.com/grownseed/vizardfm/releases/tag/v0.3.1
+  notes: First release. Adds hub metadata and an optional GitHub release mirror.

@@ -1,0 +1,63 @@
+device: polyend-tracker
+name: track3r-os
+summary: Community firmware for the original Polyend Tracker, written from scratch under GPL-3.0-or-later, with 12 tracks, insert effects, MIDI recording into lanes, MOD, S3M and MED import, USB audio and SD-card modules for instruments, effects and apps.
+description: >-
+  A new operating system for the Tracker's MK66 processor that opens projects saved by the stock firmware and by Polyend's
+  tracker-ce. It adds insert effects on tracks and the master with a master EQ, MIDI Time Code, MIDI recording and
+  automation lanes, a DJ page and a loop recorder, wavetable envelopes, four play engines including an Amiga-style one,
+  stereo samples, USB audio with up to ten channels, stem export and import of MOD, S3M and MED songs. Instruments (TB-303-style
+  bass, FM, chip, SID and sine voices), effects, importers and small apps load from the SD card as .tmod modules under an
+  MIT-licensed SDK, and Sample Editor plugins load as .ptfx files. The README says no code or assets come from the official
+  firmware. The install guide is marked as a draft and says the way back to the official firmware needs more testing.
+status: active
+authors:
+  - name: trak3r-os
+    url: https://github.com/trak3r-os
+source: https://github.com/trak3r-os/track3r-os
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  Read from the README and the GPL-3.0 LICENSE file. The module SDK in module/sdk/ is MIT. Third-party components and their
+  licences are listed in THIRD_PARTY.md.
+distribution: download
+requires_stock: Official Tracker firmware, to take the first install from
+install_notes: >-
+  Back up the SD card and keep an official PolyendTracker .ptf on your computer. The release .ptf goes in /Firmware on the
+  card. From the official firmware, rename the copy to start with PolyendTracker (24 characters at most), make it the only
+  .ptf there and use either the official update menu or the hidden reset button, as Polyend's emergency flashing page
+  describes. The bootloader is separate from the firmware and is not touched by an update, and the reset button flashes the
+  first .ptf in /Firmware, so a build that will not start is replaced from the card. Later updates install from Config, INFO
+  or over USB with o3console.py. Unzip the modules zip at the card root for the instruments and the importer.
+brick_risk: false
+tags: [tracker, sequencer, sampler, synth-engine, fx, midi, import]
+image:
+  url: https://raw.githubusercontent.com/trak3r-os/track3r-os/main/docs/img/readme/pattern_typical.png
+  alt: track3r-os Pattern screen on the Polyend Tracker, a grid of note, instrument, volume and effect columns for twelve tracks
+  credit: trak3r-os
+  source_url: https://github.com/trak3r-os/track3r-os
+  first_party: true
+versions:
+  - version: v1.4.1
+    date: 2026-11-18
+    url: https://github.com/trak3r-os/track3r-os/releases/tag/v1.4.1
+    notes: Fixes the on-device Update screen so it installs any well-formed .ptf, including official Polyend images that v1.4.0 refused.
+  - version: v1.4.0
+    date: 2026-11-12
+    url: https://github.com/trak3r-os/track3r-os/releases/tag/v1.4.0
+    notes: Adds a five-band master EQ with bass boost, a pitch-bend strip and vibrato pad on the piano pads, and six Sample Editor plugins.
+  - version: v1.3.0
+    date: 2026-11-11
+    url: https://github.com/trak3r-os/track3r-os/releases/tag/v1.3.0
+    notes: Adds MIDI recording into lanes, parameter automation from the pattern and a LEARN MAP screen; instruments now load from the card.
+  - version: v1.2.0
+    date: 2026-11-08
+    url: https://github.com/trak3r-os/track3r-os/releases/tag/v1.2.0
+    notes: Adds insert effects with effect modules and presets, Sample Editor plugins, MIDI Time Code and wavetable envelopes.
+  - version: v1.1.0
+    date: 2026-11-01
+    url: https://github.com/trak3r-os/track3r-os/releases/tag/v1.1.0
+    notes: Adds a SID-style instrument, stereo samples, USB audio with up to ten channels and new Song pages and tools.
+  - version: v1.0.0
+    date: 2026-10-25
+    url: https://github.com/trak3r-os/track3r-os/releases/tag/v1.0.0
+    notes: First release.

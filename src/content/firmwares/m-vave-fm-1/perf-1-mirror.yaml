@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: PERF-1 Mirror
+kind: tool
+summary: ESP32-S3 display box with a Mac bridge that redraws the screen of an FM-1 running PERF-1 on a 480 by 480 LCD from its USB MIDI data, plus a browser demo with both displays. README in English and Korean.
+description: >-
+  An FM-1 running PERF-1 v1.1.0 sends its current page, genre, piece, playback state and 176 parameters as SysEx over USB MIDI, with notes and clock. A Python bridge on a Mac forwards the state over USB serial to a GUITION
+  ESP32-4848S040C_I board, whose C renderer uses PERF-1's own interface, visualizer code and fonts to draw the 240 by 240 page at twice the size on the board's 480 by 480 LCD. The README says the mirror estimates part levels and chords
+  from notes, and that temporary FX pop-ups, help screens, cursor positions and visualizer phase can differ because the FM-1 does not report them. A browser demo plays a recording of the piece HOUSE 04 made on a real FM-1 and draws the
+  FM-1 and ESP32 displays in SVG, stepping through 40 pages, with the C renderer compiled to WebAssembly. The repository has a gallery of 120 screens captured from a physical ESP32 and checked against the PERF-1 host simulator,
+  and a .perfmap MIDI map file to load into the FM-1 through PERF-1's own installer page, which makes the FM-1 restart. The README was tested on a newer FM-1 with the UC25HQ80 flash chip and points to PERF-1's installer for chip support.
+  Only the ESP32 is flashed, from Arduino CLI.
+status: active
+authors:
+  - name: Jinho Jung
+    url: https://github.com/jvisualschool
+source: https://github.com/jvisualschool/PERFMirror
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no top-level licence file and its README states none for the mirror, bridge and web demo. The vendored PERF-1 source under vendor/perf-1 is GPL-3.0-only per its LICENSE and LICENSING.md, which also list
+  Felucca, Melodee, public-domain DX7 banks, CC0 samples and OFL fonts. The demo page and README show a photo of the FM-1 (web/assets/fm-1-1.webp) whose origin the README does not state.
+homepage: https://jvibeschool.org/FM1/PERFMirror/
+based_on: m-vave-fm-1/perf-1
+distribution: source-only
+requires_stock: PERF-1 v1.1.0
+install_notes: >-
+  The web demo needs no installation. For the hardware mirror on macOS, build and upload the ScreenMirror sketch to the ESP32 with Arduino CLI (ESP32 core 3.3.3, GFX Library for Arduino 1.6.5), load fm1/PERF-1 Mirror.perfmap
+  into the FM-1 through PERF-1's installer page (save a copy of any existing map first), then run bridge.py with the FM-1's MIDI port name and the ESP32's serial port. Nothing is written to the FM-1 except the MIDI map.
+brick_risk: false
+tags: [display, esp32, usb-midi, web, emulator, performance]
+image:
+  url: https://raw.githubusercontent.com/jvisualschool/PERFMirror/master/docs/images/demo-desktop.png
+  alt: The PERF-1 Mirror web demo with the M-VAVE FM-1 and the 480 by 480 ESP32 display side by side, both showing the Perform page of HOUSE 04, with a play bar at 1:54 of 2:00
+  credit: Jinho Jung
+  source_url: https://github.com/jvisualschool/PERFMirror
+  first_party: true
+versions:
+  - version: master @ 0314fab
+    date: 2026-11-29
+    url: https://github.com/jvisualschool/PERFMirror/commit/0314fab6de1553145d2c68b19dc2ded394c628f9
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,38 @@
+device: sonicake-pocket-master
+name: Pocket Master USB Routing
+summary: >-
+  Rights warning: modified Sonicake V1.3.3 firmware images for the Pocket Master with an English menu and a USB Rec setting that routes the guitar and PC playback to the USB recording channels in four modes.
+description: >-
+  Rights warning: the repository commits two complete firmware images that are Sonicake's V1.3.3 firmware with the English
+  menu patch applied and further changes, so they contain Sonicake's code, which stays under Sonicake's rights. The current
+  build adds a USB Rec item after Monitor in Settings, USB. Its modes are GUITAR, SPLIT (one guitar input on the left and PC
+  playback on the right), MIX (guitar plus PC playback on each side) and CUSTOM, where each side takes IN L, IN R, IN L+R,
+  PCM or a guitar and PCM sum. Summed signals are lowered by about 6 dB, and USB audio stays at two channels, 44.1 kHz and 16
+  bits. An earlier Split Rec build is kept beside it. The Node.js builder scripts that make both images from a patched
+  stock file are also published, check the input by SHA-256 and recalculate the image checksum. The README, written in
+  Korean, calls both unofficial test firmware and says the recording paths were checked on the pedal, but not different left
+  and right guitar signals.
+status: active
+authors:
+  - name: TateKim
+    url: https://github.com/TateKim
+source: https://github.com/TateKim/pocket-master-custom-firmware
+source_status: patcher-only
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README states no licence. The images contain Sonicake's firmware code.
+distribution: download
+requires_stock: Sonicake firmware V1.3.3 (QME-10), for rebuilding; the committed images are ready to flash
+install_notes: >-
+  Connect the pedal directly to a computer by a data USB cable, choose the .bin in the Firmware Upgrade page of Sonicake
+  Manager and start the update, keeping power and USB connected until it reboots. The README gives each image's SHA-256 and
+  links Sonicake's recovery page for a Windows 11 update-mode hang and its download page for stock V1.3.3 and Sonicake
+  Manager, the way back to stock. To rebuild, patch the stock V1.3.3 .bin with pm-patch's English script and run the Node.js
+  builder on it.
+brick_risk: false
+tags: [multi-effects, guitar, usb-audio, recording, patcher]
+versions:
+  - version: main @ 6e98191
+    date: 2026-11-28
+    url: https://github.com/TateKim/pocket-master-custom-firmware/commit/6e9819164d33e1af4e2f47d1bfc50e6c4053fc5d
+    notes: No tagged releases; this is the latest commit, which adds USB Routing v6.

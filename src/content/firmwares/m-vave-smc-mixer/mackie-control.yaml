@@ -1,0 +1,46 @@
+device: m-vave-smc-mixer
+also_devices: [m-vave-mk-300]
+kind: tool
+name: mackie-control
+summary: macOS menu bar bridge that reads the SMC-Mixer in Mackie Control mode and writes its faders and knobs to other gear through drivers, among them one for the M-VAVE MK-300's presets and effect blocks.
+description: >-
+  A Rust program that treats the SMC-Mixer as a Mackie Control surface, which the repository documents from measurements
+  of the unit over Bluetooth. A YAML profile maps each fader, knob and button to a target, and one driver per device does
+  the writing: the macOS system volume, media keys, a PreSonus Quantum HD 8 mixer, a Hotone Ampero II Stage and the MK-300,
+  the last through the mvave library. On the MK-300 the faders follow the volume and the eleven blocks of the loaded
+  preset, and its 160 presets act as scenes. The pedal drivers change presets and parameters over USB and flash no
+  firmware. The app, with a menu bar panel, a screen display and a profile editor, installs the bridge as a login agent. It
+  is not notarized. Other Mackie Control surfaces are said to work, and the repository can also be used as a Claude Code
+  plugin with a skill for configuring devices. The repository was jpfaria/mackie-control before it moved.
+status: active
+authors:
+  - name: João Paulo Faria
+    url: https://github.com/xgodev
+source: https://github.com/xgodev/mackie-control
+source_status: open
+license: MIT
+license_notes: Read from the LICENSE file.
+homepage: https://xgodev.github.io/mackie-control/
+distribution: download
+requires_stock: SMC-Mixer in DAW (Mackie Control) mode
+install_notes: >-
+  Download the Mackie .dmg from the release, drag the app to Applications and clear its quarantine flag once with xattr,
+  because it is not notarized. It can also be installed from source with cargo install. It needs macOS and writes a starter
+  profile on first run. Nothing is flashed to the SMC-Mixer or the pedals.
+brick_risk: false
+tags: [controller, mackie-control, bridge, midi, macos, rust, presets]
+image:
+  url: https://raw.githubusercontent.com/xgodev/mackie-control/main/docs/screenshots/panel.png
+  alt: "Mackie menu bar panel with tabs HD 8, Guitars, Mac and Jovee, six faders labelled Main, FRFR, Phones 1, Phones 2, Guitar 1 and Guitar 2 with mute and headphone buttons, and a Spotify transport row"
+  credit: João Paulo Faria
+  source_url: https://github.com/xgodev/mackie-control
+  first_party: true
+versions:
+  - version: v0.4.0
+    date: 2026-11-29
+    url: https://github.com/xgodev/mackie-control/releases/tag/v0.4.0
+    notes: MK-300 and Ampero II banks now follow the blocks of the loaded preset in chain order, with a second page for blocks 9 and up and the preset volume.
+  - version: v0.3.0
+    date: 2026-11-29
+    url: https://github.com/xgodev/mackie-control/releases/tag/v0.3.0
+    notes: First packaged release, a menu bar app that installs the bridge as a login agent.

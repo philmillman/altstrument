@@ -1,0 +1,33 @@
+device: nintendo-3ds
+name: FM13DS
+summary: >-
+  Runs the source of M-VAVE FM-1 custom firmwares natively on the 3DS and New 2DS XL: a FELUCCA launcher plus SLOOP 2.8.5, Hortator and Tonitor, with the touch screen as the FM-1 panel. Experimental.
+description: >-
+  FM13DS compiles the sources of FM-1 firmwares built on Felucca for the 3DS and swaps only the hardware layer. The FM-1's 240 by 240 screen becomes the top screen, its keys, buttons and knobs become a touch panel plus the 3DS buttons,
+  its flash becomes a file on the SD card and its audio interrupt becomes a thread feeding the DSP, while every screen is drawn by the firmware's own interface code. The release has a FELUCCA launcher that lists, installs and starts
+  the ports from one HOME Menu icon, and three ports: SLOOP 2.8.5 by isod89 (groovebox), Hortator by DEADACTIVE (drum machine) and Tonitor by nzimas (ambient and electroacoustic instrument). Each is a .cia and a .3dsx.
+  Each port keeps its projects and presets in its own flash.bin on the SD card, and deleting it is a factory reset. Controls are remappable in a controls.ini, and with the screens swapped SLOOP's display is touchable.
+  The README calls it experimental, says it was built and checked on a PC and that not every port has been played on hardware, and lists no MIDI or USB audio and a one-core Tonitor with fewer voices than an FM-1.
+  FM-1 .fwsc packages cannot run on a 3DS, so ports are rebuilt from source, and docs/PORTING.md describes adding another Felucca-based firmware.
+status: active
+authors:
+  - name: A.V.
+    url: https://github.com/AveyCole
+source: https://github.com/AveyCole/FM13DS
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README gives GPL-3.0-only. Each fork under forks/ keeps its own LICENSE, LICENSING.md and third-party notices (Mutable Instruments, msfa and Dexed, DaisySP, Versilian CC0 samples), and makerom is from Project_CTR (MIT).
+  The author states it is not affiliated with M-VAVE or Nintendo.
+distribution: download
+requires_stock: A 3DS or New 2DS XL with Luma3DS custom firmware, FBI, and the DSP firmware dump at sd:/3ds/dspfirm.cdc for sound
+install_notes: >-
+  Install felucca.cia with FBI, copy the port .cia files to sd:/3ds/felucca/, then open FELUCCA, pick a port and press A to install and start it; Y reinstalls from the SD copy to update. Quit with SELECT and START held, which saves first.
+  The apps install as ordinary titles and keep their data under sd:/3ds/<port>/. Sound needs the DSP dump, made once with DSP1.
+brick_risk: false
+tags: [groovebox, drum-machine, synth-engine, handheld, homebrew, sequencer, emulator]
+versions:
+  - version: v0.1
+    date: 2026-11-29
+    url: https://github.com/AveyCole/FM13DS/releases/tag/v0.1
+    notes: First release with the FELUCCA launcher and the SLOOP, Hortator and Tonitor ports; marked experimental.

@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: COASTLINE
+summary: >-
+  West Coast synth firmware with four mono voices modelled on the Make Noise 0-Coast signal path, eight polymetric step-sequencer lanes, a patch matrix, macros, twelve scenes per project and a delay and reverb send.
+description: >-
+  Each voice has a triangle-core oscillator with Overtone and a Multiply wavefolder, a Balance control between the fundamental and the overtones, a low-pass gate called Dynamics, a Slope that works as an envelope, LFO or second oscillator, a Contour envelope and a four-band EQ, with oversampling set to none, ADAA, 2X or 4X. Two sequencer lanes per voice run up to 64 steps with their own length, division, direction and swing, so they drift against each other. The patch matrix routes voice outputs, lanes, the clock, MIDI and four LFOs into each voice's inputs with the normalled connections of the original. A Perform page plays a voice's knobs live, and eight Macro pages each drive up to four parameters, cable amounts or effect knobs. Twelve scenes per project hold their own lanes and parameter locks and switch at the bar, step or end of a lane. A mixer feeds a ping-pong delay into a plate reverb, and there are eight project slots, 32 voice presets, USB and Bluetooth MIDI and a backup page on the project site. The firmware keeps its data in the flash area other fm1-base firmwares use, so switching firmware can overwrite either side's data and the README advises backing up first. The site has an installer, a browser emulator and a manual.
+status: active
+authors:
+- name: Roger Klaveness
+  url: https://github.com/rogerkl
+source: https://github.com/rogerkl/coastline
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENSING.md gives MPL-2.0 for the code, tools and documentation, as do fm1-base and felucca-bsp. Firmware packages also carry three JieLi AC79 SDK files (Apache-2.0) that the build reads from an SDK checkout and the repository does not contain.
+homepage: https://rogerkl.github.io/coastline/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  Use the installer page on the project site in Chrome or Edge with the FM-1 on USB, or install a release .fwsc with fm1-base's fm1_install.py. The manual says the installer can put M-VAVE's own firmware back. Back up COASTLINE's projects from the site's backup page before switching to another firmware, and back up the other firmware's data its own way, since both write the same flash area.
+brick_risk: false
+tags: [synth-engine, sequencer, performance, generative, fx, delay, reverb, midi, usb-midi, ble-midi, emulator, web, backup]
+image:
+  url: https://raw.githubusercontent.com/rogerkl/coastline/develop/app/docs/img/screen-patch.png
+  alt: COASTLINE patch page on the FM-1 screen, a matrix of inputs such as 1V/OCT, LIN FM and OVT CV against voice sources, with LIN FM set to the triangle output at plus 1.00
+  credit: Roger Klaveness
+  source_url: https://rogerkl.github.io/coastline/manual/
+  first_party: true
+versions:
+- version: v0.1
+  date: 2026-11-29
+  url: https://github.com/rogerkl/coastline/releases/tag/v0.1
+  notes: First release, with the firmware package, an app image and a package for the project's own installer.

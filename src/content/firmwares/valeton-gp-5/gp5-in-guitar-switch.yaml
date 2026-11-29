@@ -1,0 +1,38 @@
+device: valeton-gp-5
+kind: tool
+name: GP5 In Guitar Switch
+summary: ESP32-C3 firmware for a guitar-mounted preset switch that changes Valeton GP-5 presets over Bluetooth LE from a rotary encoder push button and a three-way switch.
+description: >-
+  A hardware project rather than a GP-5 firmware: a Seeed XIAO ESP32-C3 board with a small LiPo battery and a rotary encoder
+  with push button is built into a guitar and connects to the GP-5 over BLE, sending SysEx preset messages. The GP-5's
+  presets are treated as blocks of 30, with the middle ten for rhythm tones and the lower and upper ten for clean and lead
+  tones. The three-position selector chooses what the push button does: toggle between the lower and middle ten, toggle the
+  delay module, or toggle between the upper and middle ten. The build also removes the tone control and rewires the pickup
+  selector. The README gives about five hours of battery life and points to two later projects by the same author, which
+  it describes as using less power. Nothing is written to the GP-5.
+status: maintained
+authors:
+  - name: ktemelkov
+    url: https://github.com/ktemelkov
+source: https://github.com/ktemelkov/valeton_gp5_in_guitar_switch
+source_status: open
+license: MIT
+license_notes: Read from the LICENSE file.
+distribution: source-only
+install_notes: >-
+  Build the PlatformIO project for the ESP32-C3 board and flash it over USB-C, after wiring the encoder and selector as the
+  README describes. The GP-5 is not modified and keeps its stock firmware. The guitar modification, which removes a
+  potentiometer and rewires the pickup selector, is the only part that cannot easily be undone.
+brick_risk: false
+tags: [controller, ble, sysex, esp32, hardware, guitar]
+image:
+  url: https://raw.githubusercontent.com/ktemelkov/valeton_gp5_in_guitar_switch/master/img/image.png
+  alt: White V-shaped guitar with two humbuckers and a tremolo bridge, with labels pointing to a rotary encoder with push button, a preset switch and a volume knob on the lower body
+  credit: ktemelkov
+  source_url: https://github.com/ktemelkov/valeton_gp5_in_guitar_switch
+  first_party: true
+versions:
+  - version: master @ e865106
+    date: 2026-11-28
+    url: https://github.com/ktemelkov/valeton_gp5_in_guitar_switch/commit/e865106119804eb4ab1de637a59fd60816a63b87
+    notes: No tagged releases; this is the latest commit.

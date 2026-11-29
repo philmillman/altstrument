@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: Felucca-TTS
+kind: firmware
+summary: >-
+  Felucca with on-device speech for blind and low-vision musicians: the FM-1 speaks screen names, control names and values, menus, dialogs and name entry through its own speaker, with a small MIT-licensed speech engine.
+description: >-
+  Felucca-TTS is Felucca 1.8.3 plus a speech layer. The unit says the name of each screen when it changes and the name and value of each control on it, each value while a knob is turned, menu rows, dialogs, name entry, track and sound changes, volume, tempo, octave, play and record, and live effects. The speech engine runs inside the firmware and plays through the FM-1's own speaker and headphone output, not over USB. It uses letter-to-sound rules and a small formant synthesiser, takes about 18.6 KB of flash and 2.5 KB of RAM, and is written to be portable to other firmware. Holding HOME and SAVE switches speech on or off, and while they are held SELECT sets the speed and ALGORITHM the volume. The README calls it an unofficial fork, not made or supported by Felucca's author, and says it runs on a real FM-1. The project site has the installer and a browser version of the firmware with the speech included.
+status: active
+authors:
+- name: substatica
+  url: https://github.com/substatica
+source: https://github.com/substatica/Felucca-TTS
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md gives GPL-3.0-only for the firmware as a whole, with Felucca's ported parts and the bundled engines and board layer under their own licences. The speech engine in firmware/tts is MIT, and its letter-to-sound rules are the public-domain NRL rules. The release package is built from the repository's tagged source and is not an M-VAVE image.
+homepage: https://substatica.github.io/Felucca-TTS/
+based_on: m-vave-fm-1/felucca
+distribution: browser-installer
+install_notes: >-
+  Back up projects and presets first, then use the project's web installer in Chrome or Edge with the FM-1 connected by USB, or download the .fwsc from the release. The release notes say the installer can return the FM-1 to the official firmware, and Felucca's own installer can put Felucca back. The package identity is FM-1_918, as for Felucca 1.8.3. Saved projects, presets and samples open as in Felucca 1.8.3.
+brick_risk: false
+tags: [accessibility, voice, speech, synth-engine, sequencer, fork, web]
+versions:
+- version: 1.8.3-tts3
+  date: 2026-11-29
+  url: https://github.com/substatica/Felucca-TTS/releases/tag/v1.8.3-tts3
+  notes: Sends its speech text over USB to the FM-1 Screen Reader web page, which speaks it in the computer's voice or a screen reader, and corrects how several abbreviations are read.
+- version: 1.8.3-tts2
+  date: 2026-11-29
+  url: https://github.com/substatica/Felucca-TTS/releases/tag/v1.8.3-tts2
+  notes: SELECT and ALGORITHM no longer change the tempo or the track while the HOME + SAVE speech gesture is held.
+- version: 1.8.3-tts
+  date: 2026-11-28
+  url: https://github.com/substatica/Felucca-TTS/releases/tag/v1.8.3-tts
+  notes: First release. Adds spoken screen names, controls, values, menus and dialogs to Felucca 1.8.3, with a HOME plus SAVE gesture to switch speech on or off and set its speed and volume.

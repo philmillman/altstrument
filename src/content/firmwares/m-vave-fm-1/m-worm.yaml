@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: M-WORM
+summary: >-
+  Elektron-style groovebox with six mono tracks on VA, wavetable and FM engines, a 128-step sequencer with parameter locks, conditions and Euclidean rhythms, delay, reverb and chorus sends, four MIDI tracks and USB audio.
+description: >-
+  Each of six audio tracks has one monophonic voice that runs a virtual analog, wavetable or FM engine, two filters, amplitude and filter envelopes, four LFOs and a free envelope that can be routed to a destination. The wavetable engine has five main tables, seven user slots loaded from a file and 40 built-in library tables, and the FM engine has eight algorithms with four operators. Patterns have 128 steps over eight pages with per-step parameter locks, retriggers, conditions, probability, micro-timing and Euclidean rhythms, and 8 banks hold 16 patterns each. A preset can be assigned per step from 32 preset slots, and four extra tracks send MIDI over USB device or USB host with CC lanes. Delay, reverb and chorus sit on sends before a master limiter, and sound goes to the speaker and over USB audio. A USB mass storage mode exposes bank, pattern and wavetable files for the bundled browser and Python bank tool. The README and an English and Russian manual describe the signal flow. The wavetable source WAV files are in the repository, and the author's third-party notes say their original rights should be checked before redistributing them.
+status: active
+authors:
+- name: RAWJUNGLE
+  url: https://github.com/RAWJUNGLE
+source: https://github.com/RAWJUNGLE/M-WORM
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The root LICENSE is the GPL-3.0 text, and THIRD_PARTY.md names GPL-3.0-only for the application. The vendored fm1-base platform and felucca-bsp stay MPL-2.0 with Apache-2.0 and BSD-2-Clause parts, the fonts are SIL OFL 1.1 and the bundled m-bootloader package is MIT.
+homepage: https://rawjungle.github.io/M-WORM/MANUAL_EN.html
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Download m-worm.fwsc and flash it over USB MIDI with the repository's flash.sh (mworm_flash.py), or build it as BUILD_EN.md describes. The flasher can report that the OTA loader did not appear or that the unit did not return after the reboot; the build notes say to power-cycle the unit and run flash.sh --info again. The manual warns to switch the USB mode back from Mass Storage to Audio and MIDI, because otherwise USB audio and MIDI stop and the unit cannot be flashed or updated. The package targets the FM-1 and is not a stock image.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, wavetable, fm, fx, drums, midi, usb-midi, usb-audio, euclidean, performance]
+image:
+  url: https://raw.githubusercontent.com/RAWJUNGLE/M-WORM/main/screenshots/01_OSC_tab1.png
+  alt: M-WORM oscillator page on a black and white screen, OSC1 VA 1/4 with a sawtooth waveform above the WAVE selector set to SAW and TUNE and OCT knobs
+  credit: RAWJUNGLE
+  source_url: https://github.com/RAWJUNGLE/M-WORM
+  first_party: true
+versions:
+- version: '1.3'
+  date: 2026-11-28
+  url: https://github.com/RAWJUNGLE/M-WORM/releases/tag/1.3
+  notes: Adds an FM engine and a wavetable engine, destination LFO and envelope routing, live mode with live effects, colour themes, a USB bank manager, two more voices and a per-step sound pool.

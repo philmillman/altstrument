@@ -1,0 +1,44 @@
+device: m-vave-fm-1
+name: Felucca Unleashed
+kind: tool
+summary: >-
+  Felucca 1.8.4 reworked as a .rfm1 core for the Remote FM-1 app on Android tablets and phones: 32 voices, four-part layer and split modes, 47 engines, 943 factory presets and generative sequencers. It cannot be flashed onto an FM-1.
+description: >-
+  The README calls this a fantasy custom firmware: it keeps Felucca 1.8.4's workflow, sequencer, modulation matrix and project format, but its memory use, 32-voice allocator and effects are written for a WebAssembly core running in Remote FM-1 for Android, not for the unit's own chip, and it says plainly that it cannot be installed on a physical FM-1. The 33 added engines are ports of open-source work from Mutable Instruments (Plaits, Elements, Rings, Braids, Beads, Clouds, Warps), Stallion, Caravel, Saadet, Quantum GammaWave and Erica Synths' LXR-02 drum voice. Other additions are four-part layer and split modes, four generative sequencers (Grids, Marbles, a TB-303 pattern generator and a harmony composer), a MIDI capture looper, a chord-extension follower, a second LFO per track, 34 track insert effects, 17 reverbs and granular processors, a master compressor with kick ducking, 80 more DX7 voices and 10 sample sets. The release notes record 242 automated tests passing under the wasm3 interpreter, and the README says real-device testing is on flagship Android tablets and phones. Releases v0.1 to v0.11 appeared within about twelve hours on 2026-11-29.
+status: active
+authors:
+- name: cibernakaq
+  url: https://github.com/cibernakaq
+source: https://github.com/cibernakaq/Felucca-Unleashed
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSE give GPL-3.0-only. LICENSING.md and CREDITS.md list the ported parts and their own licences, among them Mutable Instruments code (MIT, with some GPL-3.0-or-later), Dexed's msfa (Apache-2.0), snes_spc (LGPL-2.1-or-later), Felucca-Engines (MIT) and felucca-bsp (MPL-2.0). The Erica Synths LXR-02 drum voice is used under LICENSES/LXR-NOTICE.md. The repository commits no .fwsc or .rfm1 files and no M-VAVE firmware.
+homepage: https://github.com/cibernakaq/Felucca-Unleashed
+based_on: m-vave-fm-1/felucca
+distribution: download
+install_notes: >-
+  Download the .rfm1 core from a release (v0.11 is 2,776,051 bytes, with its SHA-256 in the release notes), then import it in the Remote FM-1 app on Android. It does not flash the FM-1. The README recommends a flagship Snapdragon 8-class device. Building is covered in BUILDING.md.
+brick_risk: false
+tags: [emulator, synth-engine, sequencer, fx, generative, drums, granular, fork, platform]
+versions:
+- version: v0.11
+  date: 2026-11-29
+  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.11
+  notes: Brings the engine count to 47 and the factory presets to 943, with the Stallion RODEO, MARE, FMX and HYBRID engines, a universal INIT preset on every engine, and more track effects and reverbs.
+- version: v0.8
+  date: 2026-11-29
+  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.8
+  notes: Adds the Caravel synthesis pack, the AFTERBURNER reverb, a capture looper, a chord-extension detector and a second LFO per track, for 43 engines.
+- version: v0.6
+  date: 2026-11-29
+  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.6
+  notes: Adds the Mutable Instruments engines and effects, the HEX drum synth and the four generative sequencers, for 40 engines.
+- version: v0.3
+  date: 2026-11-29
+  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.3
+  notes: Alpha pre-release that adds the P5 REV4 polysynth, the GammaWave additive and drum engines and the DLY 2 delay.
+- version: v0.1
+  date: 2026-11-29
+  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.1
+  notes: Alpha pre-release with 32 voices, the four-part modes and 31 engines.

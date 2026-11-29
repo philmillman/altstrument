@@ -1,0 +1,25 @@
+device: m-vave-fm-1
+name: MTvave-32
+summary: >-
+  MT-32-style sound module firmware that plays DOSBox and DOS game music from a PC over USB or TRS MIDI on the FM-1's FM engine, with the MT-32 SysEx dialect, game messages on the screen, sampled drums and four reverb modes.
+description: >-
+  The firmware imitates the MT-32's MIDI behaviour rather than its sound. It follows the MT-32 parameter memory map with Roland checksums, display messages, the default part layout on channels 2 to 9 with rhythm on 10 and the alternate 1 to 8 layout, voice allocation with partial reserve, four reverb modes, and custom timbre uploads as Sierra and LucasArts games send them, which it translates into FM patches on the fly. Sound comes from a six-operator FM engine ported from msfa with the author's own generated patches standing in for the preset sounds, and a recorded CC0 drum kit. It has 16 FM voices plus 8 drum voices, and busy game soundtracks reach about 80 percent CPU. The README says it contains no Roland ROM data and does not sound identical to a real MT-32. The FM-1 appears as a USB MIDI device for DOSBox's MPU-401 setting, and a DOS test program, MTVTEST.EXE, and a MIDI-to-WAV renderer are included. The author lists the TRS input, parameter read-back, the USB audio option and several tests as not yet checked on hardware, and no settings are saved across power cycles.
+status: active
+authors:
+- name: dani the alien
+  url: https://github.com/dani-the-alien
+source: https://github.com/dani-the-alien/MTvave-32
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file covers the project's own code and generated sound set. The FM engine is Apache-2.0, derived from msfa through Felucca's C port. felucca-bsp is an unmodified MPL-2.0 submodule, the sampled drums are CC0 recordings derived from Versilian Studios' VCSL, and each firmware package holds three Apache-2.0 files from JieLi's AC79 SDK.
+distribution: download
+install_notes: >-
+  Download mtvave32-1.0.0.fwsc from the release and install it with felucca-bsp's tools/fm1_install.py over USB. The release notes say to return to stock with M-VAVE's FM-1.fwsc through the same installer and to keep a recovery path before flashing. Update mode can be entered by holding OCT- and OCT+ for 5 seconds or by a SysEx message, and two short boots in a row also drop into it. The release marks the project as still in testing.
+brick_risk: false
+tags: [synth-engine, fm, midi, usb-midi, drums, reverb, game]
+versions:
+- version: 1.0.0
+  date: 2026-11-29
+  url: https://github.com/dani-the-alien/MTvave-32/releases/tag/1.0.0
+  notes: First release. The notes call it functionally complete and running on real hardware but still in testing.

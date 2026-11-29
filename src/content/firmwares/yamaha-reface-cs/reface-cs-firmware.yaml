@@ -1,0 +1,37 @@
+device: yamaha-reface-cs
+name: Reface CS Firmware
+summary: Patcher that builds a modified reface CS update from Yamaha's own Mac updater, adding velocity sensitivity, five arpeggiator modes and a tempo-synced delay on the existing controls.
+description: >-
+  The repository holds a Python patcher and the byte-level patch recipe, not Yamaha's firmware. The user downloads Yamaha's
+  reface CS/DX updater V1.30-3 for Mac, and the patcher checks that exact archive against stored SHA-256 values, applies the
+  changes, recalculates Yamaha's checksums and writes a patched ROM, a DAT payload and a locally signed Mac updater app.
+  Two function keys, the lowest C and C sharp, give access to extra controls: velocity depth for loudness and filter
+  envelope, filter key tracking, arpeggiator octave range and gate, and a Delay Sync switch with six note divisions. The
+  LOOPER selector chooses Off, Up, key-press order, Up/Down or Random, and the arpeggiator replaces the looper. The project
+  documents one successful install on a physical reface CS and calls restoring stock firmware after the patched update
+  untested. Only a macOS patcher exists, and Windows and Linux are listed as unimplemented.
+status: active
+authors:
+  - name: riv-child
+    url: https://github.com/riv-child
+source: https://github.com/riv-child/reface-cs-firmware
+source_status: open
+license: MIT
+license_notes: >-
+  Read from the LICENSE file. It covers the project's original code and documentation; Yamaha firmware, updater software and
+  trademarks stay with Yamaha.
+distribution: patch-your-own
+requires_stock: reface CS/DX updater V1.30-3 for Mac (reface_updater_CSDX_v130-3_mac.zip)
+install_notes: >-
+  Download Yamaha's original Mac updater archive without letting Safari unpack it, run python3 patch.py on it and use the
+  generated Reface CS 1.1.0 Updater app in Update mode (hold F#3, A3 and C#4 while switching on), with the AC adapter and a
+  direct USB connection. Keep Yamaha's original updater to repeat the update or restore stock firmware. Update mode runs
+  before the main firmware, so a failed transfer is retried with it, and the guide warns that an interrupted update can
+  leave the synth unrecoverable by that procedure and to contact Yamaha service then.
+brick_risk: false
+tags: [synth, patcher, arpeggiator, velocity, delay]
+versions:
+  - version: v1.1.0
+    date: 2026-11-28
+    url: https://github.com/riv-child/reface-cs-firmware/releases/tag/v1.1.0
+    notes: Adds the C sharp key as a second function key next to the lowest C.

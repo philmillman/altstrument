@@ -1,0 +1,34 @@
+device: sonicake-pocket-master
+name: pm-patch
+summary: Python patcher that changes one code byte of Sonicake's Pocket Master V1.3.3 update file so the Chinese-market unit starts in its built-in English menus, and repairs the file's checksums.
+description: >-
+  pm-patch reads the user's own copy of the original V1.3.3 update file and writes a new file with the language selector
+  limited to English, which is a one-byte change plus the recalculated section and whole-file CRC-16 values that the macOS
+  updater checks. No strings or graphics are replaced, since the firmware already holds the English text. The script checks
+  the input's SHA-256 and size, refuses files that are already patched or of another version, and never overwrites an
+  existing output. The repository holds no firmware files. Its docs describe the Ghidra analysis of the NDS32 code and the
+  update container's checksum layout, and an older block-copy script is kept for reference. The README reports a Windows
+  flash on a Chinese Pocket Master that showed English, and says flashing the repaired file from macOS has not been
+  confirmed.
+status: active
+authors:
+  - name: hitriy
+    url: https://github.com/hitriy
+source: https://github.com/hitriy/pm-patch
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README does not state a license.
+distribution: patch-your-own
+requires_stock: Sonicake Pocket Master firmware V1.3.3 (original update file, 2,056,820 bytes, SHA-256 d9112f12a37e3731e540b325d2b9788f005de7f640c129ac30465ea1dc57e7a3)
+install_notes: >-
+  Run patch_english.py on your original V1.3.3 .bin with Python 3.8 or newer, then install the output with Sonicake Manager
+  and keep the pedal powered and connected until it restarts. Keep the original file, since installing it the same way is the
+  way back to stock. The macOS result of the repaired checksums is untested.
+brick_risk: false
+tags: [multi-effects, guitar, patcher, localization, research]
+versions:
+  - version: master @ 553591f
+    date: 2026-10-03
+    url: https://github.com/hitriy/pm-patch/commit/553591f2366099c13185f2cc547be12d6cd73822
+    notes: No tagged releases; this is the latest commit.

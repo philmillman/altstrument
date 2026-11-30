@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: MicroPython for the FM-1
+summary: >-
+  MicroPython port that links M-VAVE's FM1 Open application code and adds a Python REPL over USB MIDI, fm1 and synth modules
+  and a 64 KiB filesystem; it builds and passes emulator tests but has not run on an FM-1.
+description: >-
+  Prototype. The port keeps the FM-1 working as an instrument, with the keys playing the selected track, by linking M-VAVE's
+  FM1 Open application code unchanged and replacing only the stock screen UI with a status screen. MicroPython runs as a
+  coroutine inside the SDK's control task, yielding at least every 4 ms. A computer reaches the REPL over USB MIDI SysEx, not
+  a serial port, using the standard mpremote tool with the mpremote-midi package in the repository. An fm1 module covers the
+  hardware and a synth module the instrument, and a 64 KiB littlefs filesystem sits at the end of the user partition. The
+  code and the filesystem take 128 KiB of the 456 KiB sample storage, and menus and editing are done from Python. There are
+  no floats or big integers. The README says it has never run on a real FM-1, that it builds, passes M-VAVE's image checks
+  and m-bootloader's start-up checks and every test in the fm1-emu emulator, and that the first hardware test is next.
+status: active
+authors:
+- name: HowManyOliversAreThere
+  url: https://github.com/HowManyOliversAreThere
+source: https://github.com/HowManyOliversAreThere/micropython-mvave-fm1
+source_status: open
+license: MIT
+license_notes: >-
+  The repository's own code is MIT, except ports/fm1/text.c, whose glyph tables come from M-VAVE's FM1 Open and stay
+  GPL-3.0-only. The README says a built .fwsc links FM1 Open's app code (GPL-3.0-only with its linking exception) and the binary
+  FM-1 SDK engine, so the firmware is distributed under GPL-3.0 as a whole and the engine may only be redistributed as FM-1
+  firmware. M-VAVE's SDK, m-bootloader and fm1-emu are git submodules, and no .fwsc or stock image is committed.
+based_on: m-vave-fm-1/fm1-open
+distribution: source-only
+requires_stock: M-VAVE stock firmware, with m-bootloader installed first
+install_notes: >-
+  No prebuilt package is published; build firmware.fwsc in the repository's container and install it with M-Flasher in
+  download mode (hold REC at power-on). The README tells testers to back up the whole flash twice with M-Flasher, compare
+  the two files and install m-bootloader first. The install moves projects, samples, the DX7 library and tuning in flash, so
+  going back to stock means restoring that backup. If the firmware is damaged, m-bootloader opens its recovery menu by itself;
+  if it starts but hangs, download mode and the backup restore it. The README says a unit that does not appear on USB at all
+  needs the hardware recovery route.
+brick_risk: false
+tags: [python, repl, midi, sdk, prototype, open-source]
+versions:
+- version: main @ b3a86b5
+  date: 2026-11-30
+  url: https://github.com/HowManyOliversAreThere/micropython-mvave-fm1/commit/b3a86b5b03674b6a95a45fc71ca2a45d764ca4e7
+  notes: No tagged releases; this is the latest commit.

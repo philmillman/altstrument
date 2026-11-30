@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+name: CLEPSYDRA
+summary: >-
+  Drum machine of six dripping taps for the FM-1: each tap drips by the logistic map, from steady time through swing and
+  four- or eight-drop grooves into chaos, on eleven synthesised drums. Not yet run on a real FM-1.
+description: >-
+  Six taps each play one drum, and a tap's FLOW setting moves its drops from steady time to swing, to groups of four or
+  eight, and on into chaos, following the logistic map. A tap keeps its pulse on average, so it stays with the bar, and a
+  drop that waited longer plays louder. There are eleven synthesised drums, no samples. Four keys per tap choose steady, swing,
+  four or chaos, and three held moves flood every tap into chaos, straighten everything or leave one tap alone. REC freezes
+  the last one to sixteen bars so they repeat, SEL generates a new pattern from the same flow, and the SEQ page draws the
+  logistic map's bifurcation diagram. Other pages cover grid snap and offset, splashes and ratchets, a build-up that opens
+  every tap over up to 32 bars, a slow LFO, echo and room sends per tap, eight kits and eight user slots. From Dinghy it has
+  MIDI clock sync, MIDI in and out on General MIDI drum notes, USB audio and a backup page. The README warns that it has only
+  been tested on a computer and not on a physical FM-1.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/Clepsydra
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. LICENSING.md keeps the upstream notices and lists
+  separately licensed assets such as the IBM Plex Mono font. The JieLi SDK files are read from the builder's own checkout.
+homepage: https://github.com/jaak-stjaaques/Clepsydra
+based_on: m-vave-fm-1/dinghy
+distribution: source-only
+install_notes: >-
+  Build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every
+  push to main also builds a package onto the repository's build branch. The README says to keep stock firmware or another
+  firmware ready to flash back, and that nothing has been installed on a real FM-1, so treat it as untested.
+brick_risk: false
+tags: [drum-machine, generative, rhythm, sequencer, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/Clepsydra/main/docs/screenshots/home.png
+  alt: "CLEPSYDRA HOME page: six taps along a pipe named KICK, CLAP, HAT, SHKR, DROP and WOOD with drops falling, and settings FLOW, PULSE, LEVEL and PAN"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/Clepsydra
+  first_party: true
+versions:
+- version: main @ 0fac92e
+  date: 2026-11-30
+  url: https://github.com/jaak-stjaaques/Clepsydra/commit/0fac92e
+  notes: No tagged releases; this is the latest commit.

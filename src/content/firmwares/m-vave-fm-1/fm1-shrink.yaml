@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: FM-1 Shrink
+kind: tool
+summary: >-
+  Command-line tool that rebuilds a Felucca or fm1-base firmware project with progressively smaller settings until it fits
+  the FM-1's code, RAM and buffer limits, and reports how full each region is.
+description: >-
+  Felucca-style firmware has about 560 KB of flash for code, 96 KB of RAM and a 336 KB pool for large buffers, and a build
+  stops with a linker overflow error when a feature pushes past one of them. The tool is a single Python 3 script that runs
+  the project's own build, prints a usage bar for each region and then tries steps one at a time, rebuilding after each: it
+  compiles code for size where it was built for speed (leaving the sound engine's units alone), turns off developer-only
+  parts such as the USB serial console and debug statistics, and with the --deep switch can also drop features such as the
+  second core, multitrack USB recording or USB audio in. It never lowers the firmware's own safety checks, puts the files
+  back if nothing fits and writes the edits as a patch in a git checkout. It works on Felucca-family projects and on apps
+  built on fm1-base, and runs on the computer, not on the FM-1.
+status: active
+authors:
+- name: pfkellogg
+  url: https://github.com/pfkellogg
+source: https://github.com/pfkellogg/fm1-shrink
+source_status: open
+license: MIT
+homepage: https://aikellogg.com/#/shrink
+distribution: source-only
+install_notes: >-
+  Run python3 fm1shrink.py report <project> for sizes only, or shrink <project> to apply the steps until the build fits,
+  from a machine that already builds the firmware. Nothing is written to the FM-1; flash the resulting build with the
+  firmware's usual flasher.
+brick_risk: false
+tags: [fm1-base, felucca, build-tools, flash-size, python]
+versions:
+- version: v1.0.0
+  date: 2026-11-30
+  url: https://github.com/pfkellogg/fm1-shrink/releases/tag/v1.0.0

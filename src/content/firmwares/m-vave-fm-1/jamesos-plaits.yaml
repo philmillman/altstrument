@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: JamesOS Plaits
+kind: tool
+summary: >-
+  The Plaits sound engines and stmlib as JamesOS runs them on the FM-1 and SMK-37 Pro: 24 models reworked for the units' CPU, with a C interface, profiles and build policy. A library mounted as a submodule of JamesOS.
+description: >-
+  Emilie Gillet's Plaits and stmlib, reworked for the pi32v2 CPU of these units (two cores, code run from flash with a small RAM-code area), plus the C interface JamesOS calls: integer controls in, 16-bit audio out, a resampler to the unit's output rate and a compact state for polyphony. The repository holds the 24 engines, a default port header, a shared FM-1 and SMK-37 Pro device profile and per-file build policy. JamesOS mounts it at firmware/plaits and compiles the sources itself, and the drum kit stays in the JamesOS tree. With JamesOS's switches six engines (Harmonic, Particles, Modal, Kick, Snare and Hi-hat) differ from official Plaits in output, and the other eighteen stay within two steps of the 16-bit output.
+status: active
+authors:
+- name: Aaron Grando
+  url: https://github.com/aarongrando
+source: https://github.com/aarongrando/jamesos-plaits
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The package is GPL-3.0-only (LICENSE). Upstream Plaits and stmlib are MIT and the files taken from them keep their notices, as do the interface and build files marked MIT; three files (plaits_config.h, wavetable_pack.h and kit_random.h) are GPL-3.0-only.
+homepage: https://github.com/aarongrando/jamesos-plaits
+distribution: source-only
+install_notes: >-
+  A library, not a flashable image. Add it as a submodule, compile the sources with the flags the README lists, and provide a port header if the defaults do not fit. The firmware that uses it is JamesOS.
+brick_risk: false
+tags: [synth-engine, sdk, library, oscillator, plaits]
+versions:
+- version: main @ 68ce7c4
+  date: 2026-11-30
+  url: https://github.com/aarongrando/jamesos-plaits/commit/68ce7c4
+  notes: No tagged releases; this is the latest commit.

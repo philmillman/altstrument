@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: SM-87
+summary: >-
+  Recreates a late-1980s studio: an MMT-8 style sequencer with 100 parts and 100 songs, an S700 and X7000 style sampler fed over USB, an HR-16 style drum machine and a MIDIVerb style effect.
+description: >-
+  The sequencer follows the Alesis MMT-8, with 100 parts of eight tracks, 100 songs, real-time recording that replaces a track, per-step track mutes, MIDI clock in and out, the MMT-8 edit functions and its SysEx memory dump in both directions. The sampler plays samples with the filter, level, release and vibrato of an Akai X7000, in 32 programs, and answers over USB as an X7000 with 16 slots, so the Axs7 sample editor can send and fetch samples. The drum machine is a reduced HR-16 with 16 pads, 100 recorded patterns with quantize and swing, per-pattern sounds and the HR-16 memory dump, and it shares one clock with the sequencer. The effect is a MIDIVerb style reverb with 63 programs, sent to from each sampler slot and drum pad. The effect programs come from Eric Brombaugh's MIT-licensed MIDIVerb_RE compilation of the original ROM, whose algorithms are Alesis's. The LCD is a 2 by 16 dot-matrix display drawn dot by dot, with a light for each MIDI channel. The sounds that come with a release are synthesised by the author's own script, so no recorded or vendor samples are bundled. The firmware keeps its sequences, samples and settings in flash areas that other fm1-base firmwares also use, and the README warns that switching firmware can overwrite either side's data, so MMT-8 and HR-16 dumps and the Axs7 samples should be saved first. The project site has an installer, a browser emulator and a manual.
+status: active
+authors:
+- name: Roger Klaveness
+  url: https://github.com/rogerkl
+source: https://github.com/rogerkl/sm-87
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENSING.md gives MPL-2.0 for the code, tools, documentation and the release sounds, as it does for fm1-base and felucca-bsp. Firmware packages also carry three JieLi AC79 SDK files (Apache-2.0) that the build reads from an SDK checkout and the repository does not contain. The MIDIVerb effect programs are MIT-licensed code from MIDIVerb_RE, while the algorithms belong to Alesis.
+homepage: https://rogerkl.github.io/sm-87/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  Use the installer page on the project site in Chrome or Edge with the FM-1 on USB, or install a release .fwsc with fm1-base's fm1_install.py. The install writes the firmware only, and the installer can put M-VAVE's own firmware back. Back up the MMT-8 and HR-16 dumps and the Axs7 samples before switching to another firmware, since firmwares share the same flash area.
+brick_risk: false
+tags: [sequencer, sampler, drum-machine, effects, reverb, sysex, usb-midi, midi-clock, emulator, web, retro]
+image:
+  url: https://raw.githubusercontent.com/rogerkl/sm-87/develop/app/docs/img/screen.png
+  alt: SM-87 sequencer page on the FM-1 screen, showing PART 00 and BT 003 on the LCD, tracks 1 and 2 lit, tempo 120 and part 00 playing
+  credit: Roger Klaveness
+  source_url: https://rogerkl.github.io/sm-87/manual/
+  first_party: true
+versions:
+- version: v0.1.2
+  date: 2026-11-29
+  url: https://github.com/rogerkl/sm-87/releases/tag/v0.1.2
+  notes: Release with the firmware package, an app image and a package for the project's own installer.

@@ -1,12 +1,13 @@
 device: m-vave-smk-37
 name: Loupe
 summary: >-
-  Early-development 8-track MIDI looper firmware for the SMK-37 Elite and Pro with per-track quantize and built-in drums and synths. Runs only in a browser emulator so far; no package to install yet.
+  Early-development 8-track MIDI looper firmware for the SMK-37 Elite and Pro with per-track quantize and built-in drums, a virtual-analog synth and FM keys. Runs only in a browser emulator so far; no package to install yet.
 description: >-
   Loupe is a looper for the SMK-37 that records loops from the keys, pads, knobs, pitch bend, mod wheel and pressure against one tempo. It has eight tracks, each from one beat to eight bars long, with
-  a one-bar count-in, overdub or replace, undo and redo per track, mute and clear. Quantize is chosen per track, with grid and strength, and keeps the played timing underneath. Sound comes from a
-  two-oscillator virtual-analog voice using the ANALOG engine of Felucca-Engines and a synthesized drum and percussion kit, with sound, loop, global and preset pages on the screen.
-  The README marks it as early development: step 1, the looper core, runs in a browser emulator that compiles the same C code to WebAssembly (Chrome or Edge, with a MIDI keyboard connected). Builds named
+  a one-bar count-in, overdub or replace, mute and clear. Undo and redo walk one history across all tracks, the last 32 steps, with each loop cycle of an overdub that changed something as its own step.
+  Quantize is chosen per track, with grid and strength, and keeps the played timing underneath. Knob moves, pitch bend, mod wheel and pressure are recorded like automation. Sound comes from
+  Felucca-Engines' drum voices in nine kits of 16 sounds, a two-oscillator virtual-analog synth built on its oscillators and filter, and six-operator FM keys with a bank of 12 presets, with sound, loop, global and preset pages on the screen.
+  The README marks it as early development: steps 1 to 5 (the looper core, drums, the synth, the FM keys, quantize and knob recording) run in a browser emulator that compiles the same C code to WebAssembly (Chrome or Edge, with a MIDI keyboard connected). Builds named
   loupe-pipeline-test only check that the toolchain works, and nothing is ready to install on a keyboard. The firmware is built by GitHub Actions with the community fm1-build workflow and is to build on
   Skiff's SMK-37 hardware layer and update loader.
 status: active
@@ -26,6 +27,10 @@ install_notes: >-
 brick_risk: false
 tags: [looper, sequencer, midi, synth-engine, emulator, performance]
 versions:
+  - version: main @ 9a3b1ca
+    date: 2026-11-30
+    url: https://github.com/marius-tarceatu/loupe/commit/9a3b1ca013f35b1d8b50a9512ce00995583c304e
+    notes: No tagged releases; this is the latest commit. Since the previous entry the commits add the drums, the virtual-analog synth, the FM keys, knob recording as automation and loop length, swing and clear controls, and make undo one history across all tracks.
   - version: main @ 48bcced
     date: 2026-11-29
     url: https://github.com/marius-tarceatu/loupe/commit/48bcced

@@ -1,0 +1,43 @@
+device: akai-s700-x7000
+also_devices: [m-vave-fm-1]
+name: Axs7
+kind: tool
+summary: >-
+  Browser sample editor for the Akai S700 and X7000 that sends and fetches samples and their settings over Web MIDI,
+  edits them, reads Quick Disk images, and builds sample banks for the SM-87 firmware on the M-VAVE FM-1.
+description: >-
+  Axs7 sends and receives samples to and from any slot of the S700 or X7000 using the sampler's sample dump messages,
+  together with their start and end points, loop, scan mode and key ranges, which it reads and writes with Akai's
+  sample parameter SysEx. It loads WAV and other audio files and the Quick Disk images of the S700, X7000 and S612 used
+  by floppy emulators, and saves samples as WAV files, disk images or a memory file. Edits such as resampling to the
+  sampler's rates, normalizing, a crossfade loop and a rendered attack are kept as a recipe applied to the original
+  sample. Programs of keygroups can be played from the screen, the computer keyboard or a MIDI keyboard through a
+  voice engine written in Rust and compiled to WebAssembly. For SM-87, an FM-1 firmware by the same author with an
+  X7000-style sampler and an HR-16-style drum machine, it builds the samples and drum kit into SM-87's firmware package
+  and can install that package on the FM-1 over Web MIDI or try it in SM-87's browser emulator. The README says the
+  transfers were verified on an X7000. It is a rewrite of the author's earlier Java program Axs7Sds.
+status: active
+authors:
+- name: Roger Klaveness
+  url: https://github.com/rogerkl
+source: https://github.com/rogerkl/Axs7
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. Five web files copied from SM-87 and fm1-base keep their own MPL-2.0 licence.
+homepage: https://rogerkl.github.io/Axs7/
+distribution: browser-installer
+install_notes: >-
+  Open the hosted app in Chrome or Edge, which provide Web MIDI, with the sampler connected over MIDI; close other
+  programs using the MIDI ports first. Nothing is written to the sampler's own firmware. For the FM-1, the app writes
+  SM-87's firmware package with the same installer path as fm1-base's installer page, which writes only the firmware's
+  part of the flash. It can also be built and run locally with Rust and Node.js.
+brick_risk: false
+tags: [editor, sampler, sample-transfer, sysex, web-midi, web, rust]
+versions:
+- version: v0.1.15
+  date: 2026-11-28
+  url: https://github.com/rogerkl/Axs7/releases/tag/v0.1.15
+- version: v0.1.14
+  date: 2026-11-25
+  url: https://github.com/rogerkl/Axs7/releases/tag/v0.1.14

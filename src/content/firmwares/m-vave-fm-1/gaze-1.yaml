@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: GAZE-1
+summary: >-
+  Shoegaze synthesizer with guitar-pickup and vocal voices, a seven-pedal stereo effects rig, a generative song engine and an
+  eight-slot sequence composer, with a browser studio that runs the same C code.
+description: >-
+  The sound engine combines four-operator FM, six guitar pickup models, eight vocal leads and six percussion kits, all in
+  fixed-point arithmetic. The effects rig has reverse reverb in three modes, fuzz, tremolo, chorus, delay, hall and shimmer,
+  plus a glide whammy bar and a latched freeze for held reverb tails. The song engine generates songs in eight styles with
+  slow evolution on later cycles, and eight sequence slots take step or live recording, chain into a 16-step song and map to
+  intro, verse and other sections, with solo or backing-band playback. The project site hosts a WebAssembly studio built from
+  the firmware source with Web MIDI, a WAV recorder and MIDI export, and an installer page. The README calls it a 0.5 beta and
+  says it was played on an FM-1 with the original Puya P25Q80 flash chip; the newer UC25HQ80 chip is accepted in code but not
+  tested on hardware, and the firmware runs on one core to avoid RAM instability reported on some units. It is built on Dinghy,
+  and its contributor list names AI assistants alongside the author.
+status: active
+authors:
+- name: sfrey
+  url: https://github.com/sfrey
+source: https://github.com/sfrey/gaze-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only for the project and the Dinghy and Felucca platform code it builds on; the Terminus font
+  is SIL OFL 1.1.
+homepage: https://sfrey.github.io/gaze-fm1/
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Back up the factory flash first, for example with MvaveFM1Unbricker, then flash build/gaze-fm1.fwsc with
+  tools/fm1_install.py or the FM-1 Firmware Hub; the unit then reports itself as FM-1_960. The README documents a recovery
+  for an interrupted install: hold OCT- while powering on for USB rescue mode, or use the chip's WL80UBOOT mask-ROM mode.
+brick_risk: false
+tags: [synth-engine, fx, generative, sequencer, drums, guitar, emulator, vocal]
+versions:
+- version: v0.5-beta
+  date: 2026-11-30
+  url: https://github.com/sfrey/gaze-fm1/releases/tag/v0.5-beta
+  notes: Pre-release.

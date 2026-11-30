@@ -1,14 +1,14 @@
 device: clavia-nord-lead-a1
 kind: tool
 name: lead-a1-emu
-summary: Early-development emulator for the Nord Lead A1 that is meant to run the unchanged OS 1.36 you supply; it checks the firmware images and shows a parameter table, but cannot run the firmware yet.
+summary: Early-development emulator for the Nord Lead A1 that is meant to run the unchanged OS 1.36 you supply; it checks the firmware images and shows a parameter table, and starts its original startup code, but cannot play it yet.
 description: >-
   lead-a1-emu aims to execute Clavia's original OS 1.36 on a host machine, with a model of the board and the original MIDI and
   audio paths. Today it parses and checks the update images, decodes their compressed sections and runs the ARM and SHARC
-  DSP code in small reference cases with fixed inputs, backed by a large set of self-tests. It also has a GTK4 window that
-  lists parameter values for parts A to D, which stays empty until a producer feeds it. The README says that a complete
-  boot, MIDI, audio and the link from firmware to that window are still pending, and that running the firmware prints an
-  error because it is not implemented, so nothing can be played. You supply the official updater archive yourself, or the
+  DSP code in small reference cases with fixed inputs, backed by a large set of self-tests. Its command now also starts the
+  original OS 1.36 at the ARM0 entry and runs the startup through timer, flash identification, I2C, UART and USB setup to the first SHARC boot block. It also has a GTK4 window that
+  lists parameter values for parts A to D, which stays empty until a producer feeds it. The README says
+  that DSP readiness, MIDI and audio are still open, so nothing can be played yet. You supply the official updater archive yourself, or the
   repository can download it on request, and no Clavia files are in the repository. The author also keeps a separate
   private project for reconstructing the firmware.
 status: active
@@ -33,6 +33,11 @@ install_notes: >-
 brick_risk: false
 tags: [emulator, cpu-emulation, research]
 versions:
+  - version: main @ 2b45ae1
+    date: 2026-11-30
+    url: https://github.com/Weichwolf/lead-a1-emu/commit/2b45ae15fae4cc09cdcf6c0a03878e13ef4f3dfb
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous entry about 220 commits move the emulator to external ARM and SHARC cores and start the original OS 1.36 at the ARM0 entry through timer, SPI NOR, I2C, UART and USB setup to the first SHARC boot block and interrupt, alongside extensive documentation of the Lead A1R board.
   - version: main @ 463c286
     date: 2026-11-29
     url: https://github.com/Weichwolf/lead-a1-emu/commit/463c2866b197b5ce1da26b8dc3b291ae0139c5b2

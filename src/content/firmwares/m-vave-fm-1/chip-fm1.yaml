@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+name: CHiP-FM1
+summary: >-
+  DWNLO fork that replaces its analogue-modelled parts with 8-bit sound-chip voices: a chiptune drum kit, a Game Boy style
+  kit, a SID-style bass and lead, an AdLib-style FM voice and a tracker-arpeggio pluck.
+description: >-
+  CHiP-FM1 keeps DWNLO's sequencer and everything around it: five parts, each with its own pattern of up to 64 steps, songs,
+  motion recording, p-locks, probability, undo, autosave, USB MIDI and audio, and the shared reverb, delay and master
+  compressor. The DRUMS part is an 11-voice kit built from noise and pitch-drop oscillators. DMG is an 11-voice kit with
+  duty-cycle pulses, Game Boy style LFSR noise, a PWM LFO and a coin-chirp arpeggio voice. SID is a mono bass and lead with
+  triangle, saw, pulse and noise waves, a swept resonant lowpass, PWM, an arpeggiator and the TB-3PO line generator. ADLIB is a
+  two-operator FM voice with OPL2-style waveforms and feedback, and MOD is DWNLO's BLIP FM pluck with the ProTracker 0xy
+  arpeggio. The boot splash is a procedural demoscene scene with fire, a logo and a scrolltext. It supports the newer FM-1s with
+  the UC25HQ80 flash chip, as DWNLO does. The README says there is no release build yet and the manual is still DWNLO's.
+status: active
+authors:
+- name: Jeff Webb
+  url: https://github.com/jeffwebb-to
+source: https://github.com/jeffwebb-to/chip-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSING.md state GPL-3.0-only, as for DWNLO, X0X and Felucca, and LICENSING.md has a per-file table. The
+  tests/fixtures .bin files are saved-store fixtures, not firmware, and no stock FM-1 image is committed.
+based_on: m-vave-fm-1/dwnlo
+distribution: source-only
+requires_stock: M-VAVE stock firmware
+install_notes: >-
+  Build build/dwnlo.fwsc with build.sh (the package keeps DWNLO's file name) and install it with tools/fm1_install.py. The
+  README calls the firmware unofficial and unsupported, says a firmware that fails to boot repeatedly starts in a safe mode with
+  USB on, and says tools/fm1_rescue.sh puts the stock M-VAVE firmware back on an FM-1 that will not start.
+brick_risk: false
+tags: [chiptune, drums, groovebox, sequencer, synth-engine, fx, midi, usb-audio, fork]
+versions:
+- version: main @ 0c50208
+  date: 2026-11-30
+  url: https://github.com/jeffwebb-to/chip-fm1/commit/0c50208674d84cff001a18e9917f31de51e1f967
+  notes: No tagged releases; this is the latest commit.

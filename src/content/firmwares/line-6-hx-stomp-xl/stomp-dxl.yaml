@@ -1,0 +1,48 @@
+device: line-6-hx-stomp-xl
+name: Stomp DXL
+summary: A browser or Python patcher that builds HX Stomp XL firmware 3.80.0 with MODE and TAP as extra footswitches, eight snapshots, a new Home screen, NAM A2 Lite and HXtra's DSP meter, metronome and BPM display, from your own stock file.
+description: >-
+  Stomp DXL reads the user's own copy of Line 6's HX Stomp XL 3.80.0 file and writes a modified file; the repository holds
+  no Line 6 code or data. The build page runs the patcher in the browser, and build.py does the same on a computer. The
+  changes make MODE and TAP assignable as footswitches 7 and 8, with tap tempo and the tuner kept on TAP, add long-press
+  virtual footswitches over MIDI CC, raise the snapshot count to eight with the extra four saved in the preset, and replace
+  the Stomp-mode Home screen with eight footswitch boxes, a signal chain view and a coloured snapshot badge. It also adds
+  an Extra Features section to Global Settings. NAM A2 Lite, the DSP usage display, the metronome, the BPM display, long
+  press and the settings engine are ported from the two GPL-3.0 projects it builds on. The author wrote the code with an AI
+  assistant and runs the build on their own unit; the README calls version 1.0 a beta and says it has not been tried on
+  other units. Presets saved with eight snapshots lose the extra four on the official firmware, and HX Edit backups keep
+  snapshots 1 to 4 only.
+status: active
+authors:
+  - name: FredBend
+    url: https://github.com/FredBend
+source: https://github.com/FredBend/stomp-dxl
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The NOTICE file grants GPL-3.0 or any later version. The README says a built file contains Line 6's firmware and must
+  never be shared; the release carries no firmware file.
+homepage: https://fredbend.github.io/stomp-dxl/
+based_on: line-6-hx-stomp/hxtra
+distribution: patch-your-own
+requires_stock: 3.80.0 (HX_Stomp_XL_v3.80.0_0x103966115.hxf, MD5 329e3a26d60d3de1988b6785fa833ee1)
+install_notes: >-
+  Choose your stock .hxf on the build page (nothing is uploaded) or run build.py with Python 3.12 and clang, then install
+  the result with Line 6 Updater. The build refuses any other firmware version. Make a full backup with HX Edit first. To
+  recover, switch the unit off, hold Page Right while switching it on to enter the boot loader's DFU mode, and install the
+  official .hxf; the README says this project never touches the boot loader. The EXP/FS jack's two external footswitches
+  are the same switches as MODE and TAP.
+brick_risk: false
+tags: [nam, amp-modeling, patch, footswitch, snapshots, performance]
+video:
+  url: https://www.youtube.com/watch?v=Rjhsw39w6rs
+  title: "Stomp DXL : NAM and Deluxe features on HX Stomp XL !"
+  credit: Fred Bend
+  first_party: true
+  found_via: https://github.com/FredBend/stomp-dxl/releases/tag/v1.0
+  version: "1.0"
+versions:
+  - version: "1.0"
+    date: 2026-11-30
+    url: https://github.com/FredBend/stomp-dxl/releases/tag/v1.0
+    notes: First public release, marked as a pre-release; it carries no firmware file.

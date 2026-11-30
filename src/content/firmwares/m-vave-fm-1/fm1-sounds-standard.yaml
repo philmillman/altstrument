@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: FM-1 sounds standard
+kind: tool
+summary: >-
+  Draft file format for sharing sounds between FM-1 firmwares, with a JSON schema, a JavaScript library, a checker, test vectors and a browser page that checks files.
+description: >-
+  A sound file can carry the same sound in up to three layers: a classic layer holding a synthesizer's own SysEx patch such as a DX7 voice, a portable layer described in hertz, seconds, decibels and semitones, and one native block per firmware in that firmware's own terms. Sounds are grouped in packs, either a folder or a .fm1pack zip with a pack.json, sound files, DX7 banks, SFZ and WAV samples and a licence. The repository holds the specification, draft-07 schemas, the fm1-sounds ES-module library for browsers and Node that reads, writes and validates sounds, packs and DX7 voices and banks, example sounds and packs, test vectors, a registry of firmware ids and an index of community packs. A page on GitHub Pages checks and converts files in the browser without uploading them. The README marks it as draft 0.2 and says the format may change before 1.0. A firmware does not need changes to take part, since a computer-side tool can convert files into its own presets, and the registry lists nullwave as the firmware that reads the format natively. Nothing is installed on the FM-1.
+status: active
+authors:
+- name: nullwave
+  url: https://github.com/nullwave-cc
+source: https://github.com/nullwave-cc/fm1-sounds-standard
+source_status: open
+license: MIT
+license_notes: >-
+  The README gives the schemas, tools and code as MIT, the specification under spec/ as CC BY 4.0 and the example sounds and test vectors as CC0 1.0.
+homepage: https://nullwave-cc.github.io/fm1-sounds-standard/
+distribution: source-only
+install_notes: >-
+  Runs in a browser or on Node 18 or later with nothing to install; node tools/check.mjs examples checks sound files and packs. It writes nothing to the FM-1.
+brick_risk: false
+tags: [sound-bank, patch-format, specification, library, dx7, sfz, web]
+versions:
+- version: main @ 6906640
+  date: 2026-11-30
+  url: https://github.com/nullwave-cc/fm1-sounds-standard/commit/69066405240d9b3006623c590584924f539a2108
+  notes: No tagged releases; this is the latest commit.

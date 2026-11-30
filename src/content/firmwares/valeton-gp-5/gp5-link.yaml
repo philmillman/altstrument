@@ -1,0 +1,42 @@
+device: valeton-gp-5
+kind: tool
+name: GP5 Link
+summary: nRF52840 firmware for a guitar-mounted controller that changes Valeton GP-5 presets over Bluetooth LE from two push-push knobs, with a browser app for editing the preset map and a second board that shows the preset name on an OLED.
+description: >-
+  The repository holds two PlatformIO and Zephyr projects. gp5-controller runs on a Super52840 board built into a guitar,
+  where the volume and tone controls are push-push potentiometers used as momentary switches. It connects to a GP-5 named
+  "GP5 BLE Kalin" by default, steps through a map of 12 normal and 4 extended groups of up to eight slots each, and sends
+  preset changes or jumps between groups. It also acts as a BLE proxy for a Web Bluetooth app that edits the map, saves it to
+  the controller and shows the current preset name. gp5-display runs on a separate nRF52840 board with a 128 x 32 SSD1306
+  OLED and shows the current preset name through that proxy. This is a later project by the author of GP5 In Guitar Switch.
+  Nothing is written to the GP-5. The README warns that the current build lets any nearby BLE client reboot the board into its
+  UF2 bootloader unless a build flag is turned off.
+status: active
+authors:
+  - name: ktemelkov
+    url: https://github.com/ktemelkov
+source: https://github.com/ktemelkov/valeton-gp5-link
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README does not state a license.
+homepage: https://ktemelkov.github.io/valeton-gp5-link/
+distribution: source-only
+install_notes: >-
+  Build gp5-controller with PlatformIO, convert the result to a UF2 file and copy it to the nRF52840 board's UF2 bootloader
+  drive, without erasing the SoftDevice or bootloader; the README suggests an SWD probe may be needed to recover a clone
+  board. The guitar needs push-push potentiometers wired to pins D0 and D1. The GP-5 is not modified and keeps its stock
+  firmware. The preset manager is a Chrome or Edge page that needs Web Bluetooth.
+brick_risk: false
+tags: [controller, ble, nrf52840, web-bluetooth, pwa, presets, hardware, guitar]
+image:
+  url: https://raw.githubusercontent.com/ktemelkov/valeton-gp5-link/main/gp5-controller/img/guitar-front-annotated.jpg
+  alt: White V-shaped guitar seen from the front with two humbuckers and a tremolo bridge, with labels pointing to the volume and tone knobs that act as preset switches
+  credit: ktemelkov
+  source_url: https://github.com/ktemelkov/valeton-gp5-link/blob/main/gp5-controller/README.md
+  first_party: true
+versions:
+  - version: main @ 15b0e4c
+    date: 2026-11-29
+    url: https://github.com/ktemelkov/valeton-gp5-link/commit/15b0e4c725bfbfd4fb35180ee9e025337443d07e
+    notes: No tagged releases; this is the latest commit.

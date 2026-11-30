@@ -1,0 +1,43 @@
+device: polyend-tracker
+kind: tool
+name: o3-sdk
+summary: C++ framework, simulator and build for writing whole-firmware instruments for the Polyend Tracker, with a UI toolkit, audio engine, USB install tool and release gate; o3-303 is its first app.
+description: >-
+  An app built on o3-sdk is a complete firmware image that owns the screen, the 48 pads, the buttons, the CPU and the memory.
+  The kit supplies the machine bring-up for the MK66 processor, the display and input drivers, the audio engine with slots,
+  inserts, sends and a master, USB console and USB audio, an SD card file system, MIDI, widgets and a controls convention. An app
+  adds its own DSP units, screens and sequencer. A headless simulator runs scripted scenarios and writes PNG snapshots and WAV
+  audio, and one CMake call builds both the simulator and the .ptf image with static checks. Tools install an image over USB, run
+  a two-build release gate and generate a new app from a template. The layers that came from track3r-os were renamed here. The
+  README says HELLO and o3-303 were installed and run on a unit over USB on 2026-10-25, lists much of the SDK as tested on the host
+  only, and says the app template has been tried only by its author. It is unofficial and not affiliated with Polyend.
+status: active
+authors:
+  - name: trak3r-os
+    url: https://github.com/trak3r-os
+source: https://github.com/trak3r-os/o3-sdk
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  Read from the README and the GPL-3.0 LICENSE file; an image links the kit statically, so apps built on it are GPL-compatible. Vendored code (doctest, stb_image_write, Spleen, Terminus, FatFs) keeps its own licence, listed in THIRD_PARTY.md. The repository holds no Polyend firmware.
+based_on: polyend-tracker/track3r-os
+distribution: source-only
+requires_stock: A unit running track3r-os v1.0.0 or an o3-sdk image, for installing over USB
+install_notes: >-
+  Needs Linux, CMake 3.24 or newer, a C++17 compiler, Python 3 and the Arm GNU Toolchain 15.3.rel1 to build an image. The README
+  says to install an image over USB only with a known-good image on the card, and prints the way back; going back to
+  track3r-os v1.0.0 took about 45 seconds in the author's test. Per o3-303's manual the bootloader is separate from the firmware,
+  so the card and the reset button remain the way back if an image does not start.
+brick_risk: false
+tags: [sdk, framework, simulator, tracker, firmware-development]
+image:
+  url: https://raw.githubusercontent.com/trak3r-os/o3-sdk/main/docs/img/template-play.png
+  alt: Simulator screenshot of a new o3-sdk app, with a 120 BPM header, a grid of pads with three lit, three parameter knobs and eight soft keys
+  credit: trak3r-os
+  source_url: https://github.com/trak3r-os/o3-sdk
+  first_party: true
+versions:
+  - version: main @ 979ebff
+    date: 2026-11-12
+    url: https://github.com/trak3r-os/o3-sdk/commit/979ebff42f6946165a984416a7bf5fc21356bd50
+    notes: No tagged releases; this is the latest commit.

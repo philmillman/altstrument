@@ -69,8 +69,11 @@ const devicePhoto = hasMedia ? undefined : device.data.image;
 const edit = d.generated_from
   ? { editUrl: githubEditUrl(d.generated_from), editLabel: 'Edit upstream on GitHub' }
   : { editPath: `src/content/firmwares/${fw.id}.yaml` };
+// A tool's runs_on boards are named apart: "Tool for <served>, running as firmware on <hosts>".
+const served = targets.filter((t) => !fw.runsOn.includes(t.id));
+const hosts = targets.filter((t) => fw.runsOn.includes(t.id));
 ---
-<Base title={`${d.name} for ${listNames(targets.map((t) => t.data.name))}`} description={`${d.name}: ${d.summary}`} noindex={hidden} {...edit}>
+<Base title={`${d.name} for ${listNames(served.map((t) => t.data.name))}`} description={`${d.name}: ${d.summary}`} noindex={hidden} {...edit}>
   <Breadcrumb items={[{ label: 'Devices', href: '/' }, { label: device.data.name, href: device.url }, { label: d.name }]} />
   {hidden && (
     <p class="mb-4 max-w-[68ch] text-sm text-muted">
@@ -83,9 +86,11 @@ const edit = d.generated_from
   <header>
     <h1 class="text-2xl">{d.name}</h1>
     <p class="mt-1 text-muted">
-      {KIND_LABELS[d.kind]} for {targets.map((t, i) => (
-        <>{i > 0 && (i === targets.length - 1 ? ' and ' : ', ')}<a href={t.url}>{t.data.name}</a></>
-      ))}{' '}
+      {KIND_LABELS[d.kind]} for {served.map((t, i) => (
+        <>{i > 0 && (i === served.length - 1 ? ' and ' : ', ')}<a href={t.url}>{t.data.name}</a></>
+      ))}{hosts.length > 0 && <>, running as firmware on {hosts.map((t, i) => (
+        <>{i > 0 && (i === hosts.length - 1 ? ' and ' : ', ')}<a href={t.url}>{t.data.name}</a></>
+      ))}</>}{' '}
       ({targets.filter((t, i) => targets.findIndex((o) => o.manufacturerSlug === t.manufacturerSlug) === i).map((t, i) => (
         <>{i > 0 && ', '}<a href={`/manufacturers/${t.manufacturerSlug}`}>{t.data.manufacturer}</a></>
       ))})

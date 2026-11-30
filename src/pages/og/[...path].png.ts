@@ -18,7 +18,7 @@ export async function getStaticPaths() {
   const visualOf = (d: DeviceItem) => d.data.image?.src ?? d.logo?.src;
   const byId = new Map(devices.map((d) => [d.id, d]));
   const counts = (d: DeviceItem) => {
-    const fw = d.firmwares.filter((f) => f.data.kind === 'firmware').length;
+    const fw = d.firmwares.filter((f) => f.kind === 'firmware').length;
     const tools = d.firmwares.length - fw;
     return [fw > 0 && plural(fw, 'custom firmware'), tools > 0 && plural(tools, 'tool')].filter(Boolean).join(' and ');
   };
@@ -56,7 +56,9 @@ export async function getStaticPaths() {
     ...devices.flatMap((d) =>
       [...d.firmwares, ...d.hiddenFirmwares].filter((fw) => fw.deviceId === d.id).map((fw) =>
         card(fw.url.slice(1), {
-          eyebrow: `${KIND_LABELS[fw.data.kind]} for ${listNames(fw.deviceIds.map((id) => byId.get(id)!.data.name))} · ${d.data.manufacturer}`,
+          eyebrow: `${KIND_LABELS[fw.data.kind]} for ${listNames(fw.deviceIds.filter((id) => !fw.runsOn.includes(id)).map((id) => byId.get(id)!.data.name))}${
+            fw.runsOn.length ? `, on ${listNames(fw.runsOn.map((id) => byId.get(id)!.data.name))}` : ''
+          } · ${d.data.manufacturer}`,
           title: fw.data.name,
           summary: fw.data.summary,
           visual: visualOf(d),

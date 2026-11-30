@@ -31,11 +31,11 @@ const kindFilter: Select = {
   label: 'Type',
   all: 'All types',
   options: [
-    { value: 'firmware', label: `Firmware (${firmwares.filter((f) => f.data.kind === 'firmware').length})` },
-    { value: 'tool', label: `Tools (${firmwares.filter((f) => f.data.kind === 'tool').length})` },
+    { value: 'firmware', label: `Firmware (${firmwares.filter((f) => f.kind === 'firmware').length})` },
+    { value: 'tool', label: `Tools (${firmwares.filter((f) => f.kind === 'tool').length})` },
   ],
 };
-const hasBothKinds = new Set(firmwares.map((f) => f.data.kind)).size === 2;
+const hasBothKinds = new Set(firmwares.map((f) => f.kind)).size === 2;
 const filters: Select[] = [
   {
     id: 'fwf-st',

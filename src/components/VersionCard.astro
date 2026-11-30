@@ -7,6 +7,8 @@ import DeviceThumb from './DeviceThumb.astro';
 interface Props { row: RecentVersion; compact?: boolean; showKind?: boolean }
 const { row: r, compact = false, showKind = false } = Astro.props;
 const kind = r.firmware.data.kind;
+// The boards a tool runs on (runs_on) are not what it is for.
+const targets = r.devices.filter((d) => !r.firmware.runsOn.includes(d.id));
 ---
 {/* The firmware link covers the card; the device link sits above it. */}
 <article class="relative flex h-full overflow-hidden rounded border border-line bg-surface hover:border-line-strong">
@@ -20,8 +22,8 @@ const kind = r.firmware.data.kind;
       </h3>
       {showKind && <span class="shrink-0"><Badge tone={kind === 'tool' ? 'gray' : 'blue'}>{KIND_LABELS[kind]}</Badge></span>}
     </div>
-    <p class="truncate text-muted">for {r.devices.map((d, i) => (
-      <>{i > 0 && (i === r.devices.length - 1 ? ' and ' : ', ')}<a href={d.url} class="relative">{d.data.name}</a></>
+    <p class="truncate text-muted">for {targets.map((d, i) => (
+      <>{i > 0 && (i === targets.length - 1 ? ' and ' : ', ')}<a href={d.url} class="relative">{d.data.name}</a></>
     ))}</p>
     <p class="mt-auto flex items-baseline justify-between gap-3 text-xs">
       <span class="flex min-w-0 items-baseline gap-1.5">

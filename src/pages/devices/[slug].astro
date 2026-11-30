@@ -26,8 +26,9 @@ const { device, related } = Astro.props;
 const { data } = device;
 // Quality is the default order everywhere; FirmwareFilter re-sorts on the client.
 const ordered = [...device.firmwares].sort(compareFirmwaresByQuality);
-const firmwares = ordered.filter((f) => f.data.kind === 'firmware');
-const tools = ordered.filter((f) => f.data.kind === 'tool');
+// f.kind is the kind on this device: a tool listed here through runs_on is firmware.
+const firmwares = ordered.filter((f) => f.kind === 'firmware');
+const tools = ordered.filter((f) => f.kind === 'tool');
 // Status order, kept as data-order for FirmwareFilter's Status sort.
 const statusOrder = new Map(
   [...device.firmwares]
@@ -67,7 +68,7 @@ const filterText = (f: FirmwareItem) =>
 // Filter and sort keys read by FirmwareFilter.
 const itemAttrs = (f: FirmwareItem) => ({
   'data-fw': f.slug,
-  'data-kind': f.data.kind,
+  'data-kind': f.kind,
   'data-status': f.data.status,
   'data-source': f.data.source_status,
   'data-license': f.data.license,

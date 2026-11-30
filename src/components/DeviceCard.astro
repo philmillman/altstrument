@@ -6,7 +6,7 @@ interface Props { device: DeviceItem; showManufacturer?: boolean }
 const { device, showManufacturer = true } = Astro.props;
 const { data } = device;
 const n = device.firmwares.length;
-const nTools = device.firmwares.filter((f) => f.data.kind === 'tool').length;
+const nTools = device.firmwares.filter((f) => f.kind === 'tool').length;
 const counts = [n - nTools && plural(n - nTools, 'firmware'), nTools && plural(nTools, 'tool')].filter(Boolean).join(' · ');
 ---
 <article class="relative flex h-full flex-row overflow-hidden rounded border border-line bg-surface hover:border-line-strong sm:flex-col">

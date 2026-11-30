@@ -7,6 +7,7 @@ import {
   CATEGORY_LABELS,
   STATUSES,
   type Category,
+  type Kind,
   type ManufacturerLogo,
   type Status,
   type Version,
@@ -22,8 +23,16 @@ export interface FirmwareItem {
   slug: string;
   /** The primary device: the entry's directory, where its page lives. */
   deviceId: string;
-  /** Every device the entry targets: the primary, then its `also_devices`. */
+  /** Every device the entry is listed on: the primary, its `also_devices`, then its `runs_on`. */
   deviceIds: string[];
+  /** The `runs_on` devices: boards a tool runs on as firmware. */
+  runsOn: string[];
+  /**
+   * The kind on the device this copy is listed under: `firmware` on a `runs_on`
+   * device, else the entry's own `kind`. Lists and counts on a device read this;
+   * site-wide totals read `data.kind`.
+   */
+  kind: Kind;
   url: string;
   data: FirmwareEntry['data'];
   /** Newest first, undated last. */
@@ -117,7 +126,7 @@ function comparePins(a: FirmwareItem, b: FirmwareItem): number {
 
 /** The catalog's base order: kind firmware before tool, then pinned, then by quality (see compareFirmwaresByQuality). */
 export function compareFirmwares(a: FirmwareItem, b: FirmwareItem): number {
-  const kind = Number(a.data.kind === 'tool') - Number(b.data.kind === 'tool');
+  const kind = Number(a.kind === 'tool') - Number(b.kind === 'tool');
   return kind || compareFirmwaresByQuality(a, b);
 }
 
@@ -184,8 +193,9 @@ export async function getDevicesWithFirmwares(): Promise<DeviceItem[]> {
   // Loader-generated entries skip schema defaults; fill the ones read below.
   for (const fw of firmwares) fw.data.community ??= [];
   for (const fw of firmwares) fw.data.tags ??= [];
+  for (const fw of firmwares) fw.data.runs_on ??= [];
   const quality = computeQuality(
-    firmwares.map((fw) => ({ ...fw.data, id: fw.id, deviceIds: [fw.data.device.id, ...fw.data.also_devices] })),
+    firmwares.map((fw) => ({ ...fw.data, id: fw.id, deviceIds: [fw.data.device.id, ...fw.data.also_devices, ...fw.data.runs_on] })),
     await loadMetrics(),
     Object.fromEntries(
       devices.map((d) => [d.id, { manufacturer: d.data.manufacturer, community: d.data.links.community, quality: d.data.quality }]),
@@ -195,12 +205,15 @@ export async function getDevicesWithFirmwares(): Promise<DeviceItem[]> {
   for (const fw of firmwares) {
     const deviceId = fw.data.device.id;
     const slug = fw.id.split('/').pop() as string;
-    const deviceIds = [deviceId, ...fw.data.also_devices];
+    const runsOn = fw.data.runs_on;
+    const deviceIds = [deviceId, ...fw.data.also_devices, ...runsOn];
     const item: FirmwareItem = {
       id: fw.id,
       slug,
       deviceId,
       deviceIds,
+      runsOn,
+      kind: fw.data.kind,
       url: `/firmware/${deviceId}/${slug}`,
       data: fw.data,
       versions: sortVersions(fw.data.versions),
@@ -208,10 +221,11 @@ export async function getDevicesWithFirmwares(): Promise<DeviceItem[]> {
     };
     // One copy per targeted device, each with that device's pin.
     for (const id of deviceIds) {
-      if (!pinnedBy.has(id)) throw new Error(`${fw.id}: also_devices lists unknown device "${id}"`);
+      if (!pinnedBy.has(id)) throw new Error(`${fw.id}: also_devices or runs_on lists unknown device "${id}"`);
       const pin = pinnedBy.get(id)?.indexOf(slug) ?? -1;
       const list = byDevice.get(id) ?? [];
-      list.push(pin >= 0 ? { ...item, pin } : item);
+      const here = runsOn.includes(id) ? { ...item, kind: 'firmware' as const } : item;
+      list.push(pin >= 0 ? { ...here, pin } : here);
       byDevice.set(id, list);
     }
   }
@@ -313,7 +327,8 @@ export function latestUpdateOf(devices: DeviceItem[]): Date | undefined {
 /** Listed entries across devices, each once even when it targets several of them. */
 export function uniqueFirmwares(devices: DeviceItem[]): FirmwareItem[] {
   const byId = new Map<string, FirmwareItem>();
-  for (const d of devices) for (const f of d.firmwares) if (!byId.has(f.id)) byId.set(f.id, f);
+  // Keep the primary device's copy, whose `kind` is the entry's own.
+  for (const d of devices) for (const f of d.firmwares) if (!byId.has(f.id) || f.deviceId === d.id) byId.set(f.id, f);
   return [...byId.values()];
 }
 

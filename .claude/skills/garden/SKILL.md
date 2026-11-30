@@ -99,6 +99,7 @@ Treat `kind-suspect` lines as weak hints. The signal lists in `config.yaml` are 
 
   An updater that flashes the manufacturer's own image is a `tool`.
 - **Patchers** (freakpatch, superfreaker) produce a modified stock image, so they are `firmware`, even though they run on a computer. The updater rule above covers only tools that flash the unmodified manufacturer image.
+- **Firmware on one board that serves another device** (Workshop Cardputer, FM-1 Flip, Cardputer FM-1 Flasher): `kind: tool` under the device it serves, with the board it runs on in `runs_on` when that board has a device file, never in `also_devices`. Moving a board from `also_devices` to `runs_on` is a clear fix. See CONTRIBUTING.md, "Tools that run as firmware on another device".
 - **Accessory firmware** runs on a cartridge, interface board or adapter made for the device (hobbychop-mds, Arduinoboy), not on the device itself. Keep the current kind and mark it `unclear` for the maintainer to settle once. Then record the precedent here.
 - **On-device developer libraries** (schwung-spi) load on the device but are only useful for building other modules. Keep the current kind and mark them `unclear`.
 - **Host modules are firmware**: a module for an on-device host (Schwung on Move, Push Hack on Push 3 Standalone, Open MPC plugins) is `firmware`, even when its summary calls it a "tool module", which is Schwung's menu category, or its tags say `editor`, `sdk` or `vst`.

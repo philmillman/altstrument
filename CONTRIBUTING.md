@@ -128,6 +128,12 @@ device: example-co-example-synth
 # entry's name. See "One project, several devices".
 also_devices: []
 
+# OPTIONAL. Defaults to []. Only with kind: tool. Devices this tool runs on as
+# firmware while it serves `device`, such as a Cardputer firmware that flashes
+# an FM-1. Those devices list it under Firmware. See "Tools that run as
+# firmware on another device".
+runs_on: []
+
 # REQUIRED. Display name of the firmware or tool.
 name: ExampleFW
 
@@ -274,6 +280,18 @@ Write a single file when the same build and the same text apply to every device,
 Write a separate file per device when the entries differ: different builds or release lines, a different `requires_stock`, different install steps or wiring, or a summary that says something device-specific. Parasites for Clouds and for Warps, ChoralRoot for FM-1 and for SMK-37, and the DS and 3DS NitrousTracker entries are examples. `pnpm validate` warns when two files share a `source` and a `summary`, because that usually means one entry was copied instead of shared.
 
 When an existing copy is merged away, delete its file and add a `301` line to `public/_redirects` from its old URL to the remaining entry.
+
+## Tools that run as firmware on another device
+
+Some tools are firmware for one board that does a job for another device: a Cardputer firmware that flashes an FM-1, or one that writes Workshop Computer program cards. File it under the device it serves, with `kind: tool`, and list the boards it runs on in `runs_on`, not in `also_devices`:
+
+```yaml
+device: music-thing-workshop-computer
+runs_on: [m5stack-cardputer]
+kind: tool
+```
+
+The served device lists it under Tools, and each `runs_on` device lists it under Firmware. Its page reads "Tool for Workshop Computer, running as firmware on M5Stack Cardputer". Site totals count it once, as a tool. List a board in `runs_on` only when it has a device file; a generic ESP32 or Pico board stays in the prose. `pnpm validate` fails when `runs_on` is set on a firmware, or names a device that `device` or `also_devices` already lists.
 
 ## Field values
 

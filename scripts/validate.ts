@@ -11,6 +11,8 @@
  *   - `related` device slugs must exist
  *   - `also_devices` slugs must exist, differ from `device`, and not collide
  *     with a file of the same name in the other device's directory
+ *   - `runs_on` follows the same rules, is only for `kind: tool`, and names no
+ *     device that `device` or `also_devices` already lists
  *   - two files with the same `source` and `summary` are flagged as a likely
  *     duplicate that should be one entry with `also_devices` (warning)
  *   - every device should have at least one firmware or an explanatory `notes`
@@ -229,7 +231,7 @@ for (const [slug, related] of deviceRelated) {
 // ---- firmwares -------------------------------------------------------------
 
 const firmwareCountByDevice = new Map<string, number>();
-/** Entries listed on another device through also_devices: target device -> slug -> file. */
+/** Entries listed on another device through also_devices or runs_on: target device -> slug -> file. */
 const sharedSlugsByDevice = new Map<string, Map<string, string>>();
 /** Files per source URL, for the duplicate-entry warning. */
 const filesBySource = new Map<string, { file: string; summary: string }[]>();
@@ -276,20 +278,29 @@ for (const dir of deviceDirs) {
     if (!deviceSlugs.has(fw.device)) {
       fail(file, `device "${fw.device}" does not exist`);
     }
-    for (const other of fw.also_devices) {
-      if (other === fw.device) {
-        fail(file, `also_devices lists "${other}", which is already the entry's device`);
-      } else if (!deviceSlugs.has(other)) {
-        fail(file, `also_devices device "${other}" does not exist`);
-      } else {
-        if (!sharedSlugsByDevice.has(other)) sharedSlugsByDevice.set(other, new Map());
-        const shared = sharedSlugsByDevice.get(other)!;
-        const clash = shared.get(fwSlug);
-        if (clash) fail(file, `also_devices "${other}": ${rel(clash)} already lists an entry named "${fwSlug}" there`);
-        else shared.set(fwSlug, file);
+    if (fw.runs_on.length && fw.kind !== 'tool') {
+      fail(file, 'runs_on is only for kind: tool; list the devices a firmware runs on in device or also_devices');
+    }
+    const listed = new Set<string>();
+    for (const [field, others] of [['also_devices', fw.also_devices], ['runs_on', fw.runs_on]] as const) {
+      for (const other of others) {
+        if (other === fw.device) {
+          fail(file, `${field} lists "${other}", which is already the entry's device`);
+        } else if (listed.has(other)) {
+          fail(file, `${field} lists "${other}" more than once, or in both also_devices and runs_on`);
+        } else if (!deviceSlugs.has(other)) {
+          fail(file, `${field} device "${other}" does not exist`);
+        } else {
+          listed.add(other);
+          if (!sharedSlugsByDevice.has(other)) sharedSlugsByDevice.set(other, new Map());
+          const shared = sharedSlugsByDevice.get(other)!;
+          const clash = shared.get(fwSlug);
+          if (clash) fail(file, `${field} "${other}": ${rel(clash)} already lists an entry named "${fwSlug}" there`);
+          else shared.set(fwSlug, file);
+        }
       }
     }
-    if (fw.also_devices.length) sharedTotal++;
+    if (fw.also_devices.length || fw.runs_on.length) sharedTotal++;
     if (fw.based_on) basedOn.set(`${dirSlug}/${fwSlug}`, { file, ref: fw.based_on });
     const gh = parseGithubSource(fw.source);
     if (gh) githubSources.push({ file, key: gh.key });
@@ -398,7 +409,7 @@ for (const [id, { file, ref }] of basedOn) {
 for (const [device, shared] of sharedSlugsByDevice) {
   for (const [slug, file] of shared) {
     if (firmwareSlugsByDevice.get(device)?.has(slug)) {
-      fail(file, `also_devices "${device}": src/content/firmwares/${device}/${slug}.yaml already exists; remove that copy or rename one of them`);
+      fail(file, `also_devices or runs_on "${device}": src/content/firmwares/${device}/${slug}.yaml already exists; remove that copy or rename one of them`);
     }
   }
 }
@@ -420,7 +431,7 @@ for (const [slug, pinned] of devicePinned) {
     if (seen.has(p)) fail(file, `pinned lists "${p}" more than once`);
     seen.add(p);
     if (!firmwareSlugsByDevice.get(slug)?.has(p) && !sharedSlugsByDevice.get(slug)?.has(p)) {
-      fail(file, `pinned entry "${p}" has no file src/content/firmwares/${slug}/${p}.yaml and no entry lists ${slug} in also_devices`);
+      fail(file, `pinned entry "${p}" has no file src/content/firmwares/${slug}/${p}.yaml and no entry lists ${slug} in also_devices or runs_on`);
     }
   }
 }

@@ -307,6 +307,14 @@ export const firmwareBaseSchema = z.object({
    * and text: device-specific ports get their own file.
    */
   also_devices: z.array(slug).default([]),
+  /**
+   * Devices this tool runs on as firmware (device slugs), when it serves another
+   * device: a Cardputer firmware that flashes an FM-1 or writes Workshop Computer
+   * cards. Only with `kind: tool`. Each listed device shows the entry under its
+   * Firmware, while `device` and `also_devices` list it as a tool. Site totals
+   * count it once, as a tool.
+   */
+  runs_on: z.array(slug).default([]),
   name: z.string().min(1),
   kind: z.enum(KINDS).default('firmware'),
   summary: z.string().min(1).max(280),

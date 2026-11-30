@@ -105,6 +105,7 @@ Dedupe once more by hand: grep `src/content` for the repository owner, the proje
 - Then `src/content/firmwares/<device-slug>/<firmware-slug>.yaml` from the firmware template. Keep the field order of the template and of neighbouring files in the same directory.
 - Fork, port or derivative: when the summary says the entry derives from another catalog entry and the repo is not a GitHub fork of it, set `based_on` to that entry (`<device>/<slug>`) or the parent's repo URL. Set `community` when the project has its own Discord, subreddit or forum.
 - One project for several devices: when the build and text are the same, write one file under the primary device and list the others in `also_devices`, with no copy per device. Write separate files only for real per-device ports (a different build, `requires_stock`, install steps or summary). See CONTRIBUTING.md, "One project, several devices".
+- Firmware for one board that does a job for another device (a Cardputer firmware that flashes an FM-1): `kind: tool` under the device it serves, and the board in `runs_on` when it has a device file. See CONTRIBUTING.md, "Tools that run as firmware on another device".
 - Prose is yours. Never paste text from the README, release notes, forum posts or other catalogs. Plain factual sentences, no marketing language.
 - Tags: lowercase kebab-case words that neighbouring entries already use where possible (`grep -rh '^tags:' src/content/firmwares | sort | uniq -c | sort -rn | head -40`).
 - Run the validator after each file, fix every error and look at every warning:

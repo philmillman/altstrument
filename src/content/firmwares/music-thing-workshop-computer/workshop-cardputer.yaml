@@ -1,0 +1,48 @@
+device: music-thing-workshop-computer
+also_devices: [m5stack-cardputer]
+name: Workshop Cardputer
+kind: tool
+summary: >-
+  Cardputer-ADV firmware that writes Workshop System Computer program cards over USB without a laptop, fetching any card in
+  the official catalogue over Wi-Fi or taking your own .uf2 files from the SD card, then reading the write back.
+description: >-
+  The Cardputer connects to a Computer's USB port, finds it in the RP2040 boot ROM and writes the program card in its slot.
+  It holds an index of the Workshop_Computer catalogue and fetches a card's firmware over Wi-Fi, checking it against the
+  catalogue's SHA-256 before keeping it. Every write is checked first and read back afterwards, and the Computer is then
+  restarted into the new firmware. It can identify the card already in the slot by hashing its first 16 KB, and it handles
+  an empty slot and a pulled cable. A browser page and a Python script can instead fill the SD card with the catalogue and
+  chosen cards ahead of time. The README says writing cards from the catalogue works on a board, while a card too small for
+  its firmware, writing your own files and the voltage on the cable are still to check. It is one of three firmwares in the
+  Cardputer Suite repository, and can share a board with Bay Mud, each restarting into the other from its menu.
+status: active
+authors:
+  - name: philmillman
+    url: https://github.com/philmillman
+source: https://github.com/philmillman/cardputer-suite
+source_status: open
+license: MIT
+license_notes: >-
+  Music Thing Modular's Workshop Computer artwork in firmware/components/cards/assets/ is used with permission. No card
+  firmware is kept in the repository; each card stays under the licence its catalogue entry lists. THIRD_PARTY_NOTICES.md
+  lists the libraries in the images.
+homepage: https://cardputer.philmill.dev
+distribution: browser-installer
+requires_stock: Cardputer-ADV
+install_notes: >-
+  Flash the Cardputer from cardputer.philmill.dev in Chrome or Edge, alone or together with Bay Mud, with the board in
+  download mode (Fn+b on a running board, or hold G0 while plugging in USB). Each release also has a workshop-cardputer zip
+  with the images and the esptool command. Connect the Computer to the Cardputer's USB-C port and keep it powered while a
+  card is written. A card write only replaces the program card's flash, and the RP2040's boot ROM stays available to
+  rewrite it as usual. The ESP32-S3 ROM download mode stays available for reflashing the Cardputer.
+brick_risk: false
+tags: [flasher, loader, cards, wifi, sd-card, esp32-s3, web]
+image:
+  url: https://cardputer.philmill.dev/manual/workshop/cover.png
+  alt: Workshop Cardputer's start-up screen, a program card going into a pixel-art Workshop Computer panel, with the name below
+  credit: philmillman
+  source_url: https://cardputer.philmill.dev/manual/workshop/
+  first_party: true
+versions:
+  - version: v0.3.0
+    date: 2026-11-30
+    url: https://github.com/philmillman/cardputer-suite/releases/tag/v0.3.0

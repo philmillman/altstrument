@@ -1,0 +1,47 @@
+device: m5stack-cardputer
+name: Sistra Cardputer
+summary: >-
+  Sixteen-track sampler and step sequencer for the Cardputer-ADV, made for Sistra, playing samples from the SD card
+  or the built-in mic out of a 6.7 MB flash pool, with per-step parameter locks, per-sound LFOs, filters and effect sends.
+description: >-
+  Samples load from /samples on the SD card or are recorded from the mic or from its own output, and play from a pool of
+  about 109 seconds held in flash, with all sixteen tracks sounding at once. The step sequencer places each hit on its exact
+  sample, and each step can lock any setting of its sound, with swing, ratchets, nudges and chance. Each sound has trimming
+  to 5 ms, cropping to a new file, loops, an envelope, a filter, choke groups, and sends to a delay and a reverb. Modulation
+  includes an LFO per sound on pitch, cutoff, level or start, a filter envelope, velocity to cutoff and the board's tilt, and
+  a shake can stutter a track. It follows USB MIDI clock and plays its tracks from MIDI notes. A browser page converts audio
+  files and folders to the pool's 16-bit mono format and writes them to the SD card. The README lists what has been run on a
+  board and what is still to check, including the mic, peak CPU load and MIDI clock from real gear. It is one of three
+  firmwares in the Cardputer Suite repository.
+status: active
+authors:
+  - name: philmillman
+    url: https://github.com/philmillman
+source: https://github.com/philmillman/cardputer-suite
+source_status: open
+license: MIT
+license_notes: >-
+  The demo samples are public domain and CC0 recordings. The Sistra name and logo belong to their owners and are used
+  with permission, outside the MIT License. THIRD_PARTY_NOTICES.md lists the libraries in the images.
+homepage: https://cardputer.philmill.dev
+distribution: browser-installer
+requires_stock: Cardputer-ADV
+install_notes: >-
+  Flash from cardputer.philmill.dev in Chrome or Edge, with the board in download mode (Fn+b on a running board, or hold G0
+  while plugging in USB). Each release also has a sistra-cardputer zip with the images and the esptool command. It uses its
+  own partition table, so it takes the whole board: flashing it replaces Bay Mud and Workshop Cardputer and Bay Mud's
+  presets and projects, while the SD card and each firmware's NVS settings survive. The ESP32-S3 ROM download mode stays
+  available for reflashing, and M5Burner lists the stock Cardputer-ADV image. Fill /samples from the site's SD card page.
+brick_risk: false
+tags: [sampler, sequencer, drums, recording, lfo, modulation, filter, delay, reverb, usb-midi, midi, sd-card, esp32-s3, web]
+image:
+  url: https://cardputer.philmill.dev/manual/sistra/cover.png
+  alt: Sistra Cardputer's start-up screen, the SISTRA logo in a teal circle above the word Cardputer
+  credit: philmillman
+  source_url: https://cardputer.philmill.dev/manual/sistra/
+  first_party: true
+versions:
+  - version: v0.3.0
+    date: 2026-11-30
+    url: https://github.com/philmillman/cardputer-suite/releases/tag/v0.3.0
+    notes: Adds an LFO per sound, a filter envelope, velocity to cutoff, tilt modulation, shake to stutter, and drive and grit on the mix.

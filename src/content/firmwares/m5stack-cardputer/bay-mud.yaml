@@ -1,0 +1,50 @@
+device: m5stack-cardputer
+name: Bay Mud
+summary: >-
+  Cardputer-ADV firmware with three modes: a six-voice guitar synth played one voice per string from a Fishman TriplePlay,
+  an 8-track polyphonic MIDI sequencer, and 16 LFOs and envelopes sent as CCs to external gear.
+description: >-
+  Guitar Synth mode gives each string of a TriplePlay its own voice, with factory and user presets, macro knobs, drive, grit,
+  ensemble, delay and reverb, two LFOs and four modulation routes per preset, MIDI learn and program change. Routes can take
+  the board's tilt or a shake from its motion sensor as a source. A browser preset editor edits every setting and plays the
+  preset with the board's synth compiled for the web, and presets reach the board on the SD card. The Sequencer has eight
+  tracks with arpeggiators, MIDI effects, step entry and live recording, and plays the internal synth or external gear through
+  synth profiles. LFO mode sends free-running or clock-synced LFOs and envelopes to CCs, with a scope, and reads CC charts and
+  setups for 17 devices from the SD card; it never sends a CC that would save, erase or reset a device. USB MIDI works as
+  device and host; Bluetooth MIDI was tried and removed. The README lists what has been run on a board and what is still to
+  check, including DIN MIDI and a real TriplePlay. It is one of three firmwares in the Cardputer Suite repository, and can
+  share a board with Workshop Cardputer, each restarting into the other from its menu.
+status: active
+authors:
+  - name: philmillman
+    url: https://github.com/philmillman
+source: https://github.com/philmillman/cardputer-suite
+source_status: open
+license: MIT
+license_notes: >-
+  The midi/ device charts are CC BY-SA 4.0, mostly from pencilresearch/midi. The BMI270 config is BSD-3-Clause. The Bay Mud
+  name and logo belong to their owners and are used with permission, outside the MIT License. THIRD_PARTY_NOTICES.md lists the
+  libraries in the images.
+homepage: https://cardputer.philmill.dev
+distribution: browser-installer
+requires_stock: Cardputer-ADV
+install_notes: >-
+  Flash from cardputer.philmill.dev in Chrome or Edge, alone or together with Workshop Cardputer in the second app slot. Put
+  the board in download mode with Fn+b on a running board, or by holding G0 while plugging in USB. Each release also has a
+  bay-mud zip with the images and the esptool command. The flasher writes the bootloader, partition table and otadata, and
+  leaves nvs and storage alone unless "Erase everything first" is ticked. The ESP32-S3 ROM download mode stays available for
+  reflashing, and M5Burner lists the stock Cardputer-ADV image. Flashing Sistra Cardputer replaces Bay Mud and its presets
+  and projects. The SD card page on the same site fills the card with device charts and a demo project.
+brick_risk: false
+tags: [synth, synth-engine, guitar, sequencer, lfo, modulation, presets, editor, usb-midi, midi, sd-card, esp32-s3, web]
+image:
+  url: https://cardputer.philmill.dev/manual/bay-mud/cover.png
+  alt: Bay Mud's start-up screen, the Bay Mud logo hand-drawn in teal beside a red pixel-art skull
+  credit: philmillman
+  source_url: https://cardputer.philmill.dev/manual/bay-mud/
+  first_party: true
+versions:
+  - version: v0.3.0
+    date: 2026-11-30
+    url: https://github.com/philmillman/cardputer-suite/releases/tag/v0.3.0
+    notes: Adds two LFOs and four modulation routes per preset driven by tilt and shake, a Mod page, drive and grit, and tilt-to-CC in LFO mode.

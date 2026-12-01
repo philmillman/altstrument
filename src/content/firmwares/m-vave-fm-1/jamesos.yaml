@@ -2,16 +2,18 @@ device: m-vave-fm-1
 also_devices: [m-vave-smk-37]
 name: JamesOS
 summary: >-
-  Seven-track groovebox with three instrument tracks of Plaits and Braids synth engines and four drum lanes, a 64-step
-  conditional sequencer, 128 starting sounds, MIDI in on the jack and USB, and a browser installer.
+  Groovebox with three polyphonic synth tracks on 24 Plaits engines, a four-lane drum kit made with Plaits percussion, a
+  64-step conditional sequencer, a song arranger of up to 64 blocks, 128 starting sounds, and a command line. JamesOS-K is
+  the build for SMK-37 family keyboards.
 description: >-
-  Rights warning: the repository's releases/ folder commits build packages labelled "from V15" that combine the JamesOS
-  application with a boot area and loader taken from M-VAVE's V14 firmware; the README says the redistribution terms for
-  that material remain to be confirmed. The application-only packages contain none of it. JamesOS is built on Dinghy and
-  the Felucca platform with SLOOP changes and adds Emilie Gillet's Plaits (24 engines) and Braids as synth voices, with
-  synthesized drum kits, eleven patterns per project, a song arranger, a mixer, LFOs and external clock from either MIDI input. Release 1.0b also builds JamesOS-K, a version for the SMK-37 Pro with its own manual, which the notes call new. The
-  author, who also publishes it through the Gjelly site as a pay-what-you-want release, tested it on one FM-1 and lists other
-  hardware, interrupted updates and long MIDI workloads as unverified.
+  JamesOS is built on Dinghy and the Felucca platform with SLOOP changes. Its synth tracks play Emilie Gillet's Plaits
+  engines, which the author also publishes on their own as JamesOS Plaits, and the drum track is a four-lane kit made with
+  Plaits percussion. Release 1.0 makes every synth track polyphonic, so a step can hold a chord of up to four notes, and
+  adds a BLOCK screen to the arranger with per-block mutes, fills and two song values, LFOs that follow the tempo, a click
+  track with a count-in, MPE input and a delay shared by all tracks. Projects live in 12 named slots, and projects saved
+  with 1.0 do not open in 1.0b. From a computer, JCP (an open control protocol) and the jamesos command line read and edit
+  a song while it plays. JamesOS-K is the same firmware for SMK-37 family keyboards, with its own control layout, a Chord
+  mode and its own manual. The author also offers it through the Gjelly site as a pay-what-you-want release, free at $0.
 status: active
 authors:
 - name: Aaron Grando
@@ -20,19 +22,27 @@ source: https://github.com/aarongrando/JamesOS
 source_status: open
 license: GPL-3.0-only
 license_notes: >-
-  LICENSE and the licences page state GPL-3.0-only for the firmware code. Plaits, Braids and stmlib keep their MIT licence,
-  the built-in drum kits are CC0 1.0 and the JieLi bootloader parts in update packages are Apache-2.0. The combined
-  "from V15" packages include M-VAVE V14-derived material of unconfirmed redistribution terms; no unmodified stock image is
-  committed.
+  LICENSE states GPL-3.0-only for the firmware code, and the third-party notices list each other component. The platform
+  layer, Dinghy and the SMK-37 port are GPL-3.0-only; Plaits, Braids and stmlib keep their MIT licence; the Plaits model
+  symbols are CC BY-SA 3.0, the built-in drum kits CC0 1.0, the HD typeface SIL OFL 1.1 and m-bootloader MIT. Update
+  packages contain three unmodified JieLi AC79 SDK files under Apache-2.0. The notices say the combined FM-1 package uses
+  M-VAVE's boot and update resources (its uboot.boot, a boot-config.bin modified for the 396 MHz clock profile and the OTA
+  resource from the V15 recovery image), which M-VAVE's FM1 Open third-party notice lists as Apache-2.0;
+  MVAVE-BOOT-PROVENANCE.md records their hashes and the changed bytes.
 homepage: https://gjelly.com/JamesOS
 based_on: m-vave-fm-1/dinghy
 distribution: browser-installer
 install_notes: >-
-  The Gjelly page offers a browser installer in Chrome or Edge, free at $0 or pay-what-you-want; it does not make a backup, so
-  save projects first. The "from V15" package also writes the boot configuration (396 MHz) and boot area, and an earlier
-  test start of it entered USB rescue once. To leave JamesOS, install M-VAVE's original V15 with the FM-1 Workbench first.
-  The manual links an FM-1 rescue guide for failed updates.
-brick_risk: true
+  The Gjelly installer runs in desktop Chrome or Edge over a USB cable, free at $0 or pay-what-you-want, and picks the
+  package for the instrument. 1.0 installs over 1.0b and over M-VAVE's original firmware (V15 or V16; an FM-1 on V16 gets
+  a package that also clears the project slots). An FM-1 still on 1.0a must go back to the original firmware first. A
+  first install also replaces the bootloader with m-bootloader 3.0, after the installer asks to confirm, and from then on
+  the installer cannot put 1.0b back; later 1.0 updates write the application only. The installer makes no backup and
+  switching firmware can overwrite saved data, so back up first; the page suggests a full M-Flasher backup before the
+  first install. If an update stops, the installer's recovery step finishes it with the same package, m-bootloader's
+  download mode lets M-Flasher restore the whole instrument, and the page links the FM-1 rescue guide. To leave JamesOS,
+  install the original firmware with M-Flasher.
+brick_risk: false
 tags: [groovebox, synth-engine, drums, sequencer, oscillator, wavetable, midi, fork]
 image:
   url: https://raw.githubusercontent.com/aarongrando/JamesOS/main/docs/images/home.png
@@ -41,6 +51,10 @@ image:
   source_url: https://github.com/aarongrando/JamesOS
   first_party: true
 versions:
+- version: 1.0 build 3539
+  date: 2026-12-01
+  url: https://github.com/aarongrando/JamesOS/releases/tag/v1.0-build-3539
+  notes: Application update over 1.0 (build 3536) for the FM-1 and JamesOS-K. A program on a computer can now read and set the engine each track plays and which sound each drum lane plays, which the jamesos command line uses; nothing else changes.
 - version: '1.0'
   date: 2026-12-01
   url: https://github.com/aarongrando/JamesOS/releases/tag/v1.0

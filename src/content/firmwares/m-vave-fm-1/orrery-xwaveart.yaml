@@ -1,0 +1,51 @@
+device: m-vave-fm-1
+name: Orrery (XWAVE Art)
+summary: >-
+  Generative ambient instrument for the FM-1: a seed grows a small solar system whose orbits move the pitch, tone, pan and level of
+  each body, with the keys setting the scale root.
+description: >-
+  A star, a handful of planets and sometimes a companion star, a dust belt and comets each make sound in their own way, and the
+  orbit times are the music. Pressing PLAY starts the sky, and the 27 keys or a MIDI note-on only set the scale root, which stays after the key is
+  let go. Planets have eight voice types, 86 scales are available, ARP generates a new sky, and the SEQ page plays a recorded path of roots.
+  Skies save into 64 library slots, and a governor thins voices when the processor runs short. The repository holds the manual,
+  license notices and a browser emulator, but not the firmware's source, so the firmware is listed as binary-only. The firmware is a
+  development build and the manual says it has not been verified on every unit. It is built on fm1-base and felucca-bsp. Not the same project as
+  the fm1-dock Orrery module by joakimeriksson, which is catalogued separately.
+status: active
+authors:
+- name: XWAVE Art
+  url: https://github.com/XWAVEart
+source: https://github.com/XWAVEart/orrery-fm1
+source_status: binary-only
+license: proprietary
+license_notes: >-
+  The README and the license notices page grant everyone free use of the firmware and emulator, including for music that is performed,
+  recorded or released commercially, but the repository has no license file and no firmware source. Third-party parts keep their own
+  licenses: fm1-base and felucca-bsp (MPL-2.0), Barlow Semi Condensed (OFL-1.1), PCG32, JieLi AC79 packaging resources (Apache-2.0), newlib and
+  glyph patterns credited to M-VAVE's FM1 Open (GPL-3.0 with an SDK linking exception).
+homepage: https://xwaveart.github.io/orrery-fm1/emu/
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+requires_stock: M-VAVE stock FM-1 firmware
+install_notes: >-
+  The README has you check the running firmware with fm1-base's tools/fm1_install.py, make a full-flash backup with M-Flasher
+  in download mode and decline its optional m-bootloader, then install orrery-v17.fwsc with fm1_install.py or M-Flasher's firmware flash,
+  which keeps the boot area. Stop first if the unit runs M-VAVE's FM1 Open firmware. After two failed starts it comes up in safe mode
+  with USB working, holding REC while switching on gives the chip's own update mode, and stock can be reinstalled with fm1_install.py,
+  restored from the backup or put back with M-UPGRADE. Forcing download mode on a unit with no USB response needs extra hardware.
+brick_risk: false
+tags: [generative, ambient, drone, synth-engine, emulator]
+image:
+  url: https://raw.githubusercontent.com/XWAVEart/orrery-fm1/main/screens/ux-v16/01_home_planet.png
+  alt: Orrery home screen showing a pale blue star at the centre of concentric orbit rings, a green and a red planet, orbit lines in yellow, the label P3 TERRA at top right and the scale KUMOI at bottom left
+  credit: XWAVE Art
+  source_url: https://github.com/XWAVEart/orrery-fm1
+  first_party: true
+versions:
+- version: '17'
+  date: 2026-11-30
+  url: https://github.com/XWAVEart/orrery-fm1/releases/tag/v17
+  notes: Fixes a minor display bug; controls and features are unchanged from v16.
+- version: '16'
+  date: 2026-11-30
+  url: https://github.com/XWAVEart/orrery-fm1/releases/tag/v16

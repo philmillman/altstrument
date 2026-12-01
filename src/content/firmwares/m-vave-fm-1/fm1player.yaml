@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+also_devices: [zynthian]
+name: FM1Player
+kind: tool
+summary: >-
+  LV2 instrument for Zynthian and other LV2 hosts that runs nine community FM-1 firmwares as loadable cores and shows
+  the firmware's own screen in a Zynthian widget.
+description: >-
+  It loads FM1VST's core modules, picked with a Firmware port: ChoralRoot, CoralFlower, Felucca, FMini, GR!MM,
+  Echofield, Mutable Dreams, Vector37 and ZEN-1. Panel knobs and buttons are exposed as LV2 ports, MIDI notes reach
+  the firmware's MIDI input or press the 27 keys, and each core keeps its own flash file. The source holds no firmware:
+  build scripts fetch each one from its author's repository at a pinned commit, and every release carries their
+  corresponding source. A Zynthian package installs the releases. The firmware's MIDI output and the FM-1's LEDs are
+  not forwarded.
+status: active
+authors:
+- name: Ronald Summers (ronsum)
+  url: https://github.com/ronsum
+source: https://github.com/ronsum/fm1player-zynthian
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  NOTICE gives GPL-3.0-only for the plugin and the built cores. fm1core.h is FM1VST's, GPL-3.0-only, and each bundled
+  firmware keeps its own licence terms.
+distribution: download
+install_notes: >-
+  Install the FM1Player package from Zynthian's webconf Software page, or download the aarch64 or x86_64 LV2 bundle
+  from a release, or build it with build.sh on the Zynthian. It runs on the host and writes nothing to an FM-1.
+brick_risk: false
+tags: [emulator, lv2, synth-engine, platform]
+versions:
+- version: 0.2.1
+  date: 2026-12-01
+  url: https://github.com/ronsum/fm1player-zynthian/releases/tag/v0.2.1
+  notes: Fixes the Vector37 encoder mapping.
+- version: 0.2.0
+  date: 2026-11-30
+  url: https://github.com/ronsum/fm1player-zynthian/releases/tag/v0.2.0
+- version: 0.1.0
+  date: 2026-11-26
+  url: https://github.com/ronsum/fm1player-zynthian/releases/tag/v0.1.0
+  notes: First release, for aarch64 Zynthian.

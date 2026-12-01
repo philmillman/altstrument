@@ -1,0 +1,44 @@
+device: polyend-tracker
+name: OpenTracker FX
+summary: >-
+  Source for the effect modules of OpenTracker 3, ten master-bus and per-synth-slot effects such as echo, tape, chorus, phaser and overdrive for the original Polyend Tracker.
+description: >-
+  The modules are C++ effects for the OpenTracker 3 preview firmware. Six work on the master bus: a stereo chorus, a tape effect
+  with drive, head loss and wow and flutter, a drive and bitcrush stage with four shapers, a lo-fi stage with chip DAC and speaker
+  characters, a tempo-synced dub echo with ducking and a BBD-style chorus. Four more sit in a synth slot as inserts: a phaser, a tremolo,
+  a bitcrusher and an overdrive and distortion pair. The echo uses the SDRAM through a host call. Each module folder holds a manifest with its declared budgets, the
+  source, a benchmark and host tests, and a build profile in the 3.x core picks which ones to compile. The 3.x core is not public,
+  so the modules cannot be rebuilt on their own; the card modules in the preview downloads are prebuilt. OpenTracker is not
+  affiliated with Polyend.
+status: active
+authors:
+  - name: Marcin Spoczynski (sandlbn)
+    url: https://github.com/sandlbn
+source: https://github.com/opentracker-fw/opentracker-fx
+source_status: open
+license: MIT
+license_notes: >-
+  MIT, with the copyright line of Marcin Spoczynski. The README says the repository contains no Polyend code.
+homepage: https://opentracker-fw.github.io/
+distribution: download
+requires_stock: OpenTracker 3.0.0 preview image
+install_notes: >-
+  The prebuilt card effects (Chorus, LoFi and Echo) are in Modules-3.0.0.zip on the OpenTracker website's releases (preview 4 at
+  the time of writing), to be unzipped at the root of the SD card; Dirt, BBD Chorus and Tape are built into the image. They run only on the OpenTracker
+  3.0.0 preview image, whose release notes call it a test build and say to back up the card first. The firmware is installed
+  from Config, Firmware update, and the notes say to go back by installing the stock 1.9.2 image or OpenTracker 2.2.8 the same
+  way. Polyend's Community Edition README says the Tracker's bootloader is separate and a recessed reset button reflashes a
+  .ptf from /Firmware.
+brick_risk: false
+tags: [fx, tracker, plugin, open-source]
+image:
+  url: https://raw.githubusercontent.com/opentracker-fw/opentracker-fw.github.io/main/assets/shots/techno-echo.png
+  alt: "Simulator capture of the Master Echo screen with eight parameter bars and labels Echo On, Time 1/8., Feedback 45, Low Cut 40, Tone 50, Ping-Pong On, Duck 50 and Mix 35"
+  credit: OpenTracker
+  source_url: https://opentracker-fw.github.io/
+  first_party: true
+versions:
+  - version: main @ 11c0d15
+    date: 2026-11-29
+    url: https://github.com/opentracker-fw/opentracker-fx/commit/11c0d15d6231883f7216fe5e6c1641b27924eeba
+    notes: No tagged releases; this is the latest commit.

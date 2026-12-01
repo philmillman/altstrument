@@ -18,10 +18,10 @@ license: GPL-3.0-only
 license_notes: >-
   The LICENSE file is GPL-3.0 with no "or later" statement. The README says the code contains ports of many open-source projects, each credited in its source files and docs. The vendor components in the images are listed in installer/VENDOR-COMPONENTS.txt and remain the property of their owners; they are not committed to the repository.
 homepage: https://nzimas.github.io/amalthea/
-distribution: download
+distribution: browser-installer
 requires_stock: TRIMUI Brick (TG3040) stock firmware 1.0.6
 install_notes: >-
-  Download the installer zip from the release page, connect the charged Brick over a USB-C data cable while the stock system is running, and run install.sh (macOS, Linux) or install.bat (Windows). The installer first saves a SHA-256 checked backup of the stock boot and root partitions on the computer, then writes only those two partitions; the bootloader, partition table and SD card are untouched. restore.sh or restore.bat writes the backup back, and a RAM recovery shell over ADB takes over if a write is interrupted. Running a newer installer updates in place and copies saved sessions off first.
+  Download the installer zip from the release page, connect the charged Brick over a USB-C data cable while the stock system is running, and run install.sh (macOS, Linux) or install.bat (Windows). The installer first saves a SHA-256 checked backup of the stock boot and root partitions on the computer, then writes only those two partitions; the bootloader, partition table and SD card are untouched. restore.sh or restore.bat writes the backup back, and a RAM recovery shell over ADB takes over if a write is interrupted. Running a newer installer updates in place and copies saved sessions off first. From build 77 the installer zip is instead dropped on the project's install page in Chrome or Edge, and a Brick on Wi-Fi offers new builds itself.
 brick_risk: false
 tags: [tracker, generative, sequencer, synth-engine, fx, os, usb-audio, handheld]
 image:
@@ -31,6 +31,22 @@ image:
   source_url: https://nzimas.github.io/amalthea/
   first_party: true
 versions:
+  - version: build-78
+    date: 2026-12-01
+    url: https://github.com/nzimas/amalthea/releases/tag/build-78
+    notes: Retries a Wi-Fi start that fails while the radio is still coming up after a reboot.
+  - version: build-77
+    date: 2026-12-01
+    url: https://github.com/nzimas/amalthea/releases/tag/build-77
+    notes: Adds updates over Wi-Fi, signed with the project's release key and offered on the home screen, a Wi-Fi settings page, and the build number and release date in device settings. The installer zip is now dropped on the project's install page in Chrome or Edge.
+  - version: build-74
+    date: 2026-12-01
+    url: https://github.com/nzimas/amalthea/releases/tag/build-74
+    notes: Lets you lock what a PERFORMANCE draw produced, so turning it back on restores the same draw. Includes builds 71 to 73.
+  - version: build-71
+    date: 2026-11-30
+    url: https://github.com/nzimas/amalthea/releases/tag/build-71
+    notes: Adds Bluetooth MIDI in both directions, a RECORDER appliance that records mixes and stems to the SD card, the AMALTHEA STUDIO name with a two-by-two home screen, and a second MOD column and more conditions in the Tracker.
   - version: build-56
     date: 2026-11-28
     url: https://github.com/nzimas/amalthea/releases/tag/build-56

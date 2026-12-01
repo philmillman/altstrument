@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: JT-80x0 Fingered Portamento
+summary: >-
+  Variant of JT-80x0 (M-vance) 3.2.0 where portamento glides only between overlapping notes in mono and unison, and
+  detached notes start at their own pitch.
+description: >-
+  A small change to the JT-80x0 voice engine: with portamento on, a glide needs overlapping note events, a note
+  played after a gap starts at its target pitch even during release, and unison returns to the most recently held key
+  like mono. Legato still controls envelope retriggering independently, and the glide time curve and patch bytes are
+  unchanged. The author reports host tests and one physical FM-1 on which the update from 3.2.0 and the rollback
+  worked; installing from factory V15 is untested. A later Firmware Hub build adds SMK-37 packages, which the release
+  does not say were tested. The release also carries the source for 3.2.0 so the rollback can be rebuilt.
+status: active
+authors:
+- name: vincenzzograpelli-cell
+  url: https://github.com/vincenzzograpelli-cell
+source: https://github.com/vincenzzograpelli-cell/fm1-fingered-portamento
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The release notes and LICENSING.md give GPL-3.0-only, the same as JT-80x0; Bluetooth, key-touch and some platform
+  files keep their MPL-2.0 or Apache-2.0 headers. Based on bk40-home's M-vance, which is not a GitHub fork relation.
+based_on: m-vave-fm-1/jt-80x0
+distribution: download
+requires_stock: JT-80x0 / M-vance 3.2.0 recommended as the starting point
+install_notes: >-
+  Download the release zip, extract it and install jt80x0-3.2.1.fwsc with the included fm1_install.py over USB MIDI.
+  The notes give jt80x0-3.2.0.fwsc as the way back to M-vance 3.2.0 and say to keep the recovery package of whatever
+  firmware you came from. The tested path was an FM-1 with m-bootloader 2.4, installing over USB MIDI.
+brick_risk: false
+tags: [synth-engine, midi, performance, fork]
+versions:
+- version: 3.2.1-hub
+  date: 2026-12-01
+  url: https://github.com/vincenzzograpelli-cell/fm1-fingered-portamento/releases/tag/v3.2.1-hub
+  notes: Pre-release. Build with a Firmware Hub identity, plus SMK-37 packages and a dock module; engine unchanged.
+- version: 3.2.1-fingered
+  date: 2026-12-01
+  url: https://github.com/vincenzzograpelli-cell/fm1-fingered-portamento/releases/tag/v3.2.1-fingered
+  notes: First release, with the 3.2.0 rollback source.

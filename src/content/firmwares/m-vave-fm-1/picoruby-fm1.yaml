@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: picoruby-fm1
+summary: >-
+  Experimental bare-metal port of PicoRuby (FemtoRuby) to the FM-1 with a USB CDC console, plus a key-beep test app on
+  fm1-base, checked in the cycle-level FM-1 emulator.
+description: >-
+  The README (in Japanese) describes a plan to implement PicoRuby's hardware layer on fm1-base and felucca-bsp. The
+  repository has a FemtoRuby entry point on the bare chip that serves STDOUT and STDIN through USB CDC and a boot
+  script that echoes typed lines, a small KEYBEEP app that plays a sine tone on key presses as a toolchain test, and
+  scripts that set up the JieLi toolchain and run emulator smoke tests. A fork of fm1-emu adds a USB CDC passthrough.
+  The README lists the PicoRuby API for panel, screen and audio as next steps, and no run on a real FM-1 is recorded.
+status: active
+authors:
+- name: youchan
+  url: https://github.com/youchan
+source: https://github.com/youchan/picoruby-fm1
+source_status: open
+license: unspecified
+license_notes: >-
+  No LICENSE file. port/femtoruby/main.c carries an MIT SPDX header and apps/keybeep/app.c an MPL-2.0 one; PicoRuby and
+  fm1-base are cloned at setup time and are not part of the repository.
+distribution: source-only
+install_notes: >-
+  Run scripts/setup-dev-env.sh on Linux x86-64 to fetch the toolchain, fm1-base, PicoRuby and the emulator. The README
+  notes the FM-1 recovers from a failed write through the chip's mask-ROM boot mode, and describes no install to
+  hardware yet.
+brick_risk: false
+tags: [scripting, emulator, research]
+versions:
+- version: main @ adf0141
+  date: 2026-12-01
+  url: https://github.com/youchan/picoruby-fm1/commit/adf014104d2d5ed5fa8ba20afbb2467fb2ac6a90
+  notes: No tagged releases; this is the latest commit.

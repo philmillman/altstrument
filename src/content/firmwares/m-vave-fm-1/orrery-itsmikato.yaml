@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: orrery (itsmikato)
+summary: >-
+  Small FM-1 firmware with one six-operator FM sound, one page per button with four values in the knob colours over a picture, 256 sound places, DX7 file loading and a four-track looper.
+description: >-
+  A page per button shows four values coloured like KNOB 1 to 4: home, operator edit, envelope, LFO, effects, arpeggiator, sequencer and global settings, with 32 algorithms and sounds on the encoders. The sequencer is one loop of one to four bars with four tracks that each keep their own sound, distortion, filter and phaser, plus a shared chorus, delay and reverb, and a picture of loops drawn as circles. A Python tool loads DX7 cartridges or single voices over USB SysEx, renames and clears places, and backs up and restores all 256 sounds, the tracks and the settings. Places 1 to 128 start as M-VAVE's factory bank, whose data file comes from M-VAVE's open fm1_open repository. The firmware was called orbit while built and renamed before release because another FM-1 firmware has that name. It also plays in a browser emulator. The README says it has run on one unit with the first flash part and not yet on a UC25HQ80 one, and that going back to the official firmware erases what orrery saved. It is built on felucca-bsp.
+status: active
+authors:
+- name: itsmikato
+  url: https://github.com/itsmikato
+source: https://github.com/itsmikato/orrery
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text; fm1/hal_fm1.c and fm1/app.ld are MPL-2.0 after felucca-bsp. The FM core is Apache-2.0 from Felucca, the factory voice data Apache-2.0 from M-VAVE's fm1_open, and Space Mono is under the SIL OFL; their texts are in third_party/licenses.
+homepage: https://itsmikato.github.io/orrery/index.html
+based_on: m-vave-fm-1/felucca-bsp
+distribution: download
+install_notes: >-
+  Install orrery.fwsc from the release with felucca-bsp's tools/fm1_install.py or another installer for the FM-1 update protocol. The README advises installing Felucca first, entering the UBOOT update mode with OCT- and OCT+ held and running felucca-bsp's tools/fm1_rescue.py without --write to name the flash part and save a backup. Two boots in a row that fail to live two seconds end in the update mode, and that rescue tool writes M-VAVE's stock firmware back; the README says orrery was installed from V15 and from Felucca and left again for V15 on one unit.
+brick_risk: false
+tags: [synth-engine, fm, sequencer, looper, arpeggiator, fx, presets]
+image:
+  url: https://raw.githubusercontent.com/itsmikato/orrery/main/docs/card.png
+  alt: "orrery home page on the FM-1 screen: tone, feed, attack and release values in four colours above white and blue circles and an outlined shape, with preset piano 1 at the bottom"
+  credit: itsmikato
+  source_url: https://github.com/itsmikato/orrery
+  first_party: true
+versions:
+- version: 1.0.1
+  date: 2026-11-30
+  url: https://github.com/itsmikato/orrery/releases/tag/v1.0.1
+  notes: Large on-screen messages for modes such as REC, STEP and HOLD, a two-colour PLAY light, and the second core rendering some looper tracks on units where it answers.
+- version: '1.0'
+  date: 2026-11-30
+  url: https://github.com/itsmikato/orrery/releases/tag/v1.0
+  notes: First release; package orrery.fwsc, identity FM-1_1310, tested on one FM-1 with the first flash chip.

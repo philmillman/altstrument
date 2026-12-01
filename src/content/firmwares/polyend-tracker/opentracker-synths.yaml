@@ -1,0 +1,47 @@
+device: polyend-tracker
+name: OpenTracker Synths
+summary: >-
+  Source for the synth engines of OpenTracker 3, eighteen modules covering acid, virtual analog, FM, drum and chip-style voices for the original Polyend Tracker.
+description: >-
+  The modules are C++ engines for the OpenTracker 3 preview firmware, which has no runtime plugin loading: a build profile in
+  the closed-source 3.x core lists which modules are compiled in. Five engines (ACD, FAT, VAP, PERC and WTFM) are built into the
+  image, and the others can be loaded from a Modules folder on the SD card when a song uses them. The set also includes
+  several analog-style monophonic and polyphonic voices, a drum synth, three 8-bit and handheld-console chip voices, two FM
+  engines (four-operator and a six-operator one that reads DX7-style SysEx voice dumps) and a swarm-oscillator virtual analog voice. Each
+  module folder has a manifest with its declared flash, SRAM and CPU budgets, source, benchmarks and host tests. The README says the engines are inspired by
+  the Tracker Mini's synths without being identical. The 3.x core that builds them is not public, so the modules can be read
+  but not rebuilt on their own, and the card modules in the preview downloads are prebuilt. OpenTracker is not affiliated with
+  Polyend.
+status: active
+authors:
+  - name: Marcin Spoczynski (sandlbn)
+    url: https://github.com/sandlbn
+source: https://github.com/opentracker-fw/opentracker-synths
+source_status: open
+license: MIT
+license_notes: >-
+  MIT, with the copyright line of Marcin Spoczynski. The 6-Type module is derived from Google's msfa and stays under Apache-2.0
+  (modules/sixtype/msfa.txt), and 1-Type is based on the MIT-licensed Oxo Synth2. The README says the repository contains no Polyend code.
+homepage: https://opentracker-fw.github.io/
+distribution: download
+requires_stock: OpenTracker 3.0.0 preview image
+install_notes: >-
+  The prebuilt card modules are in Modules-3.0.0.zip on the OpenTracker website's releases (preview 4 at the time of writing),
+  to be unzipped at the root of the SD card together with the matching Patches zip. They run only on the OpenTracker 3.0.0
+  preview image, whose release notes call it a test build and say to back up the card first. The firmware is installed from
+  Config, Firmware update, and the notes say to go back by installing the stock 1.9.2 image or OpenTracker 2.2.8 the same way. Polyend's
+  Community Edition README says the Tracker's bootloader is separate and a recessed reset button reflashes a .ptf from
+  /Firmware.
+brick_risk: false
+tags: [synth-engine, tracker, plugin, open-source]
+image:
+  url: https://raw.githubusercontent.com/opentracker-fw/opentracker-fw.github.io/main/assets/shots/idm-fm4-edit.png
+  alt: "Simulator capture of the Edit Patch screen for Synth 1 (FM4), with a grid of page buttons Global, LFO, Op 1 to Op 4 and M1 to M7, and the LFO page showing LFO Rate 5.00 Hz, Vibrato 0 % and Tremolo 0 %"
+  credit: OpenTracker
+  source_url: https://opentracker-fw.github.io/
+  first_party: true
+versions:
+  - version: main @ 5651ddd
+    date: 2026-11-25
+    url: https://github.com/opentracker-fw/opentracker-synths/commit/5651ddd1af8ed384c3730933722ee686cb83168c
+    notes: No tagged releases; this is the latest commit.

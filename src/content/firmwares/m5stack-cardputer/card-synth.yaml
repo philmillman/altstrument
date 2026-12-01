@@ -1,0 +1,37 @@
+device: m5stack-cardputer
+name: CardSynth
+summary: >-
+  Monophonic synth for the Cardputer ADV that plays three oscillators from one key, with a 16-step sequencer, an octaver, a bitcrusher, song chaining and clock sync from a USB MIDI master.
+description: >-
+  Typing the bottom keyboard rows plays a note, and each press sounds three oscillators (square, sawtooth or pulse) at
+  programmed intervals from it, with last-note priority, legato and glide. A 16-step sequencer stores a pitch offset for each
+  oscillator per step plus rests, over 50 pattern slots, and up to 32 patterns can be chained into a looping song. The FX page
+  adds an octaver and a bitcrusher. Everything is saved to flash on request and loads at boot. Plugging a USB MIDI master such
+  as a Roland T-8 or S-1 into the USB-C port, after pressing a key to switch the port to host mode, makes the sequencer follow
+  its clock, start, stop and song position. The README says the MIDI sync was tested in unit tests on a PC and still awaited a
+  test against the real Roland units, and lists gain staging and a battery check as remaining. It is built with arduino-cli and
+  needs locally patched copies of the M5Cardputer library, described in PATCHES.md, so the keyboard keeps up with fast playing.
+status: active
+authors:
+  - name: Victor (ixkipe)
+    url: https://github.com/ixkipe
+source: https://github.com/ixkipe/card-synth
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README states no licence.
+homepage: https://github.com/ixkipe/card-synth
+distribution: source-only
+requires_stock: Cardputer ADV
+install_notes: >-
+  Build with arduino-cli (esp32 core 3.3.13, M5Unified, M5GFX and the patched M5Cardputer 1.2.0) and upload over USB. The
+  firmware starts with the USB port in serial mode, so the serial monitor and reflashing stay available, and a hardware reset
+  returns the port to that mode after MIDI host mode. The USB-C port cannot power the master, which needs its own batteries.
+  The ESP32-S3 keeps its ROM download mode, so a bad upload can be repeated.
+brick_risk: false
+tags: [synth-engine, sequencer, fx, midi-clock, esp32-s3, open-source]
+versions:
+  - version: master @ 3043df8
+    date: 2026-12-01
+    url: https://github.com/ixkipe/card-synth/commit/3043df8e43ec50f09ad2d65feb959822362cbb57
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,46 @@
+device: m-vave-smk-37
+name: h1 for SMK-37 Elite
+summary: >-
+  Port of Jake Handy's h1 to the SMK-37 Elite: sixteen full-screen animated instruments with loop recorder, step sequencer
+  and arpeggiator, using all 37 keys, the pads, faders and wheels.
+description: >-
+  The same instruments, loop recorder, step sequencer and arpeggiator as h1 on the FM-1, with the FM-1's controls laid out
+  on the Elite's encoders and buttons. The 37 keys play, the pads become the step sequencer's steps or a chromatic loop pad
+  set, the faders set the volume of loop layers and of the instrument in hand, and the wheels and sustain pedal go out over USB
+  MIDI. The repository is h1's history with the port on top, and a daily workflow opens a pull request that merges h1's updates in. It
+  targets the Elite only and builds with the same JieLi toolchain as h1; the FM-1, the Pro and the MKE-P37 are not supported
+  here. Its docs call it early, tested on one Elite, and list gaps such as no key LEDs, a fixed key velocity and unused pad
+  pressure. On first start it clears settings that other firmware saved in the area it uses.
+status: active
+authors:
+- name: Sterling Phillips (sterfried)
+  url: https://github.com/sterfried
+- name: Jake Handy
+  url: https://github.com/jakehandy
+source: https://github.com/sterfried/h1-smk37-elite
+source_status: open
+license: MIT
+license_notes: >-
+  MIT, as h1. The recordings in BARD and TWANG are CC0, and the fm1-base and felucca-bsp submodules are MPL-2.0.
+homepage: https://github.com/sterfried/h1-smk37-elite/blob/main/docs/SMK37.md
+based_on: m-vave-fm-1/h1
+distribution: source-only
+requires_stock: SMK-37 Elite
+install_notes: >-
+  docs/SMK37.md builds the package with ./build.sh, which needs JieLi's toolchain and the AC79 SDK, and installs the
+  -smk37-elite file with base/tools/fm1_install.py over USB. The installer refuses an FM-1 package on an SMK-37. Back up first,
+  because the first start clears settings in the flash area it uses. The docs give the chip's own update mode as the way out if
+  something goes wrong: hold SEQ REC while switching on.
+brick_risk: false
+tags: [synth-engine, looper, sequencer, arpeggiator, fx, midi, ui, fork]
+image:
+  url: https://raw.githubusercontent.com/sterfried/h1-smk37-elite/main/docs/img/koi.png
+  alt: "KOI instrument screen: two green koi fish swimming among lily pads and ripples on a black background"
+  credit: Jake Handy
+  source_url: https://github.com/sterfried/h1-smk37-elite
+  first_party: true
+versions:
+- version: main @ e0186cd
+  date: 2026-12-01
+  url: https://github.com/sterfried/h1-smk37-elite/commit/e0186cd3bed3bfdd9173d4dd3d7d262fa7da2c38
+  notes: No tagged releases; this is the latest commit.

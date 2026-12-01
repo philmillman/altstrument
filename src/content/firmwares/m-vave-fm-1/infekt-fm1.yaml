@@ -1,17 +1,18 @@
 device: m-vave-fm-1
 name: InfeKt-FM1
 summary: >-
-  Virtual analog polysynth for the FM-1 with three oscillators and two multimode filters per voice, a modulation matrix, effects, a sequencer, a drum machine and Virus patch compatibility. Binary-only; the engine's source is not published.
+  Virtual analog polysynth for the FM-1 with three oscillators and two multimode filters per voice, a modulation matrix, effects, a sequencer, a drum machine and Virus patch compatibility. The engine and app source is GPL-3.0 since 1.19.8.
 description: >-
-  Each of up to 16 voices has three oscillators that morph from sine through saw to pulse, a sub oscillator, noise, a ring modulator, sync and FM, and user-replaceable wavetables. Two multimode filters run in four routings, three LFOs feed a six-slot modulation matrix, and two parts can be layered or split. Effects include distortion, chorus, phaser, equalizer, tempo-synced delay and reverb, and a shimmer reverb. The arpeggiator, a hybrid sequencer and an 11-instrument drum machine are built in, and MIDI runs over USB, Bluetooth and TRS. The author says it reads Virus patches. A browser page installs the firmware, edits and backs up banks, and plays patches without the FM-1. Only the MPL-2.0 platform parts built on fm1-base and felucca-bsp are published as source, and the author says the engine's source will follow later. It runs on both FM-1 flash chip versions. Factory banks are by Manuel Schleis, Alan Marcero and Sete.
+  Each of up to 16 voices has three oscillators that morph from sine through saw to pulse, a sub oscillator, noise, a ring modulator, sync and FM, and user-replaceable wavetables. Two multimode filters run in four routings, three LFOs feed a six-slot modulation matrix, and two parts can be layered or split. Effects include distortion, chorus, phaser, equalizer, tempo-synced delay and reverb, and a shimmer reverb. The arpeggiator, a hybrid sequencer and an 11-instrument drum machine are built in, and MIDI runs over USB, Bluetooth and TRS. The author says it reads Virus patches. A browser page installs the firmware, edits and backs up banks, and plays patches without the FM-1. Since 2026-11-20 the repository holds the source of the engine, the FM-1 app, a host renderer and the scripts the author used to measure a reference instrument and fit the engine's tables; a provenance file lists how each part was designed or fitted, and the author states that no code, tables or memory of another instrument are in it. The recordings and development test banks are not published. It runs on both FM-1 flash chip versions. Factory banks are by Manuel Schleis, Alan Marcero and Sete.
 status: active
 authors:
 - name: J0KERPACK
   url: https://github.com/j0kerpack
-source_status: binary-only
-license: unspecified
+source: https://github.com/j0kerpack/InfeKt-FM1
+source_status: open
+license: GPL-3.0-only
 license_notes: >-
-  The synthesizer engine and application have no licence statement. The platform layer is MPL-2.0 (fm1-base and felucca-bsp, with their changes published as source in downloads/), the installer page is MPL-2.0, and the font is SIL OFL 1.1. The Apache-2.0 JieLi SDK files are in the package, and the optional m-bootloader is MIT (downloads/CREDITS.txt). The package has no M-VAVE firmware image.
+  The engine, app and scripts are GPL-3.0-only with an additional permission under section 7 (LICENSE-ADDITIONAL-PERMISSION.md) for linking JieLi's binary AC79 SDK libraries. The web page in the source tree is MPL-2.0 and an emulator patch is MIT. The platform layer is MPL-2.0 (fm1-base and felucca-bsp, with their changes published as source in downloads/), the installer page is MPL-2.0, and the font is SIL OFL 1.1. The Apache-2.0 JieLi SDK files are in the package, and the optional m-bootloader is MIT (downloads/CREDITS.txt). The package has no M-VAVE firmware image.
 homepage: https://j0kerpack.github.io/InfeKt-FM1/
 based_on: m-vave-fm-1/fm1-base
 distribution: browser-installer
@@ -26,6 +27,14 @@ image:
   source_url: https://j0kerpack.github.io/InfeKt-FM1/
   first_party: true
 versions:
+- version: 1.19.8
+  date: 2026-11-22
+  url: https://github.com/j0kerpack/InfeKt-FM1/releases/tag/1.19.8
+  notes: Adds a MIDI CC list with learn for every parameter, saves part volumes, lets the octave change while recording and makes holding PLAY stop the sequencer no longer; first fix for TRS MIDI notes that sounded only on release. The source of this version is published under GPL-3.0.
+- version: 1.19.5
+  date: 2026-11-20
+  url: https://github.com/j0kerpack/InfeKt-FM1/releases/tag/v1.19.5
+  notes: Adds sustain pedal, separate MIDI channels for parts A and B, a MIDI-only second sequencer, drum hits sent over MIDI, and clock lock with an offset for following an external master.
 - version: '1.19'
   date: 2026-11-18
   url: https://github.com/j0kerpack/InfeKt-FM1/commit/23f05fb09aee3296a4ae22105aa6fc74ec1cb772

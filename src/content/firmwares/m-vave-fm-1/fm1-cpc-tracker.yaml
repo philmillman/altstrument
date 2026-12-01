@@ -1,0 +1,44 @@
+device: m-vave-fm-1
+name: FM1-CPC-Tracker
+summary: >-
+  Pattern tracker for the YM2149F / AY-3-8910 sound chip of the Amstrad CPC, Atari ST and ZX Spectrum, in the style of
+  Arkos Tracker 3, with YM6 export and a converter to Arkos Tracker 3 songs.
+description: >-
+  The firmware emulates the chip's three tone channels, noise and all sixteen hardware envelope shapes, with CPC, ZX,
+  Atari ST, MSX and Pentagon clocks. Songs follow Arkos Tracker 3's model: up to 256 positions of three tracks, software
+  and hardware envelope instruments, arpeggio and pitch tables, 64 factory instruments and 256 song slots in flash.
+  Songs leave the FM-1 as YM6 files over a USB MIDI link script, and a converter writes Arkos Tracker 3 .aks files.
+  It derives from FM1-TRAX, keeping that project's platform, screens and installer. The README calls it experimental
+  and says the package has not been tried on a physical FM-1; the repository has a browser emulator and an example song.
+status: active
+authors:
+- name: Cracky / Olivier (CPC-CrackY)
+  url: https://github.com/CPC-CrackY
+source: https://github.com/CPC-CrackY/FM1-CPC
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and the README states GPL-3.0-only. The song model follows Arkos Tracker 3 (MIT), and
+  a copy of its sources and the Terminus font (SIL OFL 1.1) are in the repository.
+based_on: m-vave-fm-1/fm1-trax
+distribution: download
+install_notes: >-
+  Install fm1cpc.fwsc from the release with tools/fm1_install.py (mido and python-rtmidi) from the stock firmware or a
+  Felucca-based one. It cannot read other firmwares' data and its song store may overwrite theirs, so back up first. The
+  README documents a safe mode after two failed starts, the chip's update mode after four, and tools/fm1_rescue.py to
+  write stock firmware back; M-VAVE's V15 and V16 files install over it.
+brick_risk: false
+tags: [sequencer, synth-engine, chiptune, tracker, emulator]
+image:
+  url: https://raw.githubusercontent.com/CPC-CrackY/FM1-CPC/main/docs/fm1cpc-collage.png
+  alt: >-
+    Six FM1-CPC-Tracker screens on the example song NEON CPC: pattern view, mixer, order list, volume envelope
+    editor, hardware envelope page and song settings
+  credit: CPC-CrackY
+  source_url: https://github.com/CPC-CrackY/FM1-CPC
+  first_party: true
+versions:
+- version: '0.1'
+  date: 2026-12-01
+  url: https://github.com/CPC-CrackY/FM1-CPC/releases/tag/0.1
+  notes: Release page warns it is untested on real hardware.

@@ -1,0 +1,39 @@
+device: akai-mpc-live
+name: MPC Control Script for Move
+kind: tool
+summary: >-
+  Lua controller script for MPC 3.10 and later that lets an Ableton Move running the Move MPC Control Schwung tool act as a pad controller, clip launcher, step sequencer and Q-Link surface for the MPC.
+description: >-
+  The MPC's half of Move MPC Control: two files, abletonMoveSchwung.ini and abletonMoveSchwung.lua, that the MPC loads
+  from its internal MPC Documents/Devices folder at startup. The script reads the MPC's clips, pads, Q-Links and
+  transport and exchanges them with the Move over the USB-A host port, so it does nothing without the Move-side tool.
+  The MPC ignores a script whose checksum does not match its .ini. The checksum uses a salt that belongs to inMusic and
+  is not in the repository, so the released files are signed and an edited script has to be signed again with the
+  user's own copy of the salt. The README describes it as early, developed on an MPC Live II with MPC 3.10.1 and
+  needing nothing beyond the stock software; other models are untested. A Lua test suite runs the script against a
+  mock of the MPC's scripting interface.
+status: active
+authors:
+  - name: ryanmgilmore
+    url: https://github.com/ryanmgilmore
+source: https://github.com/ryanmgilmore/mpc-control-script-move
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL version 3 or later.
+homepage: https://github.com/ryanmgilmore/mpc-control-script-move#readme
+distribution: download
+requires_stock: MPC software 3.10.1 or later; the Move MPC Control tool on an Ableton Move
+install_notes: >-
+  Unzip a release and run install.sh with the MPC's address after turning on developer mode under Preferences, Enhancements; it copies the folder to the internal storage, checks the files and offers to restart the MPC software, which loses an unsaved project. On Windows, scp and ssh commands or WinSCP do the same. The README warns that developer mode's SSH has no password by default, so turn it off afterwards. Removing it means deleting the folder or running install.sh with --remove. Install the same version as the Move tool.
+brick_risk: false
+tags: [controller-mode, midi, usb-midi, sequencer, scripting]
+versions:
+  - version: v0.3.0
+    date: 2026-11-24
+    url: https://github.com/ryanmgilmore/mpc-control-script-move/releases/tag/v0.3.0
+    notes: Protocol 5 with note entry on steps from the Move; needs the matching Move tool.
+  - version: v0.1.0
+    date: 2026-11-20
+    url: https://github.com/ryanmgilmore/mpc-control-script-move/releases/tag/v0.1.0
+    notes: First release.

@@ -1,0 +1,53 @@
+device: ableton-move
+name: TinyHouse
+summary: >-
+  Schwung sound generator with a wavetable, sample and granular engine that plays Serum 2, Serum 1 and Vital presets converted from your own files, edited from a browser page and played on the Move.
+description: >-
+  The engine is a fork of Tablor with three oscillators, unison, filters, eight macros and an effects rack. Presets
+  are imported in the browser through the Schwung remote UI: the page converts .SerumPreset files and packs,
+  Serum 1 .fxp files and Vital .vital files, then stores the result on the Move. Wavetables and samples that a
+  preset does not carry come from the user's own Serum 2 folder. The README says an imported preset sounds related
+  to the original but not the same, and that about a quarter of Serum 2's factory presets lose a feature the engine
+  does not have yet. Each imported preset keeps its source file on the Move and is converted again in the
+  background when an update improves the converter. The repository contains no Xfer or Vital Audio presets,
+  wavetables or code, and says it is not endorsed by either. It is marked as experimental.
+status: active
+authors:
+  - name: Mathew Taylor
+    url: https://github.com/fleshinachair
+source: https://github.com/fleshinachair/TinyHouse
+source_status: open
+license: BSD-3-Clause
+license_notes: >-
+  The LICENSE file is BSD 3-Clause. The Vital import and the Serum 1 reader are GPL-3.0-or-later, and THIRD-PARTY.md says a built engine that includes the Vital-derived parts is GPL-3.0-or-later as a combined work. The engine directory keeps the licence of Tablor and FigBug's Wavetable.
+homepage: https://github.com/fleshinachair/TinyHouse#readme
+based_on: ableton-move/tablor
+distribution: download
+requires_stock: Schwung installed on the Move
+install_notes: >-
+  Needs Schwung and SSH access to the Move. Download tinyhouse-module.tar.gz from a release, unpack it and copy the tinyhouse folder to the Move's sound_generators module folder as the ableton user, not as root; the README says extracting a tree as root once changed the ownership of the root and data partitions, locked out SSH and needed a recovery image. It is not in Schwung's module store yet. Upgrading means renaming a new dsp.so into place and restarting the Move. Removing the module in the store leaves presets and wavetables behind.
+brick_risk: false
+tags: [synth-engine, wavetable, synth, sampler, effects, converter, ui]
+image:
+  url: https://raw.githubusercontent.com/fleshinachair/TinyHouse/main/docs/img/remote-ui.png
+  alt: TinyHouse remote page on its Osc tab, with three oscillator panels showing wavetable displays above rows of knobs for position, level, tune, unison and warps
+  credit: Mathew Taylor
+  source_url: https://github.com/fleshinachair/TinyHouse#readme
+  first_party: true
+versions:
+  - version: v0.9.22
+    date: 2026-11-30
+    url: https://github.com/fleshinachair/TinyHouse/releases/tag/v0.9.22
+    notes: Faster browser import, time limits on stuck steps and a Report bug button.
+  - version: v0.9.21
+    date: 2026-11-30
+    url: https://github.com/fleshinachair/TinyHouse/releases/tag/v0.9.21
+    notes: Adds Serum 1 preset import and clears temporary files left by conversion.
+  - version: v0.9.20
+    date: 2026-11-27
+    url: https://github.com/fleshinachair/TinyHouse/releases/tag/v0.9.20
+    notes: Fixes the remote page coming up empty with a large library.
+  - version: v0.9.0
+    date: 2026-11-17
+    url: https://github.com/fleshinachair/TinyHouse/releases/tag/v0.9.0
+    notes: First release, with Serum 2 preset import.

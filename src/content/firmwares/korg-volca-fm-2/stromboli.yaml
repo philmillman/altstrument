@@ -15,7 +15,7 @@ description: >-
   The repository source holds no Korg firmware: a Python script reads the official updater 1.12 zip that the user
   downloads from Korg, checks every byte it touches and writes an install WAV, a WAV that restores the original 1.12
   and checksums. Since release 1.24 the same WAVs are also attached to the GitHub release. The WAVs are played into SYNC IN with the Korg update procedure. The
-  README says the patch was tested on a real unit and in an ARM emulator, but releases 1.29 and 1.30 were tested in the emulator only, and the licence file says it was written with
+  README says the patch was tested on a real unit and in an ARM emulator, but releases 1.29 and 1.30 were tested in the emulator only (the 1.30.1 delay fix is reported as confirmed on a real unit), and the licence file says it was written with
   Claude's help.
 status: active
 authors:
@@ -41,6 +41,10 @@ install_notes: >-
 brick_risk: false
 tags: [sequencer, arpeggiator, fx, delay, scales, patcher, midi, fm]
 versions:
+- version: v1.30.1
+  date: 2026-12-01
+  url: https://github.com/mongio/stromboli-fm2/releases/tag/v1.30.1
+  notes: Maintenance release. Fixes a faint endless echo in DLY REV when feedback is below 100, and corrects the waveform index and adds a bounds check in the phase distortion engine. The notes say the delay fix was confirmed on a real volca fm2 and that switching from some FM presets to the PD engine during playback can still flicker the display or freeze the unit.
 - version: v1.3.0
   date: 2026-11-24
   url: https://github.com/mongio/stromboli-fm2/releases/tag/v1.3.0

@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: jukebox
+kind: tool
+summary: >-
+  Android app that keeps a library of named records, each a history of full-flash backups of an FM-1, and switches the unit between firmware by writing the chosen record back over USB.
+description: >-
+  The phone holds the library in a folder it picks, with shared firmware packages in one place and BIN and JSON backup pairs per record, in the field layout M-Flasher uses. Switching to another record first takes a verified double-read backup of the unit, so the setup that was running comes back with its presets, songs and projects when you switch back. The app can add firmware from The Firmware Hub's catalogue, offline copies or an FWSC or full 1 MiB BIN you choose, ties each profile to the unit's flash UID and checks the chip, and writes only the application region while keeping the bootloader, factory sector and recognised pairing and calibration areas. An optional setting installs m-bootloader 2.4 on units with a stock V15 or V16 bootloader after a full backup. It needs Android 13 or newer with USB host and MIDI support. The README credits FM-1 Backup & Restore, ekim-pl's Android flasher, and M-Flasher with m-bootloader as the work it draws on.
+status: active
+authors:
+- name: dreaminganimal
+  url: https://github.com/dreaminganimal
+source: https://github.com/dreaminganimal/jukebox
+source_status: open
+license: MIT
+license_notes: >-
+  The notices folder carries the licences of the parts taken from M-Flasher (MIT), FM-1 Backup & Restore (MIT) and Apache-2.0 components. Firmware packages are downloaded or imported by the user and are not in the repository.
+distribution: download
+requires_stock: An FM-1 running firmware with the standard USB updater, such as M-VAVE's V15
+install_notes: >-
+  Install the APK from a GitHub release on an Android 13 or newer phone with USB host and MIDI support, connect one FM-1 with a data cable and create a device profile with the unit's flash chip. Every switch backs up the unit first and writes only the application region; the app checks the unit's flash UID before each write, and a recovery mode over USB is documented in docs/usage.md. The optional m-bootloader install is a separate, confirmed step.
+brick_risk: false
+tags: [flasher, backup, usb-midi, recovery]
+image:
+  url: https://raw.githubusercontent.com/dreaminganimal/jukebox/main/docs/images/jukebox-records.png
+  alt: "jukebox on Android: a turntable banner above a device profile, a new-record button and saved records led by PERF-1 marked on device, then Niagara Drift, SLOOP, ECHOFIELD and Arctic Scream"
+  credit: dreaminganimal
+  source_url: https://github.com/dreaminganimal/jukebox
+  first_party: true
+versions:
+- version: '1.3'
+  date: 2026-12-01
+  url: https://github.com/dreaminganimal/jukebox/releases/tag/v1.3
+  notes: Sets up the library folder in Downloads on first launch with a plain-text guide, keeps device icons and record covers with the backups so they survive a reinstall, and reorganises Settings.
+- version: '1.2'
+  date: 2026-12-01
+  url: https://github.com/dreaminganimal/jukebox/releases/tag/v1.2
+  notes: Tapping the record marked on device takes a backup without switching, saved records ask for confirmation before loading, and more catalogue downloads work in the app through the Firmware Hub's checksummed packages.
+- version: 1.1.6
+  date: 2026-11-30
+  url: https://github.com/dreaminganimal/jukebox/releases/tag/v1.1.6
+  notes: Release with the APK for backing up and switching firmware, firmware browsing and import, and a library of BIN and JSON backup pairs.

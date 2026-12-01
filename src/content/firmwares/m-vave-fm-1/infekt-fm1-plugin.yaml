@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: InfeKt-FM1 VST3
+kind: tool
+summary: >-
+  VST3, CLAP and standalone instrument for desktop that runs the InfeKt-FM1 synthesizer engine with a JUCE editor, one full engine and effects chain per plugin instance.
+description: >-
+  The plugin uses a copy of the engine from the InfeKt-FM1 firmware, restructured so every mutable value lives in the instance, which lets any number of instances run side by side. It exposes 256 patch-byte parameters plus the shimmer extension, takes MIDI notes, controllers, pitch bend and aftertouch, reads the original .syx patches and embeds factory banks A and B. The engine runs at the hardware's 44.1 kHz at any host rate through a selectable sinc resampler. The editor has four pages generated from one layout file shared with an HTML mockup, and the repository has a player's manual. The README calls it a first working cut and lists host tempo sync and Windows and macOS packaging as not done. The FM-1 app layer of sequencer, drum machine and patch manager is not part of it, and it has no releases, so it is built from source on Linux.
+status: active
+authors:
+- name: efthymik
+  url: https://github.com/efthymik
+source: https://github.com/efthymik/InfeKt-FM1-plugin
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text; LICENSE-ADDITIONAL-PERMISSION.md repeats the upstream InfeKt-FM1 permission about linking JieLi AC79 SDK binaries. The Manrope font is under the SIL OFL, and the VST3 SDK is fetched at build time and not vendored.
+based_on: m-vave-fm-1/infekt-fm1
+distribution: source-only
+install_notes: >-
+  Build with CMake, Ninja, a C++ compiler and the fetched VST3 SDK as BUILDING.md describes, then copy the VST3 or CLAP file into your plugin folder. Nothing is written to an FM-1.
+brick_risk: false
+tags: [synth-engine, fx, arpeggiator, emulator, presets]
+versions:
+- version: main @ cd43e23
+  date: 2026-12-01
+  url: https://github.com/efthymik/InfeKt-FM1-plugin/commit/cd43e23
+  notes: No tagged releases; this is the latest commit.

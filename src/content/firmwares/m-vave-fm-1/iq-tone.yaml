@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: I/Q TONE
+summary: >-
+  Quadrature trig synth for the FM-1: a sine and a cosine branch fed back through a tanh, three secondary ops, 50 presets, mono or 8 voices, an arpeggio, a looper and per-channel effects, with a scope, XY scope and spectrum on the screen.
+description: >-
+  The two branches each have their own amplitude and frequency and feed back into each other; three secondary ops (sine, cosine, triangle, square or an 8-step pattern) move the amplitudes and frequencies, and voice functions change the branches' trigonometry and the shaper after them. Each output channel has its own filter, drive, crush, chorus, delay, reverb, Hamming waveshaper, ring modulator and auto-pan, all off until turned on. The sequencer records up to 1,024 note and parameter events, and an XY scope draws the two branches against each other. The synth started as a web synth by the same author, and its software twin runs in FM-1 Workbench. The README says release 1.0 has passed its checks on a computer and in the fm1-emu emulator, that only version 0.1 has run on a real FM-1, and that the dwell, pair and power stages stay out of the release. The repository began as a clone of Dinghy and replaces M-VAVE's effects with its own.
+status: active
+authors:
+- name: thegiantsnail
+  url: https://github.com/thegiantsnail
+source: https://github.com/thegiantsnail/iq-tone
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only, as Dinghy. The key scan and sensing files and touch.c are MPL-2.0 from felucca-bsp and fm1-base and keep that licence, and the Terminus font is under the SIL OFL 1.1. JieLi AC79 SDK files are read from the builder's own checkout at build time and are not in the repository.
+homepage: https://fm1-workbench.web.app/iq-tone.html
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Charge the unit, remove other USB and MIDI connections, and install the release's .fwsc with the FM-1 Firmware Hub or tools/fm1_install.py. The firmware checks its own first flash sector and a CRC of the rest before starting; a cut-off install puts the chip into its USB boot mode, from which MvaveFM1Unbricker rewrites the app area, and the FM-1 Transporter covers a unit that shows nothing on USB. OCT- held at power-on starts the USB rescue. The presets area is not written. Go back with the Hub or another firmware's installer.
+brick_risk: false
+tags: [synth-engine, oscillator, fx, arpeggiator, sequencer, presets, performance]
+image:
+  url: https://raw.githubusercontent.com/thegiantsnail/iq-tone/main/docs/screen.png
+  alt: "I/Q TONE screen: a cyan CAS I/O TONE header over a scope of three traces, the note A4, and the values a 0.97, b 1.00x, c 0.70, d 1.00x, FB 55%, BITS OFF and VOL 75%"
+  credit: thegiantsnail
+  source_url: https://github.com/thegiantsnail/iq-tone
+  first_party: true
+versions:
+- version: '1.0'
+  date: 2026-12-01
+  url: https://github.com/thegiantsnail/iq-tone/releases/tag/v1.0
+  notes: First release; package iq-tone-1.0.fwsc, identity FM-1_9621000, with 43 presets of its own, voice functions, the Hamming shaper, ring mod, auto-pan and a boot check, which the notes say have not yet run on a unit.

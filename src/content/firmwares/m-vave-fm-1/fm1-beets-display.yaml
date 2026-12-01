@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: FM1 Beets Display
+kind: tool
+summary: >-
+  Rust and Slint companion for Beets for FM-1 that shows both decks' state from its USB MIDI telemetry and sends MIDI
+  controls back, on Mac, iPhone, iPad and in the browser.
+description: >-
+  The app reads Beets' JSON-in-SysEx snapshots over CoreMIDI or Web MIDI and draws the two decks with their eight
+  slices and probability dials. It sends ordinary MIDI controllers to the firmware, which needs the newer control
+  map. In the browser it can also run the Beets firmware in an AudioWorklet next to the dashboard. A mock USB MIDI
+  source lets the receive path be tested without hardware. The README calls it a local development prototype, not an
+  App Store release, and its validation notes list which configurations were tested.
+status: active
+authors:
+- name: Matt Biddulph (mattb)
+  url: https://github.com/mattb
+source: https://github.com/mattb/fm1-beets-display
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and the README and Cargo.toml state GPL-3.0-only. Slint and other dependencies keep
+  their own licences.
+distribution: source-only
+install_notes: >-
+  Build with cargo for Mac, wasm-pack for the browser, or xcodegen and Xcode for iOS. The tool only receives MIDI and
+  sends controllers, and writes nothing to the FM-1's firmware.
+brick_risk: false
+tags: [web, ios, ui, midi, usb-midi, emulator]
+image:
+  url: https://raw.githubusercontent.com/mattb/fm1-beets-display/main/docs/images/duo-landscape.png
+  alt: >-
+    Beets companion in demo mode with two decks side by side, each with eight numbered slices, five probability dials
+    and a loop bank, over a tempo of 132 and an A 50:50 B balance bar
+  credit: Matt Biddulph
+  source_url: https://github.com/mattb/fm1-beets-display
+  first_party: true
+versions:
+- version: main @ 4dd3a8b
+  date: 2026-12-01
+  url: https://github.com/mattb/fm1-beets-display/commit/4dd3a8bb9fa1951ce016eb3e663376115e63b289
+  notes: No tagged releases; this is the latest commit.

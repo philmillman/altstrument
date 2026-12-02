@@ -1,13 +1,13 @@
 device: trimui-brick
 name: Amalthea
 summary: >-
-  Replaces the TrimUI Brick's operating system with a minimal Linux for music apps: a generative 12-track Tracker, an FX rack for an M-VAVE FM-1's USB audio and the LIFEBLOOD effect network, sharing a set of synth engines and over seventy effects.
+  Replaces the TrimUI Brick's operating system with a minimal Linux for music apps: a generative Tracker, an FX rack for an M-VAVE FM-1's USB audio, LIFEBLOOD effects, a recorder, a sample harvester and a granular synth, on shared engines and over seventy effects.
 description: >-
   Rights warning: the installer and boot image keep a small, listed set of TRIMUI's stock firmware 1.0.6 files, including the kernel and a few board helpers and kernel modules, redistributed unmodified. Their rights remain with the owner.
 
   Amalthea is a whole operating system rather than an app. The installer writes a new boot partition and root filesystem, and removes the stock gaming frontend, emulators and services until the restore script puts the stock system back. Underneath sit twelve synthesis engines, more than seventy effects, random generators for notes, rhythms and parameters, a master chain, session banks and low-latency ALSA output. The Brick also acts as a class-compliant USB audio device when it is not hosting an FM-1.
 
-  Three instruments ship so far. TRACKER is a 12-track generative tracker with five independently clocked columns per track, 19 playback directions, conditional events and 38 scales. FX is a twelve-slot effect rack for the separate USB tracks of an M-VAVE FM-1 running Bigorna, Tonitor, Lilliput or Norilsk, with a parameter sequencer on each slot clocked from the FM-1. LIFEBLOOD sends those tracks through a generated, self-mutating network of effects. The README says it was developed and tested on one Brick on stock firmware 1.0.6 and that other stock versions are untested.
+  Six instruments ship so far. TRACKER is a 12-track generative tracker with five independently clocked columns per track, 19 playback directions, conditional events and 38 scales. FX is a twelve-slot effect rack for the separate USB tracks of an M-VAVE FM-1 running Bigorna, Tonitor, Lilliput or Norilsk, with a parameter sequencer on each slot clocked from the FM-1. LIFEBLOOD sends those tracks through a generated, self-mutating network of effects. RECORDER records the mix and each track's stem to the SD card. HARVESTER finds sound on the open internet over Wi-Fi and keeps the cuts you choose in the card's sample archive. GRANOLA is a six-track granular instrument with a synth source, filters, LFOs with a mod matrix, snapshots and a master delay and reverb. The README says it was developed and tested on one Brick on stock firmware 1.0.6 and that other stock versions are untested.
 status: active
 authors:
   - name: Nuno Zimas
@@ -31,6 +31,30 @@ image:
   source_url: https://nzimas.github.io/amalthea/
   first_party: true
 versions:
+  - version: build-97
+    date: 2026-12-02
+    url: https://github.com/nzimas/amalthea/releases/tag/build-97
+    notes: Loading a sample in GRANOLA no longer detects or sets the session's key, which the SYNTH tracks now hold.
+  - version: build-96
+    date: 2026-12-02
+    url: https://github.com/nzimas/amalthea/releases/tag/build-96
+    notes: GRANOLA SYNTH recipes each play their own kind of melody (drone, pad, keys, pluck, bell, bass, lead and others) at their own tempo, and a SYNTH track shows only the grain controls. Includes builds 87 to 95.
+  - version: build-95
+    date: 2026-12-02
+    url: https://github.com/nzimas/amalthea/releases/tag/build-95
+    notes: Adds a SYNTH source to GRANOLA, a hybrid 4-OP and HIVE voice played by VASCULAR's melodies and then granulated, chosen as the track's SOURCE.
+  - version: build-91
+    date: 2026-12-02
+    url: https://github.com/nzimas/amalthea/releases/tag/build-91
+    notes: Adds four LFOs per track and a modulation matrix to GRANOLA, with destinations including the filter and the delay and reverb sends, and a die that rolls them all. Builds 88 to 90 added pitch, tone and pan controls, a multimode filter on every track, a master compressor and a FIND UPDATE button in device settings.
+  - version: build-86
+    date: 2026-12-01
+    url: https://github.com/nzimas/amalthea/releases/tag/build-86
+    notes: Fixes Wi-Fi and Bluetooth not starting on build 85, where the app had grown past what the kernel would copy to start the Wi-Fi driver and the Bluetooth loader; install it with the browser installer.
+  - version: build-85
+    date: 2026-12-01
+    url: https://github.com/nzimas/amalthea/releases/tag/build-85
+    notes: Adds GRANOLA, a six-track granular instrument with snapshots, sessions, delay and reverb and LIFEBLOOD as a plug-in, and HARVESTER, which takes sound from the open internet into the card's sample archive. Includes builds 79 to 84.
   - version: build-78
     date: 2026-12-01
     url: https://github.com/nzimas/amalthea/releases/tag/build-78

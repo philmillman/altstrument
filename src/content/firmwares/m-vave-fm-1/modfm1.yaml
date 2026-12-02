@@ -1,0 +1,55 @@
+device: m-vave-fm-1
+name: ModFM1
+summary: >-
+  Modular synth voice built from Mutable Instruments code: Plaits or Braids into Rings or a filter, two modulators, two effects, a 12-route matrix, four macros per preset and a sequencer. A browser version with more modules also exists.
+description: >-
+  ModFM1 is the new name of FM1 Rack. Each slot of the voice takes a different module: Plaits (24 models) or Braids (47 shapes) with a second
+  oscillator, Rings or a multimode filter, two modulators from Peaks, Tides, Grids and a two-slope FUNC module, and delay, reverb or
+  chorus in two effect slots. A 12-route matrix, three LFOs and a four-lane modulation sequencer patch them, and up to six voices run
+  across both cores. There are 45 factory presets with four named knobs each, 15 user slots, scale chords, a STYLE engine that plays
+  chords, bass and arpeggio on three MIDI channels, an arpeggiator, 13 tunings, an eight-bank sequencer with a song, a master EQ and compressor, and USB
+  audio in and out. The README calls release 1.66 a pre-release: the sound engine and menus have been played on the author's FM-1, later screens and
+  features were tested in fm1-base's simulator, and the 1.66 build has been checked on a computer only.
+
+  The browser version the firmware grew from, FM1 Rack 1.9.2, runs the module code as WebAssembly with a larger set that adds
+  Elements, Warps, Clouds, Marbles and Tides 2. The repository also holds a benchmark firmware. The sister firmware ModFM2 is a separate entry.
+status: active
+authors:
+- name: JoshCowley
+  url: https://github.com/JoshCowley
+source: https://github.com/JoshCowley/MODFM1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and the README says the project as a whole is GPL-3.0 with no later-version
+  clause. The Mutable Instruments module code and stmlib are MIT, Grids and the Felucca platform are GPL-3.0, and the
+  FM-1 app files in firmware/fm1 carry MPL-2.0 headers because they are adapted from fm1-base. The screen font is
+  SIL OFL 1.1.
+homepage: https://joshcowley.github.io/MODFM1/
+distribution: browser-installer
+install_notes: >-
+  Open the project's install page in Chrome or Edge with the FM-1 plugged straight in by a USB data cable, or install
+  prebuilt/modfm1-1.66/fm1rack-1.66.fwsc with fm1-base's fm1_install.py. The same page can put back the official firmware from M-VAVE's own
+  file, and M-UPGRADE works too. After two failed starts the FM-1 comes up in a safe mode that accepts an install, and after four the
+  chip's own update mode takes over. Builds before 1.66 do not save on FM-1s with the UC25HQ80 flash chip and refuse updates there.
+brick_risk: false
+tags: [synth-engine, sequencer, fx, modular, emulator, arpeggiator, midi, research]
+image:
+  url: https://raw.githubusercontent.com/JoshCowley/MODFM1/main/web/manual/img/fm1-home.png
+  alt: "FM1 Rack home screen on the FM-1 with preset PD RESONANT: a Plaits tile feeding a Rings tile, and sliders for macros M1 to M4 at 50 set to the shaper's structure, brightness, damping and mix"
+  credit: JoshCowley
+  source_url: https://github.com/JoshCowley/MODFM1
+  first_party: true
+versions:
+- version: main @ 9b6fe64
+  date: 2026-12-02
+  url: https://github.com/JoshCowley/MODFM1/commit/9b6fe64d11b457f4946deb99d13274313fcc3221
+  notes: No tagged releases; this is the latest commit, update 1.66. Since the previous row it makes the install files for both flash chips that FM-1s ship with, using fm1-base, and adds the metadata files that The Firmware Hub reads.
+- version: main @ 8254eca
+  date: 2026-12-01
+  url: https://github.com/JoshCowley/MODFM1/commit/8254ecacc52e731c9603ebad0188663a0417a7e6
+  notes: "No tagged releases; this is the latest commit. Since the previous row the commits add a new bank of 45 presets, 15 user slots in place of 64, an eight-target macro layer on each knob, Phase 2 menus and note fixes, prebuilt install files, a browser installer site and a README refresh. The latest update tunes the KOTO, SYMPATHY, FM GLASS and GAMELAN BEAT presets."
+- version: main @ 107e315
+  date: 2026-11-14
+  url: https://github.com/JoshCowley/MODFM1/commit/107e315bbe57ffb0d244801884bb14072a4b7609
+  notes: No tagged releases; this is the latest commit. The latest updates add a DAYLIGHT display mode (two taps on GLO switch it), reworked screen looks and sounds, and USB audio in and out, so the FM-1 can be recorded on the computer and the computer can play through it. Before that, since the previous row the FM-1 source has its own set of 67 factory presets, a redesigned HOME screen and picture-first pages, a FUNC function-generator module, hold-EDIT undo, a LEARN mode for macros, panel shortcuts for chords, arpeggiator and effect bypass, and a STYLE setting on ARP that plays chord, bass and arpeggio layers in 32 rhythms. The firmware manual was rewritten. Updates 36 to 40 add chords and arpeggiator in two stages, MIDI controller pages on SEL, sequencer delete, lasso and copy and paste, dynamics and articulations, a click track and count-in. Updates 41 to 51 add a tap of SEL that ends the sequencer's lasso, a HUMAN feel setting for chord notes, strum on the sequencer's chords, a RHYTHM page with ring generators for bass, chord and arpeggio, reworked bass and lead presets, 26 KB less program and RAM use, and a new look with sliders in place of round dials and an Ivory theme. The committed packages in firmware/packages were last rebuilt on 9 November.

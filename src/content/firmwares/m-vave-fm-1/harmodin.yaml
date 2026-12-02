@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: Harmodin
+summary: >-
+  Chord sequencer and synth: a chord grid with ChordGPT suggestions in nine styles, euclidean sequencer, arpeggiator and chord-following bass on three DX7 voices, PUNCH IN effects, eight song memories and Bluetooth MIDI.
+description: >-
+  Rights warning: the repository bundles M-VAVE's factory DX7 banks (tools_cp/syx/fm1-usine.syx and 8-bit-pack.syx), which are baked into src/cp_dx7bank.c, and it carries radio start-up tables recorded from stock V15 and chord statistics from a CC BY-NC corpus; see license_notes. You write a chord progression on a grid with the keys, ChordGPT proposes the next chord or fills gaps from statistics learned from real songs, and a euclidean sequencer, an arpeggiator and a bass that follows the harmony play it on three DX7 instruments. Effects are echo, reverb, chorus and saturation, and PUNCH IN gives 24 live effects on the keys. Eight songs are stored in the FM-1, with a backup page for a computer. MIDI runs over USB with clock, TRS in and Bluetooth, USB audio works both ways and Big Screen shows the screen on a computer. It is built on foma, written by Rodney with Claude (Anthropic), and the README calls it a public beta.
+status: active
+authors:
+- name: Rodney (rod001-cmd)
+  url: https://github.com/rod001-cmd
+source: https://github.com/rod001-cmd/Harmodin
+based_on: m-vave-fm-1/foma
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md gives GPL-3.0-only for Harmodin's own code, with parts that keep other terms. M-VAVE's FM-1 factory bank and 8-bit pack are listed as "M-VAVE's" with no licence of their own and are committed as .syx files; M-VAVE's licence for them is not stated here. The platform/mvave directory is from M-VAVE's fm1_open (GPLv3 with M-VAVE's SDK linking exception, and a binary engine library under M-VAVE's terms for FM-1 devices only). platform/hal/ble_rf_tables_v15.h holds radio start-up writes recorded from stock V15, under Apache-2.0 as felucca-bsp carries them. The DX7 engine is MSFA and Dexed code, Apache-2.0, as ported by M-VAVE. The ChordGPT matrices are statistics from the Chordonomicon corpus, which is CC BY-NC 4.0, with no song data included. Big Screen is MIT. The repository holds no M-VAVE firmware image or flash dump; the only .bin files are SDK boot and configuration files.
+homepage: https://rod001-cmd.github.io/Harmodin/
+distribution: browser-installer
+install_notes: >-
+  Open the install page in Chrome or Edge with the FM-1 on USB and press Install, or download harmodin-0.37.fwsc from the release. The guide says to back up your official sounds with M-VAVE's tool first. Its Rescue tab has a Back to the official firmware card that takes M-VAVE's V15 file, which you download yourself. Build with ./fm1 dev, which needs Docker.
+brick_risk: false
+tags: [chords, sequencer, arpeggiator, synth-engine, fm, generative, fx, ble-midi, usb-audio, fork]
+versions:
+- version: v0.37
+  date: 2026-12-02
+  url: https://github.com/rod001-cmd/Harmodin/releases/tag/v0.37
+  notes: First public release, marked as a pre-release and a beta; attaches harmodin-0.37.fwsc.

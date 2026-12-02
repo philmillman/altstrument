@@ -1,0 +1,40 @@
+device: valeton-gp-200
+kind: tool
+name: Valeton GP-200 ROM Emulator
+summary: Windows desktop emulator that boots a GP-200 firmware image you supply on an emulated Cortex-M7, with a clickable pedal faceplate, LCD, and register and event logs for testing firmware mods before flashing.
+description: >-
+  Licence note: the release is a closed Windows executable with no source and no licence, so it cannot be inspected.
+
+  Emulates the pedal's i.MX RT1062 processor well enough to run the bootloader and main application from a V1.8.2 .bin
+  that you open yourself. The window shows the 480x272 screen, footswitches, module buttons, knobs and expression pedal,
+  with hold actions for the tuner, looper and module bypass. A side panel shows the program counter, stack and link
+  registers, BPM values and the framebuffer address, plus a log console split into boot, MMIO, DSP, input and crash
+  events. An 8 MB flash dump can be loaded in place of the generated factory presets. The README says audio processing and
+  USB MIDI are only simulated, that it was mainly tried with V1.8.2, and that the repository contains no Valeton firmware.
+  The repository holds only the README and a screenshot; the application is a portable .exe in the release.
+status: active
+authors:
+  - name: Jonas Pimentel
+    url: https://github.com/jonaspimenteldev
+source: https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator
+source_status: binary-only
+license: unspecified
+license_notes: No LICENSE file or licence statement in the repository, which publishes no source, only the Windows executable in the release.
+distribution: download
+requires_stock: GP-200 firmware V1.8.2 (supplied by the user)
+install_notes: >-
+  Download the .exe from the release page (a pre-release), run it on Windows 10 or 11 and choose Open ROM to load your own
+  GP-200 firmware .bin. It writes nothing to the pedal. The README says no Valeton firmware is distributed with it.
+brick_risk: false
+tags: [emulator, firmware-development, windows, reverse-engineering]
+image:
+  url: https://raw.githubusercontent.com/jonaspimenteldev/valeton-gp-200-rom-emulator/main/assets/preview.png
+  alt: Emulator window with a register and log sidebar at left and the GP-200 faceplate with screen, knobs, module buttons, footswitches and expression pedal
+  credit: Jonas Pimentel
+  source_url: https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator#readme
+  first_party: true
+versions:
+  - version: v0.1.0-beta.1
+    date: 2026-12-02
+    url: https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/releases/tag/v0.1.0-beta.1
+    notes: First public beta.

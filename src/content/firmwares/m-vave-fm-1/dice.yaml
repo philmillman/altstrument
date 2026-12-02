@@ -1,0 +1,50 @@
+device: m-vave-fm-1
+name: DICE
+summary: >-
+  Drum machine that downloads its own sounds over WiFi: eight lanes of up to 64 steps, a dice roll that draws a new kit from about 560 free drum hits, plus swing, distortion, tempo-synced delay, punch-in effects and a pattern generator.
+description: >-
+  Joins a known WiFi network at power-on and fetches one drum one-shot per lane, about 35 KB for a kit, straight into RAM.
+  REC re-rolls every lane that is not locked, ARP re-rolls the selected lane and SAVE locks it. The sounds are drum hits
+  from CC0 sample libraries (sample-pi, the Stargate sample pack, VCSL, Virtuosity Drums, cybernetic-samples, Frankensnare and
+  the Meadowlark factory library), converted to 22.05 kHz ADPCM ahead of time and kept on the repository's separate
+  sounds branch, from which the firmware reads an index and the files. The sequencer has swing, a distortion on the mix, a delay
+  locked to the tempo with eight times, PUNCH-IN effects after Felucca's (repeat, reverse, tape stop, freeze, flanger,
+  phaser and others), and a PATTERN page after Fantasma 2.0's generator that writes and mutates euclidean rhythms. The WiFi
+  network can be typed on the panel or set from the project site over USB. Neither the pattern nor the kit is saved
+  across power cycles. The repository also holds DICE PROBE, a test firmware that times the downloads, and a browser build
+  of DICE on a simulated FM-1. The author calls every version a beta that has not been tried on a real FM-1. The default
+  branch main holds only the first version; the current code, installer and notes are on the beta branch. The download
+  connection does not check the server certificate, as in COSMOS.
+status: active
+authors:
+- name: Gadlele
+  url: https://github.com/Gadlele
+source: https://github.com/Gadlele/dice
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  DICE's own code is GPL-3.0-only (LICENSE). LICENSING.md lists the parts that keep other terms: the fm1-base platform
+  submodule and the HTTPS code adapted from fm1-radio are MPL-2.0, BearSSL is MIT, dr_flac is public domain or MIT-0, and the
+  Terminus font is SIL OFL 1.1. The sounds are not in the code branches; the author states they are all CC0 1.0 and credits
+  each file in the sounds branch's CREDITS.md. The sample-pi pack has no licence file and says its Freesound samples were
+  placed in the public domain via CC0.
+homepage: https://gadlele.github.io/dice/
+distribution: browser-installer
+install_notes: >-
+  Web installer on the project site (Chrome or Edge over USB); it offers a backup first and a Back to the stock firmware
+  option that asks for M-VAVE's own FM-1.fwsc, which you download yourself. The installer page also links the
+  m-bootloader project for recovering a unit that will not start. Needs a WiFi network and a connection to
+  raw.githubusercontent.com for sounds. Build from source with ./build.sh using the JieLi toolchain and AC79 SDK.
+brick_risk: false
+tags: [drums, sequencer, sampler, wifi, generative, fx, emulator]
+image:
+  url: https://gadlele.github.io/dice/img/main.png
+  alt: "DICE main screen on the FM-1: eight drum lanes from KICK to CYM as rows of steps with a lit playing column, and swing, steps, dist and delay knobs below"
+  credit: Gadlele
+  source_url: https://gadlele.github.io/dice/
+  first_party: true
+versions:
+- version: beta @ a5b1821
+  date: 2026-12-02
+  url: https://github.com/Gadlele/dice/commit/a5b182195620712eda367fd46ac3163649be3342
+  notes: No tagged releases; this is the latest commit, on the beta branch, titled 0.9.6 (more delay times). The project site lists versions 0.1 to 0.9.6 within two days.

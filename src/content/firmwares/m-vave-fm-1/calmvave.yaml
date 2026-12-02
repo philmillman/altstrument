@@ -1,0 +1,50 @@
+device: m-vave-fm-1
+name: CalmVave
+summary: >-
+  FM1 Open V14 with a hidden second mode: holding OCT- and OCT+ for a second loads an 8-track hard techno groovebox from a RAM
+  overlay, and leaving it returns to stock behavior.
+description: >-
+  The firmware behaves like M-VAVE's FM1 Open until the gesture, which plays a spoken greeting and opens the Calmy Jane
+  mode. Its tracks are kick, clap, hat, open hat, FM percussion, a rumble bass, a 303-style bass and one hoover or supersaw lead,
+  with eight presets from 140 to 155 BPM that each load an eight-pattern mini song. Four macro knobs cover build, rumble, squelch,
+  drive, filter, roll, crush, throw, density and others, and there are mute, evolve, fill, generate and live keys modes. Because
+  FM1 Open leaves 345 bytes of flash free, the mode lives as a 36 KiB overlay in a reserved 64 KiB strip of user flash, linked
+  against the exact firmware build and copied into RAM on demand. Sample banks shrink to about 16.6 seconds, and a larger bank
+  written from the workbench overwrites the overlay until it is installed again.
+status: active
+authors:
+- name: CalmyJane
+  url: https://github.com/CalmyJane
+- name: M-VAVE (FM1 Open)
+  url: https://github.com/m-vave
+based_on: m-vave-fm-1/fm1-open
+source: https://github.com/CalmyJane/CalmVave
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is M-VAVE's FM-1 app license, GPL-3.0-only with an additional permission to link the proprietary FM1 binary SDK,
+  as in m-vave/fm1_open. The engine library keeps its separate terms in THIRD_PARTY.md. The copy of M-VAVE's stock V15 image at
+  sdk/firmware/FM-1_015.fwsc has the git blob ce49cc1, the file M-VAVE licenses under Apache-2.0 in fm1_open.
+homepage: https://github.com/CalmyJane/CalmVave
+distribution: source-only
+requires_stock: M-VAVE FM-1 V15 or FM1 Open V14
+install_notes: >-
+  Build on Windows with PowerShell and the JieLi 2.5.3 toolchain, then run tools/calmyjane/Flash-Firmware.ps1 to flash the
+  package over USB MIDI, which resumes from the update loader if interrupted. A stock V15 unit takes the workbench's migration
+  route. Install-Overlay.ps1 then backs up the sample bank, writes the overlay and restores the bank, and must be run again after
+  every firmware rebuild. Back up projects, DX7 voices and samples first. M-VAVE's updater restores the original V15 firmware.
+brick_risk: false
+tags: [groovebox, sequencer, drums, synth-engine, techno, fork, hidden-mode]
+versions:
+- version: main @ aa7fc7f
+  date: 2026-12-01
+  url: https://github.com/CalmyJane/CalmVave/commit/aa7fc7ff9829b8a68fd9b09b4f98b13a496f8b7b
+  notes: Latest commit, after the v0.3.0 tag; it replaces the synth mode with the techno groovebox described above.
+- version: v0.3.0
+  date: 2026-12-01
+  url: https://github.com/CalmyJane/CalmVave/tree/v0.3.0
+  notes: Git tag; no GitHub release page.
+- version: v0.2.0
+  date: 2026-12-01
+  url: https://github.com/CalmyJane/CalmVave/tree/v0.2.0
+  notes: Git tag; no GitHub release page.

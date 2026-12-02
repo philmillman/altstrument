@@ -1,11 +1,11 @@
 device: m-vave-fm-1
 name: Quantum GammaWave
 summary: >-
-  Fork of Pocket GammaWave with twelve-voice polyphony, six tracks, reworked saturation types, biquad EQ filters, a stricter
+  Fork of Pocket GammaWave with twelve-voice polyphony, five tracks (six before 2.42.1), reworked saturation types, biquad EQ filters, a stricter
   installer and a Web Studio that falls back to a simulated device.
 description: >-
   Takes the Pocket GammaWave (GW-1) firmware, itself built on JIANT FM and Felucca, and calls its own build QG-1.
-  The additions in the repository's v1.4-QG notes are ten voices in place of eight (twelve voices, six tracks and eight engines in the 2.4.0 release) with a voice-stealing rule that
+  The additions in the repository's v1.4-QG notes are ten voices in place of eight (twelve voices, six tracks and eight engines in the 2.4.0 release; 2.42.1 cut the tracks to five) with a voice-stealing rule that
   prefers quiet release tails, reworked drive types (TAPE, HEARTH, PLASMA, FLUX) in place of the older wave-shapers,
   fixed-point biquad peak and notch filters, a diagnostics window, and an installer with a SHA-256 check, a
   verify-only mode and an automatic backup, and later commits make it refuse any package without a signed build record. The release numbers are not one sequence: 1.9.0 (8 November) was followed by 2.x, 3.x and 4.x releases, and 1.0.0 of 16 November republished the 4.x tree so that public numbering restarts, which is why 1.5 and 1.6 are newer than 4.1.0. After 1.12.18 the numbering moved again: 1.7.19, published on 22 November, is the 1.12.18 tree under a lower number, and 1.7.x then continued into 1.8.1 to 1.8.9 on 23 November, 1.13.0 followed on 24 November and a 2.0 and 2.1 line followed the same day. In the older line, 2.6.0 removed the Ed25519 signature check, and the 2.7.1 release is unsigned, checked by SHA-256 and size and a build record only. The synth engines, the 49-genre song generator, the TAKES reel,
@@ -36,6 +36,42 @@ install_notes: >-
 brick_risk: false
 tags: [synth-engine, sequencer, generative, fx, filter, editor, emulator, fork]
 versions:
+- version: 2.42.9
+  date: 2026-12-02
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.42.9
+  notes: "Extends the preset level test to three octaves and three velocities and fixes sound carried over between presets in it; none of the 302 presets clips or falls silent, and no preset or level changes. Notes are in Spanish."
+- version: 2.42.8
+  date: 2026-12-02
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.42.8
+  notes: "Corrects how the CPU budget test counts code inside loops and tightens the budgets to match; engine and effect code is unchanged, and cycles on a real FM-1 are still not measured. Notes are in Spanish."
+- version: 2.42.7
+  date: 2026-12-02
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.42.7
+  notes: "Memory audit that moves buffers into the main-loop region and returns 6,316 bytes to the SDK RAM budget; it found no leak or fragmentation and the screen output is unchanged. Releases 2.42.4 to 2.42.6 (crash-trace fixes, test ordering and publishing CI) are not listed. Notes are in Spanish."
+- version: 2.42.3
+  date: 2026-12-02
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.42.3
+  notes: "Caps the Delay feedback loop gain below unity and adds a level guard, so FEEDBK 100 no longer turns the bus into a stuck tone; also adds a crash-trace ring behind the red error screen and a stress test with 11 and 12 voices. Notes are in Spanish."
+- version: 2.42.2
+  date: 2026-12-02
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.42.2
+  notes: "Visual pass on the FX-Master meters, the DELAY and DELAY RESONANCE emblems, CHORUS, ENV and the FX glyphs; no data, preset or parameter changes. Notes are in Spanish."
+- version: 2.42.1
+  date: 2026-12-02
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.42.1
+  notes: "Cuts the track count from six to five, which frees about 3 KB of RAM. Saved projects and the TRACKS 6 setting load as five, the TEX role and the sixth mute key go, and presets are untouched. Notes are in Spanish."
+- version: 2.42.0
+  date: 2026-12-01
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.42.0
+  notes: "Measures four space-saving levers and adds a per-family size budget enforced by a test; no change to the sound. The package is unsigned. Notes are in Spanish."
+- version: 2.41.0
+  date: 2026-12-01
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.41.0
+  notes: "First of eight cleanup phases: removes seven unused static functions and corrects a mis-declared XIP window comment; the firmware image is byte-identical. The package is unsigned. Notes are in Spanish."
+- version: 2.40.0
+  date: 2026-12-01
+  url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.40.0
+  notes: "Keeps the 295 factory preset names in flash packed at six bits per character and decodes each name on demand, which frees about 3 KB of RAM at start-up. Audio goldens are unchanged. Notes are in Spanish."
 - version: 2.39.1
   date: 2026-12-01
   url: https://github.com/Guillel51/Quantum-GammaWave/releases/tag/v2.39.1

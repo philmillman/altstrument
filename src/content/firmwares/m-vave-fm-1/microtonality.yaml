@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: Microtonality
+summary: >-
+  Binary patch for your own V16 image that adds standalone microtonal tuning to the FM-1: Scala SCL and KBM import over USB MIDI, 128-key pitch tables, sixteen saved tunings and a desktop Studio for designing scales.
+description: >-
+  Rights warning: the patch manifest contains about 4,000 original bytes of M-VAVE's V16 firmware, and the authors say the
+  right to redistribute it is not established; see license_notes. A Python patcher rewrites an exact copy of M-VAVE's V16 package, identified by its SHA-256, into a new file without
+  touching hardware, and the project says no complete firmware is distributed. On the device the patch adds a tuning
+  page to the Global menu with eight factory tunings, stock 12-TET and sixteen named slots that survive a reboot, and
+  accepts arbitrary pitch tables, including repeated or non-ascending pitches. Microtonal Keyboard Studio, a Python
+  desktop app, imports Scala files, builds modes from the harmonic series, evolves tunings with note locks, tunes regions
+  of the keyboard independently, previews notes locally and sends the result to the FM-1. The repository also holds a
+  reverse-engineering compendium of the V16 firmware (addresses, storage formats, memory layout, protocol notes). The
+  authors call this an experimental alpha: only one newer FM-1 with the UC25HQ80 flash chip was tested on hardware,
+  Chain Edit is disabled, and the full firmware source is kept private, so only the patch can be reproduced.
+status: active
+authors:
+- name: Erydis666
+  url: https://github.com/Erydis666
+source: https://github.com/Erydis666/FM1-Microtonality
+source_status: patcher-only
+license: MIT
+license_notes: >-
+  LICENSING.md says the MIT licence covers only software written for the project. It does not cover M-VAVE firmware,
+  stock instruction bytes, or the patch manifest (Patcher/patch.json, 109 ranges of original and replacement bytes) as a
+  whole, whose redistribution rights the authors say are not established. The research text is CC-BY-4.0.
+distribution: patch-your-own
+requires_stock: Official V16 package with SHA-256 d017fb65e70aca97ee29d944470c3515a74581df5c0576bf70de917c7b2b61d5
+install_notes: >-
+  Obtain your own V16 package, run the patcher on it to write a new .fwsc, then install that with M-Flasher's application
+  install, which leaves the boot area alone; the guide expects ten application sectors to change. The authors recommend
+  installing m-bootloader first, taking two identical full flash reads and confirming recovery mode, while saying their
+  own emergency recovery was never tested and that the bootloader install is risky in itself. Do not share the patched
+  file. The Studio runs without a modified device for local preview.
+brick_risk: false
+tags: [patch, microtonal, scales, tuning, research, editor, python]
+versions:
+- version: v0.1.0-alpha
+  date: 2026-12-02
+  url: https://github.com/Erydis666/FM1-Microtonality/releases/tag/v0.1.0-alpha
+  notes: First public alpha, marked as a pre-release. The same day an "Additional" release added the V16 reverse-engineering compendium.

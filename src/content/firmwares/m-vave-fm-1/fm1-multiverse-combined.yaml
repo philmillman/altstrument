@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: FM-1 Multiverse (combined firmware)
+summary: >-
+  Ten FM-1 Multiverse instruments in one firmware, picked from a menu at power-on, plus a second package with two more, each keeping its own settings and patches.
+description: >-
+  Volume 1 holds K-Tea, Maradonna, Manhattan, Maestr0, Wa-Tur, G0 Han, Melt with Miami, C0D3 4H, Mo Art Feud and BoleTE, and
+  volume 2 holds Blot and Pr0 Blem. At power-on a picker lists the instruments, and one is chosen with its key, a knob or OCT- and
+  OCT+ followed by PLAY. After four idle seconds the last used instrument starts, and changing instrument means switching the unit
+  off and on. Each instrument is compiled unchanged from its own firmware tree in instruments/, while the platform underneath (USB,
+  screen, storage, MIDI and update loader) comes from Dinghy and Felucca and is shared; instrument RAM overlaps and each instrument
+  gets three flash sectors of its own. BoleTE's C source was lost, so its tree is a reconstruction from the browser edition,
+  with every function compiling to the same code. The update loader stays in the package, so another firmware can be installed
+  afterwards. The README says it was tested on a real FM-1 and in the fm1-emu emulator.
+status: active
+authors:
+- name: Matias Gay
+  url: https://github.com/matiasg-rgb
+source: https://github.com/matiasg-rgb/fm1-multiverse-combined
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only for the whole, listing Dinghy's platform code from Leo Kuroshita (Hugelton Instruments) and zvenson,
+  with SLOOP and OberVave contributions. The Terminus font is SIL OFL 1.1 and the JieLi SDK files are read from the builder's SDK at
+  build time.
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Download fm1-multiverse-vol1.fwsc or fm1-multiverse-vol2.fwsc from the release and install with the FM-1 Firmware Hub, the
+  FM-1 Hub app or M-VAVE's updater like any .fwsc. The package includes the update loader, so another firmware can be installed
+  later. The build needs the JieLi toolchain, which runs on Linux x86-64 only, and reproduces the released packages byte for byte.
+brick_risk: false
+tags: [synth-engine, midi, performance, launcher, fork]
+image:
+  url: https://raw.githubusercontent.com/matiasg-rgb/fm1-multiverse-combined/main/docs/card.png
+  alt: "Instrument picker on the FM-1 screen: FM-1 MULTIVERSE VOL. 1 heading over a numbered list of ten names from 1 K-TEA to 10 BOLETE with an arrow at the first, and STARTS IN 3 at the bottom"
+  credit: Matias Gay
+  source_url: https://github.com/matiasg-rgb/fm1-multiverse-combined
+  first_party: true
+versions:
+- version: 1.0.0
+  date: 2026-12-01
+  url: https://github.com/matiasg-rgb/fm1-multiverse-combined/releases/tag/v1.0.0
+  notes: First release with the volume 1 and volume 2 packages and a source zip.

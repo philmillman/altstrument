@@ -1,0 +1,42 @@
+device: teenage-engineering-op-1-field
+name: RUN4 FIELD
+summary: >-
+  Open Field pack that makes the OP-1 Field a USB MIDI controller for the RUN4 iPad and iPhone app, using its four encoders and showing the app's Tape waveform or piano roll on the unit's screen.
+description: >-
+  The pack is loaded by Open Field, so the unit needs OS 1.7.3 with Open Field already installed. Shift and Drop open the controller
+  page, the T1 to T4 keys select RUN4's page groups, the encoders change the four focused parameters, and the keyboard plays the
+  current RUN4 track. The screen shows the app's page names and values, level meters, and the Tape waveform or the piano roll when
+  the app opens those views. The pack is built from the controllers/op1-field folder of the RUN4 CTL repository against its MIT
+  RUN4 Controller SDK. The documentation says it was tested in an emulator with Open Field 0.31 and that the USB connection was
+  checked on a physical unit with an earlier build.
+status: active
+authors:
+- name: ha1dcre
+  url: https://github.com/ha1dcre
+source: https://github.com/ha1dcre/run4-ctl
+source_status: open
+license: MIT
+license_notes: >-
+  The adapter in controllers/op1-field has its own MIT licence file. The rest of the repository is GPL-3.0 for the FM-1 firmware,
+  and the SDK and protocol are MIT. The released pack includes the compiled SDK component with its notices.
+homepage: https://github.com/ha1dcre/run4-ctl/blob/main/docs/op1-field/README.md
+distribution: download
+requires_stock: OP-1 Field OS 1.7.3 with Open Field installed
+install_notes: >-
+  Download RUN4-FIELD.zip from the release and extract RUN4 FIELD.pack. In Chrome, open the Open Field installer, connect the
+  unit, add the pack with the plus button, send the changes and confirm with T1 on the unit. The pack is a file the loader reads at
+  start, and the installer's Remove button takes it out again. It writes no firmware of its own, but Open Field itself has its own
+  install risks, described on its entry.
+brick_risk: false
+tags: [controller, midi, usb-midi, ios, sdk]
+image:
+  url: https://raw.githubusercontent.com/ha1dcre/run4-ctl/main/docs/op1-field/images/tape.png
+  alt: "RUN4 FIELD in the OP-1 Field emulator: header TAPE > WEAR, a Tape 1 waveform with a loop bracket, five level meters, and four tiles for age, failure, flutter and hiss"
+  credit: ha1dcre
+  source_url: https://github.com/ha1dcre/run4-ctl/blob/main/docs/op1-field/README.md
+  first_party: true
+versions:
+- version: main @ 07a2b72
+  date: 2026-12-01
+  url: https://github.com/ha1dcre/run4-ctl/commit/07a2b72c1f53148ff76395505f83646afcf2b0fa
+  notes: Latest commit that touches the adapter. RUN4-FIELD.zip is attached to one rolling release tagged op1-field, which is not listed as a version.

@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+name: FM-2000
+summary: >-
+  Virtual-analog synth firmware in the style of the Korg MS2000: four voices shared by two timbres, filters, effects, an arpeggiator, a motion sequencer, 128 programs, and loading of MS2000 program dumps over SysEx.
+description: >-
+  Programs run in Single, Split or Layer mode, with Mono, Poly or Unison voices per timbre. Each timbre has two oscillators with
+  MS2000-style waveforms and a DWGS wave number that the firmware approximates rather than reading from Korg's ROM, a noise source,
+  24 dB and 12 dB low-pass, band-pass and high-pass filters, two envelopes with live graphs, two LFOs and four virtual patches. A tempo-synced
+  delay, chorus or flanger, ensemble and phaser, and a two-band EQ follow. A two-page arpeggiator and a 16-step, three-lane motion
+  sequencer follow MIDI clock. The firmware ships without factory sounds: a bank uploader sends 64 included presets, or any MS2000
+  bank the user owns, as SysEx, one program at a time. Vocoder programs are refused. The repository is a fork of M-VAVE's
+  fm1_open SDK, and the source calls the project MS1 internally. The README warns that the filter can be very loud at maximum
+  resonance and that a power cut during a flash write can lose the other programs in the same sector.
+status: active
+authors:
+- name: Disorientator
+  url: https://github.com/Disorientator
+source: https://github.com/Disorientator/fm2000
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is M-VAVE's FM1 APP licence, GPL-3.0 with a section 7 permission to link the binary FM1 SDK, as in fm1_open. SDK
+  binaries keep their terms in THIRD_PARTY.md. The repository's sdk/ folder is identical to fm1_open's and includes M-VAVE's licensed
+  V15 recovery image sdk/firmware/FM-1_015.fwsc (Apache-2.0, git blob ce49cc1595b67347c68a3ac7463017f9fa8c19dd, matching the file in
+  m-vave/fm1_open). The GitHub API reports NOASSERTION because of the file name.
+distribution: download
+install_notes: >-
+  Take fm-2000-1.0.0.fwsc from the release and install it with a Web MIDI FM-1 flasher in Chrome or Edge; the README's own
+  flasher, bank and patch export pages still carry placeholder addresses, so use another FM-1 installer or build the site from the
+  source with Make-MS1-Release.ps1. The build scripts are PowerShell for Windows. M-VAVE's own updater can take the unit back to
+  stock. docs/MS1-SAFE-FLASHING.md records boot loops that early builds caused in November and recovers them with an external
+  RP2040 serial rescue and the V15 image, so keep a backup and follow its flashing routine.
+brick_risk: false
+tags: [synth-engine, virtual-analog, arpeggiator, sequencer, fx, sysex, midi, fork]
+image:
+  url: https://raw.githubusercontent.com/Disorientator/fm2000/fm2000/docs/fm2000-card.png
+  alt: "Four FM-2000 screens in a grid: a sine wave under the title and version 1.0.0, a filter envelope graph, an LFO triangle wave and an EQ curve, each with a header reading A1 SINGLE and Stab Saw"
+  credit: Disorientator
+  source_url: https://github.com/Disorientator/fm2000
+  first_party: true
+versions:
+- version: 1.0.0
+  date: 2026-12-01
+  url: https://github.com/Disorientator/fm2000/releases/tag/v1.0.0
+  notes: First release; ships fm-2000-1.0.0.fwsc and the device workbench zip.

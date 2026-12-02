@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: OpenPatches
+summary: >-
+  Four-track tracker and song sequencer for the FM-1 on Dinghy, from the OpenPatches project: patterns, sections and an arrangement, tracks with their own speed, and an adapter for the msfa DX7 engine.
+description: >-
+  Built on Dinghy's platform, the firmware adds a composition model that runs four tracks of patterns, sections and a song
+  arrangement. Each track loops to the end of its own clip, and a section ends exactly where the longest unlooped track
+  finishes, so tracks of different lengths drift against each other. The screens cover a tracker view with step-recording
+  from the keys, a section page, a song page and per-track settings, and tracks can run at their own speed. The repository also
+  holds an adapter that wires the msfa DX7 engine into the firmware, with baked tables and a test suite that runs the engine and the
+  screens on a computer. The README is still Dinghy's own, and the working notes in SESSION.md describe the project, which follows the
+  OpenPatches web tool for finding DX7 patches. The installed package identifier is FM-1_980. The release page attaches the firmware
+  package and a tooling archive for rebuilding it.
+status: active
+authors:
+- name: Alexey S. Kompaniets (kompadre)
+  url: https://github.com/kompadre
+source: https://github.com/kompadre/fm1fw-opatches
+based_on: m-vave-fm-1/dinghy
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md says GPL-3.0-only for the whole, with Dinghy's platform parts by Leo Kuroshita and SLOOP, the SMK-37 layer by M. Geisler
+  and the screen mirror under MIT kept as listed there; the project's own additions are offered under the same licence. The msfa DX7
+  engine is Apache-2.0 and the file says it is fetched into a gitignored external/ folder, not shipped. The patch library behind the browser bake
+  is not redistributed and not committed. The logo carried over from Dinghy is all rights reserved by designburg.
+homepage: https://openpatch.es/
+distribution: download
+install_notes: >-
+  Download the .fwsc from the v0.0.1 release and install it with tools/fm1_install.py over USB or an FM-1 firmware installer. Hold OCT- while
+  switching on for the USB rescue, which has no sound and offers only the updater, from which any firmware can be installed again. The default build
+  now uses the open pi32v2 LLVM toolchain; the repository gives scripts for it and for JieLi's own compiler as a cross-check, plus three AC79 SDK files.
+brick_risk: false
+tags: [tracker, sequencer, synth-engine, fm, midi, usb-audio, fork]
+versions:
+- version: v0.0.1
+  date: 2026-12-02
+  url: https://github.com/kompadre/fm1fw-opatches/releases/tag/v0.0.1
+  notes: First release; attaches the firmware package (0.0.1-release.fwsc) and a tooling archive.

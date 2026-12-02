@@ -1,0 +1,40 @@
+device: m-vave-smk-37
+name: InfeKt for SMK-37 Elite
+summary: >-
+  Port of InfeKt-FM1's virtual analog synth to the SMK-37 Elite: two Virus-compatible parts that layer or split, 16 pads that recall whole sounds, banks A to D, and web pages for a USB patch editor and patch manager.
+description: >-
+  Fenderberg's port of J0KERPACK's InfeKt-FM1, made with the original author's permission. Two parts can run as one patch, layered, split at a chosen note or on separate MIDI channels, with fixed or shared voice allocation. Holding one of the 16 pads saves both parts with their edits, volumes, effect send and settings, and tapping it brings the sound back. Bank A holds 128 factory sounds, bank B 128 read-only factory sounds, and banks C and D, added in 0.0.7, 128 empty slots each. A web patch editor changes the patch live over USB MIDI, and a patch manager reads, backs up and writes banks as .syx or .mid files. Bluetooth, TRS MIDI input and user wavetable uploads are not available on this port. The repository is the project's GitHub Pages site and carries each release as a firmware package with the source as a tarball beside it. The page says installation on a physical Elite is still pending and that the package has passed only build and simulated updater checks.
+status: active
+authors:
+- name: Fenderberg
+  url: https://github.com/fenderberg
+- name: J0KERPACK (InfeKt-FM1)
+  url: https://github.com/j0kerpack
+source: https://github.com/fenderberg/infekt-elite
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text, and LICENSE-ADDITIONAL-PERMISSION.md adds a section 7 permission for linking JieLi's
+  binary AC79 SDK libraries. downloads/CREDITS.txt lists the parent's other parts: the fm1-base and felucca-bsp platform is MPL-2.0,
+  the JieLi SDK files are Apache-2.0, the Barlow font is SIL OFL 1.1 and the factory sounds are used with their authors' permission.
+  The packages are the port's own builds (655,519 bytes) and contain no M-VAVE firmware image.
+homepage: https://fenderberg.github.io/infekt-elite/
+based_on: m-vave-fm-1/infekt-fm1
+distribution: download
+requires_stock: SMK-37 Elite
+install_notes: >-
+  Download the .fwsc from the project page and install it with the SMK-aware fm1-base tools/fm1_install.py, which needs Python with mido and
+  python-rtmidi; run it with --info first to confirm the unit identifies as an SMK-37 Elite, and keep USB connected until it reports the restart.
+  Back up anything you want to keep first. Patch Manager backups
+  cover patch banks only; the 16 pad presets are stored separately on the Elite.
+brick_risk: false
+tags: [synth-engine, oscillator, filter, fx, presets, editor, fork]
+versions:
+- version: 0.0.7
+  date: 2026-12-02
+  url: https://github.com/fenderberg/infekt-elite/commit/30eaa5a87d68946b330eddd184972e48595d0770
+  notes: No GitHub release page; the commit adds the 0.0.7 firmware package and source tarball. Adds banks C and D.
+- version: 0.0.6
+  date: 2026-12-02
+  url: https://github.com/fenderberg/infekt-elite/commit/d490397720d7add5bf30a774528e3f3b4388e29e
+  notes: No GitHub release page; first commit of the site with the 0.0.6 firmware package and source tarball.

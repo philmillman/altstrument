@@ -1,0 +1,43 @@
+device: m-vave-smk-37
+name: CHOPPAH SMK-37 Pro
+summary: >-
+  Beta port of profikid's CHOPPAH Amen-break chopper to the SMK-37 Pro: white keys play slices, black keys trigger MATHCORE
+  scenes and the 16 pads are performance effects.
+description: >-
+  Ports the FM-1 firmware CHOPPAH to the SMK-37 Pro with the board layer from the fm1-to-smk37 port kit. It has six built-in
+  breaks, with velocity and hold-to-loop on the white keys and eleven MATHCORE scenes on the black keys. The pads cover rolls,
+  reverse, glitch, half speed, tape stop, gate, filter, dub and the effect library, with velocity setting the amount. K1 is master
+  level, a pan control is new, and faders A and B change level, DJ filter, effect wet, gate or swing, complexity, fill and roll. The
+  pitch wheel bends by 12 semitones and the mod wheel throws the filter. The README says the FM-1 build stays byte-identical, tags
+  it beta tested on one unit and lists open problems with the FX library pad LEDs, hold-to-loop on some keys and a few page
+  displays. The source is three patch series on top of CHOPPAH, fm1-base and felucca-bsp. CHOPPAH's own breaks include
+  commercial recordings, as described on the CHOPPAH entry.
+status: active
+authors:
+- name: anilalperoner
+  url: https://github.com/anilalperoner
+- name: Laurens Profittlich (profikid)
+  url: https://github.com/profikid
+based_on: m-vave-fm-1/choppah
+source: https://github.com/anilalperoner/choppah-smk37-pro
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The repository has no LICENSE file. Its README says CHOPPAH, fm1-base, felucca-bsp and the SMK-37 board layer each keep their
+  own license (MPL-2.0, Apache-2.0 or GPL-3.0) and that the patches follow the files they change; CHOPPAH and fm1-base are
+  MPL-2.0. The patches and build script are in the release's source zip. No M-VAVE firmware is included.
+distribution: download
+requires_stock: M-VAVE SMK-37 Pro V016 stock firmware
+install_notes: >-
+  Make a full flash backup first, following section 3 of the fm1-to-smk37 update and recovery guide; the Bluetooth pairing and
+  calibration ranges are unique to each unit. Start from stock V016, then install choppah-smk37.fwsc from the release with that
+  kit's fm1_install.py, checking the SHA-256 in the release notes. The install writes the app area, the loader and the settings
+  area, and the firmware's flash code refuses the protected ranges. To return to stock, install M-VAVE's SMK-37 Pro V016 package the
+  same way; the README reports CHOPPAH to V016 and back on one unit. The README says flashing is at your own risk.
+brick_risk: false
+tags: [sampler, drums, performance, fx, looper, generative, pads, fork]
+versions:
+- version: smk37pro-beta1
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/choppah-smk37-pro/releases/tag/smk37pro-beta1
+  notes: Beta 1 pre-release, tested on one SMK-37 Pro unit; carries choppah-smk37.fwsc and the source zip.

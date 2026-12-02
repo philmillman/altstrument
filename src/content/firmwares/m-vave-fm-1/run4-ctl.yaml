@@ -1,0 +1,60 @@
+device: m-vave-fm-1
+name: RUN4 CTL
+summary: >-
+  Firmware that turns the FM-1 into a hardware controller for the RUN4 iPad and iPhone app, drawing the app's pages on the FM-1 screen, with standalone FM synth, ambient and dub modes.
+description: >-
+  In RUN4 mode the keys, buttons, encoders and MASTER knob go to RUN4 over USB MIDI or Bluetooth MIDI, and the app sends back
+  page names, parameter values, transport state, LED states and a Tape waveform, which the firmware draws on the 240 by 240
+  screen. A RUN4 track can also use the FM-1's own FM engine as its instrument. SEL and HOME cycle through three standalone
+  modes: a six-operator FM synth with effects, an arpeggiator and a 16-pattern step sequencer, a generative ambient machine
+  adapted from AMB-1, and a generative dub techno machine. The same repository holds the RUN4 Controller SDK, a C99 session
+  library with a protocol reference under the MIT licence, so other firmware or MIDI devices can add RUN4 support, and an
+  adapter for the OP-1 Field. Releases come in USB-only, full Bluetooth, no-AMB and stems packages. The release notes call
+  0.9.4 ready for device testing and say the check on a physical iPad and FM-1 is still pending.
+status: active
+authors:
+- name: ha1dcre
+  url: https://github.com/ha1dcre
+source: https://github.com/ha1dcre/run4-ctl
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  NOTICE states GPL-3.0 for the FM-1 firmware. The protocol document, reference codec and the standalone SDK are MIT, the
+  files taken from fm1-base and felucca-bsp stay MPL-2.0, and the iOS installer source is MPL-2.0. NOTICE lists code reused
+  from Felucca, AMB-1 and ideas from Mutable Dreams. RUN4 itself is a separate app and is not in this repository.
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Back up the FM-1 first. For RUN4 on iPad or iPhone, take run4ctl-usb-X.Y.Z.fwsc from the release and install it from
+  Settings, MIDI, FM-1 Firmware in the RUN4 app over USB. The full Bluetooth, no-AMB and stems packages are separate files, and
+  any FM-1 installer that accepts a .fwsc should take them. The release notes say both the Puya and UC25HQ80 flash chips use the
+  supported update paths. To leave, install another firmware or M-VAVE's own.
+brick_risk: false
+tags: [controller, midi, usb-midi, ios, synth-engine, fm, ambient, sequencer, sdk]
+image:
+  url: https://raw.githubusercontent.com/ha1dcre/run4-ctl/main/tests/screens/tape_view.png
+  alt: "RUN4 Tape page on the FM-1 screen: an orange header reading TAPE > WEAR, a grey loop waveform with five level meters, tiles for AGE, FAILURE, FLUTTER and HISS, and a tempo and transport row"
+  credit: ha1dcre
+  source_url: https://github.com/ha1dcre/run4-ctl
+  first_party: true
+versions:
+- version: 0.9.4
+  date: 2026-11-20
+  url: https://github.com/ha1dcre/run4-ctl/releases/tag/v0.9.4
+  notes: Protocol 1.8 adds a USB-only monitoring mode in which the FM-1's own outputs stay silent while RUN4 captures its audio; ships USB, Bluetooth, no-AMB and stems packages.
+- version: 0.9.3
+  date: 2026-11-19
+  url: https://github.com/ha1dcre/run4-ctl/releases/tag/v0.9.3
+  notes: Fixes CPU load in the synth and dub modes.
+- version: 0.9.2
+  date: 2026-11-19
+  url: https://github.com/ha1dcre/run4-ctl/releases/tag/v0.9.2
+  notes: Adds a scene page and a piano roll view on the FM-1 screen.
+- version: 0.9.1
+  date: 2026-11-18
+  url: https://github.com/ha1dcre/run4-ctl/releases/tag/v0.9.1
+  notes: Stops sending USB audio output to the iPad and fixes the Tape view playhead.
+- version: 0.9.0
+  date: 2026-11-18
+  url: https://github.com/ha1dcre/run4-ctl/releases/tag/v0.9.0
+  notes: First tagged release, a USB-only package.

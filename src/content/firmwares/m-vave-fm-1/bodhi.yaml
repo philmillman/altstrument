@@ -1,0 +1,57 @@
+device: m-vave-fm-1
+name: bodhi
+summary: >-
+  Chanting monk voice for the FM-1: a formant singer over a drone of monks, with scale lock and synthesized monastery percussion, built on MonkSynth's open DSP.
+description: >-
+  A single voice, last note wins, with glide, a hold function on SEL and PLAY, key velocity and key pressure that opens the vowel.
+  Behind it a drone of monks sits on the scale's root, alone or with its fifth, fourth or octave. Scale lock offers pentatonics, the
+  Japanese in and yo scales, four ragas and maqam Hijaz. A ritual percussion layer synthesizes an nga drum, silnyen cymbals and a
+  drilbu bell, playing cadences and accelerating rolls instead of a grid. Up to four unison monks with detune and head spread,
+  vibrato, breath, an ADSR envelope and a stereo echo shape the voice, and MonkSynth's six factory presets are included. MIDI in
+  works over USB and TRS, pitch bend moves the vowel, MIDI out goes over USB, and USB audio and the FM-1 screen reader are
+  supported. The voice is a port of Jonathan Taylor's MIT-licensed MonkSynth, which is itself inspired by AudioNerdz's Delay Lama;
+  no Delay Lama code is used. The README calls the project early development.
+status: active
+authors:
+- name: Amin Astaneh
+  url: https://github.com/aastaneh
+source: https://github.com/aastaneh/bodhi
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only for bodhi's own code. The adapted MonkSynth DSP is MIT, fm1-base and felucca-bsp stay MPL-2.0,
+  the parts of app.c that came from fm1-base's template stay available under MPL-2.0, and three JieLi SDK files in each package are
+  Apache-2.0.
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Back up the FM-1 first. Install from bodhi's card on The Firmware Hub in Chrome or Edge, or run fm1-base's fm1_install.py with
+  the --classic flag on the bodhi-X.Y.fwsc from the release; the faster install stalls when bodhi goes over Felucca. An
+  interrupted install leaves the FM-1 waiting in update mode, and running the same command again finishes it. To go back, install
+  another firmware or M-VAVE's own. bodhi keeps its settings in two flash sectors at 0xDC000 and 0xFC000, so saving overwrites
+  whatever another firmware stored there.
+brick_risk: false
+tags: [synth-engine, voice, drone, percussion, scales, midi, usb-midi, usb-audio]
+image:
+  url: https://raw.githubusercontent.com/aastaneh/bodhi/main/app/docs/img/demo-poster.png
+  alt: "bodhi on the FM-1 screen: three cartoon monks in yellow hats on a swirling colourful background, header BODHI MONASTARY, and ritual page values for pattern, tempo, roll and perc"
+  credit: Amin Astaneh
+  source_url: https://github.com/aastaneh/bodhi
+  first_party: true
+versions:
+- version: '0.4'
+  date: 2026-12-02
+  url: https://github.com/aastaneh/bodhi/releases/tag/v0.4
+  notes: Adds a hold function on SEL and PLAY; the release page has no other notes.
+- version: '0.3'
+  date: 2026-12-02
+  url: https://github.com/aastaneh/bodhi/releases/tag/v0.3
+  notes: Adds the synthesized monastery percussion.
+- version: '0.2'
+  date: 2026-12-02
+  url: https://github.com/aastaneh/bodhi/releases/tag/v0.2
+  notes: Adds scale lock and the drone of monks.
+- version: '0.1'
+  date: 2026-12-02
+  url: https://github.com/aastaneh/bodhi/releases/tag/v0.1
+  notes: First release.

@@ -1,0 +1,43 @@
+device: electrosmith-daisy-seed
+name: TONE3000 DIY Pedal
+summary: Open guitar pedal on a Daisy Seed3 that runs Neural Amp Modeler A2-Lite captures with a cab IR option and 3-band EQ, with firmware, a WebUSB companion app that loads TONE3000 tones, and the hardware files.
+description: >-
+  A pedal kit with four presets on a rotary selector, each a NAM A2-Lite capture, optionally followed by a second
+  capture or a cabinet impulse response, then a three-band EQ, noise gate and level controls. Inference uses the
+  A2-Lite engine from the tone-3000/embedded repository, a dependency-free C library with Cortex-M7 kernels that is a
+  submodule here, and cab IRs use the daisyConvol convolver. The firmware is a libDaisy application that runs from QSPI
+  flash behind the Daisy bootloader. Presets are kept in a separate flash region, so tones change without reflashing
+  the firmware. A companion web app signs in to TONE3000, previews tones, flashes the bank over WebUSB and can install
+  the bootloader and firmware; a Python script does the same from the command line. The repository also holds the
+  KiCad project, Gerbers, bill of materials and enclosure files. The README says it is a community project you build
+  yourself and that TONE3000 does not sell or warrant the pedal.
+status: active
+authors:
+  - name: TONE3000
+    url: https://github.com/tone-3000
+source: https://github.com/tone-3000/t3k-diy-pedal
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is the MIT text, copyright 2026 TONE3000. The libDaisy, embedded and daisyConvol submodules carry their own
+  licences.
+homepage: https://www.tone3000.com/guides/diy-pedal
+distribution: download
+install_notes: >-
+  Open the companion app in Chrome or Edge and use Install firmware, which writes the Daisy bootloader to a new Seed and
+  then the release's t3k_pedal.bin over USB; or run make program-boot and make program-dfu from source with the DFU
+  tools. Presets live in their own flash region, so loading tones does not touch the firmware. The Seed's built-in
+  DFU mode stays available for recovery.
+brick_risk: false
+tags: [fx, pedal, amp-sim, nam, ir-loader, webusb, hardware, open-source]
+video:
+  url: https://www.youtube.com/watch?v=Rrxt4IpQ4Ic
+  title: DIY Pedal by TONE3000
+  credit: TONE3000
+  first_party: true
+  found_via: https://github.com/tone-3000/t3k-diy-pedal#about
+versions:
+  - version: v0.0.1
+    date: 2026-11-13
+    url: https://github.com/tone-3000/t3k-diy-pedal/releases/tag/v0.0.1
+    notes: First tagged release with the t3k_pedal.bin firmware.

@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: FM-1 Room
+kind: tool
+summary: >-
+  Browser app with a 3D room of up to 16 virtual FM-1s, each running a chosen community firmware, on one clock into a shared
+  mixer, playable from a keyboard, hardware MIDI or VR.
+description: >-
+  Each virtual FM-1 runs real firmware in Joakim Eriksson's fm1-emu on its own processor core and loads a package from The
+  Firmware Hub and fm1-emu's tested list, a local .fwsc or builds found by a small local server. A strip per unit offers trim,
+  EQ, pan, fader, mute and solo, with reverb, a tempo delay and a limiter on the master, and a clock box drives a MIDI clock for
+  all units and can follow or send to hardware. Sessions save the room and each firmware's saved data to a file or a link. The app
+  also has 3D positioned sound, a mode that plays each unit's small speaker, a peer-to-peer jam mode for up to sixteen players,
+  WebXR and phone layouts, and per-firmware clock recipes. It includes the unmodified fm1_web.wasm from fm1-emu and no firmware.
+status: active
+authors:
+- name: mtyas
+  url: https://github.com/mtyas
+source: https://github.com/mtyas/fm1-room
+source_status: open
+license: MIT
+license_notes: >-
+  MIT covers the project's own code. The vendored fm1-emu core is MIT (Joakim Eriksson) with its license in vendor/fm1-emu/.
+  Each firmware belongs to its author and is downloaded from its own site when chosen; none is stored in the repository.
+homepage: https://mtyas.github.io/fm1-room/
+distribution: browser-installer
+install_notes: >-
+  Open the page in a recent browser, or run node server.mjs for a local copy that also lists builds from a firmware folder.
+  Nothing is flashed to a device, and Web MIDI is needed only for hardware ports.
+brick_risk: false
+tags: [emulator, web-app, mixer, midi, vr, clock, web-midi]
+image:
+  url: https://raw.githubusercontent.com/mtyas/fm1-room/main/docs/room.jpg
+  alt: "Four virtual FM-1s on two wooden desks, running Felucca, X0X, AMB-1 and Melodee, above a four-channel mixer and a clock box showing 132 BPM"
+  credit: mtyas
+  source_url: https://github.com/mtyas/fm1-room
+  first_party: true
+versions:
+- version: main @ fce2477
+  date: 2026-12-01
+  url: https://github.com/mtyas/fm1-room/commit/fce2477f91dabaaa75ca1f9e0e69c3c829e618b9
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,51 @@
+device: mutable-instruments-stages
+name: Superstage
+summary: Stages firmware that turns the module into a JP-8000-style supersaw voice with chords, a filter, an ADSR, a chorus and a reverb, plus a VCV Rack plugin; verified only on a Behringer Steps.
+description: >-
+  Each note plays seven detuned saws, and chords of up to three notes. There are three wave combinations, a 24 or 12 dB
+  low-pass filter with a bipolar envelope amount, a high-pass, an ADSR with loop mode, an accent input and an envelope
+  output. Four chorus settings and a room or hall reverb follow. A scale mode turns a bass line at V/oct into the chords
+  of a chosen key, and gate inputs control pump, inversions, pitch sample-and-hold and legato. Holding a button and moving
+  its slider sets how much that column's CV input does, and the amount is saved. The detune and mix curves, filter,
+  envelopes and chorus were measured from the Roland JP-8000 and JP-8080 firmware in an emulator, which the README says was
+  used only as a measuring tool, with no Roland code or data included. The README says it has been run on a Behringer
+  Steps, a clone built to the same open design as the Stages, and should run on an original Mutable Instruments Stages.
+  The repository holds the C++ source, a patch against Mutable's Stages code, a manual, tests, comparison scripts and a
+  VCV Rack plugin that copies the Stages panel; the release zip carries a plugin build for Apple Silicon Macs only.
+status: active
+authors:
+  - name: Will Axelsson
+    url: https://github.com/13i313
+source: https://github.com/13i313/superstage
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, copyright 2026 Will Axelsson, although GitHub reports it as unrecognised. The README
+  says the firmware builds on Émilie Gillet's MIT-licensed Stages code and that the reverb is the Clouds plate from
+  Mutable Instruments (MIT). The repository also commits build_output/stages_stock.bin, which the firmware README describes
+  as stock Stages built from pichenettes/eurorack master at commit f4cfa76, and the release's superstage_full.wav bundles
+  the same stock firmware with Superstage. Mutable's source is MIT, and the commit exists in that repository, but these
+  built images were not rebuilt for comparison here.
+homepage: https://13i313.github.io/superstage/
+based_on: mutable-instruments-stages/stages-source
+distribution: download
+requires_stock: Any Stages or Behringer Steps firmware; the README says calibration is kept
+install_notes: >-
+  Power off, hold the rightmost button while powering on, patch an audio output into the rightmost CV input and play
+  superstage.wav from the start, raising the sixth slider until the button lights reach yellow. superstage_full.wav keeps
+  stock Stages as well and switches with buttons 2 and 5 held at power-on. The audio update only rewrites the
+  application and keeps calibration; go back by playing an official Stages firmware WAV. FLASHING.md covers SWD backups,
+  and warns that writing an image at the wrong address breaks the module until the backup is restored, which does not apply to the audio route.
+brick_risk: false
+tags: [synth-engine, supersaw, chords, filter, chorus, reverb, vcv-rack]
+image:
+  url: https://raw.githubusercontent.com/13i313/superstage/main/docs/panel.svg
+  alt: Superstage panel drawing for a six-slider Stages-style module, with labelled knobs and jacks for tune, chord, mix, cutoff, detune, attack, volume, V/oct, gate, accent and pump
+  credit: Will Axelsson
+  source_url: https://github.com/13i313/superstage#readme
+  first_party: true
+versions:
+  - version: v2026.12.01
+    date: 2026-12-01
+    url: https://github.com/13i313/superstage/releases/tag/v2026.12.01
+    notes: First release.

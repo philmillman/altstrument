@@ -1,0 +1,27 @@
+device: casio-vz-1
+name: VZ Editor
+kind: tool
+summary: >-
+  Single-page web editor for the Casio VZ-1, VZ-10M and VZ-8M: edits every voice and operation parameter, keeps a library of 64 of each, reads and writes .syx files and talks to the synth over Web MIDI SysEx, with a built-in sound engine.
+description: >-
+  Edits every MENU 1 voice parameter (lines, module waves and detune, DCA and pitch envelopes, key follow, velocity, vibrato and tremolo) and every MENU 2 operation parameter for the four patches. A library holds 64 voices and 64 operations and takes voice, operation and whole-memory dumps, including Casio ROM card dumps, by file or by dropping them on the page. Voices and operations can be sent to the synth's edit buffer, live as they change, or written into INTERNAL memory, and the synth's own memory dump lands in the library. A WebAssembly copy of the VZ-riban firmware's sound engine plays the voice being edited with no synth attached. The README says it works with VZ-riban, which turns an M-VAVE FM-1 into a VZ-1 compatible synth, and with that firmware as an FM1VST core on Zynthian, and with a real VZ-1, VZ-10M or VZ-8M only as far as Casio's SysEx format goes. It has no tested report on Casio hardware, the GET request codes are ones only VZ-riban answers so a real VZ-1 must send from its panel, and MENU 3 settings and MULTI CHANNEL areas have no SysEx. The page also runs offline as one downloaded HTML file. Nothing is flashed.
+status: active
+authors:
+- name: Brian Walton (riban-bw)
+  url: https://github.com/riban-bw
+source: https://github.com/riban-bw/vz-editor
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says GPL-3.0-only, and the sound engine copied from the VZ-riban firmware is under the same licence. The repository commits the engine's built WebAssembly file and the single-file page.
+homepage: https://riban-bw.github.io/vz-editor/
+distribution: browser-installer
+install_notes: >-
+  Open the hosted page in Chrome, Edge, Opera or Firefox, allow MIDI with SysEx, and pick the synth's ports. Set CH to the synth's RECEIVE channel and EXCLUSIVE to ENA in MENU 3-03. Writing a memory needs INTERNAL protect off in MENU 3-01, and a VZ-1 must be waiting in MENU 3-02 LOAD / MIDI. Safari and iOS browsers have no Web MIDI, so only files, library and built-in sound work there.
+brick_risk: false
+tags: [editor, web-midi, sysex, midi, presets, web, emulator]
+versions:
+- version: main @ be98b8c
+  date: 2026-12-02
+  url: https://github.com/riban-bw/vz-editor/commit/be98b8ca3da55f46344f78d742ec6cf88a54294e
+  notes: No tagged releases; this is the latest commit.

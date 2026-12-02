@@ -1,0 +1,37 @@
+device: teenage-engineering-sp-1
+name: DXP1
+summary: Six-voice DX7-compatible FM synthesizer firmware for the SP-1, played over USB MIDI, with four on-device banks of 32 voices that you load as DX7 .syx files.
+description: >-
+  Uses the msfa engine from Dexed, adapted for the SP-1's processor, with all 32 algorithms, feedback, LFO, pitch envelope
+  and keyboard scaling. It is played over USB MIDI, since the SP-1's TRS jack has no MIDI input, and plays through the
+  speaker, the headphones or a 48 kHz stereo USB audio connection. DX7 voice and bank dumps and parameter changes arrive
+  over SysEx. The buttons choose the bank and patch and store an edited voice. A single-page web editor, released with
+  the firmware and hosted on the project's GitHub Pages site, sends and reads banks and sets the MIDI channel and USB level. The firmware ships no
+  sounds: all four banks start as the DX7's plain initial voice until you send your own banks. The README says the source
+  is not published and that the code builds on the feldd and SP-1 tape looper firmware, both MIT licensed.
+status: active
+authors:
+  - name: ryanmgilmore
+    url: https://github.com/ryanmgilmore
+source: https://github.com/ryanmgilmore/dxp1
+source_status: binary-only
+license: Apache-2.0
+license_notes: >-
+  The repository's LICENSE is the Apache License 2.0, and the README says the source is not published for now. The NOTICE
+  file lists the third-party parts of the image: msfa from Dexed (Apache-2.0), feldd and sp1-tape-looper (MIT), the SP-1
+  board definition (MIT) and Zephyr, Nordic and Arm components.
+homepage: https://ryanmgilmore.github.io/dxp1/dxp1-tool.html
+distribution: download
+install_notes: >-
+  Download dxp1-1.0.bin from the release page and flash it with the Solderless web utility: power the SP-1 off by holding
+  the Play button for 5 seconds, then hold Track 1 and Track 4 to start the bootloader. Power on with a 1.5 second
+  hold; it starts silent until you press Vol+. The README warns that stock firmware cannot be reflashed afterwards. Banks
+  stay in flash through updates, except those of the 1.0 beta, which should be read out with the editor first. Flashing
+  between DXP1 and the author's feldd fork keeps the data of both.
+brick_risk: false
+tags: [synth, fm, dx7, midi, usb-audio, editor]
+versions:
+  - version: v1.0
+    date: 2026-12-01
+    url: https://github.com/ryanmgilmore/dxp1/releases/tag/v1.0
+    notes: First public release.

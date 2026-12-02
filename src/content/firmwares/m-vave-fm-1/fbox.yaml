@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+name: fBox
+kind: tool
+summary: >-
+  Local Electron desktop studio for FM-1 firmware: screen and DSP editors, a firmware browser and dissector, a composer, a virtual
+  FM-1, a build toolchain and a flasher with safety checks. Release candidate v0.1.0.
+description: >-
+  fBox combines a visual screen editor, an instrument and DSP editor, a screen-flow editor, a browser for The Firmware Hub,
+  fm1-editor.com and M-VAVE sources, firmware dissection, and a composer that combines parts of different firmwares and records
+  each part's license. It includes a virtual FM-1 built on the fm1-emu core with audio and MIDI, a build toolchain that downloads
+  M-VAVE's JieLi compiler with the user's consent, a hardware budget view, device flashing with backup and recovery guidance
+  and a local assistant that uses small models through Ollama. It has no account, telemetry or cloud fallback. The README calls
+  it a release candidate and tracks verified, partial and blocked requirements in its own documents. The repository is a pnpm
+  monorepo, and fbox.exe is built locally rather than committed.
+status: active
+authors:
+- name: teamcsharp
+  url: https://github.com/teamcsharp
+source: https://github.com/teamcsharp/Fbox
+source_status: open
+license: MIT
+license_notes: >-
+  system/LICENSE is MIT; the repository has no LICENSE at its root, so GitHub reports none. docs/licenses.md lists the
+  third-party parts and their licenses: the vendored fm1-emu core is MIT, the Blender add-on is GPL-3.0-or-later and the
+  JieLi toolchain is downloaded, not included. The repository holds no stock firmware package.
+homepage: https://github.com/teamcsharp/Fbox
+distribution: source-only
+install_notes: >-
+  Build from system/ with Node.js 22.12 or later and pnpm 10 (pnpm install, pnpm build), or run fbox.sh on Linux or macOS.
+  pnpm dist:win produces a portable fbox.exe. Flashing is done from the app, and docs/recovery.md covers device safety and
+  recovery.
+brick_risk: false
+tags: [editor, emulator, flasher, sdk, desktop, backup, ai, build-tool]
+versions:
+- version: main @ 9e457fe
+  date: 2026-12-01
+  url: https://github.com/teamcsharp/Fbox/commit/9e457feed6ddde7f838310a30afea06ec9844bc5
+  notes: No tagged releases; this is the latest commit. The README calls the project v0.1.0, a release candidate.

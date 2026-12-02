@@ -1,0 +1,34 @@
+device: electrosmith-daisy-seed
+name: TONE3000 embedded (NAM A2 engines)
+kind: tool
+summary: Dependency-free C engines that run Neural Amp Modeler A2-Lite and A2-Full captures on Cortex-M7 and Cortex-A76, with a .namb reader and a ready-made Daisy Seed benchmark port.
+description: >-
+  Each engine is one C source and header pair for either the A2-Lite or the A2-Full network, generated for the target:
+  Thumb-2 assembly kernels for the Cortex-M7 and NEON kernels for the Cortex-A76. They need only the C math, string and
+  integer headers, allocate nothing and keep no state, so the caller places the capture, each instance and its ring
+  buffers, for example in DTCM and AXI SRAM on the Seed. Captures are loaded at run time from compact .namb files with
+  a small reader included. The README reports output within about -134 dB ESR of NeuralAmpModelerCore and measured about
+  4,059 cycles per sample for A2-Lite on a Daisy Seed. The code is not Daisy-specific: the Daisy Seed appears as one
+  tested board, with a complete libDaisy port under bench/cortex-m7/daisy_seed that stores a capture in QSPI flash and
+  runs the benchmark, and an integration sketch for an audio callback. The TONE3000 DIY pedal firmware pulls it in as a
+  submodule.
+status: active
+authors:
+  - name: TONE3000
+    url: https://github.com/tone-3000
+source: https://github.com/tone-3000/embedded
+source_status: open
+license: MIT
+license_notes: LICENSE is the MIT text, copyright 2026 TONE3000. A NOTICE file lists the third-party parts.
+distribution: source-only
+install_notes: >-
+  Copy the engine for your target and the .namb reader into your project and link them. The Daisy Seed benchmark port
+  builds with make against a libDaisy checkout and installs through the Daisy bootloader's DFU mode, as the README
+  describes. There is nothing to flash from this library alone.
+brick_risk: false
+tags: [sdk, library, dsp, amp-sim, nam, open-source]
+versions:
+  - version: v2.0.0
+    date: 2026-10-08
+    url: https://github.com/tone-3000/embedded/tree/v2.0.0
+    notes: Git tag; no GitHub release page.

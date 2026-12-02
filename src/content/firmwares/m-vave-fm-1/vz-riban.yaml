@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: VZ-riban
+summary: >-
+  Casio VZ-1 and VZ-10M compatible synth for the FM-1: iPD phase-distortion synthesis with eight modules in four lines, sixteen voices, the VZ-1's memories, modes and menus, and its SysEx so VZ voice and operation dumps load as they are.
+description: >-
+  An integer-only engine implements the VZ-1's synthesis with sine, five saw shapes and two noise waves per module, mix, ring
+  and phase lines and eight-step envelopes. The firmware keeps the VZ-1's PRESET, INTERNAL and CARD memories of 64 voices and 64
+  operations each in the FM-1's flash, the NORMAL, COMBINATION, OPERATION MEMORY and MULTI CHANNEL modes, and menus 1 to 3 with
+  a graphic display and copy, compare and write functions. MIDI runs over USB and the TRS jack, with Casio's System Exclusive for voices, operations
+  and whole memories. A PANEL document maps the FM-1's buttons to the VZ-1's. The 128 built-in voices were made for this project and are not
+  copies of Casio's; the author removed Casio's factory voices from the repository, and a calibration document lists the engine
+  behaviours that are estimates because they come from the manual and listening, not from measuring a VZ-1. The same code also builds as
+  a core for FM1Player on Zynthian and as an LV2 plugin. It is built on Dinghy and carries its platform, and a companion web editor is a separate repository.
+status: active
+authors:
+- name: Brian Walton (riban-bw)
+  url: https://github.com/riban-bw
+source: https://github.com/riban-bw/vz-riban
+based_on: m-vave-fm-1/dinghy
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md says GPL-3.0-only for the whole, as for Dinghy, with the platform by Leo Kuroshita and SLOOP's changes, the
+  SMK-37 layer by M. Geisler and the screen mirror under MIT. The voice banks are GPL-3.0-only and stated not to derive from Casio's.
+  The README says Casio and VZ-1 are Casio's trademarks and that the project is independent.
+distribution: source-only
+install_notes: >-
+  Build with ./build.sh (the JieLi toolchain and three AC79 SDK files, as docs/DINGHY.md describes) and install the .fwsc with
+  tools/fm1_install.py over USB. No built firmware package is published; the only release holds the LV2 plugin. If a build will not start, hold OCT- while switching on for
+  the USB rescue, from which any firmware can be installed again. The README says installing is at your own risk.
+brick_risk: false
+tags: [synth-engine, midi, sysex, presets, fm, emulator, fork]
+versions:
+- version: main @ 7e3ccf7
+  date: 2026-12-02
+  url: https://github.com/riban-bw/vz-riban/commit/7e3ccf787902f7bb1b6cb65cce4f7533fcf8321b
+  notes: Latest commit, which adds an LV2 plugin build; the commit before it renames the firmware from VZ-1 to VZ-riban. The only release is a rolling pre-release of the LV2 plugin, which is not listed here.

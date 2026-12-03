@@ -1,0 +1,68 @@
+device: m-vave-smk-37
+name: YANKI
+summary: >-
+  Beta mono synth for the SMK-37 Pro with a screaming low-pass filter, a delay whose echoes bend when the time is turned,
+  16 pads of live effects and 16 machine effects in two chained banks.
+description: >-
+  YANKI (Turkish for echo) is written on fm1-base for the SMK-37 Pro. The voice has saw and square oscillators with a
+  detuned second oscillator, a two-pole low-pass that can oscillate by itself, an LFO to pitch or filter, glide and a filter
+  envelope. The delay line changes pitch while its time is turned, darkens as the time grows and runs away at full
+  feedback, with freeze, throw and half or double time on the pads. The 16 pads are live effects with velocity as the amount.
+  Sixteen machine effects sit on two more knob banks, one column each, in a chain from the synth through bank A, which runs in
+  its own time, to bank B, which is locked to the tempo. Tempo comes from ARP held with a knob, tap tempo or an outside MIDI
+  clock, and a root note and scale can lock the keys and the pitched effects. Three fader banks, a log and scope on the
+  screen and the audio load round it out. Every sound is synthesised, with no samples. The README calls it a beta: versions
+  0.1 to 0.4 ran on one SMK-37 Pro, while 0.5 and 0.6 were tested on a computer with the engine, a control simulator and
+  a real unit's flash image. The repository carries a CHANGELOG, eight audio renders of its engine and a patch series for the
+  SMK-37 layer.
+status: active
+authors:
+- name: anilalperoner
+  url: https://github.com/anilalperoner
+source: https://github.com/anilalperoner/yanki-smk37-pro
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text. The firmware builds on fm1-base (Charles Vestal) and felucca-bsp (Leo Kuroshita),
+  both MPL-2.0, with the SMK-37 layer following genkigenki's fm1-to-smk37 kit. No M-VAVE material is in the repository.
+distribution: download
+requires_stock: M-VAVE SMK-37 Pro V016 stock firmware
+install_notes: >-
+  Make a full flash backup first, following section 3 of the fm1-to-smk37 update and recovery guide, because the calibration
+  and Bluetooth pairing ranges are unique to each unit. Start from stock V016 and install yanki-smk37-0.6.fwsc from the release
+  with fm1-base's fm1_install.py, checking its SHA-256. The install writes the app area, the update loader and YANKI's
+  settings, and the firmware's flash code and the loader refuse the boot head and the calibration ranges. To return to
+  stock, install M-VAVE's SMK-37 Pro V016 package the same way. The README says flashing is at your own risk.
+brick_risk: false
+tags: [synth-engine, oscillator, filter, fx, delay, performance, pads]
+image:
+  url: https://raw.githubusercontent.com/anilalperoner/yanki-smk37-pro/main/docs/img/synth.png
+  alt: "YANKI screen with tempo and key line, eight knob cells (pitch, LFO, cutoff, peak, delay time, feedback, glide), a log of status lines and a CPU readout"
+  credit: anilalperoner
+  source_url: https://github.com/anilalperoner/yanki-smk37-pro#readme
+  first_party: true
+versions:
+- version: 0.6-beta
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/yanki-smk37-pro/releases/tag/v0.6-beta
+  notes: Adds a root note and scale that lock the keys and pitch the effects, and follows an outside MIDI clock.
+- version: 0.5-beta
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/yanki-smk37-pro/releases/tag/v0.5-beta
+  notes: Delay feedback gives long tails from the middle of its knob and runs away at the top.
+- version: 0.4-beta
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/yanki-smk37-pro/releases/tag/v0.4-beta
+  notes: Adds tempo and grid control, tap tempo, and the chain from synth through bank A to bank B.
+- version: 0.3-beta
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/yanki-smk37-pro/releases/tag/v0.3-beta
+  notes: All 16 machine effects on banks A and B, a third fader bank and a CPU readout.
+- version: 0.2-beta
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/yanki-smk37-pro/releases/tag/v0.2-beta
+  notes: Knob banks, the first eight machine effects and the log and scope screen.
+- version: 0.1-beta
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/yanki-smk37-pro/releases/tag/v0.1-beta
+  notes: First release with the voice, filter, LFO, delay and 16 pads of live effects.

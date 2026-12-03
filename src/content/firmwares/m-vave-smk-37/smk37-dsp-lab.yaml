@@ -1,0 +1,34 @@
+device: m-vave-smk-37
+name: smk37-dsp-lab
+kind: tool
+summary: >-
+  Command-line lab that plays YANKI's synth engine and 16 machine effects from a plain text score to a WAV file on a computer,
+  for trying sounds before they go onto an SMK-37 Pro.
+description: >-
+  The engine files are YANKI's app/dsp code, unchanged, plain C without platform calls and built on fm1-base's maths so a
+  computer computes what the keyboard computes. A score is a text file with commands that set parameters, play and release notes,
+  ramp a value over time and wait; the lab renders it through the engine and writes a WAV. It stops on NaN and reports clipping with
+  the line of the score. A cost tool prints what each effect uses against the voice, as ratios, since the keyboard is much slower than a
+  computer. Demo scores and four MP3 renders are included, and SCORES.md describes the language. A finished change is copied
+  back into YANKI's app/dsp folder or into a firmware built on hello-smk37. It needs a C compiler and make on Linux or macOS and
+  sends nothing to a keyboard.
+status: active
+authors:
+- name: anilalperoner
+  url: https://github.com/anilalperoner
+source: https://github.com/anilalperoner/smk37-dsp-lab
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text. vendor/fastmath.h is from fm1-base (Charles Vestal, MPL-2.0).
+distribution: source-only
+install_notes: >-
+  Run make to build build/smk37-lab, then run it on a score such as scores/00-start-here.txt. make test renders every score
+  and fails on NaN or clipping, and make cpu prints the effect costs. Nothing is written to a keyboard.
+brick_risk: false
+tags: [emulator, synth-engine, fx, c]
+versions:
+- version: main @ 413c562
+  date: 2026-12-03
+  url: https://github.com/anilalperoner/smk37-dsp-lab/commit/413c5621d5fdbab16226b2172b49872f465038d4
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,47 @@
+device: portmaster-compatible-handhelds
+name: RhinoTiger for R36S
+summary: >-
+  Native port of the RhinoTiger generative psytrance engine from the M-VAVE FM-1 to the R36S handheld on Knulli, steered with the console's sticks and buttons, with a visualiser page and a list of looping hooks.
+description: >-
+  Rights warning: the 24 hook melodies are covers of existing songs by other artists, and the repository states no terms
+  for them.
+
+  The port compiles RhinoTiger's own C sources unchanged into an aarch64 host program that provides the FM-1 calls the
+  engine expects (clock, buttons, screen, settings store) on the R36S, so the engine runs natively with no emulator.
+  It keeps the eight worlds and four macros and pins every tempo to 136 BPM. The port adds a visualiser page with thirteen
+  modes, one of them the Goom 2k4 visualiser, and a HOOKS page that loops one of 24 short melodies over the generated
+  backing. It also adds an AUTO PLAY mode that is on by default and knob selection on the shoulder buttons. Settings are
+  saved to files beside the program. The README describes it as an alpha under device testing, written in a series of
+  numbered builds, and the repository carries the harness source, the vendored RhinoTiger sources and a regression test
+  file.
+status: active
+authors:
+  - name: Mystereon
+    url: https://github.com/Mystereon
+source: https://github.com/Mystereon/R36S-Generative-FM1-RhinoTiger-port
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE-RhinoTiger.txt is the GPL version 3 text, RhinoTiger is credited as GPL-3.0-only and the README gives the
+  harness as GPL-3.0-only. The vendored Goom 2k4 core is LGPL-2.0-or-later. The repository also commits compiled files
+  (the rhinotiger-host binary, an older release zip and copies of libasound.so).
+homepage: https://github.com/Mystereon/R36S-Generative-FM1-RhinoTiger-port/releases
+based_on: m-vave-fm-1/rhinotiger
+distribution: download
+requires_stock: R36S on Knulli with PortMaster-style Ports support
+install_notes: >-
+  Unzip the release into roms/ports on the SD card so that RhinoTiger.sh sits beside the RhinoTiger folder, put the card
+  back, update the gamelists and start it from Ports. The README says to wait about 15 seconds after launching before
+  switching off so that settings are saved. Nothing is flashed to the console; the program needs libasound.so.2, which
+  Knulli provides.
+brick_risk: false
+tags: [generative, psytrance, drums, synth-engine, performance, visualizer, handheld, port]
+versions:
+  - version: alpha-1
+    date: 2026-12-03
+    url: https://github.com/Mystereon/R36S-Generative-FM1-RhinoTiger-port/releases/tag/alpha-1
+    notes: The v17 build, which adds the Goom visualiser mode and a list of 24 hooks that play at full speed.
+  - version: v15-alpha
+    date: 2026-12-03
+    url: https://github.com/Mystereon/R36S-Generative-FM1-RhinoTiger-port/releases/tag/v15-alpha
+    notes: First release marked alpha; adds a boot splash, a HOOKS page and six visualiser modes.

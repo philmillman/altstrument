@@ -1,0 +1,43 @@
+device: electrosmith-daisy-seed
+name: DaisyFX (Perspective pedal)
+summary: Firmware for a stereo digital effects pedal built around a Daisy Seed, with an effect framework, a pot and switch hardware layer and many effects including drive, delay, chorus and reverb, in pedal and amp builds.
+description: >-
+  The firmware for the Perspective Amplification Daisy platform, which moved on 2 December 2026 from the Software folder of
+  the DaisyPlatform repository (now hardware only) to its own DaisyFX repository. It builds in two variants: a stereo pedal and
+  an amp build with a mono effects loop and an always-on cab simulator. It has a hardware layer for pots, switches, encoders
+  and LEDs, a base effect class and a preset store, and its effects include chorus, several delays, flanger, phaser, reverb,
+  wah, tremolo, compressor, noise gate, drive, tone stack, cab simulation and a tuner. The neural amp modeller core that
+  the earlier layout listed as a dependency is gone. The DaisyPlatform repository holds the open hardware: the EasyEDA Pro
+  PCB project and the panel and display bezel files, under CERN-OHL-S-2.0.
+status: active
+authors:
+  - name: olivergardiner
+    url: https://github.com/olivergardiner
+  - name: Perspective Amplification
+    url: https://github.com/perspective-amplification
+source: https://github.com/perspective-amplification/DaisyFX
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README and LICENSE put the firmware under GPL-3.0-or-later; dependencies keep their own licences (libDaisy and
+  DaisySeedGFX2 MIT, DaisySP MIT with an LGPL part, CMSIS-DSP Apache-2.0). The hardware repository is CERN-OHL-S-2.0; its
+  earlier revisions, which held this firmware, were MIT.
+homepage: https://github.com/perspective-amplification/DaisyPlatform
+distribution: source-only
+install_notes: >-
+  The program boots from the external QSPI flash through the Daisy bootloader, so the
+  board needs the bootloader first. Build with make PLATFORM=stereo or PLATFORM=amp
+  and flash with make PLATFORM=<variant> program-dfu. The Seed's ROM DFU mode stays
+  available to reflash it.
+brick_risk: false
+tags: [fx, pedal, drive, delay, open-source]
+versions:
+  - version: main @ 38e3ffb
+    date: 2026-12-02
+    url: https://github.com/perspective-amplification/DaisyFX/commit/38e3ffb2694ca3c21745264744386f420bb0db82
+    notes: >-
+      No tagged releases; this is the latest commit, the first in the DaisyFX repository. The firmware moved here from the DaisyPlatform repository, which now holds only the hardware, and its neural amp modeller core was dropped.
+  - version: main @ f790174
+    date: 2026-09-20
+    url: https://github.com/perspective-amplification/DaisyPlatform/commit/f790174d480c97634e6fd32d20c3b1ad52e58534
+    notes: No tagged releases; this is the latest commit.

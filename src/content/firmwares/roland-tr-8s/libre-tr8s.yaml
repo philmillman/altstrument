@@ -1,0 +1,39 @@
+device: roland-tr-8s
+name: libre-tr8s
+kind: tool
+summary: Early-stage owner toolkit and documentation for the TR-8S with file-format readers and writers, an update-file container tool, a SysEx utility and a function-level firmware emulator, working only on update files you supply.
+description: >-
+  The project aims to keep the TR-8S working now that Roland's software support has wound down. Its documentation covers the
+  update file's structure, the pattern, kit and tone record layouts, the export and import paths, the memory and task layout
+  and the panel sub-CPU, written from the author's own analysis of a firmware file the reader downloads. The code includes
+  Python and Rust readers for the backup and pattern container formats, an update-container unpack and repack tool, a SysEx
+  helper, and a Unicorn-based emulator that runs parts of the firmware's own code offline. A byte-exact repack of an unchanged
+  update file and a four-byte data change that opened a hidden debug menu on a real unit are reported. Running the author's own
+  code on the unit is still in progress, the patching and device folders hold only a README, and the DSP that makes the
+  sound cannot be replaced. Each change is meant to pass the emulator before it reaches hardware.
+status: active
+authors:
+  - name: Marek Stodolny
+    url: https://github.com/marekstodolny
+source: https://github.com/marekstodolny/libre-tr8s
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  Licensed per area. Tools, the emulator, format code and analysis are GPL-3.0-or-later, firmware-side and patching code
+  (src/device and src/patching) is MPL-2.0 and documentation is CC-BY-SA-4.0, with the texts in LICENSES/. The repository
+  contains no Roland firmware, samples or disassembly; its .gitignore blocks them and a publishing policy forbids them.
+homepage: https://marekstodolny.github.io/libre-tr8s/
+distribution: source-only
+requires_stock: Roland's update file, supplied by you (the emulator profile targets v3.00)
+install_notes: >-
+  Download the update file from Roland yourself, place it under artifacts/src and follow QUICKSTART.md to verify its checksum
+  and build the tools. Nothing here writes to a unit yet apart from the author's own tests, and no patched image is published.
+  The README says a unit is recoverable to stock through Roland's normal firmware-update path, so keep an unmodified update
+  file.
+brick_risk: false
+tags: [research, reverse-engineering, emulator, sysex, python, rust, patcher]
+versions:
+  - version: main @ fc82dab
+    date: 2026-12-03
+    url: https://github.com/marekstodolny/libre-tr8s/commit/fc82dab387195ae6cfde2567541539f7f2b922b1
+    notes: No tagged releases; this is the latest commit.

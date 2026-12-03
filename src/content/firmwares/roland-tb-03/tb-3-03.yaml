@@ -1,0 +1,34 @@
+device: roland-tb-03
+name: TB-(3)03
+summary: Patch for Roland's TB-03 1.07 firmware that replaces its voice with a 192 kHz TB-303 circuit model and optionally its effects, with a companion app for flashing, backups and patterns.
+description: >-
+  TB-(3)03 replaces the program on the TB-03's voice DSP and keeps Roland's sequencer, controls, MIDI, USB audio and
+  display. The voice models the diode ladder filter at 192 kHz, the curved saw, the transistor-shaped square, accents
+  that build up and the RC slide, adapted from the project's ThreeB3 desktop model. A second image also swaps the effects
+  for three overdrive types, delay and reverb. The companion studio runs locally in the browser on Python alone: it plays
+  the voice without hardware, syncs patterns and knobs over USB MIDI, transposes, uploads patterns and chained tracks, and
+  guides the flash. The five DSP kernels are committed as compiled files, and the C sources build with the compiler from
+  roland-plugout-reveng.
+status: active
+authors:
+- name: Kjetil Eik
+  url: https://github.com/kjetilei
+source: https://github.com/kjetilei/TB--3-03
+source_status: open
+license: Apache-2.0
+license_notes: The Apache-2.0 licence covers the project's own code. Roland's firmware is not in the repository; the app builds the patched images from the owner's copy of the 1.07 update.
+distribution: patch-your-own
+requires_stock: "1.07"
+install_notes: >-
+  Start the companion studio with Python 3.10 or later and drop Roland's boutique2_sys_107.zip on its Firmware tab. It
+  checks the SHA-256, builds the images locally, backs up patterns, then guides the write in S1 mode. Only macOS is tested
+  with a physical TB-03. The project never changes the S1 update mode, and its guide documents restoring Roland 1.07
+  through S1 even when the unit does not boot normally. Never hold pattern button 2 at power-on, which factory-resets the
+  unit. The new voice is about 4 to 6 dB louder than stock.
+brick_risk: false
+tags: [synth-engine, acid, patcher, fx, editor, web]
+versions:
+- version: main @ 59a89ee
+  date: 2026-12-02
+  url: https://github.com/kjetilei/TB--3-03/commit/59a89ee1efd252413be5efc81e0e346dce122e10
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,39 @@
+device: m-vave-smk-37
+name: smk37-first-backup
+kind: tool
+summary: >-
+  Linux shell scripts that read an SMK-37 Pro's whole 1 MiB flash twice through the chip's boot mode and check the copies, plus a
+  script that verifies a backup later; nothing is written to the flash.
+description: >-
+  The flash holds Bluetooth pairing, the factory calibration of keys, pads and faders and a unit-specific key, none of which can
+  be downloaded again. smk37-backup.sh checks the tools, clones Skiff for its installer and jl-uboot-tool, builds a Python
+  virtual environment, confirms the running firmware is an SMK-37 Pro and uses a Skiff package only to reach the update loader,
+  which sends the boot key. The keyboard then appears as a USB disk and the script reads the flash twice, requires two
+  identical 1,048,576-byte files with the calibration marker in place, and writes SHA256.txt and DEVICE-INFO.txt. A power cycle
+  returns the keyboard to its firmware. smk37-verify.sh checks any copy later without a keyboard. The README also describes
+  starting from a custom firmware and a manual route, lists problems met on a real unit and notes it was tested on one SMK-37 Pro
+  on stock V016. Windows is covered only by the manual steps. Messages are in English or Turkish.
+status: active
+authors:
+- name: anilalperoner
+  url: https://github.com/anilalperoner
+source: https://github.com/anilalperoner/smk37-first-backup
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text. The script downloads Skiff and jl-uboot-tool at run time and does not include them; no
+  firmware or flash dump is in the repository.
+distribution: source-only
+requires_stock: M-VAVE SMK-37 Pro V016 stock firmware
+install_notes: >-
+  Clone the repository, run bash smk37-backup.sh --info to confirm SMK-37 Pro_016 is running, then bash smk37-backup.sh with the
+  keyboard on a USB data cable and other MIDI programs closed. If the desktop offers to format the WL82 UBOOT disk, cancel; power
+  the keyboard off and on afterwards. Keep the backup folder in two places and do not share it, because it holds data unique to
+  your unit.
+brick_risk: false
+tags: [backup, recovery, usb-midi]
+versions:
+- version: main @ 0fdcb3e
+  date: 2026-12-02
+  url: https://github.com/anilalperoner/smk37-first-backup/commit/0fdcb3e941899a99926970ab1274c759aae997b4
+  notes: No tagged releases; this is the latest commit.

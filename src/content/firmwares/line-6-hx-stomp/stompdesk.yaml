@@ -1,0 +1,39 @@
+device: line-6-hx-stomp
+also_devices: [line-6-hx-stomp-xl]
+kind: tool
+name: StompDesk
+summary: Browser editor for the HX Stomp and HX Stomp XL over WebUSB, with chain editing, snapshots, IR upload, setlist backup and restore, and extra panels when the unit runs HXtra firmware.
+description: >-
+  StompDesk talks to the unit over WebUSB on the channel the official editor uses, so HX Edit has to be closed first. It
+  lists and switches presets and shows the chain as a grid of Path A and Path B blocks, where blocks can be moved, swapped
+  for another model, switched on and off and edited knob by knob. It also edits footswitch assignments, controllers, snapshots
+  and global settings including the global EQ, uploads and renames impulse responses, and backs up and restores a whole
+  setlist with a byte-by-byte check. Presets and setlists can be exported to and imported from HX Edit's .hlx and .hls files.
+  With HXtra firmware it adds a live screen mirror, clickable footswitches, six snapshots and panels for the NAM A2 Lite
+  block, and it can upload .nam captures. A level meter uses the unit's USB audio, and an optional macOS helper reads the
+  clean input channel. The model catalog is Line 6 data and is read from your own HX Edit install, not from the repository.
+  The interface is in English and Portuguese and there is a demo mode that needs no unit. The tests ran on an HX Stomp;
+  the README claims the XL as well.
+status: active
+authors:
+  - name: Emmanuel Basile Garakis Filho
+    url: https://github.com/Garakis
+source: https://github.com/Garakis/StompDesk
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text with no "or later" grant, and the README says the project is GPL-3.0 because it draws on protocol work from
+  HXtra. It contains no Line 6 code, and the model catalog stays out of the repository and the hosted site.
+homepage: https://stomp-desk.vercel.app
+distribution: browser-installer
+install_notes: >-
+  Open the hosted app in Chrome or Edge on a desktop, close HX Edit and connect the unit, or run it locally with npm install
+  and npm run dev. Load the model catalog from your own HX Edit install. The editor writes presets, IRs and settings, not
+  firmware. Its backup button reads the whole setlist without changing the unit, and restores check each slot after writing.
+brick_risk: false
+tags: [editor, webusb, presets, nam, snapshots, backup]
+versions:
+  - version: main @ 66f1704
+    date: 2026-12-03
+    url: https://github.com/Garakis/StompDesk/commit/66f1704
+    notes: No tagged releases; this is the latest commit.

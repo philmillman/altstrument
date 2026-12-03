@@ -2,17 +2,17 @@ device: m-vave-fm-1
 name: FM1VST
 kind: tool
 summary: >-
-  VST3, AU and standalone plugin for macOS on Apple silicon that plays community FM-1 firmware: about twenty are built
-  from their own source as loadable cores, and any other .fwsc package runs in an emulator. The FM-1 panel is the editor.
+  VST3, AU and standalone plugin for macOS (Apple silicon) and Windows x64 that plays community FM-1 firmware: about twenty built
+  from source as cores, .rfm1 files in a WebAssembly engine, any other .fwsc in an emulator. The FM-1 panel is the editor.
 description: >-
   Each native firmware is compiled from its unmodified source into a core module and the plugin switches between them,
   ChoralRoot, Felucca, Melodee, PIGEON, FMini-1 and others. An emulated core based on fm1-emu runs any firmware package
   from The Firmware Hub, or a .fwsc you load yourself. The eight physical knobs and the panel's 41 buttons and keys are
   exposed as host parameters, with settings for how a controller's buttons and clicking encoders are interpreted, MIDI in
-  and out, and presets per firmware. The editor draws the FM-1 panel with colour themes. A virtual MIDI port lets a
+  and out, and presets per firmware. The editor draws the FM-1 panel with colour themes. A virtual MIDI port (macOS only) lets a
   firmware's own web editor talk to the plugin, and the standalone app can record the screen and sound as a video. A
-  Remote FM-1 mode connects over USB or Bluetooth MIDI to a unit running the RemoteFM1 firmware. The releases are unsigned and not notarised, and are
-  built for macOS 11 or later on Apple silicon only.
+  Remote FM-1 mode connects over USB or Bluetooth MIDI to a unit running the RemoteFM1 firmware. Version 0.8.0 adds a Windows 10 or 11 (x64) build and lists .rfm1
+  firmware from the RemoteFM1 catalogue next to the native cores and the Hub. Video recording is macOS-only. The releases are unsigned and not notarised.
 status: active
 authors:
 - name: Quixotic7
@@ -24,13 +24,17 @@ license_notes: >-
   Required by the firmware cores it builds; those are GPL-3.0-only under their own authors' copyrights.
 distribution: download
 install_notes: >-
-  Download the .pkg installer or the .zip from a release (macOS 11 or later, Apple silicon). Neither is signed with
-  a Developer ID or notarised, so macOS asks you to allow them in Privacy & Security; the zip's INSTALL.txt has the
-  steps and how to rescan in Live and Logic. To build from source, clone with submodules and use CMake 3.22 or newer
+  Download the .pkg installer or the .zip from a release (macOS 11 or later, Apple silicon), or the Windows x64 .zip (Windows 10 or 11, VST3 and
+  standalone). None is signed with a Developer ID or notarised, so macOS asks you to allow them in Privacy & Security and Windows
+  SmartScreen needs the zip unblocked; the zips' INSTALL files have the steps and how to rescan in Live and Logic. To build from source, clone with submodules and use CMake 3.22 or newer
   and clang; JUCE is fetched at configure time.
 brick_risk: false
 tags: [emulator, synth-engine, vst]
 versions:
+- version: 0.8.0
+  date: 2026-12-03
+  url: https://github.com/Quixotic7/FM1VST/releases/tag/v0.8.0
+  notes: Adds a Windows x64 build (VST3 and standalone) and an engine that runs .rfm1 WebAssembly firmware, with the RemoteFM1 catalogue in the firmware browser. Elasticat, a sample-sequencer firmware, becomes a bundled native core.
 - version: 0.7.0
   date: 2026-11-25
   url: https://github.com/Quixotic7/FM1VST/releases/tag/v0.7.0

@@ -1,6 +1,6 @@
 device: roland-tr-8
 name: tr8-re
-summary: Reverse engineering notes, a Python patcher and a browser patcher for Roland TR-8 system program 1.61, with patches for motion recording of knob and fader moves, a separate pattern length per instrument, a bar chain of up to eight bars per pattern and conditional trigs.
+summary: Reverse engineering notes, a Python patcher and a browser patcher for Roland TR-8 system program 1.61, with patches for motion recording of knob and fader moves, a pattern length per instrument, an eight-bar chain per pattern, conditional trigs and a kit lock.
 description: >-
   The patcher reads Roland's own TR8_UPD.BIN for version 1.61, refuses any other file, and writes a modified update that the
   TR-8's updater accepts, with the size and byte sums recomputed. The motion patch records a knob or fader move at the current
@@ -9,7 +9,7 @@ description: >-
   buffer shared by all patterns and is lost at power-off. A second patch gives each instrument its own pattern length for
   polyrhythms, stored with the pattern; the LAST STEP button blinks in TR-REC while the selected instrument has its own
   length. A third patch, the bar chain written by Andrei Dabrakou, lets each pattern play up to eight bars, each with its
-  own A and B step set, and a fourth patch adds conditional trigs (an A:B condition or a probability on a step, saved in flash); the patches can be combined in any set. The README reports each patch and the combined
+  own A and B step set, and a fourth patch adds conditional trigs (an A:B condition or a probability on a step, saved in flash), and a fifth patch, kitlock, locks a pattern's kit and knob values and recalls them; the patches can be combined in any set. The README reports each patch and the combined
   builds working on a real TR-8. A web page runs the same patcher in the browser on Roland's file, with output
   that the repository's tests check against the Python tool byte for byte. The repository also
   documents the update file format, the boot loader and updater, the sequencer and control handling, and a developer
@@ -39,6 +39,10 @@ install_notes: >-
 brick_risk: false
 tags: [patch, sequencer, motion-recording, reverse-engineering, drums]
 versions:
+  - version: v1.3
+    date: 2026-12-02
+    url: https://github.com/yo1frenchtoast/tr8-re/releases/tag/v1.3
+    notes: Adds kitlock. Hold CLEAR and press KIT to lock a pattern's kit and knob and fader values, and hold TAP and press KIT to recall them. Every build now ends the update range at block 0x3B9, so flashing another build keeps the locks and a build made before this one erases them.
   - version: v1.2
     date: 2026-11-28
     url: https://github.com/yo1frenchtoast/tr8-re/releases/tag/v1.2

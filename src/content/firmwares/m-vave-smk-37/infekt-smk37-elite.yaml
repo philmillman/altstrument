@@ -3,14 +3,14 @@ name: InfeKt for SMK-37 Elite
 summary: >-
   Port of InfeKt-FM1's virtual analog synth to the SMK-37 Elite: two Virus-compatible parts that layer or split, 16 pads that recall whole sounds, banks A to D, and web pages for a USB patch editor and patch manager.
 description: >-
-  Fenderberg's port of J0KERPACK's InfeKt-FM1, made with the original author's permission. Two parts can run as one patch, layered, split at a chosen note or on separate MIDI channels, with fixed or shared voice allocation. Holding one of the 16 pads saves both parts with their edits, volumes, effect send and settings, and tapping it brings the sound back. Bank A holds 128 factory sounds, bank B 128 read-only factory sounds, and banks C and D, added in 0.0.7, 128 empty slots each. A web patch editor changes the patch live over USB MIDI, and a patch manager reads, backs up and writes banks as .syx or .mid files. Bluetooth, TRS MIDI input and user wavetable uploads are not available on this port. The repository is the project's GitHub Pages site and carries each release as a firmware package with the source as a tarball beside it. The page says installation on a physical Elite is still pending and that the package has passed only build and simulated updater checks.
+  Fenderberg's port of J0KERPACK's InfeKt-FM1, made with the original author's permission. Two parts can run as one patch, layered, split at a chosen note or on separate MIDI channels, with fixed or shared voice allocation. Holding one of the 16 pads saves both parts with their edits, volumes, effect send and settings, and tapping it brings the sound back. Banks A, C and D hold 384 writable slots, with A starting on 128 factory sounds, and bank B holds 128 read-only factory sounds. A web patch editor changes the patch live over USB MIDI, and a patch manager reads, backs up and writes banks as .syx or .mid files. Bluetooth, TRS MIDI input and user wavetable uploads are not available on this port. The firmware source and releases are in fenderberg/infekt-smk37-elite, on the branch smk37-elite; the project site with the manual, editor and patch manager is in fenderberg/infekt-elite.
 status: active
 authors:
 - name: Fenderberg
   url: https://github.com/fenderberg
 - name: J0KERPACK (InfeKt-FM1)
   url: https://github.com/j0kerpack
-source: https://github.com/fenderberg/infekt-elite
+source: https://github.com/fenderberg/infekt-smk37-elite
 source_status: open
 license: GPL-3.0-only
 license_notes: >-
@@ -23,13 +23,21 @@ based_on: m-vave-fm-1/infekt-fm1
 distribution: download
 requires_stock: SMK-37 Elite
 install_notes: >-
-  Download the .fwsc from the project page and install it with the SMK-aware fm1-base tools/fm1_install.py, which needs Python with mido and
+  Download the .fwsc from the releases and install it with the SMK-aware fm1-base tools/fm1_install.py, which needs Python with mido and
   python-rtmidi; run it with --info first to confirm the unit identifies as an SMK-37 Elite, and keep USB connected until it reports the restart.
   Back up anything you want to keep first. Patch Manager backups
   cover patch banks only; the 16 pad presets are stored separately on the Elite.
 brick_risk: false
 tags: [synth-engine, oscillator, filter, fx, presets, editor, fork]
 versions:
+- version: 1.0.4
+  date: 2026-12-03
+  url: https://github.com/fenderberg/infekt-smk37-elite/releases/tag/v1.0.4
+  notes: The ARP, LFO, filter envelope and FX pages use both rows of knobs, GLO can be navigated with the pads, PATCH/HOME controls can be reassigned, and only the active pad lights on PATCH/HOME.
+- version: 1.0.0
+  date: 2026-12-02
+  url: https://github.com/fenderberg/infekt-smk37-elite/releases/tag/v1.0.0
+  notes: First GitHub release, with the Single, Layer, Split and Channels part modes, 16 pad presets and the USB patch editor and manager. Versions 1.0.1 to 1.0.3 have packages in the repository but no release page.
 - version: 0.0.7
   date: 2026-12-02
   url: https://github.com/fenderberg/infekt-elite/commit/30eaa5a87d68946b330eddd184972e48595d0770

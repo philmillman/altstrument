@@ -1,0 +1,29 @@
+device: teenage-engineering-sp-1
+name: Tendril
+summary: Turns the SP-1 into a MIDI companion for the SHRUB synth on an M-VAVE FM-1, with a glide ribbon, a diatonic chord strummer and a generative melody mode.
+description: >-
+  Three modes share root, scale and chord-quality settings. GLIDE makes the first fader a pitch ribbon that slides between in-key notes with legato and sends SHRUB's glide time, cutoff and resonance on the other faders. STRUM maps the track buttons to the chords of the scale and turns a fader into a strum plate, with an arpeggiator and latch. GEN invents in-key melodies or chord changes with density, range and repeat controls and a tap tempo. A second faders page set sends SHRUB macros, wavetable positions and reverb and delay mixes, and a third adds echo and LFO. MIDI leaves through the 3.5 mm TRS jack and USB MIDI together. The README says it is early hardware testing: boot, USB enumeration and GLIDE over USB MIDI are confirmed on one SP-1, TRS into the FM-1 does not work yet, and the other modes are covered only by 102 host-side unit tests. It builds on Morten Wagner's SP-1 Remote board and driver code and is not affiliated with Teenage Engineering, Xfer or M-VAVE.
+status: active
+authors:
+  - name: Michael Tietjen
+    url: https://github.com/michaeltietjen
+source: https://github.com/michaeltietjen/tendril
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT; parts taken from sp1-remote carry Morten Wagner's MIT notice in LICENSE-sp1-remote.
+homepage: https://michaeltietjen.github.io/tendril/
+based_on: teenage-engineering-sp-1/sp1-remote
+distribution: download
+install_notes: >-
+  Flash dist/tendril.bin from the repository with the Solderless firmware utility in Chrome or Edge: hold Track 1 and
+  Track 4 while plugging in USB-C until the Track 1 LED lights. The app links above the SP-1's ROM bootloader at 0x20000 and
+  never writes flash, so the bootloader stays reachable (Track 1 plus Track 4, or about 1.2 s while Tendril runs). The README
+  names sp1_looper.bin from sp1-tape-looper as a known-good image to put back, and says the SP-1's stock firmware is
+  not published and cannot be restored.
+brick_risk: false
+tags: [midi, usb-midi, performance, chords, generative, arpeggiator]
+versions:
+  - version: main @ f5f7fe9
+    date: 2026-12-02
+    url: https://github.com/michaeltietjen/tendril/commit/f5f7fe9f41aca5e3056e820432504f9821b3d138
+    notes: No tagged releases; this is the latest commit.

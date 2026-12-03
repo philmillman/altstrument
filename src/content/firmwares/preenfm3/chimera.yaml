@@ -1,27 +1,31 @@
 device: preenfm3
 name: Chimera
-summary: Alpha replacement firmware for the preenFM3 with six parts, new sound engines, filters and effects, and a ring sequencer, distributed as binaries only.
+summary: Alpha open-source replacement firmware for the preenFM3, written in Rust, with six parts, five sound engines, filters and effects, and a ring sequencer.
 description: >-
   Chimera replaces the preenFM3 firmware with a six-part design, each part with
   its own MIDI channel, a mixer, shared chorus, delay and reverb, and a master
   compressor. Its sound engines are a six-operator phase-modulation engine, modal
-  resonators, a variable-wave virtual analog engine and a tape engine that plays
-  sources from the SD card, with a selection of filters, a low-pass gate and
-  the ORBIT ring sequencer. A set of factory sounds and demo projects comes as a
-  separate download. It is pre-release software, the author lists unfinished
-  features and known issues, and the original firmware can be flashed back. The
-  repository only carries releases, documentation and an issue tracker.
+  resonators, a variable-wave virtual analog engine, a tape engine that plays
+  sources from the SD card and a drum engine with a machine per pad, with a
+  selection of filters, a low-pass gate and the ORBIT ring sequencer. A browser
+  editor connects over USB and needs 0.4 or later on the unit. A set of factory
+  sounds and demo projects comes as a separate download. It is pre-release
+  software, the author lists known issues, and the original firmware can be
+  flashed back. The source was opened with 0.4.0 and lives in its own repository;
+  releases, the manual and the editor stay in joegiralt/chimera-releases.
 status: active
 authors:
   - name: Joe Giralt
     url: https://github.com/joegiralt
+source: https://github.com/joegiralt/chimera
 homepage: https://github.com/joegiralt/chimera-releases
-source_status: binary-only
-license: proprietary
+source_status: open
+license: GPL-3.0-or-later
 license_notes: >-
-  Source is not public. The binaries are under a tester license that allows
-  personal use and testing on PreenFM3 hardware you own and forbids
-  redistribution and reverse engineering.
+  The source README and the 0.4.0 release notes grant GPL version 3 or any later
+  version. Parts adapted from Mutable Instruments' Rings, Plaits, Beads and stmlib
+  keep their MIT notice, and THIRD_PARTY.md lists the rest. Releases before 0.4.0
+  were closed binaries under a tester license.
 distribution: download
 requires_stock: PreenFM3 bootloader 1.09 (from the official v1.03 release)
 install_notes: >-
@@ -34,6 +38,10 @@ install_notes: >-
   is also documented. The original firmware can be reinstalled the same way.
 tags: [fm, synth-engine, physical-modeling, filter, sequencer, delay, reverb]
 versions:
+  - version: 0.4.0
+    date: 2026-11-24
+    url: https://github.com/joegiralt/chimera-releases/releases/tag/v0.4.0
+    notes: Alpha; first release with public source. Adds the DRUM engine, per-part EQ, flat MIDI controller maps, delay sync, reverb ducking and a browser editor. Copy the card's CHIMERA folder first, because 0.3 cannot read some files that 0.4 writes. CHIMERA.BK2 also needs the bootloader's two optional program slots to be empty.
   - version: 0.3.0
     date: 2026-11-12
     url: https://github.com/joegiralt/chimera-releases/releases/tag/v0.3.0

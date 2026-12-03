@@ -2,9 +2,20 @@ device: m-vave-fm-1
 name: FM1 Tilt Controller
 kind: tool
 summary: >-
-  Web app that turns an iPhone or iPad into a Bluetooth MIDI controller for an FM-1 running FM1 Open V14, with a touch keyboard, an XY pad and device tilt mapped to effect controllers.
+  Web app that turns a phone into a MIDI controller for an FM-1 running SLOOP 2.6 / Felucca: a touch keyboard, an XY pad and device tilt mapped to the GRAIN engine's controllers, a Strudel live-coding page, and a card that writes samples into the FM-1's sampler bank over Bluetooth.
 description: >-
-  The phone sends notes and controller messages to the FM-1 and makes no sound itself. A track selector uses MIDI channels 1 to 7 for tracks 1 to 7 and channel 10 for the drum track, a keyboard shifts by octave, and an XY pad sends CC 10 and CC 11 by default. Tilt from the phone's orientation sensors can drive the same controllers, with a calibrated baseline, a dead zone and smoothing, and a panic button sends all-notes-off. It is a small static page of plain JavaScript with tests for the mapping and MIDI code, and it runs on iOS in the MIDIWeb Browser app, which supplies Web MIDI over Bluetooth. The README says it targets FM1 Open V14, M-VAVE's open-source firmware, not the factory firmware. The repository also holds a plan document.
+  The phone sends notes and controller messages to the FM-1 and makes no sound itself, apart from a Strudel preset that can
+  play Dirt-Samples on the phone's own output. The direct controller has a track selector on MIDI channels 1 to 3 for the synth
+  tracks and 10 for drums, a keyboard that shifts by octave, an XY pad and tilt from the phone's orientation sensors with a
+  calibrated baseline, a dead zone, smoothing and a choice of response curve per axis. It also has A and B scenes that
+  flip on a tilt threshold or a shake, and a panic button. The README maps the controls to the GRAIN engine's eight knobs
+  through the unit's MIDI LEARN. A second page, Strudel mode, runs Strudel as the pattern engine and sends its notes and CCs
+  to the FM-1, with presets, code editing, pattern import and a MIDI monitor, and a card that encodes WAV files
+  and writes them to the FM-1's eight-slot sampler bank over Bluetooth SysEx, after a read and backup of the bank. It is a
+  small page of plain JavaScript with tests for the mapping and MIDI code, published to GitHub Pages, and it runs on iOS in the
+  MIDIWeb Browser app, which supplies Web MIDI over Bluetooth through a MidiWrench connection. The README targets SLOOP 2.6 /
+  Felucca, whose identity string is FM-1_926, and notes that the sampler pad map is published for FM1 Open V14 and later. The
+  repository also holds plan and handoff documents.
 status: active
 authors:
 - name: doohinkus
@@ -12,14 +23,20 @@ authors:
 source: https://github.com/doohinkus/fm1-tilt-controller
 source_status: open
 license: unspecified
-license_notes: No LICENSE file or license statement in the repository.
+license_notes: >-
+  The repository has no LICENSE file. The README says the app must be AGPL-3.0 when distributed because it bundles Strudel, and that some SDK pieces come from M-VAVE's fm1_open workbench under its GPL-3.0 terms with the SDK linking exception.
+homepage: https://doohinkus.github.io/fm1-tilt-controller/
 distribution: source-only
-requires_stock: FM1 Open V14
+requires_stock: SLOOP 2.6 / Felucca (the sampler card needs community firmware with the eight-slot sampler bank)
 install_notes: >-
-  Serve the folder over HTTPS (localhost works on a computer), open it in MIDIWeb Browser on the phone, set the FM-1's Bluetooth page to on with the role set to device, then use the app's Bluetooth MIDI setup button and Connect MIDI. The FM-1 accepts one Bluetooth MIDI connection at a time. The app writes nothing to the unit.
+  Open the published page over HTTPS, or serve the folder yourself (localhost works on a computer; Strudel mode needs npm install and npm run dev:strudel). On an iPhone or iPad use MIDIWeb Browser, and connect either over USB (port Felucca) or over Bluetooth through MidiWrench with the community firmware's BLE on. The FM-1 accepts one Bluetooth MIDI connection at a time. The controller pages write nothing to the unit; the sampler card replaces all eight sampler slots when you press Write, and the README says to back up the bank first.
 brick_risk: false
 tags: [ios, ble-midi, midi, performance, ui, web]
 versions:
+- version: main @ 20d6481
+  date: 2026-12-03
+  url: https://github.com/doohinkus/fm1-tilt-controller/commit/20d6481abdd75b42dc1829578a982723e1ee16ff
+  notes: No tagged releases; this is the latest commit. Since the previous row the commits add the Strudel live-coding page (with MIDI timing fixes, a code editor and preset saving), a GitHub Pages deploy, and a phone layout rework with guided note editing.
 - version: main @ ea42fe8
   date: 2026-11-28
   url: https://github.com/doohinkus/fm1-tilt-controller/commit/ea42fe8bb5f920651fa14ad4460620018a3120aa

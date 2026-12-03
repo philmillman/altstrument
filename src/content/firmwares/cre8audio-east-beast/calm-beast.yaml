@@ -1,0 +1,32 @@
+device: cre8audio-east-beast
+name: Calm Beast
+summary: Patch for the stock East Beast 1.5 firmware that adds fixed pattern lengths, tap recording, undo, one-note grooves, spice and dice variations and note repeat to the sequencer.
+description: >-
+  Calm Beast changes only the sequencer and leaves the synth, the arpeggiator and the existing buttons as they are. The
+  new functions sit on a third key layer, reached by holding Green and then Blue. They set a pattern to 8, 16 or 32
+  steps, record taps onto the nearest step, write a one-note groove on the last note entered, and vary the pattern with
+  a dice number and a spice amount without changing the original until it is baked in. Undo and redo keep five steps
+  each, and a held key repeats the current note. Spice, dice and undo are lost at power-off, and the new functions have
+  no LED feedback. The README says it runs on the author's own unit and is tested in an emulator, but not on many units.
+status: active
+authors:
+- name: CalmyJane
+  url: https://github.com/CalmyJane
+source: https://github.com/CalmyJane/CalmBeast
+source_status: open
+license: MIT
+license_notes: The MIT licence covers the code in the repository. The East Beast firmware belongs to Cre8audio and is not included; the build starts from the owner's own download.
+distribution: patch-your-own
+requires_stock: "1.5"
+install_notes: >-
+  Download Cre8audio's 1.5 update, build the patched .dfu from it with the Python script, which refuses any other file,
+  then take the synth out of its case and flash over USB with the project's tool. The README says an interrupted flash was
+  retried successfully, and flashing Cre8audio's .dfu the same way returns to stock. It also warns that update mode is
+  started by the running firmware, so an image that stops the synth from booting would need an SWD programmer.
+brick_risk: true
+tags: [sequencer, patcher, generative]
+versions:
+- version: main @ 6b94bb5
+  date: 2026-12-02
+  url: https://github.com/CalmyJane/CalmBeast/commit/6b94bb51b138e946d9e7406b7710bd0059a8dc3e
+  notes: No tagged releases; this is the latest commit.

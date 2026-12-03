@@ -1,0 +1,49 @@
+device: arturia-minifreak
+kind: tool
+name: Artwine Bridge
+summary: Linux bridge that lets Arturia's Windows apps in Wine, such as MiniFreak V and the Software Center, reach MiniFreak hardware over USB for Link and Sync, preset transfer and firmware updates.
+description: >-
+  Arturia's apps talk to the hardware through a bundled libusb.dll that depends on Windows WinUSB drivers, which Wine does not
+  provide. Artwine Bridge swaps that DLL for one that forwards each call to the Linux libusb, and keeps the original files.
+  Neither the app nor the synth's firmware is changed. The README lists MiniFreak V 5.1.1 standalone and as a VST3 through
+  yabridge and vstbridge, in REAPER and Ardour, as working with firmware 5.0.1, and the Arturia Software Center agent as
+  loading and seeing devices. One firmware update, from 5.0 to 5.0.1, worked once with false error messages. It needs Wine
+  11.2 or newer and libusb 1.0.27 or newer. MIDI Control Center cannot be bridged. The author tested only a MiniFreak and
+  asks for reports on other Arturia devices.
+status: active
+authors:
+  - name: ostropunk
+    url: https://github.com/ostropunk
+source: https://github.com/ostropunk/artwine-bridge
+source_status: open
+license: LGPL-2.1-or-later
+license_notes: >-
+  The LICENSE file is the LGPL 2.1 and the source files carry an LGPL-2.1-or-later identifier. The repository holds no Arturia
+  code or firmware. The DLL it replaces is the open-source libusb that Arturia ships.
+distribution: download
+requires_stock: MiniFreak firmware 5.0.1 and MiniFreak V 5.1.1 were the tested versions
+install_notes: >-
+  Download the tarball from a release, run sudo ./install.sh, check that artwine-bridge devices shows the unit, then run
+  artwine-bridge install for each Wine prefix that has an Arturia app. The script adds a udev rule. The tool writes nothing to the
+  synth itself. The README warns never to power off or unplug the synth during an update through the bridge, even when MiniFreak V
+  shows an error, and to know the device's recovery mode first; on the MiniFreak that is holding Shift and Oct minus while
+  powering on.
+brick_risk: false
+tags: [linux, wine, usb, updater]
+versions:
+  - version: v0.3.1
+    date: 2026-11-29
+    url: https://github.com/ostropunk/artwine-bridge/releases/tag/v0.3.1
+  - version: v0.3.0
+    date: 2026-11-29
+    url: https://github.com/ostropunk/artwine-bridge/releases/tag/v0.3.0
+  - version: v0.2.1
+    date: 2026-11-29
+    url: https://github.com/ostropunk/artwine-bridge/releases/tag/v0.2.1
+  - version: v0.2.0
+    date: 2026-11-29
+    url: https://github.com/ostropunk/artwine-bridge/releases/tag/v0.2.0
+  - version: v0.1.0
+    date: 2026-11-25
+    url: https://github.com/ostropunk/artwine-bridge/releases/tag/v0.1.0
+    notes: First release.

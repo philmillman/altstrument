@@ -1,0 +1,44 @@
+device: m-vave-smk-37
+name: hello-smk37
+summary: >-
+  Starter firmware for the SMK-37 Pro, built on fm1-base, that reads every control of the keyboard and shows it live on the
+  screen, meant to be copied as the base of a port or a new firmware.
+description: >-
+  The smallest fm1-base app that handles the whole SMK-37 Pro surface: 37 keys with velocity playing a simple voice and sending
+  USB MIDI, eight knobs with K1 as master level in dB and K2 to K8 in two banks, four faders in two banks with soft takeover,
+  16 pads with velocity and colours, both wheels and all 18 buttons with their lights. Settings are saved in the keyboard's
+  store window. Each control type has its own small function in app.c, the sound is kept in plain C so it can be rendered on a
+  computer, and a host simulator scenario and test script come with it. CONTROLS.md lists every control. The repository can be
+  used as a GitHub template and carries the same SMK-37 board layer patches as YANKI. The README marks version 0.1 as tested on a
+  computer, with the simulator, the layer's flash tests and the update loader on a real unit's flash image, and not yet run on a
+  keyboard.
+status: active
+authors:
+- name: anilalperoner
+  url: https://github.com/anilalperoner
+source: https://github.com/anilalperoner/hello-smk37
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text. It builds on fm1-base (Charles Vestal) and felucca-bsp (Leo Kuroshita), both MPL-2.0.
+  No M-VAVE material is in the repository.
+distribution: download
+requires_stock: M-VAVE SMK-37 Pro V016 stock firmware
+install_notes: >-
+  Make a full flash backup first and start from stock V016. Install hello-smk37-0.1.fwsc from the release, or a build of your
+  own, with fm1-base's fm1_install.py and check the identity with --info. The install writes the app area, the update loader
+  and the settings area and never the boot head or the calibration and Bluetooth ranges. To return to stock, install M-VAVE's
+  SMK-37 Pro V016 package the same way. The README says flashing is at your own risk and that 0.1 has not yet run on a keyboard.
+brick_risk: false
+tags: [sdk, platform, midi, usb-midi, pads]
+image:
+  url: https://raw.githubusercontent.com/anilalperoner/hello-smk37/main/docs/img/screen.png
+  alt: "The keyboard's screen titled HELLO SMK-37, with a row of button labels, knob values K1 to K8, fader and pitch and mod bars, a row of coloured pad cells and a velocity and record status line"
+  credit: anilalperoner
+  source_url: https://github.com/anilalperoner/hello-smk37#readme
+  first_party: true
+versions:
+- version: 0.1-beta
+  date: 2026-12-03
+  url: https://github.com/anilalperoner/hello-smk37/releases/tag/v0.1-beta
+  notes: Pre-release carrying hello-smk37-0.1.fwsc; tested on a computer only.

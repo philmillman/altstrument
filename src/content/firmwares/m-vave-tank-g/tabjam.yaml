@@ -1,0 +1,33 @@
+device: m-vave-tank-g
+kind: tool
+name: TabJam
+summary: Linux guitar practice app that draws and plays Songsterr tabs, listens to the pedalboard and, in a side panel, edits and backs up the Tank-G's presets over its USB MIDI port.
+description: >-
+  TabJam is written in Rust with egui. It searches Songsterr, draws the tab and drum staff itself from Songsterr's JSON,
+  builds the song's MIDI and plays it with a General MIDI SoundFont, and listens to the guitar input with a pitch tracker to
+  compare what is played with the tab, in a normal view and a falling-notes view with scoring. The pedal panel connects to the
+  Tank-G through ALSA rawmidi. It loads presets, edits the six blocks live, saves, swaps and bypasses, and backs up all 36
+  presets to a file before the first write and on request. An optional automatic tone mode asks the Claude command line for a
+  tone per song and track, stores it in preset 9D and adjusts its volume against the pedal's USB audio level. The author
+  built it from Tank-G protocol notes and tested it on one pedal. The README says the knob ranges are partly guessed, never
+  sends a factory restore, and does not write the preset table header. Its interface is in Portuguese.
+status: active
+authors:
+  - name: Vitor Cordeiro de Souza
+    url: https://github.com/VitorCdSouza
+source: https://github.com/VitorCdSouza/tabjam
+source_status: open
+license: unspecified
+license_notes: No LICENSE file or licence statement in the repository. The built-in fallback SoundFont is Sonivox, with its licence file in assets.
+distribution: source-only
+install_notes: >-
+  Build with cargo run --release, or run tools/install.sh to install a desktop copy; it needs SDL3, PipeWire and ALSA from the
+  system. The pedal is found as the ALSA card named USB Composite Device, and the port is exclusive while the app holds it.
+  The first write of a session is preceded by a backup of all 36 presets, and the app writes presets only, not firmware.
+brick_risk: false
+tags: [editor, presets, midi, usb-midi, rust, linux, backup]
+versions:
+  - version: main @ fa77d5b
+    date: 2026-12-02
+    url: https://github.com/VitorCdSouza/tabjam/commit/fa77d5b
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,44 @@
+device: valeton-gp-200
+also_devices: [valeton-gp-200lt]
+kind: tool
+name: GP-200 Safe Firmware Updater
+summary: Windows executable that sends a GP-200 firmware file you supply to a GP-200 or GP-200LT over USB MIDI, working around the Windows 11 update freeze by switching the MIDI node to Microsoft's inbox driver.
+description: >-
+  Licence note: the release is a closed Windows executable with no source and no licence, so it cannot be inspected.
+
+  The README says the official Valeton updater often hangs at 0 percent or times out on Windows 11 24H2 and later, which it
+  blames on a conflict between the USB MIDI 2 driver and the pedal's MIDI node. This tool uses the Windows WinRT MIDI stack,
+  applies Microsoft's inbox USB audio driver only to the pedal's MIDI and bootloader nodes, restarts the MIDI service, and
+  keeps a backup of the original Valeton driver entry so the ASIO driver can be restored in one click. You pick the firmware
+  .bin yourself; the app checks its header, model, checksum, hash and section table, refuses a GP-200JR file, switches the pedal
+  into its bootloader and sends the image. An Advanced view has a dry run, manual MIDI port choice and a SysEx monitor. The
+  interface is in Portuguese and the repository holds only the README and a screenshot.
+status: active
+authors:
+  - name: Jonas Pimentel
+    url: https://github.com/jonaspimenteldev
+source: https://github.com/jonaspimenteldev/valeton-gp200-firmware-update-win11
+source_status: binary-only
+license: unspecified
+license_notes: No LICENSE file or licence statement in the repository, which publishes no source, only the Windows executable in the release.
+distribution: download
+requires_stock: A GP-200 or GP-200LT firmware .bin supplied by the user
+install_notes: >-
+  Download the portable .exe from the release page (a beta), connect the pedal directly to the PC and close the Valeton editor
+  and any DAW. Choose your own firmware .bin and start the update; Windows may ask for permission to change the MIDI driver.
+  No firmware is bundled or downloaded by the README's account. The bootloader is never overwritten by a .bin file, and if an
+  update is interrupted the README gives a recovery mode, entered by holding the plus and Ctrl footswitches and the Para knob
+  while reconnecting power, which lets you flash the official firmware again.
+brick_risk: false
+tags: [flasher, usb, midi, windows]
+image:
+  url: https://raw.githubusercontent.com/jonaspimenteldev/valeton-gp200-firmware-update-win11/main/assets/preview.png
+  alt: Updater window in Portuguese on a dark background, with a connected pedal indicator, a chosen GP-200 firmware .bin marked as a valid official file and an update button
+  credit: Jonas Pimentel
+  source_url: https://github.com/jonaspimenteldev/valeton-gp200-firmware-update-win11#readme
+  first_party: true
+versions:
+  - version: v0.1.0-beta.1
+    date: 2026-12-02
+    url: https://github.com/jonaspimenteldev/valeton-gp200-firmware-update-win11/releases/tag/v0.1.0-beta.1
+    notes: First public beta.

@@ -1,0 +1,33 @@
+device: polyend-play
+name: Moth SDK
+kind: tool
+summary: Bare-metal C SDK for the first-generation Polyend Play with a hardware library, PC simulator and a USB flashing tool, written for the Moth firmware and usable for other apps.
+description: >-
+  The SDK covers the Play's NXP MK66 board: the EVE display, pad matrix, touch knobs, encoder, MIDI over DIN and USB, SD
+  card and audio codec. It has a hardware abstraction library, example apps (a hello-world template, a hardware self-test and
+  a sine output), a host simulator that runs the same app code on a PC, and host unit tests. The flashing tool erases and
+  writes only the application window, rejects images that were not packaged by the SDK's own tool, and reads the image back
+  after flashing. Its USB update-mode client was written from observation of the bootloader on the author's own hardware,
+  and no Polyend code or firmware is included. Moth, the author's firmware, is built on it.
+status: active
+authors:
+  - name: Clifford Manasseh
+    url: https://github.com/cliffordmanasseh
+source: https://github.com/cliffordmanasseh/moth-sdk
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. Parts keep their own licences, listed in THIRD_PARTY.md: a port of the Teensy 3.x USB code, an
+  SGTL5000 setup that follows the Teensy Audio Library, register definitions generated from NXP's SVD file, and SIL OFL fonts.
+distribution: source-only
+install_notes: >-
+  Build with the Arm GNU toolchain, put the Play into its USB update mode and run the flash tool, for example make flash
+  IMG=selftest. The tool only writes the application window (0x0 to 0xB0FFF) and refuses anything outside it, and the
+  bootloader is not touched, so official firmware can be flashed back. Simulator needs Linux with X11 and ALSA headers.
+brick_risk: false
+tags: [sdk, simulator, flasher, library, usb]
+versions:
+  - version: main @ be3d3a0
+    date: 2026-12-02
+    url: https://github.com/cliffordmanasseh/moth-sdk/commit/be3d3a0
+    notes: No tagged releases; this is the latest commit.

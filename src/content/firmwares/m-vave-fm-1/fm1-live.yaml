@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: FM-1 Live
+kind: tool
+summary: >-
+  Android stage panel for the FM-1 running SLOOP: shows the unit's screen, keeps a setlist of saved songs, and gives big
+  Play/Stop, track mute and section A-D buttons over USB-MIDI.
+description: >-
+  The app talks to an FM-1 through a USB OTG cable and works offline. Live controls and the setlist use SLOOP's editor
+  protocol (SLOOP 2.7 or newer for the live commands), and the screen copy needs a SLOOP build with the Big Screen output.
+  A setlist song is a snapshot of the sections, song order, sounds and settings, without the user samples, and songs can be
+  exported to files that the SLOOP web editor also opens. A maintenance menu makes a full 1 MB backup of the FM-1 and can
+  write one back, using the bootloader's USB mass-storage mode like FM-1 Backup & Restore; the first 16 KB are never
+  written. The interface text is Italian for now, and the README calls the app a beta.
+status: active
+authors:
+  - name: marconimtek
+    url: https://github.com/marconimtek
+source: https://github.com/marconimtek/fm1-live
+source_status: open
+license: GPL-3.0-only
+license_notes: The LICENSE file is the GPL version 3 text and the README says GPL-3.0, with no later-version clause.
+homepage: https://github.com/marconimtek/fm1-live/releases/latest
+distribution: download
+requires_stock: SLOOP 2.7 or newer
+install_notes: >-
+  Download the APK on the phone and allow installs from that source; Play Protect may ask for confirmation. The README
+  says to try everything at home before using it on stage. The full restore needs a backup of the same unit and must not
+  be interrupted; it leaves the bootloader alone, so the unit keeps its USB rescue mode.
+brick_risk: false
+tags: [editor, performance, ui, usb-midi, midi, backup]
+image:
+  url: https://raw.githubusercontent.com/marconimtek/fm1-live/main/docs/schermata.png
+  alt: "FM-1 Live on a phone: a copy of the FM-1 screen on top, a three-song setlist with save and load buttons, a red Stop button, track mute buttons T1 to DRUM and section buttons A to D"
+  credit: marconimtek
+  source_url: https://github.com/marconimtek/fm1-live
+  first_party: true
+versions:
+  - version: main @ b545c89
+    date: 2026-12-03
+    url: https://github.com/marconimtek/fm1-live/commit/b545c8979efd82944119ba91ed3bf6f1b6f0f85f
+    notes: No versioned releases; this is the latest commit. CI rebuilds the APK (build 4 on this date) under a rolling tag named latest.

@@ -2,20 +2,20 @@ device: valeton-gp-200
 kind: tool
 name: GP-200 Mod Studio
 summary: >-
-  Linux and Android editor for the GP-200 with a songbook, tuner, NAM and IR upload and a builder that writes recolored custom firmware images, with self-updating app and interface.
+  Linux, Windows and Android editor for the GP-200 with a songbook, tuner, NAM and IR upload and a builder that writes recolored custom firmware images, with self-updating app and interface.
 description: >-
   Rights warning: the firmware builder works on the image embedded in the Goaltoday Custom0.7.5 patcher page, which it downloads from the Goaltoday GP-200 Firmware Mods repository on request, and that page carries Valeton's firmware. This repository itself commits no firmware image.
 
-  A local Python server with a browser interface for Linux, and an Android app that talks to the pedal over USB MIDI. It edits patches and effect chains, keeps a songbook with a bundled pack of 250 worship songs, includes a tuner and a remote panel, and uploads NAM models and impulse responses, with a TONE3000 download helper. The Custom Firmware Studio checks that the embedded base image matches an expected SHA-256 and size, then changes the interface in place: LCD color themes with a custom tint, six styles for the effect block icons, the SAVE LED color, seven optional byte patches that each check the original bytes first, and the firmware checksum is recomputed. It previews the pedal's five screens and writes a .bin to a local folder; the tool does not flash the pedal itself. The Android app's cloud OTA downloads a new interface and a new app package from the user's own PC running the server. The interface is in Spanish. The repository was created on 2026-11-28, has no README or license file and publishes no releases, only two copies of the same 1.5.0 APK committed to the tree.
+  A local Python server with a browser interface for Linux, a Windows port with a native launcher built by CI as an .exe, and an Android app that talks to the pedal over USB MIDI. It edits patches and effect chains, keeps a songbook with a bundled pack of 250 worship songs, includes a tuner and a remote panel, and uploads NAM models and impulse responses, with a TONE3000 download helper. The Custom Firmware Studio checks that the embedded base image matches an expected SHA-256 and size, then changes the interface in place: LCD color themes with a custom tint, six styles for the effect block icons, the SAVE LED color, seven optional byte patches that each check the original bytes first, and the firmware checksum is recomputed. It previews the pedal's five screens and writes a .bin to a local folder; the tool does not flash the pedal itself. The Android app's cloud OTA downloads a new interface and a new app package from the user's own PC running the server. The interface is in Spanish. The repository was created on 2026-11-28, has no README or license file and publishes no releases, only two copies of the same 1.5.0 APK committed to the tree.
 status: active
 authors:
-  - name: cabreraguido2023-svg
-    url: https://github.com/cabreraguido2023-svg
-source: https://github.com/cabreraguido2023-svg/gp200-mod-studio
+  - name: livestage-labs
+    url: https://github.com/livestage-labs
+source: https://github.com/livestage-labs/gp200-mod-studio
 source_status: open
 license: unspecified
 license_notes: No LICENSE file in the repository.
-homepage: https://github.com/cabreraguido2023-svg/gp200-mod-studio
+homepage: https://github.com/livestage-labs/gp200-mod-studio
 distribution: source-only
 requires_stock: Goaltoday's Custom0.7.5.html patcher page, placed in the patchers folder or fetched by the app from the Goaltoday repository, for the firmware builder only; the editor works without it.
 install_notes: >-
@@ -23,12 +23,17 @@ install_notes: >-
 brick_risk: false
 tags: [editor, firmware-patching, songbook, tuner, nam, usb-midi, android, linux]
 versions:
+  - version: main @ b30798a
+    date: 2026-12-03
+    url: https://github.com/livestage-labs/gp200-mod-studio/commit/b30798ae706e6bf411105a4f5a4cc6796c65b7c8
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous entry the commits add a Windows port with a native launcher and an .exe build, a PC editor and a standalone Android Live Studio controller that finds the PC over a hotspot, faster live sync between PC and phone, Live Stage themes and accent colors, and automatic USB reconnect. The repository moved from cabreraguido2023-svg to livestage-labs.
   - version: main @ 891f9cb
     date: 2026-11-28
-    url: https://github.com/cabreraguido2023-svg/gp200-mod-studio/commit/891f9cb83dd1ac5fa4cbcb21671155b0718ed8f3
+    url: https://github.com/livestage-labs/gp200-mod-studio/commit/891f9cb83dd1ac5fa4cbcb21671155b0718ed8f3
     notes: >-
       No tagged releases; this is the latest commit. Since the previous entry the commits rework the cloud-sync page by removing a hardcoded default user, adding Android native Google sign-in, fixing user search by name, email and accents, adding group roles, approval requests and synced group events, and loading profile photos for friends, requests and group members.
   - version: main @ a5757b1
     date: 2026-11-28
-    url: https://github.com/cabreraguido2023-svg/gp200-mod-studio/commit/a5757b1a7f55f7a6882578363c2c2be2a01c5a1f
+    url: https://github.com/livestage-labs/gp200-mod-studio/commit/a5757b1a7f55f7a6882578363c2c2be2a01c5a1f
     notes: No tagged releases; this is the latest commit.

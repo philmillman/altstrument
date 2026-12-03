@@ -1,0 +1,38 @@
+device: m-vave-smc-pad
+name: smc-pad-live
+kind: tool
+summary: >-
+  Three Ableton Live 12 Remote Scripts and four MidiSuite presets that make the SMC-PAD a clip launcher, mixer, step sequencer,
+  drum pad, scale keyboard and chord player on the stock firmware.
+description: >-
+  Four presets are loaded onto the pad with M-VAVE's MidiSuite and switched with Shift and pads 1 to 4: a clip launcher that
+  follows Live's coloured session outline, a 16-step drum sequencer for the selected MIDI clip, a scale keyboard and a chord
+  player, each with a second page on PAD BANK for the mixer, drum pads or key and scale choice. The eight knobs work on every
+  preset and control the selected device on the keyboard and chord presets. Three script folders, MVave_SMC_PAD,
+  MVave_SMC_KNOBS and MVave_SMC_STEPSEQ, share the controller and are each set up as a Control Surface on its own port.
+  They run on Live's embedded Python and need nothing else. The repository has measured notes on the pad's ports, notes,
+  LEDs and SysEx, a probe tool for testing without Live, a user guide page and a self-test that runs the scripts against stand-ins
+  for Live. Instructions cover macOS and Windows. No firmware is changed.
+status: active
+authors:
+- name: puppi3-music
+  url: https://github.com/puppi3-music
+source: https://github.com/puppi3-music/smc-pad-live
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  LICENSE.md gives code under AGPL-3.0-or-later and the docs, user guide and controller photo under CC-BY-SA-4.0. The presets are
+  the project's own .spc files for MidiSuite, and the reference/ folder holds the files they were built from.
+distribution: download
+requires_stock: Stock SMC-PAD firmware, with the four presets loaded through MidiSuite
+install_notes: >-
+  Load the four files in presets/ onto the pad with MidiSuite, copy the three script folders into Live's Remote Scripts folder,
+  restart Live and set each folder as a Control Surface with the port INSTALL.md lists for macOS or Windows. Turn Remote on for the
+  Master input and leave Track off. To remove it, set the three rows to None and delete the folders. No firmware is changed.
+brick_risk: false
+tags: [controller-mode, scripting, midi, sysex, python, presets]
+versions:
+- version: main @ e090496
+  date: 2026-12-02
+  url: https://github.com/puppi3-music/smc-pad-live/commit/e090496
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,42 @@
+device: korg-volca-bass
+name: REWORKD
+summary: Experimental patch of Korg's volca bass 1.02 firmware that adds three-channel MIDI, a Poly3 paraphonic mode, an arpeggiator, split envelopes, a second LFO and extra global menu steps.
+description: >-
+  Rights warning: the release carries a ready-made audio updater that is a modified build of Korg's 1.02 firmware, and Korg
+  has not licensed its redistribution. The git repository holds only the patch source and build script, which need your own
+  copy of Korg's file, and the README says it contains no Korg binary.
+
+  The patch is written in C and runs from unused space in the stock image. Added features include three-channel MIDI
+  that sends each oscillator its own channel, seven voice modes such as Poly3, octave, fifth and chord, a clock-synced
+  arpeggiator played from the touch strip or MIDI, separate filter and amplifier envelopes, an LFO with six shapes, per-oscillator
+  controls, per-step velocity and program change. Extra settings sit in the global menu, and every extension is off until
+  it is switched on. The author reports live tests of flashing, the sequencer, the touch strip, the arpeggiator and Poly3 on
+  one unit, with the MIDI DIN features checked only in an emulator and host tests. It is a beta that stays on one rolling
+  version number.
+status: active
+authors:
+  - name: labestiaroot
+    url: https://github.com/labestiaroot
+source: https://github.com/labestiaroot/vbassreworkd
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, in the name of "REWORKD Firmware Contributors", with an added line excluding hardware damage and
+  bricking. It covers the patch source and tools only. The pre-built updater in the release contains Korg's code with the
+  patch applied, and no permission from Korg to redistribute it is stated.
+distribution: download
+requires_stock: Korg 1.02
+install_notes: >-
+  Download the updater audio file from the release and check its SHA-256, or build your own from Korg's 1.02 file with the
+  repository's script. Power on with Func and Play held until the display reads UPdt, then play the file into Sync In at
+  75 to 85 percent volume without EQ or notifications. Power and Rec then show 2.00 and P0.08 when it worked. The patch
+  leaves the stock update mode and the touch controller's own firmware untouched, and keeps the version check disabled,
+  so Korg's 1.02 file can be played the same way to return to stock. A failed transfer is not finalised and can be repeated.
+  The project's disclaimer still warns that an interrupted or faulty flash can leave a unit needing a programmer.
+brick_risk: false
+tags: [midi, arpeggiator, sequencer, patcher, lfo, envelope]
+versions:
+  - version: v2.0
+    date: 2026-12-03
+    url: https://github.com/labestiaroot/vbassreworkd/releases/tag/v2.0
+    notes: First release, a rolling version; flashing, sequencer, touch strip, arpeggiator and Poly3 verified on one unit.

@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://instrument-firmware.example/info/v1.json",
+  "title": "info.yaml v1",
+  "description": "Repo-native metadata for a music-gear firmware or tool: the core of the info.yaml v1 draft spec (docs/spec/info-yaml-v1.md). The host in `$id` is a placeholder until the spec names one. Four keywords here are read by `ifw` and ignored by other validators: `errorMessage` (the message for the schema it sits on), `severity` (`warning` where the spec says a rule warns instead of failing), `vocabulary` (the list a value is checked against) and `formerFields` (what to say about a field an earlier draft had).",
+  "type": "object",
+  "if": { "required": ["projects"] },
+  "then": { "$ref": "#/$defs/index" },
+  "else": { "$ref": "#/$defs/entry" },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|[a-z]{3}_[0-9A-HJKMNP-TV-Z]{26})$",
+      "errorMessage": "must be a kebab-case slug or alias such as `korg-nts-1`, or a shared id such as `dev_01J…`"
+    },
+    "entryRef": {
+      "description": "Another entry: its id (`ent_…`), an alias or a repository URL.",
+      "type": "string",
+      "minLength": 1
+    },
+    "versionString": {
+      "type": "string",
+      "minLength": 1,
+      "severity": "warning"
+    },
+    "kebab": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "errorMessage": "must be lowercase kebab-case"
+    },
+    "install": {
+      "description": "Facts about an install (RFC 5.4). There is no risk level: each site derives its own.",
+      "type": "object",
+      "properties": {
+        "method": {
+          "description": "How people get it.",
+          "enum": ["download", "browser-installer", "patch-your-own", "source-only", "commercial"]
+        },
+        "mechanism": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["usb-dfu", "uf2", "sd-card", "midi-sysex", "web-installer", "vendor-updater", "swd-jtag", "other"]
+          }
+        },
+        "writes": { "enum": ["app-region", "bootloader", "full-flash", "external-storage-only", "unknown"] },
+        "recovery": {
+          "description": "The documented recovery path this install leaves available. A device's own rescue mode belongs on the device, not here.",
+          "enum": ["built-in-rescue", "vendor-tool", "external-programmer", "none-known", "unknown"]
+        },
+        "recovery_notes": { "type": "string" },
+        "notes": { "description": "The steps, in Markdown.", "type": "string" },
+        "requires_hardware": {
+          "description": "Extra hardware the install needs, as shared hardware slugs (for example `st-link`).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "targetObject": {
+      "type": "object",
+      "required": ["device"],
+      "properties": {
+        "device": { "$ref": "#/$defs/slug" },
+        "requires_stock": {
+          "description": "Stock firmware this needs on that target, for example `>=1.2`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "tested": {
+          "description": "What the author ran on this target. Community reports are aggregator data and do not go here.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["version", "result"],
+            "properties": {
+              "version": { "$ref": "#/$defs/versionString" },
+              "result": { "enum": ["works", "broken"] },
+              "on": {
+                "description": "Omitted means unspecified, never assumed to be hardware.",
+                "enum": ["hardware", "emulated"]
+              },
+              "automated": { "description": "Run by CI, not by hand.", "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "file": { "description": "A file in this repo, relative to the metadata file.", "type": "string", "minLength": 1 },
+        "release_asset": {
+          "description": "The newest release asset whose name matches this pattern. Consumers record its hash when they crawl.",
+          "type": "string",
+          "minLength": 1
+        },
+        "url": { "type": "string", "format": "uri" },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "errorMessage": "must be 64 lowercase hex characters"
+        },
+        "format": { "enum": ["uf2", "bin", "hex", "syx", "dfu", "zip", "elf", "other"] },
+        "name": { "type": "string", "minLength": 1 },
+        "target": { "description": "This build is only for that device or variant.", "$ref": "#/$defs/slug" },
+        "kind": { "description": "Defaults to `download`.", "enum": ["download", "purchase", "installer-page"] },
+        "install": {
+          "description": "Overrides fields of the entry's `install` for this artifact only.",
+          "$ref": "#/$defs/install"
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [{ "required": ["file"] }, { "required": ["release_asset"] }, { "required": ["url"] }],
+          "errorMessage": "set exactly one of `file`, `release_asset` or `url`"
+        },
+        {
+          "if": { "required": ["url"], "properties": { "kind": { "const": "download" } } },
+          "then": {
+            "required": ["sha256"],
+            "errorMessage": "a `url` download needs a `sha256`; without one consumers drop the artifact"
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "mediaItem": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["video", "audio", "image"] },
+        "url": { "type": "string", "format": "uri" },
+        "file": { "description": "A file in this repo, relative to the metadata file.", "type": "string", "minLength": 1 },
+        "version": { "$ref": "#/$defs/versionString" },
+        "title": { "type": "string" },
+        "alt": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "oneOf": [{ "required": ["url"] }, { "required": ["file"] }],
+          "errorMessage": "set exactly one of `url` or `file`"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "index": {
+      "description": "A monorepo index at the repo root: only `schema` and the metadata files of its projects.",
+      "type": "object",
+      "required": ["schema", "projects"],
+      "properties": {
+        "schema": { "$ref": "#/$defs/schemaUrl" },
+        "$schema": { "type": "string" },
+        "projects": {
+          "description": "Paths or globs of metadata files, relative to this file.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "schemaUrl": {
+      "const": "https://instrument-firmware.example/info/v1.json",
+      "errorMessage": "must be `https://instrument-firmware.example/info/v1.json`; this URL is what marks the file as an instrument-firmware metadata file"
+    },
+    "entry": {
+      "type": "object",
+      "required": ["schema", "name", "kind", "summary", "authors", "license", "targets"],
+      "formerFields": {
+        "status": "core has no status: each site derives activity from the repository. Declare end of life with `deprecated`",
+        "audience": "core has no audience: sites derive it from `runtime`, `install.method` and what can be downloaded",
+        "install_risk": "the block is now `install`, and holds facts only; each site derives its own risk level",
+        "compatibility": "say what you ran yourself in `targets[].tested`; community reports are aggregator data",
+        "versions": "release history is read from tags and releases; `version` names the current one",
+        "concerns": "concerns are recorded by curators, not by the project",
+        "updated_at": "dates are read from the repository, not written by hand"
+      },
+      "properties": {
+        "schema": { "description": "Required. The major version is in the URL.", "$ref": "#/$defs/schemaUrl" },
+        "$schema": {
+          "description": "For JSON files and editors that read `$schema`. `schema` is still required.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Permanent, opaque entry id. Pinned by `ifw init` or `ifw fix`; never edit it. When absent, consumers compute a fallback from the forge host, the repository's numeric id and the directory.",
+          "type": "string",
+          "pattern": "^ent_[0-9A-HJKMNP-TV-Z]{26}$",
+          "errorMessage": "must be `ent_` followed by 26 Crockford base32 characters; `ifw fix` writes one"
+        },
+        "draft": { "description": "true: not ready to be listed anywhere.", "type": "boolean" },
+        "name": { "description": "Project name, as the authors write it.", "type": "string", "minLength": 1, "maxLength": 120 },
+        "kind": {
+          "description": "`firmware` runs on the device. `tool` runs elsewhere.",
+          "enum": ["firmware", "tool"]
+        },
+        "summary": {
+          "description": "What it does, in 1 to 280 characters. Descriptive, with no evaluative language.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "description": { "description": "Markdown. Descriptive, like `summary`.", "type": "string" },
+        "firmware_type": {
+          "description": "For `kind: firmware`.",
+          "enum": ["full-replacement", "framework", "engine", "app", "content-pack", "user-plugin", "reference-template"]
+        },
+        "tool_role": {
+          "description": "For `kind: tool`.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["editor", "librarian", "flasher", "patcher", "sdk", "emulator", "companion", "converter", "utility"]
+          }
+        },
+        "runtime": {
+          "description": "Where it runs.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["browser", "desktop", "mobile", "cli", "on-device", "daw-plugin"] }
+        },
+        "features": {
+          "description": "Terms from the governed vocabulary (`ifw vocabulary`). The list in this draft is provisional.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "vocabulary": "features",
+            "enum": [
+              "ableton-link",
+              "arpeggiator",
+              "bluetooth-midi",
+              "cv-gate",
+              "delay",
+              "fm",
+              "granular",
+              "looper",
+              "microtuning",
+              "midi-clock",
+              "mpe",
+              "osc",
+              "polyphonic",
+              "preset-storage",
+              "reverb",
+              "sampler",
+              "scripting",
+              "sd-card-storage",
+              "sequencer",
+              "usb-audio",
+              "usb-midi",
+              "wavetable"
+            ]
+          }
+        },
+        "tags": {
+          "description": "Open, descriptive only, and site-neutral. Terms that become common are nominated for `features`.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/kebab" }
+        },
+        "built_with": {
+          "description": "Implementation facts. When omitted, consumers fall back to the host's detected languages.",
+          "type": "object",
+          "properties": {
+            "languages": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "c",
+                  "cpp",
+                  "rust",
+                  "lua",
+                  "python",
+                  "javascript",
+                  "typescript",
+                  "faust",
+                  "max",
+                  "pd",
+                  "supercollider",
+                  "assembly",
+                  "other"
+                ]
+              }
+            },
+            "frameworks": {
+              "description": "SDKs and libraries, not hardware.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/kebab" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "format": "uri" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "license": {
+          "description": "An SPDX identifier or expression, or `proprietary` / `unspecified`.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.+-]+(?: (?:AND|OR|WITH) [A-Za-z0-9.+-]+)*$",
+          "errorMessage": "must be an SPDX identifier or expression (for example MIT or GPL-3.0-only), or `proprietary` / `unspecified`"
+        },
+        "license_notes": { "type": "string" },
+        "source_status": {
+          "description": "Describes the firmware's code, not this repo. Defaults to `open`.",
+          "enum": ["open", "patcher-only", "binary-only", "closed"]
+        },
+        "targets": {
+          "description": "Devices, variants or platforms, by shared slug, alias or id. Order has no meaning in core; list the one you first wrote for first.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "if": { "type": "string" },
+            "then": { "$ref": "#/$defs/slug" },
+            "else": { "$ref": "#/$defs/targetObject" }
+          }
+        },
+        "runs_on": {
+          "description": "For `kind: tool`. Boards the tool itself runs on as firmware.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "version": {
+          "description": "Defaults to the newest tag or release.",
+          "$ref": "#/$defs/versionString"
+        },
+        "deprecated": { "description": "The author declares end of life.", "type": "boolean" },
+        "superseded_by": { "description": "With `deprecated: true`.", "$ref": "#/$defs/entryRef" },
+        "based_on": { "description": "Only when this is not a fork on the forge.", "$ref": "#/$defs/entryRef" },
+        "companion_of": { "$ref": "#/$defs/entryRef" },
+        "same_as": {
+          "description": "The same project elsewhere.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "format": "uri" }
+        },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+        "install": {
+          "description": "The entry-level default. An artifact's own `install` overrides any of these fields.",
+          "$ref": "#/$defs/install"
+        },
+        "media": {
+          "description": "Links to demos. The first video is the author's main one.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/mediaItem" }
+        },
+        "homepage": { "description": "Project site, forum thread or installer page.", "type": "string", "format": "uri" },
+        "source": {
+          "description": "Only when the code is not in this repo. Otherwise the hosting repo is the source.",
+          "type": "string",
+          "format": "uri"
+        },
+        "links": {
+          "description": "Everything else, by name: `manual`, `changelog`, `discussion`, `editor`. A value is a URL or a path in this repo.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "errorMessage": "link names are lowercase snake_case"
+          },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+(?:-[a-z0-9]+)*$": {
+          "description": "A site's profile. It is public when the block carries its own `schema` URL, and unsupported otherwise.",
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "tool" } }, "required": ["kind"] },
+          "then": {
+            "properties": {
+              "firmware_type": { "not": {}, "severity": "warning", "errorMessage": "only applies when `kind` is `firmware`" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "firmware" } }, "required": ["kind"] },
+          "then": {
+            "properties": {
+              "tool_role": { "not": {}, "severity": "warning", "errorMessage": "only applies when `kind` is `tool`" },
+              "runs_on": { "not": {}, "severity": "warning", "errorMessage": "only applies when `kind` is `tool`" }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["source_status"],
+            "properties": { "source_status": { "enum": ["patcher-only", "binary-only", "closed"] } }
+          },
+          "then": {
+            "anyOf": [
+              { "required": ["homepage"] },
+              {
+                "required": ["artifacts"],
+                "properties": {
+                  "artifacts": { "contains": { "required": ["kind"], "properties": { "kind": { "const": "purchase" } } } }
+                }
+              }
+            ],
+            "errorMessage": "when `source_status` is not `open`, set `homepage` or add a `purchase` artifact"
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://altstrument.org/schema/x-altstrument/v1.json",
+  "title": "x-altstrument v1",
+  "description": "The altstrument profile (spec section 4.1): what an author may write for altstrument on top of core. It covers the `x-altstrument` block alone. Status, risk level, audience, quality and concerns are altstrument's own data and cannot be set here.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "description": "Marks the block as a public, versioned extension.",
+      "const": "https://altstrument.org/schema/x-altstrument/v1.json"
+    },
+    "maturity": {
+      "description": "The author's own judgment of readiness.",
+      "enum": ["experimental", "beta", "stable"]
+    },
+    "featured_video": {
+      "description": "Index into the core `media` list, when the main video is not the first one.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "slug": {
+      "description": "Preferred URL slug on altstrument.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "errorMessage": "must be lowercase kebab-case"
+    },
+    "interface": {
+      "description": "What each control does (spec section 5.2). Checked against the target's control profile when altstrument has one.",
+      "type": "object",
+      "properties": {
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 },
+              "trigger": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "when": { "description": "The id of a mode in which this entry applies.", "type": "string" },
+              "name": { "type": "string", "minLength": 1 },
+              "description": { "type": "string" },
+              "signal": { "enum": ["audio", "cv", "gate", "midi", "clock"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "gestures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["control", "action", "name"],
+            "properties": {
+              "control": { "type": "string", "minLength": 1 },
+              "action": { "type": "string", "minLength": 1 },
+              "when": { "type": "string" },
+              "name": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "leds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "when": { "type": "string" },
+              "name": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

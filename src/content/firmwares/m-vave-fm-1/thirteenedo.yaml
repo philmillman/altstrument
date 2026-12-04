@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: Thirteen
+summary: >-
+  Latching drone machine in 13EDO for the FM-1: tap a key to start its drone and tap again to fade it out, up to 27 drones at once, each a fundamental with four 13EDO overtones.
+description: >-
+  Thirteen tunes the FM-1's 27 keys to 13 equal divisions of the octave, about 92.3 cents a key, so the first, middle and last keys are C3, C4 and C5. Each drone mixes sine, triangle, sawtooth and square waves set by the four knobs, with fade times from 0.1 s to 60 s, a beating control that detunes the overtones against the fundamental, a low-pass filter and a plate reverb. Six LFOs can move the filter and the wave levels, and four overtones per drone have their own intervals, levels and LFOs. Drones start and fade out on key taps. A CPU meter shows the audio load, and above 80 % the oldest drone is dropped with a fast fade. The platform is the FM-1 Firmware Kit, taken from Felucca through M-Vave-OP1 and a repository by R. Luke DuBois. Seven versions came out on 2026-12-04, from 0.1 to 0.7, each adding features such as the LFOs and overtones.
+status: active
+authors:
+- name: Hans Tammen
+  url: https://github.com/hansteg
+source: https://github.com/hansteg/thirteenedo
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE and LICENSING.md give GPL-3.0-only, with the platform derived from Felucca. The committed vendor/m-vave/FM-1_015.fwsc matches M-VAVE's licensed V15 recovery image by git blob SHA (ce49cc1595b67347c68a3ac7463017f9fa8c19dd) and size (699,956 bytes), which M-VAVE publishes under Apache-2.0 in m-vave/fm1_open. LICENSING.md says it is used only by the installers' return to the stock firmware and is never part of a package.
+homepage: https://hansteg.github.io/thirteenedo/webapp/installer/
+based_on: m-vave-fm-1/felucca
+distribution: browser-installer
+install_notes: >-
+  Open the web installer in Chrome or Edge with the FM-1 on USB, or run tools/fm1_install.py on the release's thirteen-0.7.fwsc. tools/fm1_install.py --stock, or the installer, returns the FM-1 to the official firmware. The README says to read its Safety section first: the FM-1 has one firmware bank, a boot guard sends the unit to the chip's boot mode after two failed boots, and OCT- plus OCT+ held for 5 seconds does the same on purpose. It advises having the FM-1-transporter at hand and a flash backup for a first install of any new firmware.
+brick_risk: false
+tags: [synth-engine, drone, ambient, lfo, reverb, scales, emulator]
+versions:
+- version: '0.7'
+  date: 2026-12-04
+  url: https://github.com/hansteg/thirteenedo/releases/tag/v0.7
+  notes: Latest of seven releases, 0.1 to 0.7, all published on this day.

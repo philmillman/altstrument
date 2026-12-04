@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: Freeverb for fm1-dock
+summary: >-
+  Reverb effect module for fm1-dock, a fixed-point port of Jezar's Freeverb with room, damping, width and mix knobs and a
+  freeze mode that holds the tail.
+description: >-
+  An effect that runs under whichever synth plays in fm1-dock. ROOM sets the decay, with a position past 100 that shuts the
+  input and holds the tail, DAMP sets how quickly the highs die, WIDTH goes from mono to full stereo and MIX is dry against
+  wet, where zero returns the input unchanged. It runs at 22.05 kHz with seven combs a channel and four allpasses so the delay
+  lines fit the dock's 24 KiB of effect memory, uses about 22.2 KiB of it and about 9 percent of an audio block in the
+  emulator. Rounding is toward zero so the tail ends in silence. The repository has a host test that checks output range,
+  bit-exact bypass at zero mix, freeze, stereo and loudness against a floating-point Freeverb.
+status: active
+authors:
+  - name: Jeremy Murray-Wakefield (Jeremy-MW)
+    url: https://github.com/Jeremy-MW
+source: https://github.com/Jeremy-MW/freeverb-fm1-dock
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE holds the GPL-3.0 text and the README says GPL-3.0-only, because it builds against fm1-dock's GPL-3.0 module header.
+  The algorithm is Jezar's Freeverb; the README names no separate licence for it.
+homepage: https://github.com/Jeremy-MW/freeverb-fm1-dock
+distribution: source-only
+requires_stock: fm1-dock
+install_notes: >-
+  Build with ./build.sh against an fm1-dock checkout and its JieLi toolchain on Linux x86-64 or WSL, then deploy the .dock file
+  with fm1-dock's tools/dock.py or by dropping it on the web console. On the unit, hold HOME, turn SELECT past the last synth to
+  OPTIONS, and pick FREEVERB on the EFFECT line. A module is not a firmware, so fm1-dock's USB rescue and updater stay in place.
+brick_risk: false
+tags: [fx, reverb, platform]
+versions:
+  - version: main @ c9d272f
+    date: 2026-12-03
+    url: https://github.com/Jeremy-MW/freeverb-fm1-dock/commit/c9d272f22d55823fa4ea1fc322f4890aaf6c57a3
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,53 @@
+device: m-vave-fm-1
+runs_on: [203-systems-cardenza]
+name: FM1 Card Buddy
+kind: tool
+summary: >-
+  Cardenza firmware that makes the card-sized synth a USB host for an FM-1: it installs firmware packages from the SD card or
+  the Firmware Hub, backs up and restores the flash, wakes a unit that will not start, and plays, loops and records it.
+description: >-
+  A port of fm1buddy's installer to the 203 Systems Cardenza and its CardenzaHAL, driven from the Cardenza's keyboard. It runs
+  the FM-1's update steps for a .fwsc package, reads the whole 1 MB flash to the card twice and compares the reads before saving
+  a backup, and restores a backup by writing only the sectors that differ between 0x4000 and 0xFF000, after saving the
+  current flash. It can turn the firmware in a backup into an installable package. Other screens list the Firmware Hub
+  (mutant.cloud's catalogue) with checked downloads, turn the Cardenza's keys into a two-octave MIDI controller, send and capture
+  SysEx sounds, record the FM-1's USB audio to WAV with MIDI clock sync, trim and time-stretch takes, and run a four-track looper.
+  The firmware switches off the Cardenza's USB device mode to run the port as a USB host, so it cannot be published on the 203
+  community and is built from source. The Cardenza gives no power in host mode and has no battery, so it needs a powered OTG
+  adapter or Y cable. The README reports that USB audio dongles did not connect on the Cardenza yet. It is not made by M-VAVE or 203 Systems.
+status: active
+authors:
+  - name: R2works
+    url: https://github.com/R2works
+source: https://github.com/R2works/fm1-card-buddy
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE holds the GPL-3.0 text and LICENSING.md says GPL-3.0-only, because the installer comes from fm1buddy. Capicola's
+  time-stretch headers in main/capicola are included unmodified under their AGPL-3.0 LICENSE, which LICENSING.md notes differs from its
+  product page. m-bootloader's flash loader, FM-1-transporter and jl-uboot-tool code are MIT and the 5x7 font is BSD-3-Clause.
+  CardenzaHAL, a submodule, keeps its own licence. No M-VAVE firmware is in the repository.
+homepage: https://r2works.github.io/fm1-card-buddy/
+based_on: m-vave-fm-1/fm1buddy
+distribution: source-only
+requires_stock: A Cardenza with the 203 Launcher; an FM-1 that takes the boot loader's key for backups
+install_notes: >-
+  No release builds. Build with ESP-IDF 5.3.5 and CardenzaHAL's tools/cardenza.py build, put the Cardenza in the 203 Launcher
+  on a computer's USB (hold fn at start-up, or HOME then Back to Launcher) and run 203cli flash --bin build/fm1_card_buddy.bin.
+  Backup writes nothing to the FM-1 and the restore never touches the chip's first 16 KB. An install that stops leaves the FM-1 in
+  update mode, and plugging it in and installing again finishes it; the manual covers a unit that does not start.
+brick_risk: false
+tags: [flasher, usb-midi, midi, utility, backup, looper, esp32-s3, sd-card]
+image:
+  url: https://raw.githubusercontent.com/R2works/fm1-card-buddy/main/docs/screens/menu.png
+  alt: >-
+    FM1 Card Buddy's main menu on a dark screen, with Install highlighted in yellow above Firmware Hub, Back up, Backups
+    and Play, and the connected FM-1_013 shown in green at the top right
+  credit: R2works
+  source_url: https://r2works.github.io/fm1-card-buddy/
+  first_party: true
+versions:
+  - version: main @ 420a6c4
+    date: 2026-12-03
+    url: https://github.com/R2works/fm1-card-buddy/commit/420a6c4d4e213370a99f096d8c70b7dbdbc6af8c
+    notes: No tagged releases; this is the latest commit, which prepares the public source with credits, licence notices and the website. The app's own version is 0.16.0.

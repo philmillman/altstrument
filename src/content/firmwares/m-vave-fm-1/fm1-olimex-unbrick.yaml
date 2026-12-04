@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+name: FM-1 Olimex Unbrick
+kind: tool
+summary: >-
+  Firmware for an Olimex ESP32-S3-DevKit-LiPo that revives an FM-1 showing no USB device: it forces the chip's ROM boot mode, makes a
+  verified backup and installs a recovery bootloader so the stock firmware can be flashed again with M-UPGRADE.
+description: >-
+  A port of Synth Rescue from the Cardputer to the Olimex board, which has two USB-C ports: one for the serial console and one
+  whose native USB pins send the JieLi boot key and then act as a USB host to the FM-1. A Python helper drives the board from a
+  computer. It identifies the unit, reads the whole 1 MiB flash twice and saves the backup only when the CRC32 values match the
+  chip's, then, after a typed WRITE, writes m-bootloader into 0x0000 to 0x3FFF and erases 0x4000 to 0xFEFFF. The top flash page, which holds the
+  unit's own key data, is never written. The unit then shows up as FM-1 Update over MIDI. A tutorial and the console logs of three
+  sessions on one unit are in the repository; the README reports a recovery of a unit that an interrupted flash had left dark. The
+  repository holds no M-VAVE firmware, and the README tells you to keep your backup private.
+status: active
+authors:
+- name: HeraCcarlo
+  url: https://github.com/HeraCcarlo
+source: https://github.com/HeraCcarlo/unbrick-fm1
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright 2026 HeraCcarlo. olimex-firmware/ also carries the MIT licence of Julius Vitkauskas's
+  cardputer-synth-rescue and m-bootloader, whose bootloader images are embedded in the firmware.
+based_on: m-vave-fm-1/cardputer-synth-rescue
+distribution: source-only
+install_notes: >-
+  Build the board firmware with PlatformIO (pioarduino 55.03.312) and flash it over the Olimex UART port, then run the helper with
+  the FM-1 switched off and charged, switching it on when asked. The write needs a valid backup from the same session and the typed
+  word WRITE. It replaces the bootloader and erases the firmware area, so earlier settings are lost; afterwards flash the stock
+  firmware with M-UPGRADE. If the unit still shows up over USB, the README says to use M-VAVE's updater instead.
+brick_risk: true
+tags: [flasher, loader, backup, utility]
+versions:
+- version: main @ 76cd7ae
+  date: 2026-12-04
+  url: https://github.com/HeraCcarlo/unbrick-fm1/commit/76cd7ae3b95436364a40ff7cbe0cc5b2f1e245ad
+  notes: No tagged releases; this is the latest commit.

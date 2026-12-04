@@ -1,0 +1,41 @@
+device: portmaster-compatible-handhelds
+name: D-TRK (RG351V and R36S port)
+summary: Port of the D-TRK 16-track tracker with a built-in synth to the Anbernic RG351V on ArkOS, with a button remap wizard for R36S clones.
+description: >-
+  D-TRK is a tracker with 16 tracks, per-track lengths and speeds, chord, arpeggio and generator tools, a modulation matrix,
+  scenes with a crossfader, a song page and a synth with FM, drum, wavetable, string, sample, chip and bytebeat engines. The
+  project's main target is a DIY build on a WT32-SC01 Plus and a Teensy 4.1. Since v2.1.1 a separate build runs on the
+  RG351V under ArkOS, using SDL2 with KMSDRM video and ALSA audio, showing a battery indicator and storing projects on the
+  active games card. USB MIDI works through the OTG port; the README says the stock RG351V ArkOS image lacks the Bluetooth
+  and PipeWire services used for BLE MIDI on KNULLI. The v2.2.0 remap wizard and its controls.cfg file are aimed at R36S
+  clones and other units whose buttons differ. This is an ArkOS ports-folder package, not a PortMaster package.
+status: active
+authors:
+  - name: deemonoise
+    url: https://github.com/deemonoise
+source: https://github.com/deemonoise/D-TRK
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The firmware, tests, scripts and documentation are GPL-3.0-only. The enclosure and wiring diagrams are CERN-OHL-S-2.0. The
+  README says the D-TRK name and logo are not covered, so a modified build may say it is based on D-TRK but may not be sold
+  under that name without permission.
+homepage: https://github.com/deemonoise/D-TRK/blob/main/ports/rg351v/README.md
+distribution: download
+requires_stock: ArkOS on the RG351V (R36S and clones need button mapping)
+install_notes: >-
+  Extract d-trk-rg351v.zip from the release into the active ports folder of the games card (/roms/ports/, or /roms2/ports/
+  with a second card), keep D-TRK.sh next to the d-trk-rg351v folder, restart EmulationStation and start D-TRK from Ports.
+  Nothing is flashed. If the D-pad does not work on a clone, the port guide explains how to log raw button codes and write
+  settings/controls.cfg by hand.
+brick_risk: false
+tags: [tracker, sequencer, synth-engine, sampler, generative, handheld, sdl2]
+versions:
+  - version: v2.2.0
+    date: 2026-12-01
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.2.0
+    notes: Adds a button remapping wizard with a controls.cfg fallback for R36S clones and other handhelds.
+  - version: v2.1.1
+    date: 2026-11-24
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.1.1
+    notes: First release with the RG351V port on ArkOS.

@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: Ison
+summary: >-
+  Drone synth for the FM-1 with a swarm of detuned wavetable oscillators and a choir voice sung through breathing vowel filters, three LFOs with a routing matrix, a chord sequencer, shimmer reverb and stereo spread.
+description: >-
+  Ison is named after the held note under Byzantine chant. Voice A is a swarm of band-limited wavetable oscillators with a low-pass filter, drive and chorus. Voice B plays the same oscillators through three singers, each with its own vibrato, drift and bank of formant filters, and morphs between two vowels; the singers take turns to breathe, so the choir does not drop out together. Three LFOs (sine, breath, shruti, random) can be routed to any knob, and a matrix page lists every route. A chord sequencer of up to eight steps moves through the scale degrees of the chosen key, with ten scales, an A4 setting and just intonation. When a chord, key, wave or preset changes, each oscillator hands its old note to a fading ghost, so the sound crossfades instead of dipping. The master has an eight-line reverb with shimmer, a stereo spread per voice and a limiter, and eight user slots keep sounds. The FM-1 plays six singers per chord tone and a CPU guard lowers the number of swarm layers when the audio load is high. The firmware is built on fm1-base and shares one DSP core with a macOS app and AU, VST3 and CLAP plugins in the same repository, which are outside this catalog. The Mac app can link to the FM-1 over USB SysEx, so knob moves go to the unit and key, scale and octave changes come back, and it can save sounds into the FM-1's user slots.
+status: active
+authors:
+- name: Toon Nelissen
+  url: https://github.com/Akashic-Trance-Machines
+source: https://github.com/Akashic-Trance-Machines/Ison
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The README states MPL-2.0 for Ison, with fm1-base and felucca-bsp under MPL-2.0 as well and the CLAP, VST3 and AudioUnit SDKs under their own licences for the desktop builds.
+homepage: https://akashic-trance-machines.github.io/Ison/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  Open the install page in Chrome or Edge with the FM-1 on USB, or use the macOS app's Settings, or run fm1-base's tools/fm1_install.py on ison-1.0.fwsc from the release. The release notes say the installer can put M-VAVE's own firmware back. Writing flash mutes the audio, so the firmware saves only when SAVE is pressed or after PLAY has silenced the drone.
+brick_risk: false
+tags: [synth-engine, ambient, drone, chords, sequencer, lfo, reverb, fx]
+image:
+  url: https://raw.githubusercontent.com/Akashic-Trance-Machines/Ison/main/fm1/docs/home.png
+  alt: Ison's HOME page on the FM-1 screen showing D DORIAN, a row of keys with the chord's notes marked, and four knobs for chord A, chord B, vowel mix and reverb
+  credit: Akashic Trance Machines
+  source_url: https://github.com/Akashic-Trance-Machines/Ison
+  first_party: true
+versions:
+- version: '1.0'
+  date: 2026-12-03
+  url: https://github.com/Akashic-Trance-Machines/Ison/releases/tag/v1.0
+  notes: First release, with the FM-1 package ison-1.0.fwsc and the macOS app and plugins.

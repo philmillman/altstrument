@@ -1,0 +1,51 @@
+device: m-vave-fm-1
+runs_on: [novation-launchkey-mini-mk4]
+name: Launchkey FM-1
+kind: tool
+summary: >-
+  Patches for the Novation Launchkey Mini 25 MK4 so that an FM-1 running JIANT FM uses it as a stand-alone controller: the FM-1 draws
+  the Launchkey's screen, takes its knobs, and plays drums and chords from the pressure-sensitive pads.
+description: >-
+  This repository is the Launchkey half of the project and its documentation. A set of assembly patches and Python build tools
+  turn Novation's 1563 update file, which you download yourself, into a hybrid build that the FM-1 can host over USB. The FM-1 shows
+  the selected track and eight values on the Launchkey's display, maps two of JIANT's pages onto the eight knobs, plays the eight drum
+  sounds from the pads with a pressure response, and strums scale chords or a captured chord from the pads. The FM-1 side is a
+  separate fork of JIANT in chchatham/JIANT-launchkey. A Mac tunnel service can relay between the two devices for testing. The
+  hybrid build comes from the same patch method as Neptune Groovebox and also runs that app. The README says it is a work in
+  progress, tested with one Launchkey and one FM-1, and that the direct link works with one power-injecting USB adapter on one setup.
+  It includes a manual, a printable panel overlay and notes on the Launchkey firmware. No Novation or M-VAVE firmware is in
+  the repository, and no ready-made package is offered.
+status: active
+authors:
+- name: chchatham
+  url: https://github.com/chchatham
+source: https://github.com/chchatham/launchkey-fm1
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The README says GNU AGPL version 3 as published by the Free Software Foundation, with no "or later" wording, and the documents
+  are under the same licence. The FM-1 fork is a separate work under GPL-3.0-only. Novation's firmware and documentation are not
+  part of the repository.
+based_on: novation-launchkey-mini-mk4/neptune-groovebox
+distribution: patch-your-own
+requires_stock: Novation Launchkey Mini 25 MK4 firmware 1563 (update file from Novation) and JIANT FM on the FM-1
+install_notes: >-
+  Build the hybrid image with arm-none-eabi-gcc and Python on a Mac from your copy of Novation's 1563 update file and a checkout of
+  neptune-groovebox, then run tools/flash_hybrid.sh; the script was only run on a Launchkey that already had a Neptune or earlier
+  hybrid build. Build the JIANT fork separately and install it on the FM-1, then set the FM-1's USB mode to HOST. The build script
+  refuses to change the Launchkey's bootloader, and a build that cannot run USB and the update handler is recovered by holding Oct+
+  and Oct- while connecting USB, as for Neptune Groovebox. Go back with Novation's own updater and with JIANT's installer. Back up the FM-1's
+  projects first.
+brick_risk: false
+tags: [controller-mode, midi, patcher, display, reverse-engineering]
+image:
+  url: https://raw.githubusercontent.com/chchatham/launchkey-fm1/main/docs/mockups/camera-launchkey-drum-pads.jpg
+  alt: Launchkey Mini MK4 in the dark with its 16 pads lit in a rainbow of colours, a small OLED screen showing a grid of parameter names and values, and the mini keys below
+  credit: chchatham
+  source_url: https://github.com/chchatham/launchkey-fm1
+  first_party: true
+versions:
+- version: main @ c504e65
+  date: 2026-12-04
+  url: https://github.com/chchatham/launchkey-fm1/commit/c504e65d84df8b157b5d3f0dac50f338f137ac1d
+  notes: No tagged releases; this is the latest commit.

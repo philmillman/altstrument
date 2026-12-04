@@ -1,0 +1,58 @@
+device: deemonoise-d-trk
+name: D-TRK
+summary: Open firmware for the D-TRK pocket tracker, with 16 tracks, per-track lengths and speeds, generators, a modulation matrix and a 32-instrument synth.
+description: >-
+  The tracker runs on the WT32-SC01 Plus and the synth on the Teensy 4.1. A pattern has 16 tracks of 4 to 128 steps, each
+  with its own length and speed, and a step holds a note, volume, a chord and six effect commands such as slides, trig
+  conditions and parameter locks. Generators write arpeggios, chord progressions and bass lines into the pattern, a Dice
+  page builds whole arrangements in 46 styles, and per-track mutators change a pattern as it plays. The synth has 32
+  instruments of FM, drum, two-oscillator and wavetable, string-model, sampler, chip and bytebeat types, each with a filter,
+  envelopes and four LFOs, plus a mixer with track inserts, send effects, a master compressor and punch-in performance
+  effects. Songs of up to 128 slots, scenes with an A to B crossfader, MIDI output, WAV and stem export and microtonal
+  tunings from Scala files are included. The same code also builds for Linux handhelds, which have their own entries.
+status: active
+authors:
+  - name: deemonoise
+    url: https://github.com/deemonoise
+source: https://github.com/deemonoise/D-TRK
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The firmware, tests, scripts and documentation are GPL-3.0-only. The enclosure and wiring diagrams are CERN-OHL-S-2.0. The
+  README says the D-TRK name and logo are not covered by either licence.
+homepage: https://github.com/deemonoise/D-TRK
+distribution: download
+install_notes: >-
+  Each release has a USB package and an over-the-air image for the WT32-SC01 Plus and a .hex for the Teensy 4.1, or both
+  can be built with PlatformIO. The first Teensy install goes over its own USB with Teensy Loader before the case is closed;
+  after that the tracker updates both boards from its Wi-Fi page or the FILE menu. A new partition table, as introduced
+  with the two 8 MB firmware slots, needs one USB flash of the WT32, since an over-the-air update does not change it. Both
+  boards keep their own USB boot paths (the ESP32-S3 ROM download mode and the Teensy's program button), so a failed
+  update can be flashed again over USB.
+brick_risk: false
+tags: [tracker, sequencer, synth-engine, sampler, generative, fm, wavetable, midi]
+video:
+  url: https://www.youtube.com/watch?v=FvvStNYw0ig
+  first_party: true
+  found_via: https://github.com/deemonoise/D-TRK#readme
+versions:
+  - version: v2.2.0
+    date: 2026-12-01
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.2.0
+    notes: Adds a button remapping wizard for the handheld ports and a rebuilt Dice generator.
+  - version: v2.1.1
+    date: 2026-11-24
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.1.1
+    notes: Adds the RG351V port and fixes playback speed on the TrimUI Brick.
+  - version: v2.0.0
+    date: 2026-11-23
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.0.0
+    notes: First release for the two-board WT32-SC01 Plus and Teensy 4.1 build, with 16-lane kits, a modulation matrix and the first handheld ports.
+  - version: v1.1.0
+    date: 2026-11-23
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v1.1.0
+    notes: Last release for the single-board WT32-SC01 Plus build with a PCM5102A DAC.
+  - version: v1.0.0
+    date: 2026-10-15
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v1.0.0
+    notes: First release, for the single-board WT32-SC01 Plus build.

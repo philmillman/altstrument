@@ -1,0 +1,47 @@
+device: m-vave-fm-1
+name: Drelva Vave
+summary: >-
+  Melodee-based firmware with six synth tracks built from small machines, USB audio with each track on its own channel, a
+  browser emulator, and a remote-control protocol over USB and Bluetooth MIDI.
+description: >-
+  Rights warning: the repository carries Melodee's copies of the Casio CZ-1 factory tones and Sequential's Prophet-5/10
+  factory programs v1.03 as SysEx files under base/assets and platform/assets. The licensing file inherited from Melodee
+  says the rights stay with Casio and Sequential and that no licence is granted for them.
+  The core replaces Melodee's engines and interface with a set of machines, each its own sound engine, modelled on programs
+  of the Drelvarom Maschin3s family: sequenced hypnotic-techno basses and leads, a dark grainy synth, a pad and effects
+  box, breaks-style keys, a reese and a hoover. Six tracks play at once through master delay, reverb and filters, with LFOs
+  that reach every track's filter, tracks chosen with HOME and the white keys, and USB audio that sends the mix and
+  each track as separate inputs. A browser emulator runs the same core, and the repository documents a SysEx remote protocol
+  that a companion app uses over USB and Bluetooth MIDI. The install notes say it was installed on one FM-1 and
+  that Bluetooth had not been tried on hardware at that point. It is a port of Melodee 1.6.1 whose unmodified platform layer is
+  kept in base/.
+status: active
+authors:
+  - name: mordf0kas
+    url: https://github.com/mordf0kas
+source: https://github.com/mordf0kas/drelva-vave
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository has no top-level LICENSE or README. Its GitHub description and docs/INSTALL.md state GPL-3.0-only, and the
+  GPL-3.0 text sits in the Melodee platform copies in base/ and platform/. Fonts, icons, ported DSP and SDK files keep their
+  own licences (platform/LICENSES/), and the Casio and Sequential sound data keeps its owners' rights.
+homepage: https://mordf0kas.github.io/drelva-vave/
+based_on: m-vave-fm-1/melodee
+distribution: source-only
+requires_stock: M-VAVE V15 (V16 needs M-VAVE's updater to go back to V15 first)
+install_notes: >-
+  Build with python tools/build-fw.py --drelva on Windows, then run tools/install-fw.ps1, which uses Melodee's installer path.
+  No firmware package is published; the one release holds the browser emulator. docs/INSTALL.md says to keep the official V15
+  FM-1.fwsc, checks its SHA-256, and notes that custom installers refuse V16, so M-VAVE's updater has to take a V16 unit to V15
+  first. The way back is installing V15 with the same script ("Return to official V15"). An interrupted write is finished by
+  running the install again, holding OCT- while switching on gives update mode, and Melodee's fm1-recover works from the chip's
+  ROM boot mode with a full flash backup made first; the document marks several of these steps as not tried with this build.
+  Do not install it over another custom firmware without going through V15 first. The author says to use it at your own risk.
+brick_risk: false
+tags: [synth-engine, sequencer, fx, usb-audio, emulator, fork]
+versions:
+  - version: main @ 6b42502
+    date: 2026-12-03
+    url: https://github.com/mordf0kas/drelva-vave/commit/6b425021c37c798e401cb3729b83910adbf0695b
+    notes: No tagged firmware releases; this is the latest commit. The only release, tagged emulator, holds the browser emulator HTML.

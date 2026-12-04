@@ -4,7 +4,7 @@ name: TabJam
 summary: Linux guitar practice app that draws and plays Songsterr tabs, listens to the pedalboard and, in a side panel, edits and backs up the Tank-G's presets over its USB MIDI port.
 description: >-
   TabJam is written in Rust with egui. It searches Songsterr, draws the tab and drum staff itself from Songsterr's JSON,
-  builds the song's MIDI and plays it with a General MIDI SoundFont, and listens to the guitar input with a pitch tracker to
+  builds the song's MIDI and plays it with a General MIDI SoundFont (or along with the song's recording fetched from YouTube), and listens to the guitar input with a pitch tracker to
   compare what is played with the tab, in a normal view and a falling-notes view with scoring. The pedal panel connects to the
   Tank-G through ALSA rawmidi. It loads presets, edits the six blocks live, saves, swaps and bypasses, and backs up all 36
   presets to a file before the first write and on request. An optional automatic tone mode asks the Claude command line for a
@@ -27,6 +27,11 @@ install_notes: >-
 brick_risk: false
 tags: [editor, presets, midi, usb-midi, rust, linux, backup]
 versions:
+  - version: main @ 21155a2
+    date: 2026-12-04
+    url: https://github.com/VitorCdSouza/tabjam/commit/21155a289e61e83f7280d53a7f98d99c9bd1f3ac
+    notes: >-
+      No tagged releases; this is the latest commit, a merge of a redesign. Since the previous entry the commits add a choice of sound source (the recording, the tab's MIDI or the click alone), a song's recording fetched from YouTube and synced along the song, and chord detection from the audio.
   - version: main @ fa77d5b
     date: 2026-12-02
     url: https://github.com/VitorCdSouza/tabjam/commit/fa77d5b

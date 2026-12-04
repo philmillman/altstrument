@@ -1,0 +1,33 @@
+device: roland-sp-808
+name: SP-808 Disk Studio
+kind: tool
+summary: Python tool for SP-808 and SP-808EX Zip disk images that browses banks and pads, exports takes to WAV, imports WAV files onto pads and copies images to and from a ZuluIDE card.
+description: >-
+  The tool reads FAT12 and FAT16 Zip disk images, bare or with a partition table, such as those used with a ZuluIDE or another
+  Zip emulator. It lists songs, banks, pads, takes and effect patches, exports pads or whole takes as 44.1 kHz WAV, imports a
+  WAV as a new take on a pad, edits pad level and play mode, clears pads and removes takes no pad uses. It can place an
+  SP808.PRG on the disk, which is how the Rosetta looper OS is installed, and it can find a ZuluIDE SD card, back up its image and
+  write one back. The take format, Roland's R-DAC compression, was reverse engineered for it and is described in docs/RDAC.md;
+  the README says the decoder matches the SP-808 bit for bit and the encoder is the author's own. The README rates it version
+  0.1 from October 2026 and says WAV import round-trips cleanly in the tool but had not been played back on a real SP-808. It
+  has a tkinter GUI, a command line and a Windows build script, and keeps a backup of the image before every write.
+status: maintained
+authors:
+  - name: JunkSmithWizard (yuyoi)
+    url: https://github.com/yuyoi
+source: https://github.com/yuyoi/sp-808-disk-studio
+source_status: open
+license: MIT
+license_notes: Covers the repository only. The README says it contains no Roland code.
+distribution: source-only
+install_notes: >-
+  Needs Python 3.8 or newer and numpy. Run python -m sp808studio for the GUI, or with a command for the CLI. It works on disk
+  image files and on the ZuluIDE SD card, not on the SP-808 itself, and writing commands keep a .bak copy of the image unless
+  told not to.
+brick_risk: false
+tags: [sampler, editor, converter, samples, cli, python]
+versions:
+  - version: master @ 9cda1ee
+    date: 2026-10-13
+    url: https://github.com/yuyoi/sp-808-disk-studio/commit/9cda1ee9cb1a7f9af4059f21cbb5fa113cab2426
+    notes: No tagged releases; this is the latest commit.

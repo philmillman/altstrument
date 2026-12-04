@@ -1,0 +1,29 @@
+device: m-vave-fm-1
+name: V.C.O. Reboot
+summary: >-
+  Studio of vintage gear models for the FM-1: MS-20 and SH-101 monosynths, DR-110 and SR-88 drum machines, two Farfisa keyboards and a bucket-brigade delay, sharing one sequencer and effects. Test build, not yet confirmed on a unit.
+description: >-
+  Rights warning: the firmware display and the offline editor embed cropped photographs of the modelled instruments taken from retailer, forum and magazine pages, which the README credits in CREDITS.md and says its firmware licence does not cover. No permission from the photographers or sites is stated.
+
+  V.C.O. Reboot recreates a duo's live set-up on the FM-1. It has two monosynths modelled on the Korg MS-20 (late revision) and Roland SH-101, drum machines modelled on the Boss DR-110 and Sound Master SR-88, a Farfisa PR-110R with Bravissimo arpeggiator and a Farfisa Soundmaker, all sharing a sequencer and effects. The effects are a DOD 680 analog delay, a spring reverb, an Ibanez CS9 stereo chorus and a PT9 phaser. The DOD 680 is modified to model a Reticon bucket-brigade chip: past about 300 ms the repeats darken, the clock whistle falls into the audible range and crowd-like noise rises, the time limit can be set from 550 to 600 ms, and high feedback self-oscillates. In the signature patch the Bravissimo arpeggiator drives the MS-20 through its external signal input, and SEL switches between manual playing and that linked patch. A standalone HTML editor holds the synth engine in WebAssembly, the pictures and the firmware installer, so it plays in a desktop browser and installs from the same page. The firmware and editor still show the name VCO Studio 0.3, and the interface text is Italian. The README says the firmware booted in an emulator and audio and installer checks ran in software, but installation and playback on a real FM-1 are unconfirmed.
+status: active
+authors:
+- name: Mario Texture
+  url: https://github.com/mongio
+source: https://github.com/mongio/V.C.O.-Reboot-FM-1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The repository has no top-level LICENSE file. The firmware source in work/vco has its own MPL-2.0 LICENSE, and the vendored fm1-base and felucca-bsp archives keep their licences. CREDITS.md says that licence does not cover the third-party photographs. The firmware, editor and demo WAV are committed under dist/.
+homepage: https://github.com/mongio/V.C.O.-Reboot-FM-1
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  The README says to back up the FM-1 with M-Flasher first, save the editor file from dist/ and open it in desktop Chrome or Edge, then press Installa su FM-1 and Install with the FM-1 on a USB data cable. The same VCO_Studio_FM1_0_3_TEST.fwsc is also in dist/ with SHA-256 checksums. The README marks it a test build and does not describe a way back; the FM-1's ROM bootloader and other FM-1 installers are the fallback.
+brick_risk: false
+tags: [synth-engine, drums, sequencer, fx, delay, reverb, arpeggiator, editor, emulator]
+versions:
+- version: main @ 093a4f6
+  date: 2026-12-03
+  url: https://github.com/mongio/V.C.O.-Reboot-FM-1/commit/093a4f6
+  notes: No tagged releases; this is the latest commit, which publishes the 0.3 TEST firmware, editor and a Reticon delay demo.

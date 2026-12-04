@@ -1,0 +1,46 @@
+device: realtimeaudiolab-erreger
+name: Erreger
+summary: Port of the InfeKt-FM1 synth engine to an ESP32-S3 touchscreen board, with three oscillators, two filters, a modulation matrix, effects, an arpeggiator and a touch editor.
+description: >-
+  Erreger takes parts of J0KERPACK's InfeKt-FM1 1.19.8 engine and runs them on the ESP32-S3 at 32 kHz with six voices. A
+  voice has three oscillator sections with wavetables, FM and sync, two filters with routing and their own envelopes, three
+  LFOs and six modulation matrix slots, with unison. Effects include delay and reverb, chorus, phaser, distortion, EQ and a
+  shimmer. The arpeggiator has hold and swing and follows an internal or external MIDI clock. The touch editor has 37
+  pages, and 30 MIDI CCs are mapped by default with 192 targets for MIDI learn. It ships 128 of its own sounds; the 256
+  factory sounds and nine wavetables of InfeKt-FM1 are not included, and a Windows SD card builder converts them locally
+  from InfeKt-FM1's own installer package. The author reports that the RC2 build was confirmed on hardware and that V1.0.0
+  only renames it, with the final build and smoke test not recorded separately.
+status: active
+authors:
+  - name: RealTimeAudioLab
+    url: https://github.com/RealTimeAudioLab
+source: https://github.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README keeps InfeKt-FM1's GPL-3.0-only licensing, with J0KERPACK's additional
+  permission for linking the JieLi SDK libraries carried in UPSTREAM. The project says the firmware licence does not cover
+  the 128 included sound recipes as such and that their distribution terms are still to be documented. InfeKt-FM1's
+  factory sounds and wavetables have their own authors and are left out because permission for Erreger is unconfirmed.
+homepage: https://github.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer
+based_on: m-vave-fm-1/infekt-fm1
+distribution: source-only
+install_notes: >-
+  Make the board modification first, using the project's PDF guide. Build the sketch in the Arduino IDE with the board
+  settings and library versions in firmware/README.md (ESP32S3 Dev Module, 4 MB flash, OPI PSRAM, TinyUSB for USB MIDI)
+  and upload it over USB; no built firmware file is published. Copy the included USER sounds to the microSD card, and
+  optionally run the SD card builder on InfeKt-FM1's 1.19.8 installer package for the factory sounds. The ESP32-S3's ROM
+  download mode stays available for flashing again.
+brick_risk: false
+tags: [synth-engine, wavetable, fm, polyphonic, midi, port]
+image:
+  url: https://raw.githubusercontent.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer/main/images/gui/01_main.jpg
+  alt: Photo of the Erreger touchscreen on its MAIN page, with SYNTH, MOD, FX/ARP and PRESET/GLOBAL tabs, page buttons, filter cutoff and resonance and envelope sliders, and the preset name Dawn Halo
+  credit: RealTimeAudioLab
+  source_url: https://github.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer
+  first_party: true
+versions:
+  - version: V1.0.0
+    date: 2026-12-04
+    url: https://github.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer/releases/tag/V1.0.0
+    notes: First release, with the source package, the SD card builder and user manuals in English and German.

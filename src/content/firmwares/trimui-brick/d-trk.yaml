@@ -1,0 +1,43 @@
+device: trimui-brick
+name: D-TRK (TrimUI Brick port)
+summary: Port of the D-TRK 16-track tracker with a built-in synth to the TrimUI Brick on KNULLI, installed as a Ports entry and played with the handheld's buttons.
+description: >-
+  D-TRK is a tracker with 16 tracks, per-track lengths and speeds, chord, arpeggio and generator tools, a modulation matrix,
+  scenes with a crossfader, a song page and a synth with FM, drum, wavetable, string, sample, chip and bytebeat engines. The
+  project's main target is a DIY build on a WT32-SC01 Plus and a Teensy 4.1. Since v2.0.0 the same SDL2 build also runs on
+  the TrimUI Brick under KNULLI, with the D-pad and face buttons replacing the encoder and track buttons, up to 64 voices,
+  an on-screen controller remap wizard, recording from the built-in microphone or by resampling the tracker's own output,
+  and file transfer over KNULLI's network share. Projects and samples are kept in a saves folder outside the app folder.
+status: active
+authors:
+  - name: deemonoise
+    url: https://github.com/deemonoise
+source: https://github.com/deemonoise/D-TRK
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The firmware, tests, scripts and documentation are GPL-3.0-only. The enclosure and wiring diagrams are CERN-OHL-S-2.0. The
+  README says the D-TRK name and logo are not covered, so a modified build may say it is based on D-TRK but may not be sold
+  under that name without permission.
+homepage: https://github.com/deemonoise/D-TRK/blob/main/ports/brick/README.md
+distribution: download
+requires_stock: KNULLI
+install_notes: >-
+  Extract d-trk-brick.zip from the release into /userdata/roms/ports/ so D-TRK.sh sits next to the d-trk folder, choose
+  Update Gamelists in KNULLI and start D-TRK from Ports. Nothing is written to the console's firmware. The first launch opens
+  a demo project, and FILE then Save then Quit tracker returns to KNULLI.
+brick_risk: false
+tags: [tracker, sequencer, synth-engine, sampler, generative, handheld, sdl2]
+versions:
+  - version: v2.2.0
+    date: 2026-12-01
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.2.0
+    notes: Adds a button remapping wizard with a controls.cfg fallback for all handheld ports and a rebuilt Dice generator.
+  - version: v2.1.1
+    date: 2026-11-24
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.1.1
+    notes: The Brick now uses its built-in codec at 48 kHz through ALSA rate conversion, which corrects playback speed and pitch.
+  - version: v2.0.0
+    date: 2026-11-23
+    url: https://github.com/deemonoise/D-TRK/releases/tag/v2.0.0
+    notes: First release with the TrimUI Brick and Anbernic RG35XXSP ports.

@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: JamesOS CLI
+kind: tool
+summary: >-
+  Node.js command line and JavaScript library that read and change a JamesOS instrument over USB while it plays, with the JamesOS
+  Control Protocol (JCP) specification they implement.
+description: >-
+  The jamesos command reads or edits one musical thing per line: sounds, steps, patterns, the song, per-block mutes and project
+  slots, and prints what the instrument now holds. It talks to JamesOS 1.0 on the FM-1 and the SMK-37 Pro through USB MIDI. The
+  repository also holds @jamesos/core, the client library with the firmware's project and session decoders compiled to WebAssembly,
+  and a byte-level specification of JCP, which uses the research SysEx ID 7D and announces optional commands as capability bits. A
+  built-in guide is written for an AI coding assistant that can run shell commands, and the README says the person has to do the
+  listening. Only the project save and load commands write flash; both are refused while the transport plays, and the command line
+  asks for --yes. An undo history is kept on the computer.
+status: active
+authors:
+- name: Aaron Grando
+  url: https://github.com/aarongrando
+source: https://github.com/aarongrando/jamesos-cli
+source_status: open
+license: GPL-3.0-only
+homepage: https://gjelly.com/JamesOS/cli
+distribution: source-only
+requires_stock: JamesOS 1.0
+install_notes: >-
+  Needs Node.js 24 or newer and git: clone the repository, run npm install, then npm install -g ./packages/cli. Connect the instrument by
+  USB and close other software that holds its MIDI port. It does not write firmware; live edits are lost at power-off unless saved
+  to a project slot.
+brick_risk: false
+tags: [midi, utility, sysex, editor, ai]
+versions:
+- version: main @ 3059112
+  date: 2026-12-01
+  url: https://github.com/aarongrando/jamesos-cli/commit/3059112b879d6f05c091a25716e17bdd1a34dabc
+  notes: No tagged releases; this is the latest commit.

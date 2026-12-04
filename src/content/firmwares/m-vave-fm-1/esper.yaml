@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: ESPER
+summary: >-
+  Dungeon-synth firmware for the FM-1 built on GHOULBOX, with a drum track on a two-layer drum voice, ring-style knob
+  pages, and engines for guitar, choir, speech, horn and pipe organ, ported from the SMK-37 build.
+description: >-
+  The esper-fm1 branch of the ESPER repository applies the SMK-37 build's features to the FM-1 as they are ported:
+  the ESPER LINK backup protocol, the CALL horn sequencer, the singing VOICE engine and the ESPER Companion phone page
+  are each marked in its commits as a port of the SMK-37 branch. The engines are a BLADE electric guitar, a choir that
+  sings note names, a VOICE engine that speaks, a CARNYX lip-reed horn, pipe-organ registrations and a DRUM-X drum
+  track after JIANT's voice. The wheel sequencer writes steps from euclidean rings, and the project's own wheel data is
+  kept at the tail of user sample slot 3. A 3.5 mm MIDI input takes a breath controller through a TRS adapter. The
+  branch's README is still GHOULBOX's, its ESPER.md describes the SMK-37 Pro, and its status line reports hardware use
+  only on an SMK-37 Pro. How much of it has run on an FM-1 is not stated.
+status: active
+authors:
+  - name: Esper-Doll
+    url: https://github.com/Esper-Doll
+source: https://github.com/Esper-Doll/esper/tree/esper-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and LICENSE holds the GPL-3.0 text. LICENSES/ holds the notices for the bundled
+  third-party parts, among them DaisySP, Rings and msfa code, CC0 sample recordings and several SIL OFL fonts.
+homepage: https://esper-doll.github.io/esper/
+based_on: m-vave-fm-1/ghoulbox
+distribution: source-only
+install_notes: >-
+  Check out the esper-fm1 branch and build it with ./build.sh using the JieLi toolchain and the AC79 SDK, then install
+  the .fwsc with tools/fm1_install.py over USB MIDI. No release packages are published. Back up first with the
+  ESPER Companion page or a Felucca web editor. Holding OCT- while switching on starts a USB rescue; the chip's boot mode
+  and Felucca's installer, whose "Return to official V15" restores M-VAVE's firmware, are the ways back. The README
+  calls the project a hobby build with no warranty.
+brick_risk: false
+tags: [synth-engine, sequencer, drums, fx, ui, performance, fork]
+versions:
+  - version: esper-fm1 @ f862705
+    date: 2026-12-03
+    url: https://github.com/Esper-Doll/esper/commit/f8627050b402e2367a16fff49afb4c962e224716
+    notes: No tagged releases; this is the latest commit on the branch. It adds the ESPER Companion phone page for backup and restore.

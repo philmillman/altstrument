@@ -1,0 +1,33 @@
+device: synthux-spotykach
+name: Spotykach Cosmos
+summary: Standalone Spotykach firmware that runs four drifting stereo memory loops across two decks, with destructive tape-wear modes, deck coupling and a hall reverb.
+description: >-
+  Each deck has two circular SDRAM lines of up to 20 seconds at prime-related lengths, fed from live input or from WAV files
+  on the SD card. A norm-preserving blur matrix mixes the lines, a chaotic drift modulates pan and bleed, and four
+  disintegration modes age the loops. A centre switch chooses independent decks, a coupled four-line mode or a mode where
+  deck A's wear opens gates into deck B. A flux effect adds a large hall reverb and a filter, and the LED rings show the
+  memory contents. The repository has host DSP tests that render demo WAVs and a Makefile that builds the Daisy firmware.
+  The repository carries Synthux's license and a CREDITS file naming the Spotykach's original designers.
+status: active
+authors:
+  - name: phcuadra
+    url: https://github.com/phcuadra
+source: https://github.com/phcuadra/spotykach-cosmos
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE is MIT, copyright 2026 Synthux Academy, carried over from the Synthux repository. The repository also commits
+  bootloader-spotykach-v2.bin (blob c22e7be52b38034c3fa76de387b2e340ac2dd424), which matches by blob SHA the file in the
+  manufacturer's own MIT-licensed Synthux-Academy/Spotykach repository.
+based_on: synthux-spotykach/spotykach
+distribution: download
+install_notes: >-
+  Hold the rear Reset button for about three seconds until the bottom LEDs breathe white, then flash spotykach-cosmos.bin
+  from the release with flash.daisy.audio or dfu-util at 0x90040000. This writes the app only, not the bootloader.
+brick_risk: false
+tags: [looper, effects, ambient, reverb, experimental, open-source, daisy-seed]
+versions:
+  - version: v0.1.0-cosmos
+    date: 2026-12-04
+    url: https://github.com/phcuadra/spotykach-cosmos/releases/tag/v0.1.0-cosmos
+    notes: First release, with the compiled firmware and its SHA-256 checksum.

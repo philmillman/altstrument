@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://instrument-firmware.example/info/v1.json
+schema: https://instrument-firmware.example/info/v1.json
+id: ent_5VRP0NJCM9QH9P6XS69T92HEC4  # permanent; never edit
+name: Example Firmware
+kind: firmware
+summary: Replaces the NTS-1 stock OS with a four-voice wavetable engine.
+description: |
+  Four wavetable voices with per-voice filters, driven over MIDI. Follows MIDI
+  clock and stores presets on the device.
+firmware_type: full-replacement
+runtime: [on-device]
+features: [wavetable, polyphonic, midi-clock]
+tags: [four-voice]
+built_with:
+  languages: [cpp, c]
+  frameworks: [logue-sdk]
+authors:
+  - name: Jane Doe
+    url: https://github.com/janedoe
+license: GPL-3.0-only
+license_notes: Wavetables in assets/ are CC-BY-4.0.
+targets:
+  - korg-nts-1
+  - device: korg-nts-1-mk2
+    requires_stock: ">=1.2"
+    tested:
+      - version: "1.3.0"
+        result: works
+        on: hardware
+same_as:
+  - https://patchstorage.com/example-firmware/
+artifacts:
+  - file: build/example-1.3.0.bin
+    format: bin
+    name: Example 1.3.0
+  - release_asset: "example-*.bin"
+    format: bin
+  - url: https://example.com/example-1.3.0-mk2.bin
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    format: bin
+    target: korg-nts-1-mk2
+install:
+  method: download
+  mechanism: [usb-dfu]
+  writes: app-region
+  recovery: built-in-rescue
+  recovery_notes: Hold SHIFT on power-up for mask-ROM DFU.
+media:
+  - { type: video, url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", version: "1.3.0" }
+  - { type: audio, url: "https://soundcloud.com/janedoe/demo" }
+homepage: https://janedoe.dev/example
+links:
+  manual: https://janedoe.dev/example/manual
+  changelog: CHANGELOG.md
+
+x-altstrument:
+  schema: https://altstrument.org/schema/x-altstrument/v1.json
+  maturity: stable
+  featured_video: 0
+  slug: example-firmware

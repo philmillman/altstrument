@@ -3,6 +3,16 @@
 Status: **draft for discussion**. Nothing here is implemented.
 Context: RFC 0001 §5.7 (repo-native metadata), next step #5 (Phil and Dune).
 
+TODO:
+- replace "altstrument" with extension wording
+- support base info.yaml that is huge + importability of a hierarchy (monorepo use case)
+- don't worry about promotion of properties into core in v0
+- Testing should come out of core
+- Substitution rules for field "the value of this field exists over here" (core says whether or not this is allowed) "Do you allow a top level field to be duplicated in extension field?" something like $fieldname + "my special thing" (kep as simple as possible). Add an arbitrary block of variables. use them in fields below the variables. 
+- OPEN: Do we allow runtime data? When/how would folks retrieve that (not v1 but placeholder?)
+- 
+
+
 ## 1. Two levels
 
 | Level | What | Who defines it | Where it lives |
@@ -34,6 +44,8 @@ x-altstrument:
 
 A field belongs in core only when **anyone reading the repo would write the same value**. It is a fact, checkable against the code, the releases or the hardware.
 
+TODO: Deprecated needs to be a top level property AND a property of a version too (likely main case is prop of version)
+
 | Passes (fact) | Fails (opinion, judgment or threshold) |
 |---|---|
 | "installs over USB DFU", "writes the bootloader" | "low risk", "can brick" (a judgment about severity) |
@@ -45,6 +57,8 @@ A field belongs in core only when **anyone reading the repo would write the same
 
 Prose (`summary`, `description`) and free `tags` can't be checked mechanically. The core rule for them is **descriptive only**: what it does, not how good it is. Validators can flag obvious superlatives, but that is guidance, not enforcement.
 
+TODO: consumer level decide whether this flows or not (incl. prescribed tags) Do not allow DDOS of consumers via tag flood
+
 **Three kinds of value lists:**
 
 | Kind | Fields | Changed by |
@@ -55,6 +69,8 @@ Prose (`summary`, `description`) and free `tags` can't be checked mechanically. 
 
 When a useful field fails the test, the fix is usually to **put the underlying facts in core and let each site derive its own label**. Examples: `audience` becomes artifacts + `source_status` + `runtime`; `brick_risk` becomes `writes` + `mechanism` + `recovery`; `status` becomes release and commit dates.
 
+
+TODO: CUT this section
 ## 2. What the Workshop Computer experience taught us
 
 | WC learning | v1 rule |
@@ -73,6 +89,8 @@ When a useful field fails the test, the fix is usually to **put the underlying f
 ## 3. Core
 
 ### 3.1 Minimal file
+
+TODO: add related-targets
 
 ```yaml
 # yaml-language-server: $schema=https://<tbd>/info/v1.json
@@ -132,8 +150,23 @@ license_notes: Wavetables in assets/ are CC-BY-4.0.
 # homepage or a purchase artifact is required.
 source_status: open                   # open | patcher-only | binary-only | closed
 
+TODO: distribution instead of host (this is existing) with multiple dists each has metadata, one is patch-your-own
+TODO: works-with relationship with a device and a role on that relationship with a fixed set of options (zero or more is allowed):
+- Controller
+- Flasher
+TODO: resolve distribution vs runs_on vs targets vs artifacts tension 
+- distributions with artifacts as optional child 
+- Rename existing targets to hosts (top level list of devices a firmware/tool runs on)
+
+TODO: hardware revisions: do they have their own separate unique iDs?
+
 # ---- what it runs on (RFC §5.2) ----
-# Order has no meaning in core. Guidance: list the target you originally wrote for first.
+
+TODO: anything firmware specific needs to move to distributions/artifacts
+
+TODO: Testing in core is limited to author attestation
+TODO: Future-looking: attestation on testing (artifacts? Signed CI stuff / YouTube? etc)
+
 targets:                              # REQUIRED. Device | variant | platform, by shared slug, alias or id
   - korg-nts-1
   - device: korg-nts-1-mk2
@@ -177,6 +210,9 @@ artifacts:
 # The entry-level default; an artifact's own `install` overrides any of these fields.
 # Recovery that depends on the hardware (e.g. a mask-ROM rescue on one variant)
 # belongs on the device or variant in the hardware graph, not here.
+
+TODO: Don't love install as the name, should be a device property with potential firmware-specific override (per-version). Device itself has a bootloader location ie. writable vs read-only / ROM vs flash. Firmware flash access - extension prop
+
 install:
   method: download                    # download | browser-installer | patch-your-own | source-only | commercial
   mechanism: [usb-dfu]                # usb-dfu | uf2 | sd-card | midi-sysex | web-installer | vendor-updater | swd-jtag | other
@@ -188,6 +224,8 @@ install:
   requires_hardware: [usb-c-cable]    # dev_hardware node slugs (RFC §5.2), e.g. st-link
 
 # ---- pointers ----
+TODO: media should be top level and then version specific override
+
 media:                                # links to demos. The first video is the author's main one.
   - { type: video, url: "https://www.youtube.com/watch?v=…", version: "1.3.0" }
   - { type: audio, url: "https://soundcloud.com/janedoe/demo" }
@@ -426,6 +464,7 @@ The core JSON Schema (`/info/v1.json`) is generated from the same source as the 
 10. ~~Granularity of install facts~~ Decided: per entry, with an optional per-artifact `install` override (§3.2). Hardware-dependent recovery goes on the graph (§8).
 11. ~~Non-GitHub hosts~~ Decided: core is host-neutral and derived facts are best effort (§3.3). v1 crawls GitHub only, and other hosts are added by URL (§6.3).
 12. ~~Localisation~~ Decided: no rule in v1. Prose may be in any language, with no language declared. A language field or an `i18n:` block can be added later as a minor version.
+TODO: Filename standard? Simple language tag in filename. No tag = english-can. COULD have .ifw at root to point to dir or folder for ifw metadata
 13. ~~Nomination counting~~ Decided: distinct entries (§11). A monorepo's entries each count. Admission review still filters terms that are only used within one project.
 14. ~~Neutral tooling~~ Decided: a neutral `instrument-firmware` package with a CLI and a GitHub Action, in the schema repo. altstrument adds a plugin (§7). The command name is Q17.
 15. ~~Error recovery~~ Decided: tiered. Reject the file on a required-field or syntax error; otherwise drop the smallest invalid unit and report it (§7).

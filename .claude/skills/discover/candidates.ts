@@ -795,11 +795,20 @@ function gatherPriorArt(repos: string[], since: Date, problems: string[]): { com
 
 // ---- release sweep ----------------------------------------------------------------------------
 
+/** Code hosts the sweep can read. `gitea` covers Forgejo too (Codeberg and self-hosted instances). */
+type Forge = 'github' | 'gitea' | 'gitlab';
+
 interface SweepTarget {
   file: string;
   name: string;
   device: string;
+  /** `owner/repo` (GitLab: the full group path). */
   repo: string;
+  forge: Forge;
+  /** Host for gitea and gitlab targets; github.com otherwise. */
+  host: string;
+  /** The repo came from `homepage` because the entry has no `source` (binary-only release repos). */
+  viaHomepage?: boolean;
   /** Branch and subfolder of a `/tree/<branch>/<path>` source URL. */
   branch?: string;
   path?: string;
@@ -808,7 +817,29 @@ interface SweepTarget {
   text: string;
 }
 
-/** Every firmware entry whose `source` is a GitHub repo, except archived ones and SWEEP_SKIP_REPOS. */
+/** Web links for a target's releases, tags and commits, by forge. */
+function forgeUrl(t: Pick<SweepTarget, 'forge' | 'host' | 'repo'>, kind: 'release' | 'tag' | 'commit', ref: string): string {
+  const base = `https://${t.host}/${t.repo}`;
+  const r = encodeURIComponent(ref);
+  if (t.forge === 'gitlab') return `${base}/-/${kind === 'release' ? 'releases' : kind === 'tag' ? 'tree' : 'commit'}/${r}`;
+  if (t.forge === 'gitea') return `${base}/${kind === 'release' ? 'releases/tag' : kind === 'tag' ? 'src/tag' : 'commit'}/${r}`;
+  return `${base}/${kind === 'release' ? 'releases/tag' : kind === 'tag' ? 'tree' : 'commit'}/${r}`;
+}
+
+/** A GitHub repo URL as a homepage: the repo page, `#readme`, `/releases` or a `/tree/<branch>/<path>` folder. */
+const GITHUB_HOMEPAGE = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:\/tree\/([^/\s#?]+)(?:\/([^#?\s]+?))?)?\/?(?:\/releases\/?)?(?:[#?].*)?$/;
+
+/** A repo on another forge: `https://<host>/<owner>/<repo>`, GitLab subgroups and `/-/tree/<branch>/<path>` included. */
+const FORGE_SOURCE = /^https:\/\/([\w.-]+)\/([\w.-]+(?:\/[\w.-]+)+?)(?:\.git)?(?:\/-\/tree\/([^/\s]+)(?:\/(\S+?))?|\/src\/branch\/([^/\s]+)(?:\/(\S+?))?)?\/?$/;
+
+/** Hosts known to run GitLab; any other non-GitHub host is probed as Gitea/Forgejo. */
+const isGitlabHost = (host: string) => host === 'gitlab.com' || host.startsWith('gitlab.');
+
+/**
+ * Every firmware entry with a repo the sweep can read, except archived ones and SWEEP_SKIP_REPOS:
+ * a GitHub `source`; with no `source`, a GitHub `homepage` when the entry lists versions; or a
+ * `source` on another forge (Gitea, Forgejo, GitLab).
+ */
 function buildSweepTargets(): SweepTarget[] {
   const targets: SweepTarget[] = [];
   for (const dir of listDirs(CATALOG_DIRS[1])) {
@@ -822,24 +853,33 @@ function buildSweepTargets(): SweepTarget[] {
         continue; // buildCatalog already reported it
       }
       if (!fw || str(fw.status) === 'archived') continue;
-      const m = GITHUB_SOURCE.exec(str(fw.source));
-      if (!m) continue;
-      const repo = `${m[1]}/${m[2]}`;
-      if (SWEEP_SKIP_REPOS.has(repo.toLowerCase())) continue;
       const versions = arr(fw.versions)
         .map(asObj)
         .filter((v): v is Obj => !!v)
         .map((v) => ({ version: str(v.version), date: str(v.date) || undefined, url: str(v.url) || undefined }))
         .filter((v) => v.version);
+      const source = str(fw.source);
+      const base = { file: relative(ROOT, file), name: str(fw.name) || basename(file), device: basename(dir), versions, text: raw.toLowerCase() };
+      const gh = GITHUB_SOURCE.exec(source);
+      // A homepage-only entry with no versions has nothing to compare, and its repo may be a shared index.
+      const home = !source && versions.length ? GITHUB_HOMEPAGE.exec(str(fw.homepage)) : null;
+      const m = gh ?? home;
+      if (m) {
+        const repo = `${m[1]}/${m[2]}`;
+        if (SWEEP_SKIP_REPOS.has(repo.toLowerCase())) continue;
+        targets.push({ ...base, repo, forge: 'github', host: 'github.com', viaHomepage: !gh || undefined, branch: m[3], path: m[4] });
+        continue;
+      }
+      const f = source.startsWith('https://github.com/') || source.startsWith('https://gist.github.com/') ? null : FORGE_SOURCE.exec(source);
+      if (!f) continue;
+      const host = f[1].toLowerCase();
       targets.push({
-        file: relative(ROOT, file),
-        name: str(fw.name) || basename(file),
-        device: basename(dir),
-        repo,
-        branch: m[3],
-        path: m[4],
-        versions,
-        text: raw.toLowerCase(),
+        ...base,
+        repo: f[2],
+        forge: isGitlabHost(host) ? 'gitlab' : 'gitea',
+        host,
+        branch: f[3] ?? f[5],
+        path: f[4] ?? f[6],
       });
     }
   }
@@ -897,7 +937,7 @@ function sweepEntry(t: SweepTarget, data: SweepData, report: (msg: string) => vo
       kind: 'release',
       ref: r.tag,
       date: r.date,
-      url: r.url || `https://github.com/${t.repo}/releases/tag/${encodeURIComponent(r.tag)}`,
+      url: r.url || forgeUrl(t, 'release', r.tag),
       prerelease: r.prerelease || undefined,
       otherComponent: otherComponent(r.tag),
       mentioned: mentions(t.text, r.tag) || undefined,
@@ -928,7 +968,7 @@ function sweepEntry(t: SweepTarget, data: SweepData, report: (msg: string) => vo
           kind: 'commit',
           ref: `${branch} @ ${res.sha.slice(0, 7)}`,
           date: res.date,
-          url: res.url || `https://github.com/${t.repo}/commit/${res.sha}`,
+          url: res.url || forgeUrl(t, 'commit', res.sha),
         });
       }
     }
@@ -938,7 +978,7 @@ function sweepEntry(t: SweepTarget, data: SweepData, report: (msg: string) => vo
       hits.push({
         kind: 'tag',
         ref: name,
-        url: `https://github.com/${t.repo}/tree/${encodeURIComponent(name)}`,
+        url: forgeUrl(t, 'tag', name),
         otherComponent: otherComponent(name),
         mentioned: mentions(t.text, name) || undefined,
       });
@@ -950,7 +990,7 @@ function sweepEntry(t: SweepTarget, data: SweepData, report: (msg: string) => vo
     file: t.file,
     name: t.name,
     device: t.device,
-    repo: t.repo,
+    repo: `${t.forge === 'github' ? '' : `${t.host}/`}${t.repo}${t.viaHomepage ? ' (homepage)' : ''}`,
     top: top && { version: top.version, date: top.date },
     hits: hits.slice(0, SWEEP_HITS_MAX),
     more: Math.max(0, hits.length - SWEEP_HITS_MAX),
@@ -1082,7 +1122,178 @@ async function runReleaseSweep(
   return { stale: results.filter((r): r is StaleEntry => !!r), calls, ok };
 }
 
-/** Numeric parts of a version (`v3.0.2` → [3, 0, 2]); compares 3.0 as older than 3.0.1. */
+/** A JSON GET through politeFetch: robots.txt, Crawl-delay and the exclusion list apply. 404 → null. */
+async function fetchJson(url: string): Promise<unknown> {
+  const res = await politeFetch(url, {
+    forAI: true,
+    minIntervalMs: SAME_HOST_DELAY_MS,
+    timeoutMs: FEED_TIMEOUT_MS,
+    headers: { Accept: 'application/json' },
+  });
+  if (res.status === 404) {
+    await res.body?.cancel();
+    return null;
+  }
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new Error(`HTTP ${res.status}`);
+  }
+  return await res.json();
+}
+
+/** Gitea and Forgejo REST API (`/api/v1`): releases, tags, default branch and branch heads. */
+async function sweepGitea(host: string, repo: string, heads: { branch: string; path?: string }[], data: SweepData): Promise<void> {
+  const api = `https://${host}/api/v1/repos/${repo}`;
+  const meta = asObj(await fetchJson(api));
+  if (!meta) throw new Error('not found');
+  const releases = arr(await fetchJson(`${api}/releases?limit=20`))
+    .map(asObj)
+    .filter((r): r is Obj => !!r && r.draft !== true)
+    .map((r) => ({
+      tag: str(r.tag_name),
+      date: isoDay(str(r.published_at) || str(r.created_at)),
+      url: str(r.html_url),
+      prerelease: r.prerelease === true,
+    }));
+  const tags = releases.length ? [] : arr(await fetchJson(`${api}/tags?limit=10`)).map((t) => str(asObj(t)?.name)).filter(Boolean);
+  data.repos.set(repo.toLowerCase(), { defaultBranch: str(meta.default_branch) || undefined, releases, tags });
+  for (const h of heads) {
+    const q = new URLSearchParams({ sha: h.branch, limit: '1', ...(h.path ? { path: h.path } : {}) });
+    const list = await fetchJson(`${api}/commits?${q}`);
+    const c = asObj(arr(list)[0]);
+    const key = headKey(repo, h.branch, h.path);
+    if (list === null) data.heads.set(key, null);
+    else
+      data.heads.set(
+        key,
+        c && {
+          sha: str(c.sha),
+          date: isoDay(str(asObj(asObj(c.commit)?.committer)?.date) || str(c.created)) || undefined,
+          url: str(c.html_url),
+        },
+      );
+  }
+}
+
+/**
+ * GitLab: its REST API is closed to agents on gitlab.com (robots.txt `Disallow: /api/v*`), so this reads
+ * the public tags Atom feed. GitLab releases are always tags, so tags stand in for releases; branch
+ * heads (the commits feed is disallowed too) and the default branch are not available.
+ */
+async function sweepGitlab(host: string, repo: string, data: SweepData): Promise<void> {
+  const xml = await fetchText(`https://${host}/${repo}/-/tags?format=atom`);
+  const items = parseFeed(xml);
+  data.repos.set(repo.toLowerCase(), {
+    releases: items.map((i) => ({
+      tag: i.title,
+      date: i.date ? isoDay(i.date) : '',
+      url: forgeUrl({ forge: 'gitlab', host, repo }, 'tag', i.title),
+      prerelease: false,
+    })),
+    tags: [],
+  });
+}
+
+/**
+ * Release sweep for entries on Gitea, Forgejo and GitLab hosts. Every request goes through politeFetch,
+ * so a host whose robots.txt refuses agents (Codeberg disallows its API, feeds and release pages) is
+ * reported once with the entries it leaves unchecked, never worked around.
+ */
+async function runForgeSweep(targets: SweepTarget[], problems: string[]): Promise<{ stale: StaleEntry[]; ok: number }> {
+  const byRepo = new Map<string, SweepTarget[]>();
+  for (const t of targets) {
+    const key = `${t.host}/${t.repo}`.toLowerCase();
+    byRepo.set(key, [...(byRepo.get(key) ?? []), t]);
+  }
+  const stale: StaleEntry[] = [];
+  const refused = new Map<string, { reason: string; files: string[] }>();
+  const unsupported = new Map<string, { why: string; files: string[] }>();
+  // Hosts not known to run GitLab must answer Gitea's version endpoint before anything else is asked;
+  // the value is why a host did not (empty when it is a Gitea or Forgejo instance).
+  const giteaProbe = new Map<string, string>();
+  let ok = 0;
+  for (const group of byRepo.values()) {
+    const { host, repo, forge } = group[0];
+    if (refused.has(host)) {
+      refused.get(host)!.files.push(...group.map((t) => t.file));
+      continue;
+    }
+    if (forge === 'gitea' && !giteaProbe.has(host)) {
+      const url = `https://${host}/api/v1/version`;
+      try {
+        const res = await politeFetch(url, { forAI: true, minIntervalMs: SAME_HOST_DELAY_MS, timeoutMs: FEED_TIMEOUT_MS, headers: { Accept: 'application/json' } });
+        const body = await res.text();
+        let version = '';
+        try {
+          version = str(asObj(JSON.parse(body))?.version);
+        } catch {
+          // not JSON
+        }
+        // A redirect away from the API (a bot challenge page, a login) counts as the host's answer.
+        const moved = res.url && res.url !== url ? `, redirected to ${res.url}` : '';
+        giteaProbe.set(host, version ? '' : `${url} answered HTTP ${res.status}${moved} instead of a Gitea or Forgejo version`);
+      } catch (e) {
+        if (e instanceof SkippedError) {
+          refused.set(host, { reason: e.reason, files: group.map((t) => t.file) });
+          continue;
+        }
+        giteaProbe.set(host, `${url}: ${(e as Error).message}`);
+      }
+    }
+    if (forge === 'gitea' && giteaProbe.get(host)) {
+      const u = unsupported.get(host) ?? { why: giteaProbe.get(host)!, files: [] };
+      u.files.push(...group.map((t) => t.file));
+      unsupported.set(host, u);
+      continue;
+    }
+    // Separate data per repo: names on different hosts may clash.
+    const data: SweepData = { repos: new Map(), heads: new Map() };
+    const heads = new Map<string, { branch: string; path?: string }>();
+    for (const t of group) {
+      const m = t.versions[0] && COMMIT_VERSION.exec(t.versions[0].version);
+      if (m) heads.set(headKey(repo, m[1], t.branch === m[1] ? t.path : undefined), { branch: m[1], path: t.branch === m[1] ? t.path : undefined });
+    }
+    try {
+      if (forge === 'gitlab') {
+        await sweepGitlab(host, repo, data);
+        if (heads.size) problems.push(`release sweep ${host}/${repo}: branch heads not checked (GitLab's commits feed and API are closed to agents); check ${group.map((t) => t.file).join(', ')} by hand`);
+      } else {
+        await sweepGitea(host, repo, [...heads.values()], data);
+        // A `<branch> @` label naming a branch the repo lacks falls back to the default branch, as on GitHub.
+        const def = data.repos.get(repo.toLowerCase())?.defaultBranch;
+        const missing = [...heads.values()].filter((h) => data.heads.get(headKey(repo, h.branch, h.path)) === null && def && def !== h.branch);
+        if (missing.length && def) {
+          const paths = [...new Set(missing.map((h) => h.path))];
+          await sweepGitea(host, repo, paths.map((path) => ({ branch: def, path })), { repos: new Map(), heads: data.heads });
+        }
+      }
+      ok++;
+    } catch (e) {
+      if (e instanceof SkippedError) {
+        refused.set(host, { reason: e.reason, files: group.map((t) => t.file) });
+      } else {
+        problems.push(`release sweep ${host}/${repo} (${group.map((t) => t.file).join(', ')}): ${(e as Error).message}`);
+      }
+      continue;
+    }
+    for (const t of group) {
+      const s = sweepEntry(t, data, (msg) => problems.push(msg));
+      if (s) stale.push(s);
+    }
+  }
+  for (const [host, u] of unsupported) {
+    problems.push(`release sweep: ${host} cannot be read as a Gitea, Forgejo or GitLab host (${u.why}); check ${u.files.join(', ')} by hand or add a release_pages line`);
+  }
+  for (const [host, r] of refused) {
+    problems.push(`release sweep: ${host} refuses automated access (${r.reason}); ${r.files.length} entr${r.files.length === 1 ? 'y' : 'ies'} not checked: ${r.files.join(', ')}`);
+  }
+  return { stale, ok };
+}
+
+/**
+ * Numeric parts of a version (`v3.0.2` → [3, 0, 2]); compares 3.0 as older than 3.0.1. Equal numbers fall
+ * back to the text from the first digit, so 2.68b is newer than 2.68a.
+ */
 function compareVersions(a: string, b: string): number {
   const parts = (v: string) => (v.match(/\d+/g) ?? []).map(Number);
   const pa = parts(a);
@@ -1091,7 +1302,8 @@ function compareVersions(a: string, b: string): number {
     const d = (pa[i] ?? -1) - (pb[i] ?? -1);
     if (d) return d;
   }
-  return 0;
+  const rest = (v: string) => v.toLowerCase().replace(/^\D*/, '').replace(/\s*\(.*\)$/, '');
+  return rest(a).localeCompare(rest(b));
 }
 
 /**
@@ -1136,7 +1348,9 @@ async function runReleasePages(pages: Config['release_pages'], problems: string[
       problems.push(`release page ${p.entry} (${p.url}): pattern matched no versions; the page may have changed`);
       continue;
     }
-    const newest = versions.reduce<string | undefined>((max, v) => (!max || compareVersions(v.version, max) > 0 ? v.version : max), undefined);
+    // The top row is the newest by convention; rows further down may use another numbering (an engine
+    // version, a vendor base version), so taking the largest number would hide real releases.
+    const newest = versions[0]?.version;
     const hits: ReleaseHit[] = found
       .filter((v) => !listed(versions, v) && (!newest || compareVersions(v, newest) > 0))
       .sort((a, b) => compareVersions(b, a))
@@ -1239,8 +1453,8 @@ function displayPath(p: string): string {
 const HELP = `Usage: pnpm discover:candidates [options]
 
 Gathers firmware candidates (news, GitHub repos, prior-art list commits) that
-are not yet in the catalog, and catalogued entries whose GitHub repo has releases
-newer than the entry's top version. Settings live in
+are not yet in the catalog, and catalogued entries whose repo (GitHub, Gitea,
+Forgejo or GitLab) or release-notes page has releases newer than the entry's top version. Settings live in
 .claude/skills/discover/config.yaml.
 
 Options:
@@ -1250,8 +1464,8 @@ Options:
   --no-feeds           Skip the news feeds
   --no-github          Skip all GitHub calls (searches, prior-art commits, release sweep)
   --no-device-queries  Skip the per-device GitHub searches (batched, about 3 s per 10)
-  --no-release-sweep   Skip checking catalogued entries (GitHub repos and config release_pages)
-                       for newer releases (about half a minute)
+  --no-release-sweep   Skip checking catalogued entries (repos on GitHub and other forges, and
+                       config release_pages) for newer releases (about a minute)
   --out <file>         JSON output path (default: discover-candidates.json in the repo root)
   --json               Print JSON to stdout instead of a markdown report
   --config <path>      Config file (default: config.yaml next to this script)
@@ -1412,8 +1626,8 @@ async function main() {
     }
 
     if (!values['no-release-sweep']) {
-      const targets = buildSweepTargets();
-      progress(`Checking ${targets.length} catalogued GitHub sources for newer releases...`);
+      const targets = buildSweepTargets().filter((t) => t.forge === 'github');
+      progress(`Checking ${targets.length} catalogued GitHub repos for newer releases...`);
       const sweep = await runReleaseSweep(targets, problems);
       if (sweep.calls > 0) attempted++;
       if (sweep.ok > 0) succeeded++;
@@ -1423,7 +1637,18 @@ async function main() {
     }
   }
 
-  // Release-notes pages of entries without a GitHub source; no GitHub calls, so --no-github keeps them.
+  // Sources on other forges, then release-notes pages; no GitHub calls, so --no-github keeps them.
+  if (!values['no-release-sweep']) {
+    const targets = buildSweepTargets().filter((t) => t.forge !== 'github');
+    if (targets.length) {
+      progress(`Checking ${targets.length} catalogued sources on other forges...`);
+      const forges = await runForgeSweep(targets, problems);
+      attempted++;
+      if (forges.ok > 0) succeeded++;
+      stats.entriesSwept += targets.length;
+      stale = [...stale, ...forges.stale].sort((a, b) => a.file.localeCompare(b.file));
+    }
+  }
   if (!values['no-release-sweep'] && config.release_pages.length) {
     progress(`Checking ${config.release_pages.length} release-notes pages...`);
     const pages = await runReleasePages(config.release_pages, problems);

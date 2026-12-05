@@ -9,9 +9,12 @@ description: >-
   DX7 collection of 21 banks (2688 voices), which includes the four Yamaha DX7 factory ROM banks, Grey
   Matter E-card disks and VRC cartridge banks. That is factory and commercial sound data, and no licence for
   redistribution is stated. The editor covers the reface DX,
-  DX7, DX7II/TX802, DX11/TX81Z, DX21/DX27/DX100/V50, Korg 707 and SEQTRAK as well as the FM-1. The FM-1 profile edits the
-  DX7 parameter set with single-parameter SysEx writes, sends a whole voice to the unit and has a panel for the 24
-  effect controllers of the FM-1's documented MIDI map. It cannot read voices back from the FM-1, because the unit does not
+  DX7, DX7II/TX802, DX11/TX81Z, DX21/DX27/DX100/V50, PSS-480/580/680/780 (from V1.70.0), Korg 707 and SEQTRAK as well as the FM-1. The FM-1 profile edits the
+  DX7 parameter set with single-parameter SysEx writes, sends a whole voice to the unit and has a panel for the
+  effect controllers of the FM-1's documented MIDI map. Since V1.80.0 the panel has a firmware switch: V16 and later
+  moved the effect controls to CC 70-93, which is now the default, while the old CC 0-23 mapping stays available for
+  V15 and earlier. V1.81.0 added a Volume and Expression box (CC 7 and 11, firmware V16+) and V1.82.0 gave each
+  effect box an INIT button. It cannot read voices back from the FM-1, because the unit does not
   answer SysEx dump requests. The site's changelog records FM-1 support from V1.44.0 (2026-07-21) and real-hardware testing; the app is a single-author project with optional Google sign-in for syncing a user library.
 status: active
 authors:
@@ -30,6 +33,38 @@ install_notes: >-
 brick_risk: false
 tags: [editor, librarian, midi, web]
 versions:
+- version: V1.84.0
+  date: 2026-12-02
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: The MIDI Diagnostics monitor also logs outgoing messages, so a sent voice and the synth's reply share one timeline. V1.83.1 lengthens the held-note restart delay on the FM-1 to 400 ms.
+- version: V1.83.0
+  date: 2026-12-02
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: Notes held while browsing voices are restarted once each new voice has loaded.
+- version: V1.82.0
+  date: 2026-12-01
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: FM-1 Effects panel boxes get an INIT button that restores and sends default values; effects start at audible defaults.
+- version: V1.81.0
+  date: 2026-12-01
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: FM-1 Effects panel gets a Volume box with Volume (CC 7) and Expression (CC 11) for firmware V16 and later.
+- version: V1.80.0
+  date: 2026-12-01
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: FM-1 Effects panel gets a firmware switch, V16+ or V15 and earlier, because V16 moved the effect controls to CC 70-93. V16+ is the default.
+- version: V1.77.0
+  date: 2026-11-06
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: Adds a settings backup and restore to a JSON file, including the MIDI router setup for each synth.
+- version: V1.73.0
+  date: 2026-11-01
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: Each synth remembers its own MIDI input, output and channel across reloads and picks up a remembered port when it appears.
+- version: V1.70.0
+  date: 2026-11-01
+  url: https://dxcompanion.uk/CHANGELOG.TXT
+  notes: Adds a beta profile for the Yamaha PSS-480/580/680/780 keyboards. Later 1.70 and 1.71 builds confirm it on a PSS-580 and add a Read from PSS button.
 - version: V1.69.1
   date: 2026-09-09
   url: https://dxcompanion.uk/CHANGELOG.TXT

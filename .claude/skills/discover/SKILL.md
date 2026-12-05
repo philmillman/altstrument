@@ -33,18 +33,25 @@ pnpm discover:candidates --since-days 14
 - First run in a while, or the catalog looks stale: use `--since-days 30`.
 - `$ARGUMENTS` is a URL: skip the script. That URL is the only candidate. If it is already in the catalog (grep `src/content` for the repository and the project name), treat it as an update check on that entry rather than a new one.
 - `$ARGUMENTS` is a device slug or a topic word: run the script with `--filter "<argument>"`, and also treat the argument itself as a research lead (search the web for `"<device name>" custom firmware`).
-- A full run takes a few minutes: feeds are spaced out per host (and by any `Crawl-delay`), and the per-device GitHub searches take about three minutes, batched into a few GraphQL requests (consoles and handhelds run several music-term searches each; see `category_query_templates` and `device_search_names` in config.yaml). Pass `--no-device-queries` for a quicker pass; the generic searches catch most new projects. The release sweep (below) adds about half a minute; `--no-release-sweep` skips it.
+- A full run takes a few minutes: feeds are spaced out per host (and by any `Crawl-delay`), and the per-device GitHub searches take about three minutes, batched into a few GraphQL requests (consoles and handhelds run several music-term searches each; see `category_query_templates` and `device_search_names` in config.yaml). Pass `--no-device-queries` for a quicker pass; the generic searches catch most new projects. The release sweep (below) adds about a minute, most of it the other forges and release pages, which are fetched politely one host at a time; `--no-release-sweep` skips it.
 
 The script prints a markdown report and writes `discover-candidates.json`. It already drops repositories that the catalog links to, anything under `ignore` in `.claude/skills/discover/config.yaml`, and anything on the exclusion list (`src/data/exclusions.yaml`). A feed whose site refuses it shows up under "Problems" as `skipped`; that is expected, not something to fix. News items are not dropped when they mention a catalog entry; the "Mentions catalog" column tells you which one.
 
-The report also has a "Catalogued entries with newer releases" section, the release sweep. For every entry whose `source` is a GitHub repo, except archived ones, it lists:
+The report also has a "Catalogued entries with newer releases" section, the release sweep. It covers every entry except archived ones whose repo it can read:
+- a GitHub `source`;
+- with no `source`, a GitHub `homepage` (binary-only release repos), when the entry lists versions; these rows say `(homepage)` in the Repo column;
+- a `source` on a Gitea or Forgejo host, read through its API, or on GitLab, read through its tags feed (GitLab's API and commits feed are closed to agents, so GitLab rows cover tags only).
+
+For each one it lists:
 - releases newer than the last one in the entry's `versions[]`, marked `named in prose` when the file names that version elsewhere, which may mean it was left out on purpose;
 - a newer head commit, for entries that track `<branch> @ <sha>`;
 - tags newer than the last one listed, for repos without releases.
 
 Its "Problems" lines also name entries whose `<branch> @` label is not a branch the repo has, and repos that have gone (404). Fix those too.
 
-Entries with no GitHub source (closed or self-hosted projects such as Groove OS) are invisible to that sweep. When one publishes a release-notes page, list it under `release_pages` in `config.yaml`: the gather fetches the page and adds a sweep row, with the page's host in the Repo column, for every version newer than the entry's `versions[]`. A "pattern matched no versions" problem means the page changed: fix the pattern.
+Every request goes through the same robots.txt and exclusion checks as the feeds. A forge that refuses agents gets one Problems line naming the entries it leaves unchecked: Codeberg disallows its API, feeds and release pages, and forge.glyphic.com sends agents to a human check. Those entries are checked by hand or wait for news; a refusal is not something to work around.
+
+Entries with no readable repo (closed or self-hosted projects such as Groove OS) can still be swept when they publish a release-notes page, changelog or release JSON. List it under `release_pages` in `config.yaml`: the gather fetches the page and adds a sweep row, with the page's host in the Repo column, for every version newer than the top row of the entry's `versions[]`. A "pattern matched no versions" problem means the page changed: fix the pattern. When a run adds an entry whose versions come from such a page, add a `release_pages` line for it in the same run.
 
 ## 2. Triage
 

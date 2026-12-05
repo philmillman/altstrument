@@ -1,25 +1,32 @@
 device: akai-mpc-sample
 name: SampQOL OS
-summary: Free closed-source mod for MPC Sample 1.3.0 that starts from the SD card and adds up to 16 drum tracks, a step sequencer, a mixer with inserts, a pad EQ, 128-slice chop, stem export and undo counter.
+summary: Free closed-source mod for MPC Sample 1.3.0 and 1.4.0 that starts from the SD card and adds up to 16 drum tracks, step editing views, a mixer with inserts, pad EQ, 128-slice chop, stem separation, MIDI Learn and stem export.
 description: >-
   Licence note: SampQOL OS is closed-source freeware with all rights reserved;
   its licence forbids sharing the files or a modified version, and the source is
-  not published. A module and autorun scripts that load alongside the stock 1.3.0 app when a
-  prepared microSD card is in the slot, so nothing is flashed; without the card
-  the MPC starts as stock. It adds a Pad View and a Track View for step editing,
-  up to 16 drum tracks with eight banks each, recorded pad and track mutes,
-  automated fades, and a mixer with inserts on pads, tracks, eight submixes and
-  the master. Each pad gets a three-band kill EQ with a spectrum display. Chop
-  Mode gains 128 slices and an Extract that makes no new WAV files. Other
-  additions are mixdown and stem export, pad resampling, a Looper and To Seq in
-  Sample Record, a keyboard mode for a MIDI controller, an undo counter, a
-  settings page and a safety net that keeps samples the stock app would delete
-  when a project fails to load. A watchdog restarts the mod after a crash, and
-  a second crash falls back to stock. The author says it is beta, tested only
-  on MPC Sample 1.3.0 and not yet on the MPC One, Live or X, and that a
-  failed project load can still delete samples. The source is not published;
-  the author says it will be reconsidered when Akai shares its open firmware
-  plans.
+  not published. A module and autorun scripts that load alongside the stock app
+  (firmware 1.3.0.12 or 1.4.0.8; one card works on both) when a prepared
+  microSD card is in the slot, so nothing is flashed; without the card the MPC
+  starts as stock. On firmware 1.4 the MPC asks at each start whether to run the
+  mod, and Developer Mode has to be switched on once. It adds a Pad View and a
+  Track View for step editing, up to 16 drum tracks with eight banks each,
+  recorded pad and track mutes, automated fades, and a mixer with inserts on
+  pads, tracks, eight submixes and the master, including VST2 effect plugins on
+  firmware 1.4. Each pad gets a three-band kill EQ with a spectrum display. Chop
+  Mode gains 128 slices and an Extract that makes no new WAV files. Later
+  releases added a tuner with key detection, input effects, an on-device stem
+  separation into drums, bass, vocals and other, a Screen Mirror and screen
+  reader over USB, 16 extra USB outputs, kit loading from .xpm and .xtd files,
+  Humanize, Multi Select, mute groups for tracks and submixes, per-sequence time
+  signatures, and MIDI Learn for external controllers. Other additions are
+  mixdown and stem export, pad resampling, a Looper and To Seq in Sample Record,
+  a keyboard mode for a MIDI controller, an undo counter, a settings page and a
+  safety net that keeps samples the stock app would delete when a project fails
+  to load. A watchdog restarts the mod after a crash, and a second crash falls
+  back to stock. The author says it is beta, tested only on the MPC Sample and
+  not yet on the MPC One, Live or X, and that a failed project load can still
+  delete samples. The source is not published; the author says it will be
+  reconsidered when Akai shares its open firmware plans.
 status: active
 authors:
   - name: Snare Bes
@@ -34,17 +41,51 @@ license_notes: >-
   Akai or inMusic code.
 homepage: https://github.com/snarebes/SampQOL-OS
 distribution: download
-requires_stock: MPC Sample 1.3.0
+requires_stock: MPC Sample 1.3.0 (1.3.0.12) or 1.4.0 (1.4.0.8)
 install_notes: >-
-  Check that the unit shows v1.3.0 under MIDI Config, unzip the release, copy
-  the autorun folder to the root of an exFAT microSD card and restart the MPC
-  with the card in. To return to stock, start without the card or rename the
-  autorun folder. If the MPC hangs at start-up, hold the power button until it
+  Check that the unit shows v1.3.0 or v1.4.0 under MIDI Config (firmware 1.4
+  must be 1.4.0.8), unzip the release and copy the autorun.sh file and the
+  autorun folder to the root of an exFAT microSD card. On firmware 1.3.0, insert
+  the card and restart the MPC and the mod starts by itself. On firmware 1.4,
+  switch on Dev Enhancements and Developer Mode once in Settings, power off with
+  the power button, insert the card and answer Yes to the start question, which
+  shows for about a second. Developer Mode lets a computer on the USB cable
+  change all files without a password, so connect only a trusted computer. To
+  return to stock, start without the card, answer No on firmware 1.4, or rename
+  autorun.sh. If the MPC hangs at start-up, hold the power button until it
   switches off and remove the card. Back up projects first. Download only from
   the project's releases page.
 brick_risk: false
 tags: [sampler, sequencer, mixer, fx, ui, performance]
 versions:
+  - version: v0.5.1
+    date: 2026-12-04
+    url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.1
+    notes: Warns when a VST2 plugin sits in the wrong folder on firmware 1.4, applies a MIDI Port change to all tracks on 1.3.0, and fixes overlapping notes on a Mono pad in 16 LEVELS.
+  - version: v0.5.0
+    date: 2026-12-03
+    url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.0
+    notes: Adds support for firmware 1.4.0.8 on the same card, with VST2 effect plugins, plus MIDI Learn, sorting of file lists, a metronome sound choice, a double-hit guard and CHOP rows in Pad View.
+  - version: v0.4.2
+    date: 2026-11-23
+    url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.2
+    notes: Fixes swing differing on notes copied to another track and Load Kit refusing drum programs saved by MPC 3.9 or newer.
+  - version: v0.4.0
+    date: 2026-11-22
+    url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.0
+    notes: Adds on-device stem separation, Humanize, Multi Select, mute notes, time signature per sequence, kit loading from Sample Select, a MIDI CC fader and a USB screen reader.
+  - version: v0.3.0
+    date: 2026-11-14
+    url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.3.0
+    notes: Adds key detection in the Tuner, Screen Mirror in a browser, up to three input effects, 16 extra USB outputs, a sleep timer and two more insert effects.
+  - version: v0.2.0
+    date: 2026-11-08
+    url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.2.0
+    notes: Adds a Tuner, Mother Ducker sidechain and other insert effects, mute groups for tracks and submixes, per-track MIDI out channels and Dup. Track.
+  - version: v0.1.5
+    date: 2026-11-01
+    url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.1.5
+    notes: Adds track mutes per sequence, moving tracks up or down, Note Repeat and cut and paste in Step Edit, and fixes lost notes on duplicate drum track names.
   - version: v0.1.4.9
     date: 2026-10-31
     url: https://github.com/snarebes/SampQOL-OS/releases/tag/v0.1.4.9

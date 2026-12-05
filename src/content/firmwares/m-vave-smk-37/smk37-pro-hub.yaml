@@ -1,0 +1,28 @@
+device: m-vave-smk-37
+name: SMK-37 Pro Hub
+kind: tool
+summary: >-
+  Portuguese-language Web MIDI page for switching an SMK-37 Pro between 25 community firmwares and M-VAVE's stock V16, with model, checksum and header checks before anything is written.
+description: >-
+  Rights warning: the repository holds unmodified copies of 24 community firmware packages from their authors' releases, one of them a locally customised JAZZY OS build whose own credits file says its source is still to be published. The page fetches M-VAVE's stock V16 package from a third-party mirror whose copy matches the file M-VAVE licenses for redistribution. The page runs in Chrome or Edge, finds the keyboard over Web MIDI and installs the chosen package, which takes about 35 seconds. It refuses packages for the FM-1, SMK-37 Elite and MKE-P37, and checks each package's SHA-256, interleave blocks and header CRC against a manifest that a GitHub Action verifies. A button returns the keyboard to the factory firmware. The repository can also be opened offline with a batch file, and a Python installer is included. The interface builds on the Felucca and fm1-dock hub code.
+status: active
+authors:
+- name: Alanlan21
+  url: https://github.com/Alanlan21
+source: https://github.com/Alanlan21/smk37-pro-hub
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Rights warning detail: the repository has no LICENSE file; the README says the interface is based on Felucca and fm1-dock (GPL-3.0) and includes the GPL-3.0 text under LICENSES/, with no "or later" wording. LICENSES/CREDITS.md lists each bundled package with its author, GPL-3.0 or MPL-2.0 licence and source repository, and says the JAZZY OS Trompete Bb build is a modification with source to be published. The stock V16 package is M-VAVE's, downloaded from the jonathaslacerda/smk-37-pro-docs mirror; that copy (firmware/smk37pro/SMK-37_Pro_016.fwsc, git blob ad5ff6aa3888fa07408304e9af026e5e1eb85fe7, 705,252 bytes) is identical to the SMK37-Pro-V16.fwsc that M-VAVE licenses for redistribution in m-vave/smk37_open.
+homepage: https://alanlan21.github.io/smk37-pro-hub/
+distribution: browser-installer
+requires_stock: SMK-37 Pro with a USB updater
+install_notes: >-
+  Close any program holding the MIDI port, connect the keyboard over a USB data cable, open the page, allow MIDI with SysEx, pick a firmware and install, without unplugging until it finishes. The README says the keyboard's factory key and pad calibration data is protected. The Return to factory button reinstalls V16 from the same page, and the SMK-37 documentation of a mask-ROM rescue applies if an install is interrupted.
+brick_risk: false
+tags: [flasher, loader, utility, web, usb-midi]
+versions:
+- version: main @ bc90c3b
+  date: 2026-12-04
+  url: https://github.com/Alanlan21/smk37-pro-hub/commit/bc90c3be3fa2bb2fea38c08f6921d9bf3c5c781e
+  notes: No tagged releases; this is the latest commit.

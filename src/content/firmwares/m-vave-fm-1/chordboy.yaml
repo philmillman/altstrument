@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+name: ChordBoy
+summary: >-
+  Chord instrument with a separate chord memory on each of the 27 keys, eight voicings, arpeggiator, strum, ten jazz banks, sixteen user banks, a 64-step sequencer and Felucca sound engines, on a pixel-art screen.
+description: >-
+  Each key from F3 to G5 keeps its own chord, built by choosing a colour with the FX, SEL, ENV and LFO buttons (minor, b7, maj7, 9) and shaping it with octave, spread, inversion and one of eight voicings on K1 to K4. Holding OCT+ opens the arpeggiator, holding OCT- the strum, and SELECT can pluck manual strings, with a latch mode. Ten factory banks hold jazz progressions, sixteen user banks keep their own sequences of keys, rests and ties, and 32 user sounds use Felucca's engines with insert and send effects. USB MIDI out can send one voice per channel or route to eight destinations, USB and TRS MIDI in follow notes and clock, and the unit records its master output over USB audio. The installer can back up and restore ChordBoy's sessions as JSON. The README names this version 0.5, and also documents a migration route from the author's earlier 0.4.3 repository. It is the parent of the KIDBOY toddler firmware.
+status: active
+authors:
+- name: Will McCambley (WillCMcC)
+  url: https://github.com/boydotdev
+source: https://github.com/boydotdev/chordboy-firmware
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL v3 text and LICENSING.md names GPL-3.0-only for the firmware as a whole. It lists Felucca (GPL-3.0-only) and its engines (MIT), DaisySP and Rings (MIT), msfa (Apache-2.0), CC0 VSCO-2 and VCSL samples, SIL OFL fonts and three Apache-2.0 JieLi SDK files that the package reads from a separate SDK checkout.
+distribution: source-only
+install_notes: >-
+  No release or tag is published, so build it with the instructions in BUILDING.md (it needs the Felucca-Engines submodule and the JieLi toolchain) and install the package with tools/fm1_install.py, which also offers --backup and --restore. The install guide says an interrupted write returns to update mode and can be run again, and that a broken SPL or loader needs the hardware recovery tooling named in Felucca's documentation. No M-VAVE firmware is bundled; the V15 bridge must be supplied separately and checked by hash.
+brick_risk: false
+tags: [chords, arpeggiator, sequencer, synth-engine, presets, fx, usb-midi, midi, usb-audio, performance]
+image:
+  url: https://raw.githubusercontent.com/boydotdev/chordboy-firmware/main/docs/screenshots/on-device-screens.png
+  alt: Twelve ChordBoy 0.5 screens, from the boot splash, chord screens for Cmaj9, F#m7b5 and A9sus4, arpeggiator, strum, banks, sequencer, patch browser, envelope editor, FX sends and MIDI routing
+  credit: boydotdev
+  source_url: https://github.com/boydotdev/chordboy-firmware
+  first_party: true
+versions:
+- version: main @ 4acbdb8
+  date: 2026-12-05
+  url: https://github.com/boydotdev/chordboy-firmware/commit/4acbdb8e68ed34b4f31ff778fdbc9ac189105a92
+  notes: No tagged releases; this is the latest commit.

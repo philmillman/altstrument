@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: ZX TRACK
+summary: >-
+  ZX Spectrum music tracker for the FM-1 that plays songs through an AY-3-8910 model, with the same Z80 player routine that runs on a real Spectrum from tape.
+description: >-
+  Songs are composed on the FM-1 and stored in a format that a Z80 player can read, so the same song plays on a Spectrum 128K with an AY chip or as a 48K beeper tune from a tape image. The FM-1 runs that player in an emulated Z80 and AY. The tracker is built twice from one source: as a module for the fm1-dock loader and as a firmware of its own, a fork of Dinghy 0.6.1 that keeps Dinghy's update loader and USB rescue. The repository also holds an assembler, a song compiler, a pre-flash check, a browser emulator and a manual written in Spanish. The README says it has been tried only in the fm1-emu emulator, not on a real FM-1 or Spectrum, and that installing firmware is at your own risk.
+status: active
+authors:
+- name: albertocsouto
+  url: https://github.com/albertocsouto
+source: https://github.com/albertocsouto/zxtrack-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and the LICENSE file give GPL-3.0-only. The firmware part is a fork of Dinghy (GPL-3.0), the module header comes from fm1-dock (GPL-3.0), the Z80 core is redcode/Z80 (LGPL-3.0) and the web page carries fm1-emu (MIT). The designburg signet in assets/logo.png is marked in Dinghy's LICENSING.md as all rights reserved and not under the GPL.
+homepage: https://albertocsouto.github.io/zxtrack-fm1/
+based_on: m-vave-fm-1/dinghy
+distribution: source-only
+install_notes: >-
+  No release is published, so the package is built with make firmware (JieLi toolchain and Docker) or as a dock module with make fm1. The repository's tools/fm1_preflight.py check only approves a package after the flash chip has been measured and a full copy of the device has been taken. The firmware keeps Dinghy's update loader, so the stock firmware can be put back, and holding OCT- at power-on starts the USB rescue.
+brick_risk: false
+tags: [tracker, chiptune, emulator, sequencer, web]
+versions:
+- version: main @ 265343b
+  date: 2026-12-05
+  url: https://github.com/albertocsouto/zxtrack-fm1/commit/265343b
+  notes: No tagged releases; this is the latest commit.

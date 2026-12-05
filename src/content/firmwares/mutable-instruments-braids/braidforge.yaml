@@ -1,0 +1,37 @@
+device: mutable-instruments-braids
+name: BRAIDFORGE
+summary: >-
+  Alternative oscillator firmware for Braids-format modules with 31 shapes including seven new engines (inharmonic, FM bass, dual-oscillator, string, sampled bass, percussion and spectral), 64 preset slots and an audio-WAV updater.
+description: >-
+  Rights warning: the repository's third-party notices record that work derived from a project called Iteritas carries a personal-use-only condition with no redistribution grant, say that provenance of the three sampled-bass roots in the EBSM engine is only partly documented, and describe the repository as private although it is public. Dan Böhler built BRAIDFORGE for a friend's Codex Modulex UBraids and keeps the original shape IDs stable while retiring some shapes to fit the image. The new engines are INHR, FMBS, 2XM, KSTR, EBSM, BASM and CURS, and ZDRV gains a ring-modulation edge on COLOR. RONE and RALL randomise the current or any shape, and 64 snapshot slots (EM01 to EM64 when empty, PR01 to PR64 when saved) survive power cycles and updates. The firmware updates by playing a WAV into the FM input, with no programmer. The author says the 1.0.0 audio update was done on one UBraids, that the 1.0.1 candidate has passed offline decoding but has not been tested on hardware, and that other Braids-format clones are not verified.
+status: active
+authors:
+- name: Dan Böhler
+  url: https://github.com/danBohler
+source: https://github.com/danBohler/braidforge
+source_status: open
+license: unspecified
+license_notes: >-
+  Rights warning detail: the repository has no top-level LICENSE file and the README gives no licence for the new code. Upstream Mutable Instruments MIT notices are kept in the Braids source files and stmlib/LICENSE. THIRD_PARTY_NOTICES.md records a personal-use-only condition on Iteritas-derived work, a CC0 notice for one FreePats bass sample and incomplete provenance for the rest of the EBSM roots. The repository also holds an audio-update WAV of the author's own build and the upstream wave data files.
+based_on: mutable-instruments-braids/braids-source
+distribution: download
+requires_stock: Braids-format module with an audio bootloader, tested on a Codex Modulex UBraids (STM32F103CBT6)
+install_notes: >-
+  Play the audio-update WAV from the repository's downloads folder into the FM input over a clean 48 kHz mono path, following INSTALLATION.md, and replay the whole file from the start if an update is interrupted. The update touches the application area and the project says presets are preserved; the bootloader pages are kept. ST-LINK/SWD programming is documented only as an advanced service route that warns against mass erase and option-byte operations.
+brick_risk: false
+tags: [oscillator, synth-engine, presets, fork]
+image:
+  url: https://raw.githubusercontent.com/danBohler/braidforge/main/assets/braidforge-social-preview.png
+  alt: White blocky BRAIDFORGE lettering on black with the line Alternative oscillator firmware by Dan Böhler and a small yellow hammer icon
+  credit: Dan Böhler
+  source_url: https://github.com/danBohler/braidforge#readme
+  first_party: true
+versions:
+- version: main @ 0d5594b
+  date: 2026-12-05
+  url: https://github.com/danBohler/braidforge/commit/0d5594bc4eb8f036d48e51355c88d04cc4333abf
+  notes: Latest commit. The README presents 1.0.1 as a candidate whose audio updater has not been tested on hardware; it clarifies empty and saved preset labels and does not change the sound engines.
+- version: v1.0.0
+  date: 2026-12-03
+  url: https://github.com/danBohler/braidforge/tree/v1.0.0
+  notes: Git tag; no GitHub release page. The approved baseline image with the seven new engines.

@@ -1,0 +1,52 @@
+device: m-vave-fm-1
+name: FM-1 Conduit
+kind: tool
+summary: >-
+  Android app that installs and switches FM-1 firmware over USB MIDI through stock V15, backs up and restores GR!MM, JIANT and SLOOP data, opens makers' web editors inside the app and includes synth lessons.
+description: >-
+  The app reads The Firmware Hub's catalog, checks each download against its published SHA-256 and writes it with the FM-1's USB update protocol. Moving from one custom firmware to another goes through stock V15 automatically, with both packages fetched and verified first, and an interrupted install is detected and resumed. It can return to stock V15 and rewrite the factory voice banks. Backups of GR!MM, JIANT and SLOOP are read-only and each object is read twice; restore exists for GR!MM only. A firmware maker's own web editor can run inside the app with the unit's MIDI port handed to it, with a filter that blocks update and erase messages. A Learn tab has 17 short lessons on music and synthesis that the FM-1 plays over MIDI. It needs Android 10 or newer with USB host support. The README says it is independent of M-VAVE and has no SMK-37 support.
+status: active
+authors:
+- name: shatteredeagle
+  url: https://github.com/shatteredeagle
+source: https://github.com/shatteredeagle/fm1-conduit
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the unmodified GPL-3.0 text and the README badge says GPL-3.0; neither adds an "or any later version" grant, so it is listed as GPL-3.0-only. The repository bundles app/src/main/assets/v15_factory_voices.bin, the 128 factory voices from M-VAVE's V15 package, which NOTICE.md says come from the copy M-VAVE redistributes under Apache-2.0 in fm1_open. The 16 KB file is not a byte-for-byte slice of the licensed FM-1_015.fwsc (the package stores it encoded), so the match could not be checked by hash. Firmware packages and the catalog are downloaded at run time, not bundled.
+homepage: https://github.com/shatteredeagle/fm1-conduit/releases/latest
+distribution: download
+requires_stock: A running FM-1 with USB update mode; stock V15 is installed by the app when switching
+install_notes: >-
+  Download the APK from the release page and allow installs from your browser or file manager; later updates come from Settings, Check for updates. Keep the FM-1 charged or on its own power and do not unplug during a write of about a minute. The README says holding OCT- while switching on makes the unit wait for a USB update, from which Conduit can install V15 or another firmware. Full flash backups need the chip's ROM download mode and a computer tool such as M-Flasher.
+brick_risk: false
+tags: [flasher, loader, utility, backup, editor]
+image:
+  url: https://raw.githubusercontent.com/shatteredeagle/fm1-conduit/main/docs/screenshots/home.png
+  alt: Conduit home screen on a phone showing a connected FM-1 on custom firmware with a Switch firmware button, a Stock V15 quick-switch tile and buttons to open the SLOOP and GHOULBOX editors
+  credit: shatteredeagle
+  source_url: https://github.com/shatteredeagle/fm1-conduit#readme
+  first_party: true
+versions:
+- version: 0.5.0
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.0
+  notes: Adds restore of a GR!MM backup with a safety copy of the unit first, and the Learn tab of lessons.
+- version: 0.4.2
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.4.2
+  notes: Backups cover GR!MM, JIANT and SLOOP, and editor messages are filtered more strictly.
+- version: 0.4.1
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.4.1
+- version: 0.4.0
+  date: 2026-12-04
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.4.0
+  notes: Adds in-app maker editors, factory voice restore and a GR!MM backup.
+- version: 0.3.0
+  date: 2026-12-04
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.3.0
+- version: 0.2.0
+  date: 2026-12-04
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.2.0
+  notes: Switching between custom firmwares goes through stock V15.

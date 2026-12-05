@@ -4,16 +4,15 @@ summary: >-
   Game-like learning instrument on Melodee for players from about ten up: character sounds each built on one
   synthesis engine, chord and key display, an ear trainer and songs to learn.
 description: >-
-  Rights warning: the repository bundles the 64 Casio CZ-1 factory tones and the 200 Sequential Prophet-5/10 factory
-  programs (v1.03) as SysEx sound data, inherited from Melodee. Its licensing file states the rights stay with Casio and
-  Sequential and that no licence is granted.
   The project site lists 30 characters, each tied to an engine: Prophet-5 style, FM, analog, noise, formant voice,
   TR-808 drums, chiptune, CZ-1 and phase distortion among them. Four knobs have plain labels, and holding EDIT shows the real
   parameter names. A codex of three pages per character gives a story, the engine's history and something to try, and each character has
   its own beat and a 16-setting arpeggiator with tap tempo.
   Play modes cover a solo voice, a strum, chords under a melody, an ear trainer and fourteen public-domain tunes
   with lit keys. Holding HOME and SAVE opens the full Melodee firmware. It is the older sibling of Rainbow mode, the
-  repository's commits are credited to Claude, and a browser version runs without an FM-1.
+  repository's commits are credited to Claude, and a browser version runs without an FM-1. Release 1.1 replaced the Casio CZ-1 factory tones and
+  Sequential Prophet-5/10 factory programs that Melodee shipped with sounds written for Double Rainbow; the 1.0
+  release and earlier commits still carried them.
 status: active
 authors:
 - name: joshbartlettband-web
@@ -22,16 +21,16 @@ source: https://github.com/joshbartlettband-web/Double-Rainbow
 source_status: open
 license: GPL-3.0-only
 license_notes: >-
-  Inherited from Melodee and Felucca (LICENSING.md); Melodee's CZ-1 and Prophet-5 factory sound data keep their own
-  terms. The repository bundles the CZ-1 factory tones (assets/cz1-factory) and Sequential's Prophet-5/10 factory
-  programs v1.03 (assets/prophet5-factory) as sound data; LICENSING.md and the folders' READMEs say no licence is
-  granted for them by this project and that the rights stay with Casio and Sequential.
+  Inherited from Melodee and Felucca (LICENSING.md); the CZ-1 tones and Prophet programs from 1.1 on are Double Rainbow's
+  own (tools/own_sounds.py, GPL-3.0-only). LICENSING.md says Melodee's Casio CZ-1 tones and Sequential Prophet-5 programs
+  are no longer in the tree or the firmware. Before 1.1 the repository bundled them as sound data, with the rights staying
+  with Casio and Sequential and no licence granted by this project. Every .fwsc also holds three JieLi AC79 SDK files
+  (Apache-2.0).
 homepage: https://joshbartlettband-web.github.io/Double-Rainbow/
 distribution: browser-installer
 install_notes: >-
-  Browser WebMIDI installer on the project site, which serves a package named melodee-0.13.1-dr. The README is
-  still Melodee's, and its plan file says it is a plan. Use Melodee's route back to M-VAVE V15 if needed. No
-  numbered releases.
+  Browser WebMIDI installer on the project site, which backs up the FM-1 first. Each GitHub release also holds the .fwsc
+  and its checksum for RemoteFM1 or m-flasher. Use Melodee's route back to M-VAVE V15 if needed.
 brick_risk: false
 tags: [synth-engine, performance, emulator, ear-training]
 image:
@@ -41,11 +40,11 @@ image:
   source_url: https://joshbartlettband-web.github.io/Double-Rainbow/
   first_party: true
 versions:
-- version: main @ 1a1e8fd
-  date: 2026-12-03
-  url: https://github.com/joshbartlettband-web/Double-Rainbow/commit/1a1e8fded31e9f4454f19160f64eca26c8263d82
-  notes: "No tagged releases; this is the latest commit. Since the previous row it adds a how-to-play guide for players and a narrated two-minute how-to video; the firmware is not touched."
-- version: main @ 3dd1b60
-  date: 2026-11-08
-  url: https://github.com/joshbartlettband-web/Double-Rainbow/commit/3dd1b6034499d643425fd72affcbf54af8c0840b
-  notes: No tagged releases; this is the latest commit. Accepts the UC25HQ80 flash chip (0xB36014) of FM-1s sold in 2026, so those units save and update, and the installer detects a unit that refuses updates and walks through the rescue.
+- version: '1.1'
+  date: 2026-12-04
+  url: https://github.com/joshbartlettband-web/Double-Rainbow/releases/tag/v1.1
+  notes: Replaces Melodee's Casio CZ-1 and Sequential Prophet-5 factory banks with tones and programs written for Double Rainbow, tuned to within about a decibel of the old loudness.
+- version: '1.0'
+  date: 2026-12-04
+  url: https://github.com/joshbartlettband-web/Double-Rainbow/releases/tag/v1.0
+  notes: First release; the .fwsc and a licences zip, with a link to the browser installer.

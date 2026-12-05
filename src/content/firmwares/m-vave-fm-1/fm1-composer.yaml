@@ -3,7 +3,7 @@ name: COMPOSER
 summary: >-
   Library-player firmware for pieces of up to eight parts made on a computer, with a browser studio where an AI text-to-MIDI model writes a piece and an emulated FM-1 plays it.
 description: >-
-  COMPOSER plays pieces from a library on the FM-1, each with up to eight parts and sections that are launched live at the next bar; parts can be poly, mono or legato with glide. Sounds, effects and 32 drum kits come from SLOOP's engines. Each part can be muted or soloed and given a new sound, edited in a piano roll or step sequencer, and the player can record over a part or play along with locked key and auto-chords. The repository also holds COMPOSER Studio, a web page that puts the text2midi composer beside the fm1-emu emulator joined by a virtual MIDI cable, and fm1c, a command-line tool that converts MIDI files, fits them to the FM-1, reports each reduction and pushes them over USB. The studio needs the user's own AI key for new pieces and keeps it in the browser, while the bundled examples need none. The README says the firmware has been developed and tested only in the fm1-emu emulator and has not been run on a real FM-1. CI builds the .fwsc, and the repository has no releases yet.
+  COMPOSER plays pieces from a library on the FM-1, each with up to eight parts and sections that are launched live at the next bar; parts can be poly, mono or legato with glide. Sounds, effects and 32 drum kits come from SLOOP's engines. Each part can be muted or soloed and given a new sound, edited in a piano roll or step sequencer, and the player can record over a part or play along with locked key and auto-chords. The repository also holds COMPOSER Studio, a web page that puts the text2midi composer beside the fm1-emu emulator joined by a virtual MIDI cable, and fm1c, a command-line tool that converts MIDI files, fits them to the FM-1, reports each reduction and pushes them over USB. The studio needs the user's own AI key for new pieces and keeps it in the browser, while the bundled examples need none. The README says the firmware has been developed and tested only in the fm1-emu emulator and has not been run on a real FM-1. CI builds the .fwsc, and the repository has one release, 1.0.0-rc1, marked a pre-release, which carries the signed composer.fwsc for The Firmware Hub.
 status: active
 authors:
 - name: cindulasai
@@ -15,9 +15,9 @@ license_notes: >-
   LICENSING.md gives GPL-3.0-only for COMPOSER and the Dinghy platform under it. The Felucca-Engines sound engines are MIT and the Terminus font is SIL OFL 1.1. The designburg logo is not under the GPL and is not part of the firmware.
 homepage: https://cindulasai.github.io/fm1-composer/
 based_on: m-vave-fm-1/dinghy
-distribution: source-only
+distribution: download
 install_notes: >-
-  The firmware is built by the repository's GitHub Actions workflow (gh run download -n composer-fwsc), and the fm1c tool pushes pieces to the unit over USB. The README says it has not been run on real hardware and that installing community firmware is at your own risk. It is built on the Dinghy platform, which keeps its update loader and writes only the firmware area, so the FM-1's ROM boot mode remains the way back.
+  The 1.0.0-rc1 release page holds composer.fwsc with its SHA-256, and the repository's GitHub Actions workflow also builds it (gh run download -n composer-fwsc). The fm1c tool pushes pieces to the unit over USB. The README says it has not been run on real hardware and that installing community firmware is at your own risk. It is built on the Dinghy platform, which keeps its update loader and writes only the firmware area, so the FM-1's ROM boot mode remains the way back.
 brick_risk: false
 tags: [sequencer, generative, midi, emulator, web, sdk]
 image:
@@ -27,43 +27,7 @@ image:
   source_url: https://github.com/cindulasai/fm1-composer
   first_party: true
 versions:
-- version: main @ 0976eb2
-  date: 2026-12-03
-  url: https://github.com/cindulasai/fm1-composer/commit/0976eb242eaddf541712a5dc39cc44cfa4d49ce5
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits make EVOLVE the default mode and lengthen a CI test timeout.
-- version: main @ 3e5b396
-  date: 2026-12-03
-  url: https://github.com/cindulasai/fm1-composer/commit/3e5b396f0217c89f65fa281e8757eead4b314def
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits add EVOLVE, which changes a composed piece as it plays and shows its next move on the screen, a KEYS FOLLOW mode for playing along on the current chord, MIX pages with EQ and an automatic mix, and more tests.
-- version: main @ 9b2d721
-  date: 2026-12-02
-  url: https://github.com/cindulasai/fm1-composer/commit/9b2d7216ffa336a5d569b11a4a1c5520d6ce88b4
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits add six composing styles (ambient, drum and bass, R&B, afro, synthwave and chip), singing voices, a loudness pass that puts every sound within 3 dB of its category, a way to compose around a motif played on NEW SONG, and performance pads for fills, breaks and build-drops. The commits give COMPOSER its own package identity, FM-1_92667, and a signed release workflow for The Firmware Hub, with release notes headed 1.0.0-rc1 beta.
-- version: main @ e7fd008
-  date: 2026-12-01
-  url: https://github.com/cindulasai/fm1-composer/commit/e7fd0080d90130820c31eb76855da4284d595ca7
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits add a song mode where SEQ picks LOOP or SONG and a song gets an intro-to-outro arc, morphing a composed song while it plays (density, chords, groove), macro labels on the knob bar, and Studio playback of the SWEET 2 sounds."
-- version: main @ 1f0271c
-  date: 2026-11-30
-  url: https://github.com/cindulasai/fm1-composer/commit/1f0271cf887441e9145e7d8542271cd3a6098185
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits give every FM-1 screen a new look with a start screen, add a bar ruler to Studio (click a bar to play it, drag to loop a region) and a Regenerate bars panel that makes three takes of a part's bars with undo, and lay the notes panel out like a DAW with controls in the lane headers."
-- version: main @ f16dc1f
-  date: 2026-11-29
-  url: https://github.com/cindulasai/fm1-composer/commit/f16dc1f47899e4fa6b8445af22793c2b94dba68e
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits add a Studio mixer with a fader, effects and pan for each part whose volume and pan go to the FM-1 with Send, Studio playback of the sampled sounds, a NEW SONG screen and adding or removing channels on the FM-1, ENERGY and SWING macros while a piece plays, setlists that play pieces back to back, deleting a piece from LIBRARY, and suggestions as you type in Studio's prompt field without a language model."
-- version: main @ 4ed7ac9
-  date: 2026-11-28
-  url: https://github.com/cindulasai/fm1-composer/commit/4ed7ac9107a760bc3a5fd26d313eee44082575d5
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits add piano, strings and horns played from samples on the FM-1, a note that leaving the player mid-recording says what was kept, a check that newer FM-1 units with the UC25HQ80 flash chip are supported (the build refuses a package missing either flash ID), and a Studio page with one look and a footer pointing to The Firmware Hub for real installs."
-- version: main @ de7b6e3
-  date: 2026-11-27
-  url: https://github.com/cindulasai/fm1-composer/commit/de7b6e3445d3dfa9c1d999baf93aafffc7c991a5
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits add live send, so a piece sent from Studio while another plays takes over at the next bar, and a Studio font; the README documents live send and the MONO and LEGATO voices with SLIDE.
-- version: main @ 5598a13
-  date: 2026-11-25
-  url: https://github.com/cindulasai/fm1-composer/commit/5598a1300a7ddb3d1ede4e3b10c8ea23cdcc0840
-  notes: No tagged releases; this is the latest commit. Since the previous row, parts can be MONO or LEGATO voices with glide and a SLIDE option, EDIT gains part tools (shift, double or halve, transpose), Send to the unit no longer loses a frame, and the README leads with the live Studio page.
-- version: main @ 480d3f7
-  date: 2026-11-25
-  url: https://github.com/cindulasai/fm1-composer/commit/480d3f7
-  notes: No tagged releases; this is the latest commit.
+- version: 1.0.0-rc1
+  date: 2026-12-05
+  url: https://github.com/cindulasai/fm1-composer/releases/tag/v1.0.0-rc1
+  notes: First release, marked a pre-release. It holds composer.fwsc, built and signed for The Firmware Hub under package identity FM-1_9266710, and links the install steps in app/README.md. Earlier commits gave the firmware EVOLVE, composing styles, singing voices, drones and a Studio mixer.

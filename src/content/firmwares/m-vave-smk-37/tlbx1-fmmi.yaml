@@ -1,0 +1,32 @@
+device: m-vave-smk-37
+name: TLBX-1 FMMI
+summary: >-
+  Two-operator FM synth for the SMK-37 Pro, ported from the FMMI engine of the TLBX-1 desktop app: four waveforms per operator, Hz or ratio modulation, feedback, drive, an ADSR and eight 128-step note lanes.
+description: >-
+  Each of the carrier and the modulator picks sine, triangle, saw or square, with independent detune, a Hz or ratio mode for the modulator, FM index, feedback and tanh
+  drive. Amplitude ADSR sits on the four faders, and the instrument runs mono or poly with a shared budget of one to eight voices (four by default), latched Hold and MIDI
+  input. Eight lanes of 128 steps are edited live on the pads, parameter randomization has per-parameter masks, and 16 factory presets (six with sequences) load from a
+  browser. Distortion, chorus, delay and reverb come from the Animate and Melodee effects, and the screen and navigation match Animate. A browser simulator runs the same C
+  code and exports and imports project files. The README says this candidate has not been tested on hardware, is not a bit-identical port of the desktop engine, and has no
+  device patch storage, recording, arpeggiator, scale or chord mapping or TRS MIDI. It builds on the Melodee platform, itself a modified Felucca.
+status: active
+authors:
+- name: MMI Studios
+  url: https://github.com/MMI-Studios
+source: https://github.com/MMI-Studios/tlbx1-fmmi-smk37
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL v3 text and LICENSING.md names GPL-3.0-only. Board, loader, USB and packaging sources are vendored from Melodee and Felucca with their original notices, and the effects reuse Animate and Melodee code, including Charles Vestal's MIT-licensed space-delay-derived code. No Animate wave bank or sample library is included.
+based_on: m-vave-smk-37/melodee-smk37
+distribution: source-only
+requires_stock: M-VAVE SMK-37 Pro firmware V016, which the builder supplies from M-VAVE's download page for packaging
+install_notes: >-
+  Build with tools/build.py after fetching Zig 0.13.0 and the JieLi pi32v2 Linux toolchain, then package with tools/package.mjs; packaging needs the SMK-37 Pro V016 file from M-VAVE, placed in assets/stock and checked by hash, and it is not in the repository. Install the fmmi-update.bin update file with the browser updater in web/update.html (Chrome or Edge, Web MIDI), keeping USB and power connected until verification and restart. The docs say an interrupted programming run can need hardware recovery, and the README says there are no tagged releases and that the current candidate has not been accepted on hardware. Switch back with the other firmware's own updater.
+brick_risk: false
+tags: [synth-engine, fm, sequencer, performance, emulator, fx, presets, fork]
+versions:
+- version: main @ 04cc678
+  date: 2026-12-04
+  url: https://github.com/MMI-Studios/tlbx1-fmmi-smk37/commit/04cc6780539e1d7dec381bce8ed3b7854769d328
+  notes: No tagged releases; this is the latest commit.

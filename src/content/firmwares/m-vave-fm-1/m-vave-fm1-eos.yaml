@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: M-VAVE-FM1-EOS
+summary: >-
+  Turns the FM-1 into a control surface for ETC Eos lighting consoles: keys, buttons and encoders send a keypad, macros, cues and wheels through a PC bridge to OSC, and the screen shows the console's command line, wheels and cue fade.
+description: >-
+  Rights warning: the start-up animation in the repository is drawn from the M-VAVE and ETC Eos logos, which are their owners' trademarks, and the README tells anyone redistributing the firmware to replace them. The firmware does not talk to the console itself. It sends the panel state as MIDI to a Python bridge on a PC, which maps it to OSC for Eos, Ion, Element and Nomad consoles and sends the state back for the screen and LEDs. The 27 keys are a numeric keypad with channel, group, cue and record keys, and other pages hold macros, cues and subs. The buttons cover Go, Stop/Back, Live, Blind and Record, the encoders drive the active wheels and intensity, and the screen draws the command line, coloured wheel tiles, the last action and a cue fade bar. The bridge serves a web settings page in English, French, Spanish and German where each control is remapped without reflashing, and it can map a unit still on stock firmware. English and French firmware files differ only in the start-up and waiting screens. It has no music function but replaces the unit's firmware. The repository is a copy of Dinghy rather than a GitHub fork.
+status: active
+authors:
+- name: Emmanuel Gavoille
+  url: https://github.com/egavoille
+source: https://github.com/egavoille/M-VAVE-FM1-EOS
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL v3 text and LICENSING.md names GPL-3.0-only, carried over from Dinghy with the Felucca, SLOOP and SMK-37 board-layer attributions. The designburg signet in assets/logo.svg and logo.png is all rights reserved and not under the GPL, and the M-VAVE and ETC Eos logos in assets/ are trademarks of their owners. The Terminus font is SIL OFL 1.1, the web page fonts carry their own OFL notices, and three JieLi SDK files are read from a separate checkout at build time under Apache-2.0.
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Download the English or French .fwsc from the release plus the source zip for the bridge, and install with the repository's install_firmware_windows.bat or tools/fm1_install.py. The bridge needs Python 3.10 to 3.13 on the same network as the console, with OSC receive and transmit enabled on Eos. The release notes say that switching the unit on while holding OCT- starts recovery mode, which accepts another firmware, and that the stock V15 can be restored through the FM-1 Firmware Hub or M-VAVE's Workbench.
+brick_risk: false
+tags: [controller-mode, usb-midi, midi, ui, web, utility, fork]
+image:
+  url: https://raw.githubusercontent.com/egavoille/M-VAVE-FM1-EOS/main/docs/img/ecran-clavier.png
+  alt: FM-1 screen on the Keypad page showing intensity, red, green and zoom wheel tiles with level bars, an Eos command line reading Cue 12 Chan 101 Thru 112 At, and a cue bar
+  credit: Emmanuel Gavoille
+  source_url: https://github.com/egavoille/M-VAVE-FM1-EOS
+  first_party: true
+versions:
+- version: '0.2'
+  date: 2026-12-05
+  url: https://github.com/egavoille/M-VAVE-FM1-EOS/releases/tag/v0.2
+  notes: Release with a redesigned screen, a cue fade bar, English and French firmware files and a multilingual settings page.

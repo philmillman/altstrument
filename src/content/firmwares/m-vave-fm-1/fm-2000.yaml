@@ -1,13 +1,13 @@
 device: m-vave-fm-1
 name: FM-2000
 summary: >-
-  Virtual-analog synth firmware in the style of the Korg MS2000: four voices shared by two timbres, filters, effects, an arpeggiator, a motion sequencer, a 16-step pattern player, 128 programs, and loading of MS2000 program dumps over SysEx.
+  Virtual-analog synth firmware in the style of the Korg MS2000: four voices shared by two timbres, filters, effects, an arpeggiator, a motion sequencer, a pattern player of up to 64 steps, 128 programs, and loading of MS2000 program dumps over SysEx.
 description: >-
   Programs run in Single, Split or Layer mode, with Mono, Poly or Unison voices per timbre. Each timbre has two oscillators with
   MS2000-style waveforms and a DWGS wave number that the firmware approximates rather than reading from Korg's ROM, a noise source,
   24 dB and 12 dB low-pass, band-pass and high-pass filters, two envelopes with live graphs, two LFOs and four virtual patches. A tempo-synced
   delay, chorus or flanger, ensemble and phaser, and a two-band EQ follow. A two-page arpeggiator and a 16-step, three-lane motion
-  sequencer follow MIDI clock. A REC pattern page holds a 16-step note roll for auditioning sounds; it is stored apart from
+  sequencer follow MIDI clock. A REC pattern page holds a note roll of 1 to 64 steps, shown 16 at a time, for auditioning sounds; it is stored apart from
   the programs and kept across power cycles. The firmware ships without factory sounds: a bank uploader sends 64 included presets, or any MS2000
   bank the user owns, as SysEx, one program at a time. Vocoder programs are refused. The repository is a fork of M-VAVE's
   fm1_open SDK, and the source calls the project MS1 internally. The README warns that the filter can be very loud at maximum
@@ -40,6 +40,14 @@ image:
   source_url: https://github.com/Disorientator/fm2000
   first_party: true
 versions:
+- version: 1.1.5
+  date: 2026-12-04
+  url: https://github.com/Disorientator/fm2000/releases/tag/v1.1.5
+  notes: Panel buttons glow dim when idle and brighter when they matter, such as the current page, ARP, SEQ and PLAY/STOP, which needs two updated board files when building from source. The pattern player takes 1 to 64 steps, shown in pages of 16, and the firmware is about 13 KB smaller with the same sound.
+- version: 1.1.4
+  date: 2026-12-04
+  url: https://github.com/Disorientator/fm2000/releases/tag/v1.1.4
+  notes: Holding GLO for half a second opens a read-only patch overview on two pages, one for the audio path and one for modulation. A short GLO press now acts on release. The control and display code is compiled for size, which makes the firmware about 10 KB smaller.
 - version: 1.1.3
   date: 2026-12-03
   url: https://github.com/Disorientator/fm2000/releases/tag/v1.1.3

@@ -4,7 +4,7 @@ kind: tool
 summary: >-
   Small portable C99 modules for FM-1 firmware authors: a ring that keeps played notes so they can be taken as a loop afterwards, a tiny Markov model that answers phrases, and a codec that packs a take into a URL token.
 description: >-
-  This is not the FM1-Lab instrument project or the FM1-Lab Test Bench; it is a third repository with a similar name. It is an idea box kept as GitHub issues plus a modules folder, each module a pair of C files with a test file and a README, using no libc and no malloc and meant to be copied into any FM-1 firmware. Capture remembers recent note events without recording and hands them back whole and in order, so a firmware can turn them into a loop, layer or pattern. Markov holds pitch-class and rhythm transition tables of about 240 bytes and picks notes in the style of what was played. Takelink encodes a captured take with delta-time varints and Base64URL for sharing in a link. The author's fork of JIANT on a capture branch is the first firmware to use Capture.
+  This is not the FM1-Lab instrument project or the FM1-Lab Test Bench; it is a third repository with a similar name. It is an idea box kept as GitHub issues plus a modules folder, each module a pair of C files with a test file and a README, using no libc and no malloc and meant to be copied into any FM-1 firmware. Capture remembers recent note events without recording and hands them back whole and in order, so a firmware can turn them into a loop, layer or pattern. Markov holds pitch-class and rhythm transition tables of about 240 bytes and picks notes in the style of what was played. Takelink encodes a captured take with delta-time varints and Base64URL for sharing in a link. Scenes saves up to eight track mute masks and switches them on the next bar, Mutate varies a step loop in place, Chords plays diatonic chords from one key with voice leading and an optional strum, Euclid spreads pulses over up to 64 steps, Morph crossfades up to twelve parameters between two scenes, and Follow keeps a bass or lead track on the active chord. Each of these is a few bytes of state. The author's fork of JIANT on a capture branch is the first firmware to use Capture.
 status: active
 authors:
   - name: phixofor
@@ -20,6 +20,10 @@ install_notes: >-
 brick_risk: false
 tags: [library, sdk, sequencer, generative, midi]
 versions:
+  - version: main @ ca2e34d
+    date: 2026-12-05
+    url: https://github.com/phixofor/fm1-lab/commit/ca2e34da75baa75bd8306b44e0e62fd2f6f9bcfc
+    notes: No tagged releases; this is the latest commit, which merges the Follow module. Since the previous row the commits add the Scenes, Mutate, Chords, Euclid, Morph and Follow modules.
   - version: main @ 58910b9
     date: 2026-12-03
     url: https://github.com/phixofor/fm1-lab/commit/58910b979cca7a901031ef7d963387a43d8fa268

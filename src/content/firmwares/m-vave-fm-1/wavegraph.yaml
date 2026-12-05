@@ -1,0 +1,52 @@
+device: m-vave-fm-1
+name: WaveGraph
+summary: >-
+  Rust firmware that turns the FM-1 into a four-channel rack of 303, 808, 909, FM, Hoover, polysynth, organ and wavetable instruments and a sampler, with an 80-clip pattern bank, USB MIDI and USB audio capture.
+description: >-
+  WaveGraph is a Pure Data style signal-graph engine written in Rust, with each instrument a separate crate, and wavegraph-fm1 is its FM-1 build. The firmware opens on a four-channel acid arrangement at 122 BPM that plays after PLAY. Each channel can host any of the instruments, and the panel's knobs edit the focused instrument, switch channel mixer faders on GLO and control per-channel effects. The FM-1 shows up as a USB MIDI device taking one channel per strip and as a stereo audio input for recording. The engine also runs in a browser emulator at wavegraph.org and as a desktop host that plays text patches. Installing replaces the sequencer bank with the factory clips, and the README advises a full flash backup before switching firmware. A VIBE FM prototype crate exists in the same repository. The firmware is built on the fm1-rust crates and carries the Felucca update loader.
+status: active
+authors:
+- name: FM-1 Rust Developers
+  url: https://github.com/fm1-rust
+source: https://github.com/fm1-rust/wavegraph
+source_status: open
+license: MIT
+license_notes: >-
+  Most code is dual-licensed Apache-2.0 or MIT at the user's option (wavegraph-fm1/LICENSE-APACHE and LICENSE-MIT; the repository's top LICENSE file only points to them), and the wavegraph-303 crate is MIT. The firmware also carries CC0 sample recordings, MIT-licensed AfterBirth patterns, an OFL panel font and the MPL-2.0 Felucca update loader, with notices in the release.
+homepage: https://wavegraph.org/fm1/
+distribution: browser-installer
+requires_stock: Black FM-1 with WL82 chip ID 0x00006f01 for the standard image
+install_notes: >-
+  Install from the Firmware Hub browser installer or flash the release's .fwsc with M-Flasher, following the release's INSTALL.md. The README says M-Flasher preserves the boot area on a firmware install and that holding REC while powering on enters the bootloader. Installing overwrites the sequencer bank, so back up first.
+brick_risk: false
+tags: [groovebox, drum-machine, sequencer, synth-engine, rust, usb-midi, usb-audio, emulator, sampler, fx]
+video:
+  url: https://www.youtube.com/watch?v=Igtve30bLk8
+  title: Wavegraph FM-1 Demo
+  credit: DJ Cryptologist
+  first_party: true
+  found_via: https://github.com/fm1-rust/wavegraph#readme
+versions:
+- version: 0.1.6
+  date: 2026-12-05
+  url: https://github.com/fm1-rust/wavegraph/releases/tag/wavegraph-fm1/v0.1.6
+  notes: Cheaper rendering for overlapping Super Saw releases, with the VIBE FM crate and UI helpers added to the workspace.
+- version: 0.1.5
+  date: 2026-12-05
+  url: https://github.com/fm1-rust/wavegraph/releases/tag/wavegraph-fm1/v0.1.5
+- version: 0.1.4
+  date: 2026-12-05
+  url: https://github.com/fm1-rust/wavegraph/releases/tag/wavegraph-fm1/v0.1.4
+  notes: Adds a four-voice polysynth and compiles the factory rack from a patch file.
+- version: 0.1.3
+  date: 2026-12-03
+  url: https://github.com/fm1-rust/wavegraph/releases/tag/wavegraph-fm1/v0.1.3
+- version: 0.1.2
+  date: 2026-12-02
+  url: https://github.com/fm1-rust/wavegraph/releases/tag/wavegraph-fm1/v0.1.2
+- version: 0.1.1
+  date: 2026-12-02
+  url: https://github.com/fm1-rust/wavegraph/releases/tag/wavegraph-fm1/v0.1.1
+- version: 0.1.0
+  date: 2026-12-01
+  url: https://github.com/fm1-rust/wavegraph/releases/tag/wavegraph-fm1/v0.1.0

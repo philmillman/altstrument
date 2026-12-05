@@ -1,0 +1,32 @@
+device: modulove-a-ryth-matik
+name: Collision
+summary: Compares the CLK and RST trigger streams on the A-RYTH-MATIK and reports coincidences, isolated hits and arrival order on six outputs.
+description: >-
+  Two trigger streams are patched into CLK and RST, and the encoder sets a comparison window from 2 to 50 ms (20 ms at
+  start). Output 1 fires on a coincidence, 2 and 3 on an isolated CLK or RST hit, 4 and 5 on a coincidence with CLK or RST
+  first, and 6 once per coincidence or isolated hit. The OLED shows the window, the outputs and a diagnostics page with
+  overflow and skipped-pulse counters. The release is marked as a pre-release: the author says timing and the OLED still
+  need bench validation. It is one of four separate firmwares in the same repository, each with its own folder, manuals
+  (English and French) and release line. A reworked copy is also part of Modulove's official A-RYTH-MATIK firmware collection, whose README points to Modulove's browser firmware uploader; that copy adds LGT8F328P support and a shared module setup (encoder direction, panel orientation). This repository's code was written for the module's pinout and is not derived from Modulove's firmware.
+status: active
+authors:
+  - name: s0ca
+    url: https://github.com/s0ca
+source: https://github.com/s0ca/A-RYTH-MATIK_CFW/tree/main/ARYTHMATIK_Collision
+source_status: open
+license: unspecified
+license_notes: >-
+  No LICENSE file in the repository and no licence statement in the README, the manual or the sketch headers. The sketches do not say they derive from Modulove's firmware; they follow Modulove's hardware pinout. Modulove's own repository (MIT, no separate licence file in the folder) carries an adapted copy whose headers credit s0ca and link back here; the MIT licence there covers that copy, and s0ca's repository does not state a licence of its own.
+distribution: download
+install_notes: >-
+  Disconnect Eurorack power before connecting the Nano's USB. Flash the Collision .hex from the release with either the
+  standard or the old Nano bootloader selected, or build the sketch with the Arduino IDE or arduino-cli (needs the
+  Adafruit GFX and Encoder libraries). The serial bootloader stays in place. This is a beta and the author has not yet
+  validated it on hardware.
+brick_risk: false
+tags: [eurorack, trigger, gate, utility, arduino, oled]
+versions:
+  - version: 0.1.0-beta.1
+    date: 2026-12-05
+    url: https://github.com/s0ca/A-RYTH-MATIK_CFW/releases/tag/collision-v0.1.0-beta.1
+    notes: Pre-release. Window-based comparison of CLK and RST with six result outputs.

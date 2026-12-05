@@ -1,0 +1,55 @@
+device: synthux-touch-2
+name: Nuut
+summary: Polyphonic generative synth for the Touch 2 in which the pads are planets moving through a simulated sky, with aspects between planets playing chord events, and a web page that follows the Touch over MIDI.
+description: >-
+  Nuut treats pads P00 to P09 as ten planets. The first three held pads are the
+  main voices and a knob adds more, up to seven. A fader moves or speeds up a
+  geocentric sky, so planets slow, stop and move backwards, and when two planets
+  form an aspect the sky plays an event with its own instrument and chord. Other
+  controls set the harmonic root, a chord that the voices move onto, envelope
+  time, a crystal effect chain (obsidian, amethyst or aquamarine) with its depth
+  and mix, and a tone control called alchemy. Holding P10 gives the faders and
+  the hold pad second functions. The Touch sends its state as USB MIDI, and a web
+  page at ametistawaves.com/nuut follows it live or plays by itself in the
+  browser. It was part of the Synthux Academy Residency 2026, where the
+  residency repository keeps an older archived build. The releases are marked
+  beta.
+status: active
+authors:
+  - name: Daniela Bevilacqua (Elaviolet)
+    url: https://github.com/elaviolet
+source: https://github.com/elaviolet/nuut
+source_status: open
+license: MIT
+license_notes: The repository's LICENSE is MIT. Its README notes that the optional DaisySP modules enabled with USE_DAISYSP_LGPL, which include the ReverbSc reverb, are licensed under the LGPL.
+homepage: https://ametistawaves.com/nuut
+distribution: download
+install_notes: >-
+  The binary is larger than the Daisy Seed's 128 KB internal flash, so it runs
+  from QSPI flash through the Electro-Smith Daisy bootloader, which has to be
+  installed first with make program-boot while the Seed is in DFU mode. Then
+  connect the Seed without holding BOOT, press BOOT once while the LED pulses,
+  and load nuut.bin from the latest release with dfu-util at 0x90040000 or with
+  make program-dfu. The README says the bootloader must be installed again after
+  loading a different firmware. The Seed's ROM DFU mode stays available for
+  recovery.
+tags: [synth, generative, polyphonic, midi, usb-midi, web-midi, experimental, open-source, touch-2]
+video:
+  url: https://www.youtube.com/watch?v=MZNOIBfPbqk
+  title: Nuut Touch - Test Firmware - Instructions
+  credit: Elaviolet
+  first_party: true
+  found_via: https://github.com/elaviolet/nuut#readme
+versions:
+  - version: v.0.3
+    date: 2026-11-20
+    url: https://github.com/elaviolet/nuut/releases/tag/v.0.3
+    notes: Makes the sky geocentric, with retrograde motion, starting from the spring equinox of 1985.
+  - version: v0.2
+    date: 2026-11-18
+    url: https://github.com/elaviolet/nuut/releases/tag/v0.2
+    notes: Adds transit modes (off, on, linger).
+  - version: v0.1
+    date: 2026-11-11
+    url: https://github.com/elaviolet/nuut/releases/tag/v0.1
+    notes: First test firmware.

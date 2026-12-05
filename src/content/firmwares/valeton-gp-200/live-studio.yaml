@@ -1,0 +1,49 @@
+device: valeton-gp-200
+kind: tool
+name: Live Studio
+summary: >-
+  Windows, Linux and Android editor for the GP-200 that edits presets, effect chains and scenes live over USB MIDI, uploads NAM models and IRs, and has a builder that recolors firmware images.
+description: >-
+  Rights warning: the Custom Firmware Studio works on GP-200 firmware images, stock or Goaltoday's MX42/MX43 mod, which carry Valeton's firmware. The repository commits no image.
+
+  Called GP-200 Mod Studio until 2026-12-05, when the repository was renamed Live-Studio; the songbook that it used to carry is now the separate Live Stage project. The desktop app (a local Python server with a browser interface, packaged as a Windows installer) and an Android app talk to the pedal over USB MIDI SysEx, or the Android app reaches the desktop app over Wi-Fi. It edits the 11-block chain with drag-and-drop reordering, scenes, A/B compare and undo, browses TONE3000 and uploads NAM captures and impulse responses, and has an offline mode that builds .prst presets without the pedal. With the MX42/MX43 mod it also handles dual chains, NAM A2 Lite and SnapTone. The Custom Firmware Studio checks an image's SHA-256, changes the LCD colours, effect icons and SAVE LED, recomputes the checksum and writes a .bin; it does not flash the pedal. The interface is in Spanish, and the README calls the project experimental.
+status: active
+authors:
+  - name: livestage-labs
+    url: https://github.com/livestage-labs
+source: https://github.com/livestage-labs/Live-Studio
+source_status: open
+license: unspecified
+license_notes: No LICENSE file in the repository.
+homepage: https://livestage-labs.github.io/
+distribution: download
+requires_stock: A stock or Goaltoday MX42/MX43 GP-200 image, for the firmware builder only; the editor works with either firmware.
+install_notes: >-
+  Download the Windows installer or the Android APK from the livestage-labs.github.io portal, or on Linux clone the repository and run launch.sh. The Android app updates itself from the portal. Images built by the Custom Firmware Studio are flashed separately with Valeton's own updater; keep the stock image for rollback.
+brick_risk: false
+tags: [editor, firmware-patching, nam, usb-midi, android, linux, windows]
+versions:
+  - version: main @ 46f2db1
+    date: 2026-12-05
+    url: https://github.com/livestage-labs/Live-Studio/commit/46f2db1a13cfaff8ed9f0d9a6ac6d5ab983b8fdc
+    notes: >-
+      No tagged releases; this is the latest commit (the app reports version 1.7.2). The repository is now named Live-Studio under livestage-labs. Since the previous entry the commits add a red LED dot on effect blocks, PC interface zoom, a native Windows title bar, a v1.7.2 Android Cloud OTA update by commit SHA, and a README warning that the project is experimental and in active development.
+  - version: main @ 736f6f5
+    date: 2026-12-04
+    url: https://github.com/livestage-labs/gp200-mod-studio/commit/736f6f5f7eb641458338d999cd51ad9543a5500b
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous entry the commits add Live Studio v1.6 to v1.7.1 (a Live Stage theme engine with 20 accents in dark and light, Spanish, English and Portuguese interface text, QA fixes for OTA, TONE3000 IR upload and Live Stage sync), drop the songbook and tuner code, and add a fuller README.
+  - version: main @ b30798a
+    date: 2026-12-03
+    url: https://github.com/livestage-labs/gp200-mod-studio/commit/b30798ae706e6bf411105a4f5a4cc6796c65b7c8
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous entry the commits add a Windows port with a native launcher and an .exe build, a PC editor and a standalone Android Live Studio controller that finds the PC over a hotspot, faster live sync between PC and phone, Live Stage themes and accent colors, and automatic USB reconnect. The repository moved from cabreraguido2023-svg to livestage-labs.
+  - version: main @ 891f9cb
+    date: 2026-11-28
+    url: https://github.com/livestage-labs/gp200-mod-studio/commit/891f9cb83dd1ac5fa4cbcb21671155b0718ed8f3
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous entry the commits rework the cloud-sync page by removing a hardcoded default user, adding Android native Google sign-in, fixing user search by name, email and accents, adding group roles, approval requests and synced group events, and loading profile photos for friends, requests and group members.
+  - version: main @ a5757b1
+    date: 2026-11-28
+    url: https://github.com/livestage-labs/gp200-mod-studio/commit/a5757b1a7f55f7a6882578363c2c2be2a01c5a1f
+    notes: No tagged releases; this is the latest commit.

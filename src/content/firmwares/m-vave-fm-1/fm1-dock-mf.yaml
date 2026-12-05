@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: fm1-dock-mf
+kind: tool
+summary: >-
+  Module factory for fm1-dock: a workshop directory for synth modules plus checks that build a module, run it under sanitizers and in the fm1-emu emulator without hardware, and agent scripts that triage and port module requests.
+description: >-
+  Each module is meant to live in its own directory with a build config and an approved spec, and tools/check_module.py reports whether it is ready by building it, checking its size and running a host harness and the emulator. CI runs the same check on pull requests here and in fm1-dock. The agents folder holds prompts for triage, builder, fixer and reviewer agents, run as headless Claude Code on the maintainer's machine, driven by fm1-dock issues labelled as module requests. The modules directory held only a readme when this entry was written. The host simulator grew from fm1-klingklang's test host. It is companion tooling for fm1-dock, which is catalogued separately.
+status: active
+authors:
+- name: Joakim Eriksson (joakimeriksson)
+  url: https://github.com/joakimeriksson
+source: https://github.com/joakimeriksson/fm1-dock-mf
+source_status: open
+license: GPL-3.0-only
+license_notes: LICENSE file is the GPL-3.0 text and the README states GPL-3.0-only, as fm1-dock.
+distribution: source-only
+requires_stock: fm1-dock checkout
+install_notes: >-
+  Nothing is flashed by this repository; it builds and checks modules on a computer. Point FM1_DOCK at a checkout of fm1-dock and run tools/check_module.py with a module name.
+brick_risk: false
+tags: [sdk, utility, emulator, platform]
+versions:
+- version: main @ 39aefd7
+  date: 2026-12-05
+  url: https://github.com/joakimeriksson/fm1-dock-mf/commit/39aefd7da65dd278b87479e00bcd7637ac3dbf73
+  notes: No tagged releases; this is the latest commit.

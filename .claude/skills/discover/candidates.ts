@@ -195,6 +195,23 @@ const configSchema = z.object({
   /** Per device slug, exact search queries that replace all templates for that device. */
   device_queries: z.record(z.string(), z.array(z.string().min(1))).default({}),
   prior_art_repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'expected owner/repo')).default([]),
+  /**
+   * Entries the GitHub release sweep cannot see (closed or self-hosted projects), checked
+   * against the project's own release-notes page for versions newer than versions[].
+   */
+  release_pages: z
+    .array(
+      z.object({
+        /** `<device>/<slug>` of the firmware file. */
+        entry: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'expected <device>/<slug>'),
+        url: z.url(),
+        /** Regex over the page's HTML; its first group is a version. */
+        pattern: z.string().min(1),
+        /** Link for a found version; `{version}` is replaced. Default: the page URL. */
+        version_url: z.string().optional(),
+      }),
+    )
+    .default([]),
   ignore: z
     .array(
       z.object({
@@ -1065,6 +1082,80 @@ async function runReleaseSweep(
   return { stale: results.filter((r): r is StaleEntry => !!r), calls, ok };
 }
 
+/** Numeric parts of a version (`v3.0.2` → [3, 0, 2]); compares 3.0 as older than 3.0.1. */
+function compareVersions(a: string, b: string): number {
+  const parts = (v: string) => (v.match(/\d+/g) ?? []).map(Number);
+  const pa = parts(a);
+  const pb = parts(b);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] ?? -1) - (pb[i] ?? -1);
+    if (d) return d;
+  }
+  return 0;
+}
+
+/**
+ * Versions on a project's own release-notes page (config `release_pages`) that are newer
+ * than every version in the entry's versions[]. Fetched politely, like the news feeds.
+ */
+async function runReleasePages(pages: Config['release_pages'], problems: string[]): Promise<{ stale: StaleEntry[]; ok: number }> {
+  const stale: StaleEntry[] = [];
+  let ok = 0;
+  for (const p of pages) {
+    const file = join(CATALOG_DIRS[1], `${p.entry}.yaml`);
+    let fw: Obj | undefined;
+    try {
+      fw = asObj(parse(readFileSync(file, 'utf8')));
+    } catch (e) {
+      problems.push(`release page ${p.entry}: cannot read ${relative(ROOT, file)} (${(e as Error).message})`);
+      continue;
+    }
+    const versions: VersionRow[] = arr(fw?.versions)
+      .map(asObj)
+      .filter((v): v is Obj => !!v)
+      .map((v) => ({ version: str(v.version), date: str(v.date) || undefined, url: str(v.url) || undefined }))
+      .filter((v) => v.version);
+    let pattern: RegExp;
+    try {
+      pattern = new RegExp(p.pattern, 'g');
+    } catch (e) {
+      problems.push(`release page ${p.entry}: bad pattern (${(e as Error).message})`);
+      continue;
+    }
+    let html: string;
+    try {
+      html = await fetchText(p.url);
+    } catch (e) {
+      const msg = e instanceof SkippedError ? `skipped, ${e.reason}` : (e as Error).message;
+      problems.push(`release page ${p.entry} (${p.url}): ${msg}`);
+      continue;
+    }
+    ok++;
+    const found = [...new Set([...html.matchAll(pattern)].map((m) => m[1]).filter(Boolean))];
+    if (!found.length) {
+      problems.push(`release page ${p.entry} (${p.url}): pattern matched no versions; the page may have changed`);
+      continue;
+    }
+    const newest = versions.reduce<string | undefined>((max, v) => (!max || compareVersions(v.version, max) > 0 ? v.version : max), undefined);
+    const hits: ReleaseHit[] = found
+      .filter((v) => !listed(versions, v) && (!newest || compareVersions(v, newest) > 0))
+      .sort((a, b) => compareVersions(b, a))
+      .map((v) => ({ kind: 'release', ref: v, url: p.version_url ? p.version_url.replaceAll('{version}', v) : p.url }));
+    if (!hits.length) continue;
+    const top = versions[0];
+    stale.push({
+      file: relative(ROOT, file),
+      name: str(fw?.name) || p.entry,
+      device: p.entry.split('/')[0],
+      repo: hostOf(p.url) ?? p.url,
+      top: top && { version: top.version, date: top.date },
+      hits: hits.slice(0, SWEEP_HITS_MAX),
+      more: Math.max(0, hits.length - SWEEP_HITS_MAX),
+    });
+  }
+  return { stale, ok };
+}
+
 // ---- output -----------------------------------------------------------------------------------
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
@@ -1159,7 +1250,8 @@ Options:
   --no-feeds           Skip the news feeds
   --no-github          Skip all GitHub calls (searches, prior-art commits, release sweep)
   --no-device-queries  Skip the per-device GitHub searches (batched, about 3 s per 10)
-  --no-release-sweep   Skip checking catalogued entries for newer releases (about half a minute)
+  --no-release-sweep   Skip checking catalogued entries (GitHub repos and config release_pages)
+                       for newer releases (about half a minute)
   --out <file>         JSON output path (default: discover-candidates.json in the repo root)
   --json               Print JSON to stdout instead of a markdown report
   --config <path>      Config file (default: config.yaml next to this script)
@@ -1329,6 +1421,16 @@ async function main() {
       // By file path, so one device's entries sit together for batching.
       stale = sweep.stale.sort((a, b) => a.file.localeCompare(b.file));
     }
+  }
+
+  // Release-notes pages of entries without a GitHub source; no GitHub calls, so --no-github keeps them.
+  if (!values['no-release-sweep'] && config.release_pages.length) {
+    progress(`Checking ${config.release_pages.length} release-notes pages...`);
+    const pages = await runReleasePages(config.release_pages, problems);
+    attempted++;
+    if (pages.ok > 0) succeeded++;
+    stats.entriesSwept += config.release_pages.length;
+    stale = [...stale, ...pages.stale].sort((a, b) => a.file.localeCompare(b.file));
   }
 
   // --filter, then --limit.

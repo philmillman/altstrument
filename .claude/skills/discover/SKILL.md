@@ -44,6 +44,8 @@ The report also has a "Catalogued entries with newer releases" section, the rele
 
 Its "Problems" lines also name entries whose `<branch> @` label is not a branch the repo has, and repos that have gone (404). Fix those too.
 
+Entries with no GitHub source (closed or self-hosted projects such as Groove OS) are invisible to that sweep. When one publishes a release-notes page, list it under `release_pages` in `config.yaml`: the gather fetches the page and adds a sweep row, with the page's host in the Repo column, for every version newer than the entry's `versions[]`. A "pattern matched no versions" problem means the page changed: fix the pattern.
+
 ## 2. Triage
 
 Go through every row. For each one decide: new firmware, new device, update to an existing entry, or reject.

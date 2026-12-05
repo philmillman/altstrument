@@ -122,6 +122,17 @@ prior_art_repos:
   - Maxhodges/noise-engineering-firmware-index
   - pichenettes/mutable-instruments-documentation
 
+# Entries with no GitHub source, so the release sweep cannot see their releases.
+# Each run fetches the project's own release-notes page (robots.txt and
+# Crawl-delay apply, as for feeds) and reports versions newer than the entry's
+# versions[] in the sweep section. `pattern` is a regex over the page's HTML
+# whose first group is a version; `version_url` links each one ({version}).
+release_pages:
+  - entry: m-vave-fm-1/groove-os
+    url: https://www.groove-os.com/releases
+    pattern: 'href="/releases/(\d+(?:\.\d+)*)"'
+    version_url: https://www.groove-os.com/releases/{version}
+
 # Candidates the maintainer looked at and rejected. The skill appends here.
 # A GitHub repo URL matches by owner/repo; any other URL, including a bare
 # https://github.com/<owner>, matches as a prefix. An entry's optional `except`
@@ -1693,3 +1704,27 @@ ignore:
   - url: https://github.com/hommes-doutant/Noon
     reason: byte-identical copy of zvenson/dinghy with no changes
     date: 2026-12-04
+  - url: https://github.com/astral-sh/uv
+    reason: general Python package manager linked from a hub's reverse-engineering notes, not music software
+    date: 2026-12-05
+  - url: https://github.com/amitv87/fw-AC79_AIoT_SDK
+    reason: general SDK for the JieLi AC79 chip, not a project for a music device
+    date: 2026-12-05
+  - url: https://github.com/codeine4563-netizen/fm1-pico-recovery-guia-en-espa-ol-para-uso-de-raspberry-pi-pico-rp2040-
+    reason: written guide (PDF) for FM-1 recovery with a Pico, no software
+    date: 2026-12-05
+  - url: https://github.com/Elphkun/KitsuNeSF2Midi
+    reason: desktop NSF-to-MIDI converter, not software for a music device
+    date: 2026-12-05
+  - url: https://github.com/JanTurek/TurVJ
+    reason: VJ video app for the RG35XX Plus, visuals rather than music software
+    date: 2026-12-05
+  - url: https://github.com/egavoille/M-Waves-MIDI-OSC
+    reason: host MIDI-to-OSC bridge for an ETC Eos lighting console; leaves the controllers' firmware alone and has no music purpose
+    date: 2026-12-05
+  - url: https://github.com/livestage-labs/live-stage
+    reason: general worship songbook, setlist and pads app (274 songs with full lyrics); the GP-200 editor and M-VAVE control are side features, and the GP-200 editor is catalogued as Live Studio
+    date: 2026-12-05
+  - url: https://github.com/yuyoi/yuyoi.github.io
+    reason: index page linking Rosetta OS projects that are catalogued or ignored individually; no code of its own
+    date: 2026-12-05

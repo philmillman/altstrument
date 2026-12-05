@@ -1,0 +1,38 @@
+device: modulove-a-ryth-matik
+name: Trigger Router
+summary: Routes incoming triggers on the A-RYTH-MATIK to six outputs by group size, programmed step, interval between hits, an external switch or a weighted random draw.
+description: >-
+  Hits arriving on CLK are sent to one of six outputs according to one of five modes: groups, by step, by the time since
+  the previous hit, switch (route chosen by the RST input) and weighted random. Output pulses are scheduled with a hardware
+  timer, and up to eight hits can wait per output so fast bursts are retriggered instead of dropped. A global menu
+  reached by holding the encoder switches the encoder direction between Normal and Reverse. It is one of four separate
+  firmwares in the same repository, each with its own folder, manuals (English and French) and release line. A reworked copy is also part of Modulove's official A-RYTH-MATIK firmware collection, whose README points to Modulove's browser firmware uploader; that copy adds LGT8F328P support and a shared module setup (encoder direction, panel orientation). This repository's code was written for the module's pinout and is not derived from Modulove's firmware.
+status: active
+authors:
+  - name: s0ca
+    url: https://github.com/s0ca
+source: https://github.com/s0ca/A-RYTH-MATIK_CFW/tree/main/ARYTHMATIK_TriggerRouter
+source_status: open
+license: unspecified
+license_notes: >-
+  No LICENSE file in the repository and no licence statement in the README, the manual or the sketch headers. The sketches do not say they derive from Modulove's firmware; they follow Modulove's hardware pinout. Modulove's own repository (MIT, no separate licence file in the folder) carries an adapted copy whose headers credit s0ca and link back here; the MIT licence there covers that copy, and s0ca's repository does not state a licence of its own.
+distribution: download
+install_notes: >-
+  Disconnect Eurorack power before connecting the Nano's USB. Flash Trigger-Router-Nano.hex from the release with either
+  the standard or the old Nano bootloader selected, or unzip the Arduino archive (or clone the repository) and upload the
+  sketch from the Arduino IDE or arduino-cli. The serial bootloader stays in place.
+brick_risk: false
+tags: [eurorack, trigger, router, gate, arduino, oled]
+versions:
+  - version: 0.1.3
+    date: 2026-12-05
+    url: https://github.com/s0ca/A-RYTH-MATIK_CFW/releases/tag/trigger-router-v0.1.3
+    notes: Adds a two-second boot screen.
+  - version: 0.1.2
+    date: 2026-12-04
+    url: https://github.com/s0ca/A-RYTH-MATIK_CFW/releases/tag/trigger-router-v0.1.2
+    notes: Timer-scheduled retriggering for bursts and a global menu for encoder direction.
+  - version: 0.1.0
+    date: 2026-12-04
+    url: https://github.com/s0ca/A-RYTH-MATIK_CFW/releases/tag/trigger-router-v0.1.0
+    notes: First release with the five routing modes.

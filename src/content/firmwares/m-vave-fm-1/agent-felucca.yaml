@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+name: agent-felucca
+kind: tool
+summary: >-
+  Node-based toolkit that lets coding agents render patches and step patterns with the six Felucca synth engines compiled to WebAssembly, write custom JS/TS engines, and preview the WAV output over the LAN.
+description: >-
+  Wraps the engines of Felucca-Engines (analog, phase, lofi, trio, wheel and noise) in a 48 kHz offline renderer with JSON patch and pattern formats, a command-line interface that prints JSON, and a check command that tests a render for silence, clipping and DC offset. An engine SDK scaffolds and verifies custom Float32 engines written in JavaScript or TypeScript. A small HTTP server streams rendered WAV files to a phone or laptop. A managed runtime and three agent skills install it for Codex and Claude Code, and a browser page plays the same WASM build. It makes audio files only and does not build or flash firmware for an FM-1; the README says drums, effects and loudness work go to a companion tool.
+status: active
+authors:
+  - name: ehartye
+    url: https://github.com/ehartye
+source: https://github.com/ehartye/agent-felucca
+source_status: open
+license: MIT
+license_notes: >-
+  The repository is MIT and vendors Hügelton Instruments' Felucca-Engines, also MIT. Custom engine modules are loaded and run in-process, so only trusted local files should be used with them.
+based_on: m-vave-fm-1/felucca-engines
+distribution: source-only
+install_notes: >-
+  Needs Node.js 24 or newer. Run node scripts/setup.js to install the managed runtime, then use the felucca command. It runs on a computer and writes nothing to an FM-1.
+brick_risk: false
+tags: [sdk, ai, synth-engine, sequencer, web]
+versions:
+  - version: v0.2.0
+    date: 2026-12-06
+    url: https://github.com/ehartye/agent-felucca/releases/tag/v0.2.0
+    notes: Adds clean-room FM6, physical-modelling and drum engines (nine engines and 54 presets), per-part LFOs, shared chorus, delay and reverb sends and a larger Patch Lab page.
+  - version: v0.1.0
+    date: 2026-12-06
+    url: https://github.com/ehartye/agent-felucca/releases/tag/v0.1.0
+    notes: First release.

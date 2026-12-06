@@ -11,7 +11,7 @@ description: >-
   the last one to sixteen bars so they repeat, SEL generates a new pattern from the same flow, and the SEQ page draws the
   logistic map's bifurcation diagram. Other pages cover grid snap and offset, splashes and ratchets, a build-up that opens
   every tap over up to 32 bars, a slow LFO, echo and room sends per tap, eight kits and eight user slots. From Dinghy it has
-  MIDI clock sync, MIDI in and out on General MIDI drum notes, USB audio and a backup page. The README warns that it has only
+  MIDI clock sync, MIDI in and out on General MIDI drum notes, USB audio and a backup page. It also builds for the SMK-37 Pro, Elite and MKE-P37 from the same source. The README warns that it has only
   been tested on a computer and not on a physical FM-1.
 status: active
 authors:
@@ -25,9 +25,10 @@ license_notes: >-
   separately licensed assets such as the IBM Plex Mono font. The JieLi SDK files are read from the builder's own checkout.
 homepage: https://github.com/jaak-stjaaques/Clepsydra
 based_on: m-vave-fm-1/dinghy
-distribution: source-only
+also_devices: [m-vave-smk-37]
+distribution: download
 install_notes: >-
-  Build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every
+  Download clepsydra-0.1.1.fwsc from the v0.1.1 pre-release; the same release has builds for the SMK-37 Pro (clepsydra-0.1.1-smk37.fwsc), Elite and MKE-P37, each carrying its own model name. Or build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS; docs/SMK37.md covers the SMK-37 builds); every
   push to main also builds a package onto the repository's build branch. The README says to keep stock firmware or another
   firmware ready to flash back, and that nothing has been installed on a real FM-1, so treat it as untested.
 brick_risk: false
@@ -39,6 +40,10 @@ image:
   source_url: https://github.com/jaak-stjaaques/Clepsydra
   first_party: true
 versions:
+- version: 0.1.1
+  date: 2026-12-05
+  url: https://github.com/jaak-stjaaques/Clepsydra/releases/tag/v0.1.1
+  notes: First tagged release, marked a pre-release. Each tap's four keys fade from left to right so every tap is easy to find with everything muted, and a muted tap's key goes dark. Packages for the FM-1 and for the SMK-37 Pro, Elite and MKE-P37 are attached, with a checksum file.
 - version: main @ fee7635
   date: 2026-12-03
   url: https://github.com/jaak-stjaaques/Clepsydra/commit/fee763578e94a4bc859a64cf0ad763b91427b7fd

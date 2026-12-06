@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: FM-1 EMU Launcher
+kind: tool
+summary: >-
+  Cross-platform launcher for the FM-1 Emulator: lists community firmwares from The Firmware Hub, downloads them from their makers' releases with checksum checks, keeps them updated and plays them in fm1-live with per-firmware settings.
+description: >-
+  A Tkinter app in Python with no dependencies beyond the standard library. It reads The Firmware Hub's catalog.json and the FM-1 Emulator's own firmware list, so each firmware shows its maker, licence, repository link and the minimum clock the emulator needs. Packages are fetched from the maker's release, never from the Hub, and accepted only when the SHA-256 matches. Older copies are noticed and moved aside on update, each firmware keeps its own saved flash, and the app works offline once files are downloaded. Settings cover CPU clock, MIDI input and channel, flash chip, audio latency and a per-firmware DX7 bank. It builds the fm1-live command line and runs it, and also has a command-line mode. It ships no emulator binaries, firmware or lists; M-VAVE's V16 firmware must be obtained from M-VAVE and placed in the FW folder by the user.
+status: active
+authors:
+  - name: stanoba
+    url: https://github.com/stanoba
+source: https://github.com/stanoba/FM-1-EMU-Launcher
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text and covers the launcher's code only. The firmware list is The Firmware Hub's (CC BY 4.0), the emulator is MIT, and each firmware keeps its own licence.
+distribution: source-only
+install_notes: >-
+  Needs Python 3.9 or newer with Tkinter. Clone the repository, unpack fm1-emu for your system into the emulator folder, and run launcher.pyw. The emulator is unsigned, so Windows SmartScreen or macOS may ask for approval. Nothing is written to an FM-1.
+brick_risk: false
+tags: [emulator, launcher, desktop, windows, macos]
+image:
+  url: https://raw.githubusercontent.com/stanoba/FM-1-EMU-Launcher/main/docs/screenshots/launcher-play.png
+  alt: "Launcher Play tab: a firmware table (Felucca, JIANT FM, Skiff, SLOOP) with installs and stars, the selected M-VAVE V15 entry's details, per-firmware settings and the command line"
+  credit: stanoba
+  source_url: https://github.com/stanoba/FM-1-EMU-Launcher
+  first_party: true
+versions:
+  - version: main @ 789e21c
+    date: 2026-12-06
+    url: https://github.com/stanoba/FM-1-EMU-Launcher/commit/789e21cf087f76c769d4d8eee99f285faa193c6d
+    notes: No tagged releases; this is the latest commit.

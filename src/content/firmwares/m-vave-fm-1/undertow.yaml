@@ -3,7 +3,7 @@ name: UNDERTOW
 summary: >-
   Reese bass synth firmware with two oscillators of up to eight unison voices that beat against each other, a sub, noise, a saturating ladder filter, glide and a built-in bassline, with a browser emulator.
 description: >-
-  Each page of the panel draws the thing it controls. The two oscillators use band-limited tables and the amount of detune between them, the beat, is set in cents or as a fixed frequency. After a SOFT shaper the signal runs through a 24 dB ladder low-pass or a switchable 12 dB low-pass, band-pass and high-pass filter at 88.2 kHz, with an amp envelope, mono and legato modes with glide, six factory patches and a saved session. The author lists a modulation matrix, drawn envelopes and LFOs, more shaping algorithms, effects, samples as oscillators and a print function as later phases. The README calls this version 0.1, with the device package built by the repository's GitHub Actions workflow and still under test on an FM-1; a browser emulator and a host simulator with 86 checks are in the repository, and the emulator's GitHub Pages site was not yet switched on when checked. It builds on fm1-base and felucca-bsp and accepts both flash chips found in FM-1 units.
+  Each page of the panel draws the thing it controls. The two oscillators use band-limited tables and the amount of detune between them, the beat, is set in cents or as a fixed frequency. After a SOFT shaper the signal runs through a 24 dB ladder low-pass or a switchable 12 dB low-pass, band-pass and high-pass filter at 88.2 kHz, with an amp envelope, mono and legato modes with glide, six factory patches and a saved session. The author lists a modulation matrix, drawn envelopes and LFOs, more shaping algorithms, effects, samples as oscillators and a print function as later phases. The README calls this version 0.1, with the device package built by the repository's GitHub Actions workflow and still under test on an FM-1; a browser emulator and a host simulator with 86 checks are in the repository, and a GitHub Pages site now holds the emulator, manual and a web installer for the release. It builds on fm1-base and felucca-bsp and accepts both flash chips found in FM-1 units.
 status: active
 authors:
 - name: Andy (soundbydrp)
@@ -13,9 +13,10 @@ source_status: open
 license: GPL-3.0-only
 license_notes: >-
   LICENSE is the GPL v3 text and the README names GPL-3.0-only. The fm1-base submodule (MPL-2.0) and felucca-bsp keep their own licences.
-distribution: source-only
+homepage: https://soundbydrp-art.github.io/undertow/
+distribution: browser-installer
 install_notes: >-
-  There is no release yet. The README builds the package with the shared FM-1 builder through the repository's Build and attest firmware workflow on GitHub (run it, then download the packages artifact), which needs the JieLi toolchain and AC79 SDK that the builder supplies. A pushed vX.Y tag would build, test and publish a release. The README says the package is still being tested on an FM-1.
+  Use the web installer on the project site, or download undertow-0.1-beta.fwsc from the 0.1-beta pre-release (its package identity is FM-1_74000100, and a RemoteFM1 .rfm1 package is attached too). Or build the package with the shared FM-1 builder through the repository's Build and attest firmware workflow on GitHub (run it, then download the packages artifact), which needs the JieLi toolchain and AC79 SDK that the builder supplies. A pushed vX.Y tag builds, tests and publishes a release. The README says the package is still being tested on an FM-1.
 brick_risk: false
 tags: [synth-engine, oscillator, filter, emulator, web, usb-audio, usb-midi]
 image:
@@ -25,6 +26,10 @@ image:
   source_url: https://github.com/soundbydrp-art/undertow
   first_party: true
 versions:
+- version: 0.1-beta
+  date: 2026-12-06
+  url: https://github.com/soundbydrp-art/undertow/releases/tag/v0.1-beta
+  notes: First tagged release, marked a pre-release, with the signed package, a RemoteFM1 package and checksums; the release page has no notes. The commits before it add a release workflow and a GitHub Pages site holding the web installer, manual and emulator.
 - version: main @ bc403b0
   date: 2026-12-05
   url: https://github.com/soundbydrp-art/undertow/commit/bc403b0f45f51b987c3e85775a46c25e2aea9df9

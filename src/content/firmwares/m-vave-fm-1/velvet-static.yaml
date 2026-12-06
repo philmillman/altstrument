@@ -1,0 +1,26 @@
+device: m-vave-fm-1
+name: Velvet Static
+summary: >-
+  Industrial FM drum firmware for the FM-1: eight overdriven FM drum tracks, a polymetric 64-step sequencer, chorus, ping-pong delay and gated reverb, and its own gothic screen art. Source exists; the README says it has not yet been built for or run on a real FM-1.
+description: >-
+  Each of the eight tracks is one FM voice with a carrier, a self-feedback modulator, a pitch sweep, a filtered noise layer and a click, followed by a dirt stage with six distortion shapers, bit and sample-rate reduction and per-track sends. Sixteen patterns hold tracks of 1 to 64 steps each, so tracks drift against each other, with accents, ratchets, swing and live recording from the black keys. Screens include an audio-reactive home scene and sequencer art drawn from scratch. A browser preview compiles the same C engine to WebAssembly. The author states that the FM-1 glue is only type-checked against the SDK headers and that the first run on hardware will probably need fixes; external MIDI clock sync is not implemented.
+status: active
+authors:
+- name: voxmnemonic
+  url: https://github.com/voxmnemonic
+source: https://github.com/voxmnemonic/velvet-static
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is M-VAVE's FM1 APP licence text, GPL-3.0-only with a linking permission for the binary SDK, as in fm1_open; the README says the SDK binaries keep their own terms and to retain fm1_open's THIRD_PARTY.md when distributing builds.
+based_on: m-vave-fm-1/fm1-open
+distribution: source-only
+install_notes: >-
+  Build only: tools/assemble_firmware.sh clones fm1_open at the V14 commit 4c7496d, adds the engine and screens and patches the audio and MIDI routing, then fm1_open's Build.ps1 compiles it with JieLi's toolchain on Windows. A GitHub Actions workflow can build the .fwsc and link it to the fm1-emu emulator. The README advises keeping the stock firmware to go back to and says M-VAVE's workbench can restore V15. It keeps the stock update protocol, but the update identity is still fm1_open's. Saves use the first sectors of the stock sample area, so uploading samples overwrites them.
+brick_risk: false
+tags: [drums, drum-machine, sequencer, fx, synth-engine, emulator]
+versions:
+- version: main @ e78689b
+  date: 2026-12-05
+  url: https://github.com/voxmnemonic/velvet-static/commit/e78689b
+  notes: No tagged releases; this is the latest commit.

@@ -2,9 +2,9 @@ device: m-vave-fm-1
 name: BeatBax FM-1
 kind: firmware
 summary: >-
-  Early firmware that plays a compiled BeatBax Game Boy song through a fixed-point Game Boy sound renderer on the FM-1, with host tools that parse and verify .bax songs. The graphical composer is still a draft.
+  Early firmware that plays a compiled BeatBax Game Boy song through a fixed-point Game Boy sound renderer on the FM-1, with host tools that parse and verify .bax songs. Its graphical composer is now merged; USB transfer and live recording are still drafts.
 description: >-
-  The project aims to make the FM-1 a graphical chiptune composer whose songs stay as plain-text .bax files, so a song saved on the device can be checked, played and opened with BeatBax's own tools. What exists today is the base: a Game Boy renderer in fixed-point maths with pulse, wave and noise voices and vibrato, bend, arpeggio, portamento and sweep effects, compared against BeatBax's command-line renderer, and a firmware player that streams one song compiled into the image at build time. PLAY starts and stops it, MASTER sets the level, and the screen shows the song name and a playhead. A make step compiles any Game Boy .bax file into the song blob before the build. The device has no .bax parser, so loading songs over USB, the composer screens and live recording are listed as drafts in the project's specs. The hardware checklist for the player records an on-device callback cost of 1,409 microseconds against a 2,901 microsecond budget and a ten-minute soak without dropouts.
+  The project aims to make the FM-1 a graphical chiptune composer whose songs stay as plain-text .bax files, so a song saved on the device can be checked, played and opened with BeatBax's own tools. What exists today is the base: a Game Boy renderer in fixed-point maths with pulse, wave and noise voices and vibrato, bend, arpeggio, portamento and sweep effects, compared against BeatBax's command-line renderer, and a firmware player that streams one song compiled into the image at build time. PLAY starts and stops it, MASTER sets the level, and the screen shows the song name and a playhead. A make step compiles any Game Boy .bax file into the song blob before the build. The project's status index now lists the on-device song engine (parse, model, compile, write) and the graphical composer screens (Song, Pattern, Sequence, Instrument, Mix, with a 32-sample wave editor) as complete; storing songs in flash with USB transfer, live play and recording, and the production song-memory budget remain drafts. The hardware checklist for the player records an on-device callback cost of 1,409 microseconds against a 2,901 microsecond budget and a ten-minute soak without dropouts.
 status: active
 authors:
 - name: kadraman
@@ -21,6 +21,10 @@ install_notes: >-
 brick_risk: false
 tags: [chiptune, synth-engine, emulator, cli, sdk]
 versions:
+- version: main @ 86ccfd1
+  date: 2026-12-05
+  url: https://github.com/kadraman/beatbax-fm1/commit/86ccfd1173c2c4b85b03fc6a0e7e0c8df7d4faa0
+  notes: "No tagged releases; this is the latest commit. Since the previous row the graphical composer (spec 005) is merged: Song, Pattern, Sequence, Instrument and Mix screens, a 32-sample wave editor, FX picking, a new-song action and a tutorial groove that the device boots into, with a callback-cost readout for debugging."
 - version: main @ c5738da
   date: 2026-12-02
   url: https://github.com/kadraman/beatbax-fm1/commit/c5738da76d6cf35aa2d67f07d0cfe90580c6b708

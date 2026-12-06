@@ -1,0 +1,33 @@
+device: akai-force
+also_devices:
+  - akai-mpc-live
+name: FM1EXXL
+summary: Native VST2 instrument for the Akai Force and MPC standalones that runs four open-source FM-1 firmwares at once from a pack of 190, with a page per machine, a mixer, a loader, setups and each firmware's screen drawn on the touchscreen.
+description: >-
+  Each of the four machines runs the program of an FM-1 firmware built natively from its author's source, not through a chip emulator. The pads play the selected machine and the Force's tempo and transport drive the firmwares' sequencers. A machine page shows that firmware's screen with the eight FM-1 knobs on the Q-Links, the 14 panel buttons, a hold control and an on-screen keyboard. A mixer sets level, pan, mute and solo, and a loader browses any drive for firmwares, single machines (.fm1m) and four-machine setups (.fm1s), with each firmware's own memory saved by name. The firmwares come in a separate engines pack for each CPU generation, and the README explains how to convert further open-source firmwares. It builds on the EFM Rack host and the mpc-vst-plugins wrapper, and does not include closed-source firmwares or the 59 that need chip emulation. The plugin was tested on a Force, and the 64-bit build and SDK zip are marked compiled but not yet run on a device.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/FM1EXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later. Each bundled firmware keeps its own licence, which the engines pack lists with the full texts (144 GPL, 37 MPL-2.0, 8 MIT, 1 mixed). The overlay code, wrapper, packaging tools and w2c2 are MIT, and the font is SIL OFL 1.1.
+distribution: download
+requires_stock: MPC OS 3.x (tested on 3.9.1 on a Force)
+install_notes: >-
+  Needs root SSH access to the device, for example through MockbaMod. Unzip the plugin for your generation (32-bit for the Force and first-generation MPCs, 64-bit for Live III, XL, One G2 and Key 37 G2), copy it over and run install.sh as root; on MPC OS 3.10.1 or later the SDK zip can instead be copied into a plugins folder by hand. Unzip the matching engines pack to a drive that stays in the device. Installing plugins this way is unofficial.
+brick_risk: false
+tags: [emulator, synth-engine, platform, performance, sequencer]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/FM1EXXL/main/docs/media/FM1EXXL_1.jpg
+  alt: "FM1EXXL promotional card for the Akai Force with three overlapping touchscreen pages: file loader, a machine page with eight knobs and a waveform, and a mixer with four firmware screens"
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/FM1EXXL
+  first_party: true
+versions:
+  - version: v0.1.5
+    date: 2026-12-05
+    url: https://github.com/sunskiefer/FM1EXXL/releases/tag/v0.1.5
+    notes: Adds 64-bit builds for the newer MPCs, an SDK zip for MPC OS 3.10.1 and later, a second Q-Link page for the selected machine, an unload button and a smoother loader list.

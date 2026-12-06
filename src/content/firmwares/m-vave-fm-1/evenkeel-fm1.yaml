@@ -1,0 +1,25 @@
+device: m-vave-fm-1
+name: Evenkeel FM1
+summary: >-
+  Six-operator FM and sample synth for the FM-1 that reads SY77 voice files, with multis, effects, model synths, an arpeggiator and a 64-step sequencer edited on the FM-1's own keys and screen, plus a browser installer and emulator.
+description: >-
+  A rewrite in plain C of the author's desktop Evenkeel engine for the FM-1's chip. FM elements use six operators with the SY77's routing and feedback, sample elements play from a bundled wave ROM, and 16 FM and 16 sample element voices are shared across notes, with up to four elements per note. It reads SY77 voice and multi data that users load from their own disks in the browser, ships its own factory voices, and has portamento, micro tuning, an SY77-style effect section either per voice or as a global rack, model synths (analog, morph, drums and others), an arpeggiator and a sequencer. A browser test bench runs the same C inside a model of the FM-1's limits, and an emulator page lets you try it without hardware. The installer page writes the package over Web MIDI, then sends the larger part of the sounds, and backs up and restores voices, multis, settings and patterns. The README says it has run on a real FM-1 but not on many.
+status: active
+authors:
+- name: Evenkeel
+  url: https://github.com/BestChickCorea
+source: https://github.com/BestChickCorea/evenkeel-fm1
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  AGPL-3.0-or-later with an additional permission for the JieLi SDK boot files and compiler runtime that each package carries (Apache-2.0). The board support code under firmware/bsp is felucca-bsp's, MPL-2.0. The bundled wave ROM uses CC0 recordings (Versilian Studios libraries, FreePats and Karoryfer sets, Adventure Kid Waveforms) and University of Iowa Electronic Music Studios samples under their own free-for-any-use terms, credited in LICENSES/UIowa-MIS.txt; the DejaVu-derived panel lettering keeps DejaVu's licence. The README says no audio from the SY77 or its cards is included.
+homepage: https://bestchickcorea.github.io/evenkeel-fm1/
+distribution: browser-installer
+install_notes: >-
+  Open the installer page in Chrome or Edge over USB, install the package, then send the sounds, which are too big for the package. The README says another installer can put M-VAVE's V15 back, an interrupted install is repeated from the page, two failed starts drop the FM-1 into update mode, and fm1_rescue_evenkeel.py restores stock through the chip's own mask-ROM update mode after reading out the whole flash. If its flash check fails it keeps the flash locked and stores nothing until it is reinstalled.
+brick_risk: false
+tags: [fm, synth-engine, sampler, sequencer, arpeggiator, fx, usb-midi, emulator, web, editor]
+versions:
+- version: 0.9.12
+  date: 2026-12-05
+  url: https://github.com/BestChickCorea/evenkeel-fm1/releases/tag/v0.9.12

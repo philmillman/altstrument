@@ -1,0 +1,36 @@
+device: arturia-minibrute
+name: MiniBrute Editor
+kind: tool
+summary: >-
+  Unfinished browser editor for the original MiniBrute and the MiniBrute SE that changes MIDI channels, keyboard
+  and envelope behaviour and sequencer sync settings over SysEx through Web MIDI. Sequence editing is partly
+  documented.
+description: >-
+  A Vite and Alpine.js page that finds the synth with an identity request and sends SysEx parameter changes for
+  the send and receive MIDI channels, audio-in gate threshold, LFO key retrigger, velocity and aftertouch curves,
+  envelope legato, note priority and the sequencer's next-sequence, sync and step settings. It also holds the SysEx
+  strings that switch a MiniBrute to SE mode and back, credited in the code to the Hackabrute site. The README
+  documents the parameter-change message format and part of the sequence data format. It opens with a warning that
+  the editor is not ready for real use and can leave the synth stuck in bootloader mode, and says Arturia's MIDI
+  Control Center can get it out of that mode. The author has not changed it since October 2024.
+status: dormant
+authors:
+  - name: Helge Sverre
+    url: https://github.com/HelgeSverre
+source: https://github.com/HelgeSverre/minibrute-editor
+source_status: open
+license: MIT
+license_notes: LICENSE.md is the MIT text, copyright 2024 Helge Sverre.
+homepage: https://minibrute-editor.vercel.app
+distribution: browser-installer
+install_notes: >-
+  Open the hosted page in a browser with Web MIDI and connect the MiniBrute over USB, or clone the repository and
+  run yarn install and yarn dev. If the synth gets stuck in bootloader mode, connect it to Arturia's MIDI Control
+  Center to recover it.
+brick_risk: false
+tags: [editor, sysex, midi, web-midi]
+versions:
+  - version: main @ a6d4c08
+    date: 2024-10-22
+    url: https://github.com/HelgeSverre/minibrute-editor/commit/a6d4c080b1ae4c0bb1a61cdfd3f16a7e3f27d9ad
+    notes: No tagged releases; this is the latest commit.

@@ -4,7 +4,7 @@ kind: tool
 summary: >-
   Android app that installs and switches FM-1 firmware over USB MIDI through stock V15, backs up and restores GR!MM, JIANT and SLOOP data, opens makers' web editors inside the app and includes synth lessons.
 description: >-
-  The app reads The Firmware Hub's catalog, checks each download against its published SHA-256 and writes it with the FM-1's USB update protocol. Moving from one custom firmware to another goes through stock V15 automatically, with both packages fetched and verified first, and an interrupted install is detected and resumed. It can return to stock V15 and rewrite the factory voice banks. Backups of GR!MM, JIANT and SLOOP are read-only and each object is read twice; restore exists for GR!MM only. A firmware maker's own web editor can run inside the app with the unit's MIDI port handed to it, with a filter that blocks update and erase messages. A Learn tab has 17 short lessons on music and synthesis that the FM-1 plays over MIDI. It needs Android 10 or newer with USB host support. The README says it is independent of M-VAVE and has no SMK-37 support.
+  The app reads The Firmware Hub's catalog, checks each download against its published SHA-256 and writes it with the FM-1's USB update protocol. Moving from one custom firmware to another goes through stock V15 automatically, with both packages fetched and verified first, and an interrupted install is detected and resumed. It can return to stock V15 and rewrite the factory voice banks. Backups of GR!MM, JIANT and SLOOP are read-only and each object is read twice; restore exists for GR!MM only. A firmware maker's own web editor can run inside the app with the unit's MIDI port handed to it, with a filter that blocks update and erase messages. It can also install Julius Vitkauskas's open-source m-bootloader from Settings, checking its SHA-256 first, and with m-bootloader in place switching between custom firmwares takes one write instead of a trip through stock V15. A Learn tab has 17 short lessons on music and synthesis that the FM-1 plays over MIDI. It needs Android 10 or newer with USB host support. The README says it is independent of M-VAVE and has no SMK-37 support.
 status: active
 authors:
 - name: shatteredeagle
@@ -28,6 +28,30 @@ image:
   source_url: https://github.com/shatteredeagle/fm1-conduit#readme
   first_party: true
 versions:
+- version: 0.5.6
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.6
+  notes: No changes; a version bump to test the in-app update from 0.5.5.
+- version: 0.5.5
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.5
+  notes: Explains Google Play Protect's blocked-app step during an in-app update, where Install anyway sits under More details.
+- version: 0.5.4
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.4
+  notes: When m-bootloader was installed with Conduit, the review screen says how to skip the stock V15 step when switching between custom firmwares, which then takes one write from m-bootloader's MIDI mode. The notes report Mutable Dreams 2.4 to Felucca 1.8.4 this way on a real FM-1.
+- version: 0.5.3
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.3
+  notes: Recognises a unit in m-bootloader's MIDI mode, which opens by itself when the firmware cannot start, shows the m-bootloader version on Home, and keeps m-bootloader when installing another firmware from there.
+- version: 0.5.2
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.2
+  notes: Adds m-bootloader installation from Settings, which lists its published releases, offers the latest stable one first and checks the SHA-256 before sending anything; the recovery steps now mention its REC and PLAY keys.
+- version: 0.5.1
+  date: 2026-12-05
+  url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.1
+  notes: Cuts the 17 Learn lessons to a third to a half of their length and moves unchecked points into a collapsed row.
 - version: 0.5.0
   date: 2026-12-05
   url: https://github.com/shatteredeagle/fm1-conduit/releases/tag/v0.5.0

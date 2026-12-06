@@ -1,0 +1,38 @@
+device: moog-sub-37
+name: sub37fw
+summary: Python tool that builds a modified main-processor update from your own copy of Moog's 1.2.0 firmware, with a knob_latch mod that makes KNOB SHIFT snap six knobs to musical values.
+description: >-
+  The knob_latch mod turns KNOB SHIFT into a snap mode. While it blinks, the OSC 1
+  and OSC 2 WAVE knobs stop on named shapes, OSC 2 FREQUENCY on semitones from -7
+  to +7, the MOD 1 and MOD 2 PITCH AMT knobs on musical intervals up to two
+  octaves, and FILTER KB TRACK on off, 1:2, 1:1 and 2:1. With KNOB SHIFT off every
+  knob behaves as stock, and MIDI, presets and modulation are never latched. The
+  tool decodes Moog's SysEx update format and hooks a small routine, compiled into
+  unused flash, into the knob handler. It refuses any firmware other than 1.2.0,
+  and the repository contains no Moog firmware. The author measured the stops on
+  their own unit and includes the measurement scripts.
+status: active
+authors:
+  - name: Bryan Tysinger
+    url: https://github.com/bryantysinger
+source: https://github.com/bryantysinger/sub37-fw
+source_status: open
+license: MIT
+license_notes: >-
+  Covers the code and documentation in the repository only. Moog's firmware is not
+  included and is not covered.
+distribution: patch-your-own
+requires_stock: 1.2.0
+install_notes: >-
+  Put Moog's 1.2.0 update zip in the firmware folder and run sub37fw build with
+  patches/knob_latch/knob_latch.json, which writes four SysEx step files where
+  only step 2 differs from Moog's. Back up presets with a bulk dump, send step 1
+  and step 2 following Moog's manual update instructions, and send steps 3 and 4
+  too if the display stays blank. To go back, send Moog's own step files the same
+  way. The author has flashed and reverted these builds on a real unit.
+brick_risk: false
+tags: [patcher, sysex, oscillator, filter, ui]
+versions:
+  - version: v0.1.0
+    date: 2026-12-05
+    url: https://github.com/bryantysinger/sub37-fw/releases/tag/v0.1.0

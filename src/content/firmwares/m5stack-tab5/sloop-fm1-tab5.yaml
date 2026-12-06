@@ -6,7 +6,7 @@ summary: >-
 description: >-
   The default branch holds only a bare ESP-IDF skeleton, and the work is on the dev branch. It vendors a trimmed copy
   of isod89's SLOOP (2.8.5, pinned commit) as the sound engine and sequencer, and adds Tab5 components for the display, ES8388 audio,
-  the 70-key Tab5 Keyboard on its own I2C bus, and a LVGL touch interface with Play, Tracks, Step, Transport,
+  the 70-key Tab5 Keyboard on its own I2C bus, and a LVGL touch interface with Play, Tracks, Sequencer, Transport,
   Global, FX, Analog, FM6, Sample, System, Tools, Mod, Scale and Voice pages. The project documents say the engine renders hash-identical to the upstream host
   build on 182 regression cases, and that the build, flash, screenshot and serial-injection checks pass on one device, while
   several listening and keyboard checks are still to be done by hand. It is a different project from SLOOP Tab5 by zircothc,
@@ -33,6 +33,11 @@ install_notes: >-
 brick_risk: false
 tags: [groovebox, sequencer, synth-engine, drums, sampler, fx, midi, performance, touchscreen, keyboard, port]
 versions:
+- version: dev @ 47bfe92
+  date: 2026-12-06
+  url: https://github.com/kennx/sloop-fm1-tab5/commit/47bfe92645d71ac3a09e50954ff32381de603a1e
+  notes: >-
+    No tagged releases; this is the latest commit on the dev branch. Since the previous entry the commits add a piano-roll note model, a whole-step write command that the Tab5 sends to the FM-1 as TRACK_STEP, and retire the old STEP page, moving its step tools into the Sequencer page.
 - version: dev @ 6dfb077
   date: 2026-12-04
   url: https://github.com/kennx/sloop-fm1-tab5/commit/6dfb077835c96f1b9570eb118dd5a74ec1ea1fdb

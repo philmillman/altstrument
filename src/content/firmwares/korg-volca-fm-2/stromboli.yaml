@@ -11,7 +11,7 @@ description: >-
   ping-pong, that can stand in for the reverb, with a tape-style LOFI mode (hiss, wow and flutter, self-oscillation).
   Release 1.29 adds three simultaneous parts, a per-voice filter, operator waveforms and a simple virtual-analog engine. Release 1.30 replaces the reverb with a stereo plate and adds a delay-into-reverb effect. Later versions add a Rhodes-style phaser or stereo tremolo in place of the chorus, ratchet, microtiming and swing per
   pattern, play direction per pattern and note mutation within the scale. The chain feature allows free order with repeats up to 64 entries, live
-  chain capture and recording while a chain plays. It is for the second-generation volca fm only, not the 2016 model.
+  chain capture and recording while a chain plays. Release 1.31 adds glide with legato and drift modes. It is for the second-generation volca fm only, not the 2016 model.
   The repository source holds no Korg firmware: a Python script reads the official updater 1.12 zip that the user
   downloads from Korg, checks every byte it touches and writes an install WAV, a WAV that restores the original 1.12
   and checksums. Since release 1.24 the same WAVs are also attached to the GitHub release. The WAVs are played into SYNC IN with the Korg update procedure. The
@@ -32,7 +32,7 @@ homepage: https://github.com/mongio/stromboli-fm2
 distribution: download
 requires_stock: "1.12"
 install_notes: >-
-  Download the FM2_1_30_BETA zip from the GitHub release, or build the WAVs yourself: download the official volca fm2
+  Download the STROMBOLI_1_31_2_TEST_VOLCA_FM2 zip from the GitHub release, or build the WAVs yourself: download the official volca fm2
   System Updater 1.12 from Korg, put the zip unchanged in reference/ and run build_release.py (Python 3.11 or later
   and LLVM 18 tools). Play the install WAV into SYNC IN after powering on
   holding FUNC and PLAY, as for a Korg update. The README says the bootloader and update receiver are not changed, the
@@ -41,6 +41,10 @@ install_notes: >-
 brick_risk: false
 tags: [sequencer, arpeggiator, fx, delay, scales, patcher, midi, fm]
 versions:
+- version: v1.31.2
+  date: 2026-12-05
+  url: https://github.com/mongio/stromboli-fm2/releases/tag/v1.31.2
+  notes: Adds glide (portamento) to the EDIT pages with mode, time, curve and instability settings and MIDI CCs 5 and 65, a wrap-around PARAMETER encoder, and a lighter phase distortion engine. Includes 1.30.1. The notes still list freezes with some presets when switching to the PD engine.
 - version: v1.30.1
   date: 2026-12-01
   url: https://github.com/mongio/stromboli-fm2/releases/tag/v1.30.1

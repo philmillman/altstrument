@@ -1,5 +1,5 @@
 device: m-vave-fm-1
-name: Ambient Jazz
+name: JAZZBIENT
 summary: >-
   Work-in-progress ambient jazz instrument for the FM-1: pick a mood and key, play jazz chords on the left side of the
   keyboard and melody notes on the right, over a pad, bass and drone.
@@ -7,8 +7,9 @@ description: >-
   White keys F3 to E4 play the seven chords of the chosen mood (Dorian, Lydian, Mixolydian, Aeolian or Phrygian), and the keys
   above play single notes on the same scale, so no key is a wrong note. A colour setting moves chords from sevenths to ninths,
   elevenths and thirteenths. Chord voices are an electric piano or vibes, the melody can also use a breath voice, and a pad, bass
-  line, drone, echo, room and tape effect sit underneath. BLOOM sets how slowly notes swell in. The README calls the title a
-  working one and lists a harp voice, freeze and drift as later versions. The chord logic is checked against a browser
+  line, drone, echo, room and tape effect sit underneath. BLOOM sets how slowly notes swell in. The project is now
+  named JAZZBIENT in its README and release, and the harp voice, freeze and Drift (which plays on softly when you stop)
+  have since been added. The chord logic is checked against a browser
   sketch by a test, and a GitHub Actions workflow builds the package.
 status: active
 authors:
@@ -21,11 +22,11 @@ license_notes: >-
   The LICENSE file is MPL-2.0 and the README says the project follows fm1-base. The vendored platform is fm1-base and
   felucca-bsp, and the JieLi SDK files are read from the builder's checkout at build time.
 homepage: https://github.com/sethgraves/fm1-jazz
-distribution: source-only
+distribution: download
 install_notes: >-
-  The package builds in the repository's GitHub Actions workflow, which uploads jazz.fwsc as an artifact, or locally with
-  python3 base/tools/build.py app. No release or installer steps are written yet; the vendored base/ carries fm1-base's install
-  tools.
+  Download jazzbient-0.9-beta.fwsc from the 0.9-beta pre-release and install it with M-Flasher like any FM-1 firmware. It can also
+  be built in the repository's GitHub Actions workflow, which builds a package for each tag, or locally with
+  python3 base/tools/build.py app.
 brick_risk: false
 tags: [synth-engine, chords, ambient, performance, scales, drone]
 image:
@@ -35,6 +36,10 @@ image:
   source_url: https://github.com/sethgraves/fm1-jazz
   first_party: true
 versions:
+- version: 0.9-beta
+  date: 2026-12-05
+  url: https://github.com/sethgraves/fm1-jazz/releases/tag/v0.9-beta
+  notes: First tagged release and a pre-release, published as the first test version of JAZZBIENT (jazzbient-0.9-beta.fwsc with a SHA256SUMS file). Chords in five moods with three levels of colour and smooth voice leading, Rhodes, Vibes and Breath voices for melody, a pad, bass and drone, harp sweeps, tape, echo and a long room, and Drift. The commit before it gives the project the JAZZBIENT name and a release workflow.
 - version: main @ f25d272
   date: 2026-12-04
   url: https://github.com/sethgraves/fm1-jazz/commit/f25d272fcb83eb7d41f03a6c004f0532b91841dc

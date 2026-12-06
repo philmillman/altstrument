@@ -1,0 +1,35 @@
+device: m5stack-cardputer
+name: Orcaputer
+summary: >-
+  Cardputer-ADV firmware that runs the Orca livecoding grid on the keyboard, with a built-in synth of 16 sounds, two LFOs per sound, shared reverb and delay, a key lock, and USB MIDI out.
+description: >-
+  A C++ port of the Orca engine, which the author says was checked against Orca's own interpreter, with a 16-channel synth
+  behind it. Each MIDI channel has its own sound from four engines (macro, four-operator FM, chord and drum), with 16 sounds
+  made for the card and 70 presets, an easy page of four knobs and a full page of settings that Orca's own operator can set
+  from the grid. Two tempo-synced LFOs per sound, a shared reverb and delay and an optional key lock that moves notes to a
+  chosen scale are included. Sound leaves through the speaker or headphone jack, and the board also appears to a computer
+  as a USB MIDI device so the grid can play a DAW. Patches are plain .orca text files in /orca/ on an optional SD card, with
+  four examples in the repository. Grids top out at 80 by 20 and the synth runs at 24 kHz with up to ten voices. The UDP and
+  OSC operators send nothing. The author describes it as shared as-is, with no support or updates promised.
+status: active
+authors:
+  - name: nullband
+    url: https://github.com/nullband
+source: https://github.com/nullband/Orcaputer
+source_status: open
+license: MIT
+license_notes: >-
+  MIT for the project; the Orca engine it ports is by Hundred Rabbits under its own MIT licence, included in Licenses/.
+distribution: download
+requires_stock: Cardputer-ADV
+install_notes: >-
+  The release has orcaputer-app.bin, which loads from an SD-card launcher such as M5Launcher, and orcaputer-full.bin, a
+  full image written at 0x0 with esptool (hold G0 while plugging in USB), M5Burner or a web flasher. It can also be built
+  with PlatformIO using pio run -t upload. To flash again later, hold G0 while plugging in. The ESP32-S3 ROM download mode
+  stays available for recovery.
+brick_risk: false
+tags: [synth, synth-engine, live-coding, sequencer, midi, usb-midi, reverb, delay, lfo, sd-card, open-source]
+versions:
+  - version: v1.0
+    date: 2026-12-05
+    url: https://github.com/nullband/Orcaputer/releases/tag/v1.0

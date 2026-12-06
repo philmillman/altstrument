@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: GM-1
+summary: >-
+  General MIDI sound module: 128 GM instruments and a drum kit on 16 channels with 24 voices, played from USB, Bluetooth LE or TRS MIDI, using the Sonivox EAS engine with 23 instruments swapped for other free samples.
+description: >-
+  The FM-1 becomes a GM sound module. The Sonivox EAS synthesizer and its wavetable bank, taken from the Android Open Source Project, supply the instruments and the drum kit, and 23 instruments that the author found crackly or missing are replaced by samples converted from the GeneralUser GS and FluidR3_GM sound banks. The sounds sit in a separate resource region of flash, and the Settings page shows BANK +23 when that region is present and BANK SONIVOX without it. The screen shows the 16 tracks with activity bars, peak meters and a small oscilloscope in four tints, and the knobs set volume, pan, reverb and brightness of the selected track. A browser version runs the same code with Web MIDI, and the project site has an installer. It is built on fm1-base, with parts taken from fm1-polly and fm1-ctl, and does not contain M-VAVE's stock firmware.
+status: active
+authors:
+- name: Bat51
+  url: https://github.com/Bat51
+source: https://github.com/Bat51/gm-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The code is GPL-3.0-only (LICENSE). THIRD-PARTY-NOTICES.md lists the Sonivox EAS engine and its wavetable bank (Apache-2.0, from the Android Open Source Project), fm1-base and felucca-bsp (MPL-2.0), the replacement instruments from GeneralUser GS v2.0.3 (GeneralUser GS License) and FluidR3_GM (MIT), and the Barlow and Terminus fonts (SIL OFL 1.1). It notes that GeneralUser GS's author cannot be fully sure of the origin of every one of its samples, and that the affected instruments can be switched back in tools/choix-instruments.json.
+homepage: https://bat51.github.io/gm-1/
+distribution: browser-installer
+install_notes: >-
+  Install from the firmware hub or the project site in one step, which writes the firmware and the sound region, or use M-Flasher for the .fwsc and then write gm1-X.Y-res.bin over USB MIDI with the repository's Python script. The README says to keep the backup M-Flasher makes of the stock firmware and that reinstalling M-VAVE's stock package goes back. Releases carry a licences archive.
+brick_risk: false
+tags: [sampler, midi, usb-midi, ble-midi, emulator, synth-engine]
+image:
+  url: https://raw.githubusercontent.com/Bat51/gm-1/main/docs/img/ecran.png
+  alt: "GM-1 screen in green: a list of 16 General MIDI tracks in two columns, from 01 Piano to 16 Cello, each with a level bar, a voice count of 16 of 24 and a small waveform at the bottom"
+  credit: Bat51
+  source_url: https://github.com/Bat51/gm-1
+  first_party: true
+versions:
+- version: v0.5.1
+  date: 2026-12-06
+  url: https://github.com/Bat51/gm-1/releases/tag/v0.5.1
+  notes: First tagged release.

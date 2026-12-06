@@ -1,0 +1,33 @@
+device: m-vave-smc-mixer
+name: SMC-Mixer Ring
+kind: tool
+summary: >-
+  Ableton Live 12 control surface script for the SMC-Mixer in its stock Mackie Control mode, with a visible 8-track session box, selected-track knobs, view-aware arrows and clip control, for a unit that has no scribble strips.
+description: >-
+  A Python remote script that replaces Live's built-in MackieControl for this mixer, using Live's legacy _Framework. The eight faders control the eight tracks inside a coloured session box in Live, which moves only when the selected track leaves it. The knobs act on the selected track (sends A to F, pan, main volume), on the selected device's first eight parameters, or on the pan of the eight tracks, cycling by pressing the lit select button. Faders catch up with the host value without sending anything back, so their LEDs do not flash, and still write automation. Selecting a track can arm it, as on Push; the arrows move through scenes and tracks in Session view and tracks and locators in Arrangement view; the double-arrow buttons jump between group tracks. In Session view, Play launches the selected clip, pressing it twice launches the scene, and Stop and Rec work on the selected slot. Button LEDs follow Live. The mixer stays in its factory DAW mode, connected by USB, and no firmware is changed. The author developed it on Live 12.4 beta on Windows 11 with Claude's help and says it relies on Live's undocumented Python API.
+status: active
+authors:
+- name: faxg
+  url: https://github.com/faxg
+source: https://github.com/faxg/SMC-Mixer-Ableton-Live
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. The README states the script is unofficial and not affiliated with M-VAVE or Ableton.
+distribution: source-only
+requires_stock: Stock SMC-Mixer firmware in DAW (Mackie Control) mode, connected by USB
+install_notes: >-
+  Copy the SMC_Mixer_Ring folder into the Remote Scripts folder of Live's User Library, restart Live, then choose SMC_Mixer_Ring as the control surface with the SMC-Mixer as input and output, and set the mixer's input ports to Remote only with Track off. Turn Bluetooth off on the mixer. Nothing is written to the device.
+brick_risk: false
+tags: [daw, ableton, controller-mode, midi, usb-midi, scripting, python]
+image:
+  url: https://raw.githubusercontent.com/faxg/SMC-Mixer-Ableton-Live/main/docs/layout.png
+  alt: "Diagram of the SMC-Mixer for Ableton Live: eight strips of knob, fader and M, S, R and square buttons, transport, bank and arrow buttons, with text on each control's function and the knob modes"
+  credit: faxg
+  source_url: https://github.com/faxg/SMC-Mixer-Ableton-Live
+  first_party: true
+versions:
+- version: main @ 5addd7e
+  date: 2026-12-06
+  url: https://github.com/faxg/SMC-Mixer-Ableton-Live/commit/5addd7e22d70c8068cc83efae135c8bf7b0b6b38
+  notes: No tagged releases; this is the latest commit, labelled v21 in the changelog.

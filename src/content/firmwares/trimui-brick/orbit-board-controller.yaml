@@ -1,0 +1,54 @@
+device: trimui-brick
+name: Orbit Board Controller
+summary: >-
+  Open-source SD-card app that turns the TrimUI Brick Pro into a network performance controller for Orbit Board FX,
+  a separate Windows VST3 effect in FL Studio. Buttons and sticks play chop, phrase, half-time and grain-freeze
+  effects.
+description: >-
+  The app is written in C with SDL2 and sends control packets to the companion plugin over the local network after
+  pairing with the PC's IPv4 address and a code shown in the plugin. All audio processing and performance recording
+  happen in the VST3 on the PC; the Brick only sends input and shows the controller screen. The shoulder buttons
+  and Y trigger chop, phrase, echo, half time and grain freeze, the right stick scans and spreads the freeze or
+  steers a slice glide, the left stick adds spectral smear and blends scene morphs, the D-pad changes phrase banks,
+  X and R3 enter and clear a rhythm pattern, and START combinations browse and randomize effect presets or switch on
+  a hands-free autopilot. The README targets the Brick Pro and its analog sticks. The repository holds the
+  controller, the shared packet-format headers and the launcher folder; the Orbit Board FX VST3 is distributed
+  separately and is not linked from the repository or its page. The demos on the project page are offline renders
+  of the effect engine with the controller screen.
+status: active
+authors:
+  - name: Auraframe Labs
+    url: https://github.com/AuraframeLabs
+source: https://github.com/AuraframeLabs/orbit-board-controller
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, copyright Auraframe Labs, covering the controller code and shared headers. The
+  bundled DejaVu glyph data keeps its own licence, and the README excludes the Orbit Board artwork and demo videos
+  from the MIT grant. The companion VST3 is not part of the repository.
+homepage: https://auraframelabs.github.io/orbit-board-controller/
+distribution: source-only
+requires_stock: >-
+  TrimUI Brick Pro on a firmware with an Apps folder on the SD card; the matching Orbit Board FX v0.8 VST3 in FL
+  Studio on a Windows PC on the same network
+install_notes: >-
+  Build with make -C controller using an AArch64 Linux toolchain and SDL2 that match the handheld firmware, copy
+  the orbit_controller binary into Apps/OrbitController/ next to launch.sh, config.json and icon.png, and copy that
+  folder into Apps on the SD card. In FL Studio, click "Arm this insert" in the plugin, then start Orbit Board
+  Controller on the Brick, enter the PC's IPv4 address and the pairing code and press A. Keep controller.cfg when
+  updating to keep the pairing. Nothing is written to the console's firmware.
+brick_risk: false
+tags: [controller, performance, fx, network, handheld, vst]
+image:
+  url: https://raw.githubusercontent.com/AuraframeLabs/orbit-board-controller/main/docs/astronomical-loop-flip.jpg
+  alt: >-
+    Orbit Board FX demo frame showing the controller screen with Chop, Phrase, Echo, Half Time and Freeze on L1, R1,
+    Y, L2 and R2, two stick panels and a Rhythm Imprint step row
+  credit: Auraframe Labs
+  source_url: https://auraframelabs.github.io/orbit-board-controller/
+  first_party: true
+versions:
+  - version: main @ a91220f
+    date: 2026-12-06
+    url: https://github.com/AuraframeLabs/orbit-board-controller/commit/a91220f
+    notes: No tagged releases; this is the latest commit. The controller was updated to v0.8 in commit 29c83a3 the same day.

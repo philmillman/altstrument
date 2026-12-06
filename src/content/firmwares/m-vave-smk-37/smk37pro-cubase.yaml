@@ -1,0 +1,27 @@
+device: m-vave-smk-37
+name: SMK-37 PRO for Cubase
+kind: tool
+summary: >-
+  Cubase MIDI Remote script for the SMK-37 Pro over Bluetooth MIDI on stock firmware, mapping knobs, faders and pads to Quick Controls, mixer and transport while keys and drum pads still play. Input only, with a macOS installer.
+description: >-
+  A JavaScript driver for Cubase's MIDI Remote that listens to the keyboard's Bluetooth MIDI port and sends nothing back. Knob bank 1 drives the focused Quick Controls, fader bank 1 the selected track's volume, pan and first two sends, and fader bank 2 four mixer channels. Bank 2 pads carry transport, track navigation, undo, mute, solo, record enable, cycle and metronome; the script decodes the SysEx envelopes the keyboard sends for them and a Mackie-like encoding for the bank 2 knobs. Bank 1 pads and the keys pass through as ordinary notes. The documentation marks which mappings were captured, which come from the factory preset and which are inferred, and says the physical position of the bank 2 knobs is provisional. It was developed on macOS with Cubase Elements 16 and stock firmware V16; Windows, USB routing and other Cubase editions are untested. A Python install script copies the two script files into the MIDI Remote driver folder with backups and a restore option. Not affiliated with M-VAVE or Steinberg.
+status: active
+authors:
+- name: withgod
+  url: https://github.com/withgod
+source: https://github.com/withgod/smk37pro-cubase
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text and covers the project's own code and documentation. Cubase, its API declarations, device firmware and third-party projects are not bundled or relicensed.
+distribution: source-only
+requires_stock: Stock SMK-37 Pro firmware (V16 tested), connected over Bluetooth MIDI
+install_notes: >-
+  Connect the keyboard through macOS Bluetooth MIDI, then run scripts/install.sh from the downloaded repository (with --dry-run first); it copies MWAVE_SMK37Pro.js and config.js into Cubase's MIDI Remote Driver Scripts folder, backs up changed files and can restore them. Reload scripts in Cubase afterwards. Cubase's Record and Thru SysEx filters may need checking. No firmware or preset is written to the keyboard.
+brick_risk: false
+tags: [daw, controller-mode, midi, sysex, bluetooth, scripting, javascript]
+versions:
+- version: v0.1.0
+  date: 2026-12-05
+  url: https://github.com/withgod/smk37pro-cubase/releases/tag/v0.1.0
+  notes: Initial release, labelled experimental by the author; source plus the macOS installer, with no native .midiremote package.

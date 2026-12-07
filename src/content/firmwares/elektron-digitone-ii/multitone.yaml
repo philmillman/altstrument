@@ -1,0 +1,48 @@
+device: elektron-digitone-ii
+name: Multitone
+summary: Boot kernel and shared data rule that let several Digitone II firmwares live on the +Drive beside Elektron's OS 1.12, picked at power-on, with a browser installer and a manager; only the kernel is flashed.
+description: >-
+  Multitone is Elektron's OS 1.12 with a small boot kernel added, built in the browser from your own copy of the
+  official OS file and flashed over MIDI SysEx. Other firmwares are not flashed. They are written to numbered slots on
+  the +Drive with the manager page and started from there: holding PLAY at power-on shows a list of firmwares, holding
+  STOP starts plain 1.12 with the kernel, and a firmware that fails to start twice in a row is dropped so the safe
+  build comes up. OS updates are refused while a +Drive firmware runs. The second part is a rule for shared data: a
+  registry that gives each firmware an id, its +Drive ranges and its RAM, a stamp on saved projects so that another
+  firmware can recognise them and offer to open them read-only, and a conformance kit that checks a firmware build.
+  The repository also holds a 7D 03 SysEx protocol description and the design study. The project is new and has only
+  early releases; other firmwares are expected to adopt it later.
+status: active
+authors:
+  - name: w0ts
+    url: https://github.com/w0ts
+source: https://github.com/w0ts/multitone
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  The README names AGPL-3.0-or-later. The DNX submodule is AGPL-3.0. The repository holds no Elektron firmware; the
+  installer needs the official OS 1.12 file from Elektron, and only a stage 1 build whose hash is listed in the site's
+  multitone.json is offered for flashing.
+homepage: https://w0ts.github.io/multitone/
+distribution: browser-installer
+requires_stock: OS 1.12 (Digitone_II_OS1.12_dist.zip from Elektron's Digitone II page; the installer builds from this file)
+install_notes: >-
+  Open the installer page, drop the official OS 1.12 zip to build Multitone, connect the Digitone II, allow MIDI and
+  SysEx, send, then answer YES to UPGRADE OS NOW on the unit. Do not send other firmwares with Transfer, since that would
+  replace Multitone; use the manager's Firmwares tab instead. The site says Elektron's bootstrap and updater are never
+  changed, and that if the kernel ever fails to boot, the Early Start-up Menu accepts Elektron's stock 1.12 .syx over a
+  DIN MIDI cable.
+brick_risk: false
+tags: [multiboot, bootloader, os, flasher, web, sysex]
+versions:
+  - version: v1.0.2
+    date: 2026-12-07
+    url: https://github.com/w0ts/multitone/releases/tag/v1.0.2
+    notes: The firmware list names a slot without an identity by its note, and the debug channel code links again.
+  - version: v1.0.1
+    date: 2026-12-07
+    url: https://github.com/w0ts/multitone/releases/tag/v1.0.1
+    notes: Shows an install box on the unit's screen while a slot is written and checked.
+  - version: v1.0.0
+    date: 2026-12-07
+    url: https://github.com/w0ts/multitone/releases/tag/v1.0.0
+    notes: First release, with the power-on firmware list, safe fallback after two failed starts, read-only opening of projects from other firmwares and the slot manager.

@@ -1,0 +1,61 @@
+device: make-noise-morphagene
+name: Morphagene patcher
+summary: Browser patcher and options editor that builds the mg204+c firmware from your own mg204.wav, extending briskcat's morphagene-mods with reel banks, splice play-through, wider Varispeed ranges, Gene density control and presets.
+description: >-
+  The patcher runs in the browser on your own official mg204.wav and downloads an update WAV for the first audio
+  install, or an mgmod.bin for a module that already has the SD updater. It builds on the morphagene-mods code and adds
+  reel banks with a picker and audition, splice play-through, forward and reverse unity notches, expanded Varispeed
+  with pitch quantization and custom scales, independent Gene density from 0.1 to 128 per second, wet-only recording
+  returns, overdub options, presets, and a settings-only reload from the SD card. The options editor, also offered as an
+  offline HTML file with each release, covers 49 settings, and printable manuals and quick cards are attached to
+  releases. The README says the code is AI-generated and tested, and that the author's own Morphagene was used to test
+  the bank picker, audition, recording, play-through, notches and card reload.
+status: active
+authors:
+  - name: Ville Walveranta
+    url: https://github.com/vwal
+source: https://github.com/vwal/morphagene-patcher
+source_status: open
+license: proprietary
+license_notes: >-
+  The author's additions use a custom source-available licence, "Morphagene Extended Attribution - No Sale License
+  1.0": free use, modification and sharing with notices retained, but no selling, paid bundles or paid install services,
+  with an exception that lets Make Noise include the additions in its own products. The repository says it is not an
+  OSI open-source licence. Briskcat's upstream code stays under MIT, and Make Noise's firmware is not included or
+  licensed.
+homepage: https://vwal.github.io/morphagene-patcher/
+based_on: make-noise-morphagene/morphagene-mods
+distribution: patch-your-own
+requires_stock: mg204 (the official mg204.wav from Make Noise)
+install_notes: >-
+  Drop your official mg204.wav into the patcher, then download mg204+c7.wav. Remove the SD card, power on while holding
+  REC, play the WAV into Left Signal IN and finish with the Varispeed calibration from Make Noise's instructions.
+  Later updates are an mgmod.bin copied to the SD card root. The bootloader and calibration are never written, and
+  installing Make Noise's own mg204.wav the same way returns the module to stock.
+brick_risk: false
+tags: [patch, sampler, granular, eurorack, patcher, web, presets, firmware-patching]
+versions:
+  - version: mg204+c7
+    date: 2026-11-27
+    url: https://github.com/vwal/morphagene-patcher/releases/tag/mg204%2Bc7
+    notes: Adds eight banks of 32 reels with a picker and audition, splice play-through, forward and reverse unity notches and more reliable card-removal detection.
+  - version: mg204+c6
+    date: 2026-11-24
+    url: https://github.com/vwal/morphagene-patcher/releases/tag/mg204%2Bc6
+    notes: Lets stock Gene timing be recalled at startup while keeping independent density on demand, and makes zero select the minimum for some settings.
+  - version: mg204+c5
+    date: 2026-11-24
+    url: https://github.com/vwal/morphagene-patcher/releases/tag/mg204%2Bc5
+    notes: Adds a wet-only recording mode that captures live input alongside Gene playback and three S.O.S. curves.
+  - version: mg204+c4
+    date: 2026-11-23
+    url: https://github.com/vwal/morphagene-patcher/releases/tag/mg204%2Bc4
+    notes: Adds a wet-only mixer return, S.O.S. as overdub feedback and overdubs that can extend the last splice.
+  - version: mg204+c3
+    date: 2026-11-21
+    url: https://github.com/vwal/morphagene-patcher/releases/tag/mg204%2Bc3
+    notes: Fixes a settings-file bug that could switch Varispeed to forward-only on startup or a normal card mount.
+  - version: mg204+c
+    date: 2026-11-14
+    url: https://github.com/vwal/morphagene-patcher/releases/tag/mg204%2Bc
+    notes: First public release, with expanded Varispeed, pitch quantization, independent Gene density, Morph Loop and settings-only reload.

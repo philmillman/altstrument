@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: Rick Wright
 summary: >-
-  Tribute synth for the FM-1 after the keyboards of Richard Wright: four tracks on poly, lead, strings and drum engines, 48 factory programs and ten drum kits, per-sound effects, a mixer and a phrase looper with overdub.
+  Tribute synth for the FM-1 after the keyboards of Richard Wright: four tracks on poly, lead, strings and drum engines, 58 factory programs and ten drum kits, per-sound effects, a mixer and a phrase looper with overdub.
 description: >-
-  Four tracks each run one engine out of eight shared voices: a two-oscillator polyphonic voice with sync and a ladder or multimode filter, a three-oscillator lead, a divide-down string ensemble and a drum engine with five synthesized kits. A sound is 68 values in real units, the factory bank is a text file of 48 programs named after Pink Floyd songs plus ten drum kits, and each program carries a chorus, tape echo and room reverb. Instead of steps the sequencer records loops of one to 16 bars per track, stacked pass over pass with undo, quantize and a library of eight loops a track. The screen draws the actual envelope, filter and echo curves, a prism on the play page follows the output, and a render meter shows the audio interrupt load. A web page backs up and restores programs, session and loops over USB MIDI. It began as a fork of OberVave 3.6.1; the instrument code is the author's own and the platform layer is credited in LICENSING.md. The status line calls 0.9.2 a build for one unit.
+  Four tracks each run one engine out of eight shared voices: a two-oscillator polyphonic voice with sync and a ladder or multimode filter, a three-oscillator lead, a divide-down string ensemble and a drum engine with five synthesized kits. A sound is 68 values in real units, the factory bank is a text file of 58 programs named after Pink Floyd songs plus ten drum kits, and each program carries a chorus, tape echo and room reverb. Instead of steps the sequencer records loops of one to 16 bars per track, stacked pass over pass as up to 16 layers a loop that can be muted, soloed or deleted, with undo, quantize and a library of eight loops a track. The screen draws the actual envelope, filter and echo curves, a prism on the play page follows the output, and a render meter shows the audio interrupt load. A web page backs up and restores programs, session and loops over USB MIDI. It began as a fork of OberVave 3.6.1; the instrument code is the author's own and the platform layer is credited in LICENSING.md. The status line calls 0.9.2 a build for one unit.
 status: active
 authors:
 - name: Rodrigo Albano (Arctecto)
@@ -14,12 +14,20 @@ license: GPL-3.0-only
 license_notes: >-
   GPL-3.0-only, with LICENSING.md listing who wrote what: the instrument is Rodrigo Albano's, the platform layer is Leo Kuroshita's Felucca with SLOOP and OberVave changes, and the Terminus font is SIL OFL 1.1. JieLi SDK boot files are read from the builder's own SDK checkout and are not in the repository.
 based_on: m-vave-fm-1/obervave
-distribution: source-only
+distribution: download
 install_notes: >-
-  Build with tools/build.py using JieLi's toolchain and three files from the AC79 SDK, then install the .fwsc with any FM-1 installer. The tag has no release assets. The README says the build has its own package identity and storage, does not read data saved by other firmwares, and converts the programs of Rick Wright 0.2 to 0.7 on first start. Back up over USB first with tools/rw_backup.html.
+  Build with tools/build.py using JieLi's toolchain and three files from the AC79 SDK, or download the rick-wright-0.15.fwsc attached to the release, and install the .fwsc with any FM-1 installer. The README says the build has its own package identity and storage, does not read data saved by other firmwares, and converts the programs of Rick Wright 0.2 to 0.7 on first start. Back up over USB first with tools/rw_backup.html.
 brick_risk: false
 tags: [synth-engine, sequencer, looper, fx, drums, arpeggiator, midi, usb-midi, fork]
 versions:
+- version: "0.15"
+  date: 2026-12-07
+  url: https://github.com/rodrigoalbanovfx/rick-wright/releases/tag/v0.15
+  notes: Removes the hiss on the tails of held notes, sends USB audio at a fixed line level and rearranges the play page. The 58 programs sound as in 0.13; the package identity is FM-1_4315.
+- version: "0.13"
+  date: 2026-12-06
+  url: https://github.com/rodrigoalbanovfx/rick-wright/releases/tag/v0.13
+  notes: Every loop pass becomes a layer that can be muted, soloed or deleted, hold gestures take back the last pass or clear every loop, a click switch is on HOME + OP6, new loops start at FREE length, and the play page band draws the knob turned last. Package identity FM-1_4313.
 - version: 0.9.2
   date: 2026-12-06
   url: https://github.com/rodrigoalbanovfx/rick-wright/tree/v0.9.2

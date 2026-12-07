@@ -1,15 +1,17 @@
 device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
 name: FM-1 Flasher for Android
 kind: tool
 summary: >-
   Android app that browses The Firmware Hub's catalogue, downloads firmware packages and installs them on an FM-1 over
-  USB MIDI, with an experimental chip detection, backup and ROM-recovery path.
+  USB MIDI, with an experimental chip detection, backup and ROM-recovery path. From 0.12.0 it also has experimental
+  support for the SMK-37 Pro and Elite.
 description: >-
   Needs Android 14 or newer and a phone with USB host support. It can manage several FM-1s on a hub, installing to them one after another from a queue. The
   catalogue tab lists The Firmware Hub's entries, and optionally awesome-fm1, a GitHub repository's releases or a direct package link, with favourites, filters and update marks, and keeps downloaded packages for offline use. Before writing, the app checks the
   catalogue's SHA-256, the package header and the file CRCs, then runs the two-step update and checks the unit's identity after each restart. The only
   package it pins is M-VAVE's official V15. An experimental switch in Settings turns on a multi-port MIDI logger, flash chip detection through the
-  chip's USB download mode, and a recovery that backs up the whole flash and rewrites only the firmware region from the V15 package. From 0.10.1 the same switch also enables sector-level flash maps, backup import and restore to the same unit, installing compatible firmware over ROM and, as options, installing m-bootloader 2.4 or restoring the stock V15 bootloader, each from a reviewed plan with a pre-write backup. The app has
+  chip's USB download mode, and a recovery that backs up the whole flash and rewrites only the firmware region from the V15 package. From 0.10.1 the same switch also enables sector-level flash maps, backup import and restore to the same unit, installing compatible firmware over ROM and, as options, installing m-bootloader 2.4 or restoring the stock V15 bootloader, each from a reviewed plan with a pre-write backup. From 0.12.0, with the same switch on, it recognises SMK-37 Pro and Elite firmware, filters packages and labels instruments by model, and swaps between M-VAVE's official V016 and the OPEN package for each keyboard; the README says those transitions were exercised with simulated transport and hardware acceptance is pending. The default firmware sources include M-VAVE's official OPEN firmware and the Awesome FM-1 catalogues, and packages can be imported from local files. The app has
   English, Polish and Simplified Chinese interfaces. The README calls it experimental, says one user has flashed a real FM-1 with an earlier build and
   lists physical USB recovery and automatic reconnection as untested; the 0.10.1 notes say physical acceptance of the newly enabled writes is still outstanding.
 status: active
@@ -31,6 +33,18 @@ install_notes: >-
 brick_risk: true
 tags: [flasher, usb-midi, recovery, backup]
 versions:
+- version: 0.12.2
+  date: 2026-12-07
+  url: https://github.com/ekim-pl/android-fm1-flasher/releases/tag/v0.12.2
+  notes: The release page has no notes beyond the two APKs and the source commit. The commits since 0.12.1 remove the catalogue licence text.
+- version: 0.12.1
+  date: 2026-12-07
+  url: https://github.com/ekim-pl/android-fm1-flasher/releases/tag/v0.12.1
+  notes: The release page has no notes beyond the two APKs and the source commit. The commits since 0.12.0 make the device and firmware-source pickers compact colour dropdowns and use the Awesome FM-1 catalogues as default sources.
+- version: 0.12.0
+  date: 2026-12-07
+  url: https://github.com/ekim-pl/android-fm1-flasher/releases/tag/v0.12.0
+  notes: Adds experimental SMK-37 Pro and Elite support, with firmware filtered and instruments labelled by model and a board-specific m-bootloader. The commits that follow make the FM-1's m-bootloader 2.4 the default again with 3.0 an experimental option. The release page has no notes beyond the two APKs and the source commit.
 - version: 0.11.1
   date: 2026-12-01
   url: https://github.com/ekim-pl/android-fm1-flasher/releases/tag/v0.11.1

@@ -1,25 +1,29 @@
 device: m-vave-fm-1
 name: FM-MultiTrack
 summary: >-
-  Emulation of the Sequential Circuits Multi-Trak: its six-voice synth with 100 programmes and its six-track sequencer, with VST3 and CLAP plug-in builds. Not yet built or run on an FM-1.
+  Emulation of the Sequential Circuits Multi-Trak: its six-voice synth with 100 programmes and its six-track sequencer, with VST3 and CLAP plug-in builds. Moved onto Dinghy's platform; the README still says it has not run on an FM-1.
 description: >-
-  The engine has six voices with a low-pass filter, three envelopes and an LFO, a unison mode and a stereo chorus. The 100 programmes were transcribed by hand from the handwritten sheets in the Multi-Trak owner's manual, and the author lists doubtful readings in notes.txt and says the value-to-Hz and time maps are guesses until compared with a real unit. The sequencer has six tracks, four sequences and 1,600 notes, with record, overdub, autocorrect, append and erase. Stack and split, MIDI, tape and sysex dumps and saving to flash are not done. The FM-1 port builds inside Felucca's tree and has only been syntax-checked against its headers, so the author says a first target build may need fixes. A browser simulation and CLAP and VST3 versions of the voice engine are also in the repository.
+  The engine has six voices with a low-pass filter, three envelopes and an LFO, a unison mode and a stereo chorus. The 100 programmes were transcribed by hand from the handwritten sheets in the Multi-Trak owner's manual, and the author lists doubtful readings in notes.txt and says the value-to-Hz and time maps are guesses until compared with a real unit. The sequencer has six tracks, four sequences and 1,600 notes, with record, overdub, autocorrect, append and erase. Stack and split were dropped. The firmware now runs on Dinghy's platform, which brings USB and TRS MIDI (notes, bend, programme change, clock in with start and stop), eight song slots saved to flash and a tempo-synced stereo delay on a second GLO page. Tape and sysex dumps and MIDI clock out are not done. The README still says nothing has run on an FM-1 and the earlier Felucca-based build was only syntax-checked, so a first target build may need fixes. A browser simulation and CLAP and VST3 versions of the voice engine are also in the repository.
 status: active
 authors:
 - name: Matt Ballantine
   url: https://github.com/ballantine70
 source: https://github.com/ballantine70/multitrack
 source_status: open
-license: unspecified
+license: GPL-3.0-only
 license_notes: >-
-  The repository has no LICENSE file for the project. The ext/ folder carries Felucca-Engines code under the MIT licence (LICENSE-MIT-Felucca-Engines). The programme data is the author's transcription of the original manual's parameter sheets.
-based_on: m-vave-fm-1/felucca
+  A GPL-3.0 LICENSE file was added with the Dinghy port, and the vendored copy of Dinghy is GPL-3.0. The ext/ folder carries Felucca-Engines code under the MIT licence (LICENSE-MIT-Felucca-Engines). The programme data is the author's transcription of the original manual's parameter sheets.
+based_on: m-vave-fm-1/dinghy
 distribution: source-only
 install_notes: >-
-  Copy the project into a Felucca checkout, apply fw/build-entry.patch and run Felucca's tools/build.py with the entry file set, then flash the result as Felucca is flashed. The docs say the build has not been run and nothing has been tried on a real FM-1. Holding OCT- and OCT+ for five seconds enters the USB updater, and a build that dies twice within 30 seconds drops into it, so Felucca or M-VAVE firmware can be flashed back.
+  Build with fw/build_dinghy.sh, which stages the sources into the bundled copy of Dinghy and produces fm-multitrack.fwsc (identity FM-1_960); it needs the JieLi toolchain and SDK as Dinghy's build does. Install it with the Firmware Hub or Dinghy's fm1_install.py over USB. The docs say the build has not been run on a real FM-1. Holding OCT- at power-on reaches Dinghy's USB rescue, so Dinghy, Felucca or M-VAVE firmware can be flashed back. Song slots are written to flash at 0x97000 to 0xBEFFF and overwrite whatever another firmware keeps there.
 brick_risk: false
 tags: [synth-engine, sequencer, emulator, vst3, experimental]
 versions:
+- version: main @ bcf104a
+  date: 2026-12-06
+  url: https://github.com/ballantine70/multitrack/commit/bcf104a
+  notes: No tagged releases; this is the latest commit. Since the previous row the firmware moves from Felucca to Dinghy's platform with a GPL-3.0 licence, gains USB and TRS MIDI, eight song slots, a record-track choice on SCL and a tempo-synced delay, and drops stack and split.
 - version: main @ 8373911
   date: 2026-12-06
   url: https://github.com/ballantine70/multitrack/commit/8373911

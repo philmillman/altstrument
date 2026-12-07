@@ -1,0 +1,84 @@
+device: sonicware-smpltrek
+name: STRATA
+summary: An app for Enaga that turns the SmplTrek into an 8-track techno groovebox with eleven synth and sample machines, a step sequencer with parameter locks and trig conditions, song sections, a performance mixer and a looper.
+description: >-
+  STRATA runs as an app on top of the Enaga firmware. Each of the eight tracks can host any of eleven machines (kick,
+  snare, hat, percussion, sample, grain, mono and poly virtual analogue, mono and poly wavetable, and four-operator FM)
+  or a MIDI output for outboard gear, with factory sounds that load while the beat plays. The sequencer has up to 64
+  steps per track, parameter locks, trig conditions, ratchets, a Euclidean generator, live and motion recording and
+  undo. Parts can be generated and evolved automatically, a chain of song sections can set scenes, tempo, mutes and
+  kits, and a performance layer adds mutes, scenes with a morph, macros, an energy control, transpose, a looper and a
+  mixer with effects. The README reports it running on a SmplTrek since the first release and a community tester
+  running it on a CyDrums. The drum synthesis follows the topologies of Mutable Instruments Plaits as a
+  reimplementation. A web page builds an SD-card zip from the STRATA and Enaga releases, and Enaga's Apps page can
+  also install it over USB.
+status: active
+authors:
+  - name: Devko
+    url: https://github.com/Devko
+source: https://github.com/Devko/STRATA
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License. Enaga (MIT) is vendored as a submodule and compiled into the app, and the notices
+  for it and for Mutable Instruments Plaits (MIT) are in THIRD_PARTY_NOTICES.md. The repository states that no Sonicware
+  code, firmware or sounds are included. Releases v0.1.0 to v0.3.1 also carried Enaga's own SmplTrek.bin; later ones carry
+  the app alone.
+homepage: https://strata.einblick.dev
+based_on: sonicware-smpltrek/enaga
+distribution: download
+requires_stock: Enaga 0.5.0 for STRATA 0.8.0 (the app runs on the Enaga firmware, which is installed once from Enaga's release; older STRATA releases need older Enaga versions)
+install_notes: >-
+  Install Enaga 0.5.0 first: copy its SmplTrek.bin to the SD card root, hold HOME while switching on and choose SYSTEM
+  UPDATE. Then copy APP.ENA from the STRATA zip to /ENAGA/APPS/STRATA/ on the card, or let the project's web page or
+  Enaga's Apps page prepare the card or install over USB. The README says neither Enaga nor STRATA writes the SPI flash
+  or the bootloader, and that an official SmplTrek update restores the unit completely.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, sampler, performance, parameter-locks, techno, cpp]
+image:
+  url: https://raw.githubusercontent.com/Devko/STRATA/main/docs/screens/overview.png
+  alt: "Nine monochrome frames of STRATA's small screen: a step grid, step page, envelope display, track mixer, performance knobs, keyboard page, machine picker, kit page and project slots"
+  credit: Devko
+  source_url: https://github.com/Devko/STRATA#readme
+  first_party: true
+versions:
+  - version: v0.8.0
+    date: 2026-12-04
+    url: https://github.com/Devko/STRATA/releases/tag/v0.8.0
+    notes: Moves to Enaga 0.5.0, sends every track to its own USB output for recording on a computer and carries the starter projects inside the app. First release not marked as a pre-release.
+  - version: v0.7.1
+    date: 2026-12-02
+    url: https://github.com/Devko/STRATA/releases/tag/v0.7.1
+    notes: Pre-release. Fixes the CPU cost of the HALL reverb on the unit and the MIDI importer.
+  - version: v0.7.0
+    date: 2026-12-01
+    url: https://github.com/Devko/STRATA/releases/tag/v0.7.0
+    notes: Pre-release. Adds new kicks, claps and cymbals, a drum bus, a master push and soft clipper, a rumble stage on the reverb, per-track echo and width.
+  - version: v0.6.0
+    date: 2026-11-28
+    url: https://github.com/Devko/STRATA/releases/tag/v0.6.0
+    notes: Pre-release. Adds song sections, ARR REC and Track Launch, ENERGY, TRANSPOSE, VariSpeed, JAM REC to the card and the line input on the mixer.
+  - version: v0.5.0
+    date: 2026-11-27
+    url: https://github.com/Devko/STRATA/releases/tag/v0.5.0
+    notes: Pre-release, described as the release candidate for 1.0. Adds GENERATE and EVOLVE, chord recording, click and count-in, choke groups and about 40 more sounds.
+  - version: v0.4.0
+    date: 2026-11-26
+    url: https://github.com/Devko/STRATA/releases/tag/v0.4.0
+    notes: Pre-release. Redraws every screen, and adds MOD slots, LFO envelopes, sample audition, step stutter, LOCK and play modes.
+  - version: v0.3.1
+    date: 2026-11-23
+    url: https://github.com/Devko/STRATA/releases/tag/v0.3.1
+    notes: Pre-release. Reworks the GRAIN machine and fixes how samples and machines load.
+  - version: v0.3.0
+    date: 2026-11-23
+    url: https://github.com/Devko/STRATA/releases/tag/v0.3.0
+    notes: Pre-release. Adds a performance mixer and master looper, WAVE and FM4 machines and an OSC page.
+  - version: v0.2.0
+    date: 2026-11-23
+    url: https://github.com/Devko/STRATA/releases/tag/v0.2.0
+    notes: Pre-release. Adds held notes on the VA synths, freezing a track to RAM, on-screen help, factory sounds and a CPU guard.
+  - version: v0.1.0
+    date: 2026-11-22
+    url: https://github.com/Devko/STRATA/releases/tag/v0.1.0
+    notes: Pre-release. First release.

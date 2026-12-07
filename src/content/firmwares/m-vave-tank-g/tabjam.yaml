@@ -1,7 +1,7 @@
 device: m-vave-tank-g
 kind: tool
 name: TabJam
-summary: Linux guitar practice app that draws and plays Songsterr tabs, listens to the pedalboard and, in a side panel, edits and backs up the Tank-G's presets over its USB MIDI port.
+summary: Guitar practice app for Linux and Windows that draws and plays Songsterr tabs, listens to the pedalboard and, in a side panel, edits and backs up the Tank-G's presets over its USB MIDI port (Linux only).
 description: >-
   TabJam is written in Rust with egui. It searches Songsterr, draws the tab and drum staff itself from Songsterr's JSON,
   builds the song's MIDI and plays it with a General MIDI SoundFont (or along with the song's recording fetched from YouTube), and listens to the guitar input with a pitch tracker to
@@ -19,14 +19,18 @@ source: https://github.com/VitorCdSouza/tabjam
 source_status: open
 license: unspecified
 license_notes: No LICENSE file or licence statement in the repository. The built-in fallback SoundFont is Sonivox, with its licence file in assets.
-distribution: source-only
+distribution: download
 install_notes: >-
-  Build with cargo run --release, or run tools/install.sh to install a desktop copy; it needs SDL3, PipeWire and ALSA from the
+  The first release, 0.1.0, has a Fedora RPM and a Windows TabJam-0.1.0.exe that runs without installing; the Windows build cannot find the pedal, because the MIDI port is ALSA, and its track separation needs TABJAM_PYTHON. The .exe is unsigned. To build instead, run cargo run --release, or run tools/install.sh to install a desktop copy; it needs SDL3, PipeWire and ALSA from the
   system. The pedal is found as the ALSA card named USB Composite Device, and the port is exclusive while the app holds it.
   The first write of a session is preceded by a backup of all 36 presets, and the app writes presets only, not firmware.
 brick_risk: false
 tags: [editor, presets, midi, usb-midi, rust, linux, backup]
 versions:
+  - version: v0.1.0
+    date: 2026-12-07
+    url: https://github.com/VitorCdSouza/tabjam/releases/tag/v0.1.0
+    notes: First release with binaries, a Fedora RPM and a Windows .exe. Also keeps every opened song and asks Songsterr only for its metadata.
   - version: main @ 80b4b57
     date: 2026-12-04
     url: https://github.com/VitorCdSouza/tabjam/commit/80b4b57903a818843243e9996a9cebd794ae070f

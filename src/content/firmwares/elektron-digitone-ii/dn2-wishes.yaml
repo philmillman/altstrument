@@ -1,0 +1,43 @@
+device: elektron-digitone-ii
+name: DN2 Wishes
+summary: Custom firmware for the Digitone II on OS 1.12 that adds machines and FX inserts, paraphonic modes, a modulation matrix, a voice budget, meters, a scope and over 190 presets. A browser builder makes it from your own Elektron files, and it runs from a Multitone slot.
+description: >-
+  Wishes is a fork of the dn2mk2 firmware project, rebuilt on Elektron's OS 1.12. Its own machines are Juno, Analog,
+  Drone, Sophie, a TB-303 voice, Plaits engines and a synthesised drum machine, and it keeps dn2mk2's ports of
+  Monomachine, Machinedrum and Digitakt II machines. Two FX insert slots per track, a modulation matrix, paraphonic mode
+  on Analog and Juno, a voice budget that steals old voices before the DSP runs out of time, mixer meters with a clip
+  indicator, an oscilloscope and overviews of all 16 tracks are added, along with a cue screen for use with the jank DAC
+  and more than 190 tagged presets. The builder page works in the browser from your own copies of the Elektron OS files,
+  and the repository holds no Elektron data. The build is installed as a guest in a Multitone slot on the +Drive and is
+  not flashed; Multitone's flashed kernel is the only thing written to the unit. Each build must pass a project gate that
+  checks the bootstrap and updater are stock byte for byte and runs the code in ColdFire and SHARC emulators before it is
+  offered. The v1.0.0 notes list one known issue, that the FLEX buffer test for a ONESHOT track still fails in the
+  emulator.
+status: active
+authors:
+  - name: w0ts
+    url: https://github.com/w0ts
+source: https://github.com/w0ts/dn2-wishes
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  The README names AGPL-3.0-or-later and the LICENSE file is the AGPL text. Ported parts keep their own notices in
+  THIRD-PARTY.md, which lists MIT projects and a GPL-2.0-or-later one used under GPL-3.0. No Elektron firmware is in the
+  repository; the builder reads your own OS files.
+based_on: elektron-digitone-ii/dn2mk2
+homepage: https://w0ts.github.io/dn2-wishes/
+distribution: browser-installer
+requires_stock: OS 1.12 (plus Digitakt II, Machinedrum UW 1.63 and Monomachine 1.32B files that the builder asks for, from your own copies)
+install_notes: >-
+  Install Multitone first, then use the builder page to make the build from your own Elektron files and write it to a
+  slot on the +Drive; the page and README say the build is not flashed. Back up the +Drive and projects with Elektron
+  Transfer. The safety notes say the bootstrap and updater are kept byte for byte stock, that recovery runs from the
+  bootstrap through the Early Start-up Menu over DIN MIDI with Elektron's stock 1.12, and that a unit still on 1.10 or 1.11
+  should first move to stock 1.12 with Elektron's own file.
+brick_risk: false
+tags: [machines, synth-engine, presets, fx, multiboot, web, os]
+versions:
+  - version: v1.0.0
+    date: 2026-12-07
+    url: https://github.com/w0ts/dn2-wishes/releases/tag/v1.0.0
+    notes: First Wishes release for OS 1.12, adding a cue screen with its own mix and volume, a fix for a high tone after a machine change, and the Multitone read-only question for projects opened from stock.

@@ -1,0 +1,53 @@
+device: akai-mpc-sample
+name: JIANT FM (MPC Sample)
+summary: >-
+  Port of the FM-1 firmware JIANT FM (now JIANT BIO) to the MPC Sample as a microSD-card app: six tracks, the sequencer and songs on a 240 x 240 screen, with SAMPLE and GRAIN engines and 16 sample slots only the bigger CPU can run.
+description: >-
+  JIANT's firmware core compiled for the MPC Sample on keremimo's sample-base runtime, running in place of the stock app
+  from the card. The pads become 16 of the FM-1's 27 keys (four pad banks), the three keys above the screen become HOME,
+  EDIT and GLO, and the knobs, fader and wheel stand in for the FM-1's encoders; DIN and USB MIDI play tracks 1 to 6. With
+  the extra CPU every track gets its own 8 voices and the generator's songs are not thinned out. The port adds a SAMPLE
+  one-shot engine with experimental modes, a GRAIN granular engine and a sample layer on DRUM-X sounds, 16 slots of up to
+  60 seconds read from WAV files on the card, a SAMPLE BROWSER on the SAMPLE button and recording from line, mic, USB or
+  the app's own output. The firmware's flash is kept on the card as a file. The releases are marked pre-releases, are
+  described as not yet tried on an MPC Sample, and only the latest one tracks the FM-1's current JIANT BIO line.
+status: active
+authors:
+- name: juanjiant-bit
+  url: https://github.com/juanjiant-bit
+source: https://github.com/juanjiant-bit/JIANT/tree/main/ports/mpc-sample
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The README says the program combines JIANT (GPL-3.0-only) with sample-base and JUCE (AGPL-3.0), is conveyed as a whole under AGPL-3.0-only as GPLv3 section 13 allows, and keeps JIANT's own files under the GPL.
+homepage: https://juanjiant-bit.github.io/JIANT/emu/devices.html
+based_on: m-vave-fm-1/jiant
+distribution: download
+requires_stock: "1.3.0.12"
+install_notes: >-
+  Back up the microSD card and move any existing top-level autorun folder aside, then copy the zip's autorun folder to the top of the card without editing it (the MPC refuses a changed autorun). The stock app starts first and JIANT takes over a few seconds later. On any other stock firmware than 1.3.0.12 it does not start and the stock app keeps running; a crash or failed start also returns to the stock app. Nothing on the MPC itself is changed; push the wheel to go back to the stock app until the next power-on, or delete the folder.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, sampler, granular, fork]
+image:
+  url: https://raw.githubusercontent.com/juanjiant-bit/JIANT/main/docs/mpc-sample-controls.svg
+  alt: Top view of the MPC Sample on black with each control's printed name and, in orange, its function in JIANT FM V10.8.92, with legends for PAD BANK, SHIFT and the SAMPLE browser
+  credit: juanjiant-bit
+  source_url: https://github.com/juanjiant-bit/JIANT/blob/main/ports/mpc-sample/README.md
+  first_party: true
+versions:
+- version: ports-V10.8.92-mpc1
+  date: 2026-12-07
+  url: https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.8.92-mpc1
+  notes: Pre-release; not yet tried on an MPC Sample. JIANT BIO V10.8.92 as the app, with the new WAVE engine, MATH USER formulas and SEQ EDIT.
+- version: ports-V10.8.48-mpc1
+  date: 2026-11-27
+  url: https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.8.48-mpc1
+  notes: Pre-release; not yet tried on an MPC Sample. The whole V10.8 line up to V10.8.48.
+- version: ports-v0.9.18-preview2
+  date: 2026-11-23
+  url: https://github.com/juanjiant-bit/JIANT/releases/tag/ports-v0.9.18-preview2
+  notes: Pre-release shared with the other devices' ports; the MPC Sample zip is JIANT FM 0.9.18.
+- version: ports-v0.9.18-preview1
+  date: 2026-11-21
+  url: https://github.com/juanjiant-bit/JIANT/releases/tag/ports-v0.9.18-preview1
+  notes: First pre-release of the ports, with the MPC Sample app.

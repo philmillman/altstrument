@@ -11,10 +11,11 @@ description: >-
   and Y trigger chop, phrase, echo, half time and grain freeze, the right stick scans and spreads the freeze or
   steers a slice glide, the left stick adds spectral smear and blends scene morphs, the D-pad changes phrase banks,
   X and R3 enter and clear a rhythm pattern, and START combinations browse and randomize effect presets or switch on
-  a hands-free autopilot. The README targets the Brick Pro and its analog sticks. The repository holds the
-  controller, the shared packet-format headers and the launcher folder; the Orbit Board FX VST3 is distributed
-  separately and is not linked from the repository or its page. The demos on the project page are offline renders
-  of the effect engine with the controller screen.
+  a hands-free autopilot. The README targets the Brick Pro and its analog sticks. Since v0.8.0 the repository also
+  holds the Orbit Board FX plugin source and Windows build scripts, and each release ZIP bundles the compiled
+  Brick app with the Windows x64 VST3. The v0.8.0 notes say end-to-end testing with FL Studio and a physical Brick
+  Pro was still pending at release. The demos on the project page are offline renders of the effect engine with
+  the controller screen.
 status: active
 authors:
   - name: Auraframe Labs
@@ -25,18 +26,22 @@ license: MIT
 license_notes: >-
   The LICENSE file is the MIT text, copyright Auraframe Labs, covering the controller code and shared headers. The
   bundled DejaVu glyph data keeps its own licence, and the README excludes the Orbit Board artwork and demo videos
-  from the MIT grant. The companion VST3 is not part of the repository.
+  from the MIT grant. The companion VST3 source in the source/ folder is under GNU AGPL version 3 with no "or
+  later" statement (AGPL-3.0-only), builds against JUCE under its AGPLv3 terms, and keeps the shared protocol
+  headers available under MIT as well.
 homepage: https://auraframelabs.github.io/orbit-board-controller/
-distribution: source-only
+distribution: download
 requires_stock: >-
   TrimUI Brick Pro on a firmware with an Apps folder on the SD card; the matching Orbit Board FX v0.8 VST3 in FL
   Studio on a Windows PC on the same network
 install_notes: >-
-  Build with make -C controller using an AArch64 Linux toolchain and SDL2 that match the handheld firmware, copy
-  the orbit_controller binary into Apps/OrbitController/ next to launch.sh, config.json and icon.png, and copy that
-  folder into Apps on the SD card. In FL Studio, click "Arm this insert" in the plugin, then start Orbit Board
-  Controller on the Brick, enter the PC's IPv4 address and the pairing code and press A. Keep controller.cfg when
-  updating to keep the pairing. Nothing is written to the console's firmware.
+  Download the release ZIP, which holds the Brick Pro app, the Windows x64 VST3 and INSTALL.txt. With FL Studio
+  closed, copy the Windows/Orbit Board FX.vst3 folder into C:\Program Files\Common Files\VST3\, then copy
+  Apps/OrbitController into Apps on the Brick's microSD card. Add the plugin to a mixer insert, click "Arm this
+  insert", start Orbit Board Controller on the Brick, enter the PC's IPv4 address and the pairing code and press
+  A. When updating, replace only orbit_controller and keep controller.cfg to keep the pairing. To build the app
+  yourself, run make -C controller with an AArch64 Linux toolchain and SDL2 that match the handheld firmware; the
+  plugin's Windows build steps are in source/README.md. Nothing is written to the console's firmware.
 brick_risk: false
 tags: [controller, performance, fx, network, handheld, vst]
 image:
@@ -48,7 +53,7 @@ image:
   source_url: https://auraframelabs.github.io/orbit-board-controller/
   first_party: true
 versions:
-  - version: main @ a91220f
+  - version: v0.8.0
     date: 2026-12-06
-    url: https://github.com/AuraframeLabs/orbit-board-controller/commit/a91220f
-    notes: No tagged releases; this is the latest commit. The controller was updated to v0.8 in commit 29c83a3 the same day.
+    url: https://github.com/AuraframeLabs/orbit-board-controller/releases/tag/v0.8.0
+    notes: First release. Prebuilt Brick Pro app and Windows x64 VST3 in one ZIP; adds Impulse Memory to the plugin, whose AGPL source was published the same day.

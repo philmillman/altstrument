@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: GENER8-FM1
 summary: >-
-  Early firmware that brings the author's generative music project Gener8 to the FM-1. The first build plays an eight-voice FM sound from the keys with parameters on the four knobs and the audio load shown in the header.
+  Early firmware that brings the author's generative music project Gener8 to the FM-1. It started as an eight-voice FM sound played from the keys and now has a generative engine of pulse pages feeding a master canvas, with presets and saved patches.
 description: >-
-  The engine core is plain C99 that compiles for the device and for host tests, with golden render hashes guarding the sound. The first build has operator and amplitude-envelope knob pages, octave keys, saving of settings and a master volume. The generative layout-as-patch ideas of Gener8 itself are not in it yet. It builds on fm1-base, and the README suggests trying the package in the fm1-emu emulator before hardware.
+  The engine core is plain C99 that compiles for the device and for host tests, with golden render hashes guarding the sound. The first build had operator and amplitude-envelope knob pages, octave keys, saving of settings and a master volume. Later commits add the generative layout-as-patch engine: pages of pulses, probabilities and ripples feed a master canvas with a shared voice cap, with sounds that default to a choir, instruments placed by the master, and patch making with saved patches. It builds on fm1-base, and the README suggests trying the package in the fm1-emu emulator before hardware.
 status: active
 authors:
 - name: Graham Coulby (gcoulby)
@@ -19,6 +19,10 @@ install_notes: >-
 brick_risk: false
 tags: [fm, synth-engine, emulator]
 versions:
+- version: main @ 094e174
+  date: 2026-12-07
+  url: https://github.com/gcoulby/gener8-fm1/commit/094e174cef87e9f613b187de27d92d57299498cd
+  notes: "No tagged releases; this is the latest commit. Since the previous row the commits add the generative engine in stages: a page of pulses, probabilities and ripples, a master canvas that the pages feed into with a shared voice cap, sounds with a Choir default and presets, instruments placed by the master, and patch making with saved patches (GLO held plus ALGORITHM)."
 - version: main @ 1c0559f
   date: 2026-12-06
   url: https://github.com/gcoulby/gener8-fm1/commit/1c0559f

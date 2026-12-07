@@ -1,0 +1,41 @@
+device: akai-mpc-sample
+name: FM1EXXLSAMPLE
+summary: >-
+  Runs 190 open-source FM-1 firmwares on the MPC Sample from the SD card, one at a time, each compiled natively for its 64-bit ARM processor with its own screen on the Sample's display. Test build for stock 1.3.0.12, not yet run on a real unit.
+description: >-
+  Rights warning: the repository includes a picture of Akai's MPC Sample (art/mpc-sample.png) that it uses in its promotional card, and it does not say where that picture comes from. Nothing on the unit is flashed. The Sample's script runner asks whether to start FM1EXXLSAMPLE at boot, after checking that the stock app is the 1.3.0.12 build, and Cancel keeps the stock firmware. A loader shows each firmware's start-up screen in a Cover Flow view or as a list, with favourites. The chosen firmware's own 240 by 240 screen is drawn on the Sample's display, the 16 pads act as the FM-1's 14 buttons or its keyboard, and the three knobs, encoder and fader stand in for the FM-1 controls. Each firmware's memory is saved on the card. The engines come from the FM1EXXL pack, which builds each author's open source natively instead of emulating the chip, and the closed-source firmwares and those that need chip emulation are left out. The project is a sibling of FM1EXXL, which does the same as a plugin for the Force and the MPC standalones. The author tested it under QEMU and states it has not been run on a real MPC Sample. Firmware 1.4 is not supported.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/FM1EXXLSAMPLE
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later. Each bundled FM-1 firmware keeps its own licence, which the engines list and the zip's
+  LICENSES folder give (144 GPL, 37 MPL-2.0, 8 MIT, 1 mixed in the 0.2.1 pack). It builds on FM1EXXL and EFM Rack, both
+  GPL-3.0-or-later, and w2c2 (MIT).
+based_on: akai-force/fm1exxl
+distribution: download
+requires_stock: MPC Sample firmware 1.3.0.12 (the start-up script checks the app and does nothing on any other version)
+install_notes: >-
+  Unzip the release and copy its autorun and FM1EXXLSAMPLE folders to the top of the SD card, then switch the unit on and press
+  Start at the prompt. The card is read only at start-up and nothing in the unit's flash is changed, so removing the card, or
+  pressing Cancel, gives the stock MPC. To uninstall, delete the two folders.
+brick_risk: false
+tags: [emulator, synth-engine, platform, performance, sequencer, fm]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/FM1EXXLSAMPLE/main/docs/media/loader_covers.png
+  alt: "FM1EXXLSAMPLE loader in Covers view on a 320 by 240 screen: the cover of the firmware RHINOTIGER in the middle with a gold star, its name, version V1.1 and author HACHA below, and the count 149/190"
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/FM1EXXLSAMPLE
+  first_party: true
+versions:
+  - version: v0.0.4-test
+    date: 2026-12-06
+    url: https://github.com/sunskiefer/FM1EXXLSAMPLE/releases/tag/v0.0.4-test
+    notes: Pre-release. Adds the Cover Flow loader, favourites, the start-up prompt and a check that the stock app is 1.3.0.12.
+  - version: v0.0.3-test
+    date: 2026-12-06
+    url: https://github.com/sunskiefer/FM1EXXLSAMPLE/releases/tag/v0.0.3-test
+    notes: Pre-release. Renamed from SMPLFM1, shortens long knob names and fixes SHIFT staying held after returning to the list.

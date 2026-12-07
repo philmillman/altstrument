@@ -1,0 +1,41 @@
+device: arturia-minifreak
+name: SuperFreaky
+summary: >-
+  Browser mod loader for the MiniFreak: pick mods, load the Arturia firmware package you downloaded, and flash the patched result over WebUSB without Arturia's software. Two mods so far, one-finger chords and a flash test, both for firmware 5.0.1.2787.
+description: >-
+  The loader page takes the firmware package from the owner's own copy, checks and edits it in the browser, and flashes the
+  result to the synth over USB in Chrome or Edge. Each mod is a data file with checked byte edits, so a mod only applies when the
+  original bytes it expects are present, and the engine detects overlaps and conflicts between mods and fixes the checksums.
+  The mods listed are one-finger chords, where the lowest-octave F to B keys choose a chord type for Chord mode and every other
+  key plays that chord (marked experimental, working on hardware), and a flash test that renames one Utility menu entry to
+  confirm that modded firmware flashes and boots. A Python command line does the same flashing over libusb. The repository
+  holds no Arturia firmware, only the mods' own code and the few original bytes each one compares, and the notes document the
+  package format and the USB update protocol. It forked from the author's earlier ChordStep work, takes its mod-loader idea
+  from open-field for the OP-1 Field and builds on the protocol notes in minifreak-tools. The README says it is unofficial and
+  not affiliated with Arturia.
+status: active
+authors:
+  - name: nashsnazzy
+    url: https://github.com/nashsnazzy
+source: https://github.com/nashsnazzy/SuperFreaky
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement in the README. No Arturia firmware is stored; the README states
+  that the project does not host or redistribute it.
+homepage: https://nashsnazzy.github.io/SuperFreaky/
+distribution: browser-installer
+requires_stock: MiniFreak firmware 5.0.1.2787 (all current mods target it)
+install_notes: >-
+  Download the MiniFreak firmware package from Arturia, open the loader in Chrome or Edge, add mods and flash. Quit MiniFreak V
+  and the Arturia Software Center agent first, since they hold the USB interfaces. The project says to hold Shift and Oct minus
+  while powering on if modded firmware does not start, then flash the unmodified package by choosing no mods; its notes record
+  that this combination was confirmed on hardware to bring up Arturia's Firmware Updater. The mods change the application images
+  only, not the bootloader.
+brick_risk: false
+tags: [patcher, flasher, web, usb, chords, loader, research]
+versions:
+  - version: main @ 765c59e
+    date: 2026-12-07
+    url: https://github.com/nashsnazzy/SuperFreaky/commit/765c59e323c0ee918f06ce6215198929079b4d10
+    notes: No tagged releases; this is the latest commit.

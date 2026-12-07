@@ -1,0 +1,42 @@
+device: sonicware-cydrums
+also_devices: [sonicware-smpltrek]
+name: cydrums-multitrack
+summary: Python patcher that adds multitrack USB audio to Sonicware's CyDrums 1.1.84 update, so the unit appears as a 10-channel input with the stereo mix on channels 1-2 and the eight drum tracks on channels 3-10.
+description: >-
+  The tool reads the official CyDrums 1.1.84 update, checks it against a pinned hash, assembles a small payload for the
+  DSP with a patched GNU binutils for the C6000 family, repoints a handful of branches in the image to it and reseals
+  the update container's checksums. In multitrack mode the unit offers 16-bit 48 kHz audio over USB with each drum
+  track taken as mono after its level and before the effects; a stereo-only mode and a Full Speed variant are also
+  built. A second target wraps the patch around the converted SmplTrek image from the smpltrek-re work so that it can
+  be installed on a SmplTrek. The design notes say that only the multitrack High Speed build for a cross-flashed
+  SmplTrek has been heard on a unit, and that no CyDrums build has yet run on a CyDrums. The code was extracted from
+  the smpltrek-re repository, so some docstrings refer to files that are not here.
+status: active
+authors:
+  - name: Víctor Villena
+    url: https://github.com/victorvillena
+  - name: seawaffle
+    url: https://github.com/seawaffle
+source: https://github.com/victorvillena/cydrums-multitrack
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License, copyright seawaffle. FatFs keeps its own licence, and the binutils patch under
+  toolchain/patches is GPL-3.0-or-later like binutils. The repository holds no Sonicware firmware; you supply the
+  official CyDrums_v1.1.84.zip from Sonicware.
+based_on: sonicware-smpltrek/smpltrek-re
+distribution: patch-your-own
+requires_stock: 1.1.84 (the official CyDrums_v1.1.84.zip; the tool accepts only that file)
+install_notes: >-
+  Build the tic6x binutils with toolchain/build_tic6x_binutils.sh, put the official zip in firmware/cydrums/ and run
+  python3 cydrums_multitrack.py build to write a new update file; the tool never touches a device. The build for a
+  SmplTrek is copied to the SD card as SmplTrek.bin and installed through the unit's update mode. The notes say to read
+  SAFETY.md (not included in this repository) and keep the official file on a second card, and that recovery is HOME plus
+  power to reach the update mode and install an official file.
+brick_risk: false
+tags: [patch, usb-audio, drums, python, reverse-engineering, firmware-patching]
+versions:
+  - version: main @ 82e5f56
+    date: 2026-11-28
+    url: https://github.com/victorvillena/cydrums-multitrack/commit/82e5f56075238cf0c267c618ea8c73ce196ba27e
+    notes: No tagged releases; this is the latest commit.

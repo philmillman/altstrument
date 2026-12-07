@@ -2,9 +2,9 @@ device: m-vave-fm-1
 name: FM-1 Desktop
 kind: tool
 summary: >-
-  Native Apple Silicon macOS player for VIBE WASM firmware, with an on-screen keyboard, parameter editing and CoreMIDI input, that can also mirror its display to an FM-1 running VIBE FM Link.
+  Native Apple Silicon macOS player for VIBE WASM firmware and native FM-1 packages, with an on-screen keyboard, parameter editing, CoreMIDI input, an in-app Firmware Hub and WAV recording, that can also mirror its display to an FM-1 running VIBE FM Link.
 description: >-
-  The app runs firmware modules and their audio on the Mac. It keeps an offline library of imported .wasm files, can sync the VIBE Web Player's catalog with checks against pinned hashes, shows a firmware's stage view and exposes the numeric parameters a module declares through the VIBE parameter interface. An FM-1 running VIBE FM Link over USB works as a MIDI controller and, with the optional Link mirror switched on, as a second display that shows the converted firmware's 240 x 240 screen. Raw FM-1 packages are handed to a separately installed copy of fm1-live from the FM-1 Emulator. The window is drawn with Rune on Metal. It is built from source with Rust, and the repository holds no firmware binaries. The README describes physical validation of the mirror on hardware as still to be done.
+  The app runs firmware modules and their audio on the Mac. It keeps an offline library of imported .wasm files, can browse, get and update packages from The Firmware Hub's catalogue with checks against the catalogue's hashes, shows a firmware's stage view and exposes the numeric parameters a module declares through the VIBE parameter interface. An FM-1 running VIBE FM Link over USB works as a MIDI controller and, with the optional Link mirror switched on, as a second display that shows the converted firmware's 240 x 240 screen. Native .fwsc packages run inside the app on the embedded fm1-emu emulator, and their screen mirrors to the FM-1. A Record button saves the rendered audio as a WAV file, a developer mode writes an event stream, and an experimental Audio Unit instrument plays the session in MainStage and Logic. The window is drawn with Rune on Metal. It is built from source with Rust, and the repository holds no firmware binaries. The README describes physical validation of the mirror on hardware as still to be done.
 status: active
 authors:
   - name: daives01
@@ -13,13 +13,17 @@ source: https://github.com/daives01/fm1-desktop
 source_status: open
 license: unspecified
 license_notes: >-
-  The repository has no LICENSE file and the README states no licence. It records that the VIBE SDK examples it was tested with are Apache-2.0 and that the fm1-live runner it launches is MIT.
+  The repository has no LICENSE file and the README states no licence. It records that the VIBE SDK examples it was tested with are Apache-2.0 and that the embedded fm1-emu emulator is MIT.
 distribution: source-only
 install_notes: >-
-  Needs Apple Silicon, Apple's Command Line Tools and Rust 1.99.1 or newer. Run cargo build, then scripts/package.sh to make the app bundle, and import a .wasm file or run scripts/hub-sync.py to fill the library. Nothing is written to an FM-1; the mirror only sends display data to a unit that already runs VIBE FM Link.
+  Needs Apple Silicon, Apple's Command Line Tools and Rust 1.99.1 or newer. Run cargo build, then scripts/package.sh to make the app bundle, and import a .wasm or .fwsc file, or use the Hub view, to fill the library. Nothing is written to an FM-1; the mirror only sends display data to a unit that already runs VIBE FM Link.
 brick_risk: false
 tags: [emulator, desktop, macos, controller-mode, usb-midi]
 versions:
+  - version: main @ 66a7ad3
+    date: 2026-12-07
+    url: https://github.com/daives01/fm1-desktop/commit/66a7ad37ea26f86e659ee6ed094ff2936805ba45
+    notes: "No tagged releases; this is the latest commit. Since the previous row the commits make native .fwsc packages run in the app on the embedded fm1-emu emulator in place of the separate fm1-live runner, add an in-app Firmware Hub to browse, get and update packages, a Record button that saves WAV files, a developer mode with an event stream and a headless run command, an experimental Audio Unit instrument for MainStage and Logic, and rename the receiver the FM-1 runs to FM-1 Desktop Connector."
   - version: main @ 7bb4e09
     date: 2026-12-05
     url: https://github.com/daives01/fm1-desktop/commit/7bb4e091299e6457d5368774973231a6051019e9

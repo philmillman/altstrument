@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: Zoomy FM-1
+summary: >-
+  Port of the Zoomy web recreation of the Zoom RhythmTrak RT-223 drum machine: ten drum voices, a 16-step sequencer with starter patterns, tap tempo, swing and per-voice sound shaping on an amber RT-223-style screen.
+description: >-
+  Ten voices (kick, three toms, snare, closed and open hat, crash, ride and an extra) are synthesized by default. A separate sample bundle packed from the author's Zoomy pack adds the 70 sampled factory kits of the RT-223, loaded through a companion page or the emulator's Load samples button and stored in a separate flash area. PLAY runs the sequencer and SEQ cycles live play, a step grid and a TWEAK mode with per-voice level, pitch, decay and voice-specific shaping. The first ten piano keys play the voices with velocity or toggle steps, and there are Rock, Funk and Electro starter patterns, randomize, tap tempo, swing and kit selection. It is built on fm1-base. The README says it builds, passes the host tests and produces a package, and that it has not yet been flashed to a real FM-1. The RT-223 is a discontinued Zoom product, and the repository says no Zoom samples are included.
+status: active
+authors:
+- name: Gary Burton
+  url: https://github.com/garyburton
+source: https://github.com/garyburton/zoomy-fm1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The README states MPL-2.0 with the app files marked by SPDX headers, and fm1-base and felucca-bsp are MPL-2.0. The repository has no LICENSE file. No Zoom samples are distributed.
+homepage: https://garyburton.github.io/zoomy-fm1/
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+install_notes: >-
+  Build with the steps in the README, then flash app/build/zoomy.fwsc with M-Flasher or ./build.sh --install over USB-MIDI. The README says to back up the whole flash with M-Flasher first and to read the recovery section of docs/RESEARCH.md, which lists the recovery routes: another firmware over USB-MIDI, the platform update loader with REC held at power-on, and ROM download mode. The firmware has not been run on hardware yet.
+brick_risk: false
+tags: [drums, sequencer, groovebox, emulator, performance, web]
+image:
+  url: https://raw.githubusercontent.com/garyburton/zoomy-fm1/master/docs/img/screen-main.png
+  alt: Amber FM-1 screen titled ZOOMY GRID at 112 BPM with a step grid of kick, snare, hat and tom rows, and a footer showing kit STUDIO, swing 0%, voice KICK and volume 50%
+  credit: Gary Burton
+  source_url: https://github.com/garyburton/zoomy-fm1
+  first_party: true
+versions:
+- version: master @ 2d566c6
+  date: 2026-12-06
+  url: https://github.com/garyburton/zoomy-fm1/commit/2d566c63b79e785bb207406e05c07a906ae7c4d2
+  notes: No tagged releases; this is the latest commit.

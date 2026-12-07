@@ -1,0 +1,39 @@
+device: make-noise-morphagene
+name: morphagene-mods
+summary: Community mods for the Morphagene, built in a browser or with a Python builder into your own copy of Make Noise's mg204 update. They add SHIFT gestures, Varispeed locking, remembered input gain, mono input and SD-card updates.
+description: >-
+  The project adds features to the Morphagene's mg204 firmware without shipping any Make Noise code. The builder checks
+  that your mg204.wav is the unmodified official file, appends the new code and redirects the original code to it, then
+  writes an update WAV for the first install and an mgmod.bin for later SD-card updates. The mods include SHIFT gestures
+  for tape-style overdub and sound-on-sound feedback, sample-rate reduction or tape warble, Varispeed locked to
+  octaves, fifths, semitones or a custom scale, random Gene start positions and a Turing-Machine-style mode. Input gain
+  is remembered across power cycles, a mono input option copies the left input to both channels, and a Morph-fully-down
+  seamless loop build is available. An options.txt file on the SD card switches each feature off. The README marks each
+  feature as tried on hardware or checked in an emulator only.
+status: maintained
+authors:
+  - name: briskcat
+    url: https://github.com/briskcat
+source: https://github.com/briskcat/morphagene-mods
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file covers the code and documentation in the repository only and grants nothing in Make Noise's
+  firmware, which the repository does not contain. The README asks you not to share the files you build, because they
+  contain Make Noise's firmware.
+homepage: https://briskcat.github.io/morphagene-mods/
+distribution: patch-your-own
+requires_stock: mg204 (the official mg204.wav from Make Noise; the builder accepts only this file)
+install_notes: >-
+  Drop your official mg204.wav into the web builder, or run python3 -m mgmod build full --firmware mg204.wav with the Arm
+  GNU toolchain. For the first install, power on while holding REC, play the update WAV into Left Signal IN and finish
+  with the Varispeed calibration from Make Noise's instructions. Later updates are an mgmod.bin copied to the SD card
+  root. The mods never write the bootloader and the SD updater never erases below the application, so playing Make
+  Noise's own mg204.wav the same way returns the module to stock.
+brick_risk: false
+tags: [patch, sampler, granular, eurorack, patcher, web, firmware-patching]
+versions:
+  - version: main @ 3c747c2
+    date: 2026-10-18
+    url: https://github.com/briskcat/morphagene-mods/commit/3c747c20fbbb0bd49ecf3d69a20bb813c4cc6baa
+    notes: No tagged releases; this is the latest commit.

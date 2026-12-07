@@ -1,0 +1,43 @@
+device: roland-tr-8
+name: tr8-samples
+summary: Python tool that adds your own WAV files as extra or replacement tones on every TR-8 voice, by patching Roland's system program 1.61 into an update file the TR-8's updater accepts.
+description: >-
+  Rights warning: the repository's test set in SAMPLES/ consists of Roland R-8 sounds, which are Roland's copyright and
+  outside the MIT licence. Delete them and use your own files if that matters to you.
+
+
+  The tool reads Roland's own TR8_UPD.BIN for system program 1.61, refuses any other file, and writes a modified update.
+  Files placed in a folder per voice (BD, SD, LT, MT, HT, RS, CH, CC, RC, HC) and named with a tone number become new
+  tones above the stock count, or replace a stock tone when the number is within it. Closed and open hat share one
+  list. Samples are converted to 44.1 kHz mono 8-bit and trimmed to the length each voice can play, up to tone 12, and
+  kits can select the new tones like stock ones. The build runs each generated routine on an emulated CPU as a check.
+  The README lists what was heard on a real TR-8 with the 7X7 expansion and what has only been emulated, says the build
+  cannot be combined with the tr8-re patches, and warns that saving kits with a new tone selected can stop stock
+  firmware from starting.
+status: active
+authors:
+  - name: Andrei Dabrakou
+    url: https://github.com/andrdobr666
+source: https://github.com/andrdobr666/tr8-samples
+source_status: open
+license: MIT
+license_notes: >-
+  The MIT licence covers the code. The WAV files in SAMPLES/ are Roland R-8 sounds that the repository's own NOTICE.md
+  says are copyright Roland Corporation and not covered by the licence. The repository holds no Roland firmware; you
+  supply TR8_UPD.BIN from Roland's support page.
+distribution: patch-your-own
+requires_stock: System program 1.61 (TR8_UPD.BIN from Roland's tr8_sys_v161.zip; the tool accepts only this file)
+install_notes: >-
+  Needs Python 3.9 with numpy and clang. Run python3 tr8samples.py build on the unzipped TR8_UPD.BIN, back up kits and
+  patterns over USB, then flash by Roland's procedure: hold step button 1 at power-on, copy the file to the TR-8 drive
+  as TR8_UPD.BIN, eject and press step button 2. The update never writes the boot loader or the updater, and step
+  button 1 at power-on always reaches the updater, so flashing Roland's original file again recovers the unit. If saved
+  settings are damaged, the README describes a wipe or restore of that area, which removes kits and patterns. Do not cut
+  the power during the write; the README says Roland then requires service.
+brick_risk: false
+tags: [patch, drums, samples, sampler, python, firmware-patching]
+versions:
+  - version: main @ c6d8c20
+    date: 2026-11-29
+    url: https://github.com/andrdobr666/tr8-samples/commit/c6d8c20ade02555e81ded5083169087c6490b079
+    notes: No tagged releases; this is the latest commit.

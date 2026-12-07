@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: COME AND PLAY
 summary: >-
-  Generative drum machine that writes and varies a beat in one of six styles across six instruments, with 32 synthesised kits, 8 sample kits, four LFOs, snapshots and a project library.
+  Generative drum machine that writes and varies a beat in one of six styles across six instruments, with 32 synthesised kits, 9 sample kits, four LFOs, snapshots and a project library.
 description: >-
-  Rights warning: eight sample kits are built into the firmware from WAV files in the repository, and two of them, in folders named 707 and tanzbar, are kits named after commercial drum machines. LICENSING.md calls all the samples the author's own recordings and releases them under GPL-3.0-only, but nothing shows what the recordings were taken from or that the makers of those machines agreed.
+  Rights warning: nine sample kits are built into the firmware from WAV files in the repository, and two of them, in folders named 707 and tanzbar, are kits named after commercial drum machines. LICENSING.md calls all the samples the author's own recordings and releases them under GPL-3.0-only, but nothing shows what the recordings were taken from or that the makers of those machines agreed.
 
   The user picks a style (house, rock, funk, afro-cuban, breakbeat or hip-hop) and sets complexity, wildness, variation and fills, and the generator changes six lines (kick, snare, clap, hats, toms, percussion) from bar to bar. RANDOM and SUPER RANDOM draw new beats and EDIT undoes them. Each instrument has level, tune, decay, filter, drive, speed and sends to chorus, delay and reverb. Four LFOs and three automation lanes can be recorded from the knobs, 16 snapshots change on the bar line, and a library holds 24 named projects. Keys can roll, stop the tape or throw the delay, and played hits record quantised to 1/16. It handles USB and TRS MIDI with clock sync, USB audio, FM-1 Mirror and backup, and a viewer page shows the screen live. It is built on Dinghy 0.6.1 with SLOOP's drum engine and is a copy rather than a GitHub fork.
 status: active
@@ -16,9 +16,9 @@ license: GPL-3.0-only
 license_notes: >-
   The README, LICENSING.md and LICENSE give GPL-3.0-only, as Dinghy. The drum engine and effects come from SLOOP (GPL-3.0). The sample WAVs in samples/ are declared the author's own recordings under the same licence; see the rights warning above. Dinghy's designburg logo is stated not to be part of this project. The screen mirror is MIT, fonts are SIL OFL 1.1 and the JieLi SDK files that go into the package are read from the builder's own checkout.
 based_on: m-vave-fm-1/dinghy
-distribution: source-only
+distribution: download
 install_notes: >-
-  The README says to download the .fwsc of the latest release and install it with the Firmware Hub, M-Flasher or M-VAVE's updater, but no release is published yet, so it has to be built with the JieLi toolchain and AC79 SDK. The update loader is in the package, so the factory firmware or another firmware can be installed afterwards, and Dinghy's USB rescue (OCT- at power-on) is kept.
+  Download the .fwsc from the latest release (2.6 has comeandplay-2.6.fwsc and a SHA256SUMS file) and install it with the Firmware Hub, M-Flasher or M-VAVE's updater; it can also be built with the JieLi toolchain and AC79 SDK. The update loader is in the package, so the factory firmware or another firmware can be installed afterwards, and Dinghy's USB rescue (OCT- at power-on) is kept.
 brick_risk: false
 tags: [drums, generative, sequencer, sampler, fx, performance]
 image:
@@ -28,10 +28,14 @@ image:
   source_url: https://github.com/FranPeeeee/come-and-play-fm1
   first_party: true
 versions:
-- version: main @ b734b2a
-  date: 2026-12-05
-  url: https://github.com/FranPeeeee/come-and-play-fm1/commit/b734b2a
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits rename the USB device name to FM-1, add TAPE, CRUSH and TIGHT keys while a key is held, rename the sample folders after their kits and fade the title out on the splash screen; the README and manual now show five screens."
+- version: '2.6'
+  date: 2026-12-07
+  url: https://github.com/FranPeeeee/come-and-play-fm1/releases/tag/v2.6
+  notes: "The release page only points to the CHANGELOG. The commits since 2.5 change the package identity to FM-1_950X0Y so it no longer clashes with another firmware's, and make the viewer page caption say what each control does on the page the FM-1 is on."
+- version: '2.5'
+  date: 2026-12-06
+  url: https://github.com/FranPeeeee/come-and-play-fm1/releases/tag/v2.5
+  notes: "Adds a ninth sample kit, FRAN P 9 (BLIPS), a RANDOM KIT draw with 8 MY KITS to keep one, and TIGHT, CRUSH, TAPE and THROW keys while a key is held on the last octave. The LFO DEPTH bar reads from the middle with DEST OFF on the left, the FM-1 shows as FM-1 on the computer with its screen, keys and LEDs sent to a viewer page, and the splash title fades out."
 - version: main @ 43dd147
   date: 2026-12-05
   url: https://github.com/FranPeeeee/come-and-play-fm1/commit/43dd147

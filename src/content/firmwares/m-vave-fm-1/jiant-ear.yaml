@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+name: JIANT EAR
+summary: >-
+  Beta sample-box firmware for the FM-1: six tracks over four sample engines (drum kit, sampler, granular, live input), recording on the device, WAV upload, loop chopping, and JIANT FM's sequencer and effects.
+description: >-
+  Rights warning: the three factory sample banks ship with no stated source, and the package is labelled GPL-3.0
+  while the firmware's own source is not published. A separate firmware from JIANT FM, built from its V10.8.89 and reporting that version on the device. Where JIANT FM
+  synthesises, EAR takes its sounds from outside: 16 sample slots in three factory banks (VIVO, DURO, GOLPE), recording
+  from the USB input, the FM-1's own output or a single track in time with the bar, and WAV uploads from the web editor
+  or JIANT Studio over the same cable. CHOP cuts a loop into a playable kit, GRAIN runs four voices of granular playback
+  over a slot or the live signal, and a GEN die rolls a beat on all six tracks. The sequencer, songs, modulation and
+  effects are JIANT FM's, with one reverb. The README of the repository does not mention it; the manual calls it a test
+  release, says recording, uploads and saving to flash still need testing on real units, and warns that saved samples
+  sit in a flash area JIANT FM uses for other things. It installs from JIANT Studio, which also holds its emulator,
+  editor and a Samples manager for the 16 slots. The repository carries the compiled package and the emulator build but not the firmware's C source.
+status: active
+authors:
+- name: juanjiant-bit
+  url: https://github.com/juanjiant-bit
+source: https://github.com/juanjiant-bit/JIANT
+source_status: binary-only
+license: GPL-3.0-only
+license_notes: >-
+  The repository is GPL-3.0-only and the package folder (web/studio/ear/firmware) carries the same LICENSE, LICENSING.md and licence texts, but the firmware's source for EAR is not in the repository, only the compiled .fwsc and the emulator's WebAssembly. The repository does not say where the factory sample banks come from; the manual describes them as played instruments (piano, guitar, casio, teponaztli, MPC) and gabber, breakcore, drones and synths.
+homepage: https://juanjiant-bit.github.io/JIANT/studio/
+based_on: m-vave-fm-1/jiant
+distribution: browser-installer
+install_notes: >-
+  Pick EAR in JIANT Studio and press Install in Chrome or Edge, from a computer or an Android phone with an OTG cable and a
+  data cable; iPhone has no Web MIDI. Back up your projects first. To return, install JIANT FM with its own installer; samples saved by EAR may not survive the change.
+brick_risk: false
+tags: [sampler, granular, sequencer, fx, emulator, editor]
+versions:
+- version: EAR-beta20
+  date: 2026-12-07
+  url: https://github.com/juanjiant-bit/JIANT/commit/fe4739f72c67e5ff3dd5111d790dd0948c3f16ad
+  notes: Beta named by the package's versions.json (felucca-EAR-beta20.fwsc); the firmware has no release tag. Adds a picture for each FX page and for the engines' pages.
+- version: EAR-beta18
+  date: 2026-12-07
+  url: https://github.com/juanjiant-bit/JIANT/commit/db889284d6e4c3c2ab5005de01b9b38ed509645f
+  notes: Beta whose package was first added to the repository (the installer had returned 404 before); the firmware has no release tag. Adds confetti and glitch animations on the screen.
+- version: EAR-beta16
+  date: 2026-12-07
+  url: https://github.com/juanjiant-bit/JIANT/commit/b75f3a7933264ec255c6ea484322f0b312a66c4a
+  notes: Commit that added JIANT EAR to JIANT Studio as a third firmware, with the Samples manager for the 16 slots; the firmware has no release tag.

@@ -1,0 +1,26 @@
+device: m-vave-fm-1
+name: Wavegrains
+summary: >-
+  Eight-voice physical-model flute feeding a granular sampler: up to 32 grains with time, size, pitch, density and shape, freeze, loop and tape modes, grain chords, effects, 16 factory sounds and 16 user presets.
+description: >-
+  The flute is a C port of the Synthesis ToolKit flute model with pressure, embouchure, breath noise, jet and end reflections, vibrato, velocity and aftertouch. Its output is recorded into a grain engine after Mutable Instruments' Beads, with randomisation, feedback, dry/wet, stereo spread, reverse grains, freeze, a delay and looper mode and four quality modes. Grains can take their pitches from a chord played on the chord page. A distortion, a phaser with a univibe mode and a tempo-following stereo or ping-pong delay sit alongside an arpeggiator, hold, a play transport with MIDI clock in and out, and a CC for every parameter. It works with the fm1-reader screen reader and ships a MIDItoSpeech file for synthaccess. A browser emulator and a web installer are linked from the README. It is made from the FM-1 Firmware Kit, which carries the Felucca platform.
+status: active
+authors:
+- name: R. Luke DuBois
+  url: https://github.com/rev3rend
+source: https://github.com/rev3rend/wavegrains
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSING.md state GPL-3.0-only, as Felucca, with the platform code by Leo Kuroshita (Hügelton Instruments) and the M-Vave-OP1 contributors. The flute follows the STK licence and the grains follow Beads' MIT code. The repository holds vendor/m-vave/FM-1_015.fwsc, which is the V15 image M-VAVE publishes under Apache-2.0 (git blob ce49cc15, identical to the one in m-vave/fm1_open); the README says it is only used for the installers' return to stock and is never part of a package.
+homepage: https://rev3rend.github.io/wavegrains/
+distribution: browser-installer
+install_notes: >-
+  Use the web installer in Chrome or Edge over USB, or install wavegrains-1.0.fwsc with tools/fm1_install.py (Python with mido and python-rtmidi) and check it against SHA256SUMS. The README says the FM-1 has one firmware bank and no recovery button and recommends having recovery hardware such as FM-1-transporter at hand until the firmware has run on a real unit, but that the platform's boot guard drops the unit into the chip's boot mode after two failed boots and OCT- with OCT+ held for 5 s does it on purpose. To go back, use the installer's Return to official V15, fm1_install.py --stock or M-VAVE's own updater.
+brick_risk: false
+tags: [synth-engine, granular, physical-modeling, fx, arpeggiator, presets, midi, accessibility, emulator]
+versions:
+- version: '1.0'
+  date: 2026-12-06
+  url: https://github.com/rev3rend/wavegrains/releases/tag/v1.0
+  notes: First release.

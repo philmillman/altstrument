@@ -1,0 +1,42 @@
+device: m5stack-cardputer
+name: Cardputer Pyxel MML Player
+summary: >-
+  Song player firmware for the Cardputer-Adv that plays Pyxel-style MML on up to 24 channels, with a browser studio on a Mac that converts MIDI, S3M or Pyxel MML files, previews them and writes the playlist to the device through arduino-cli.
+description: >-
+  The firmware ports a Pyxel 3.0.5 compatible sound engine to the ESP32-S3, with extended tones (@4 and up) and the
+  envelope, vibrato and glide commands, played through the speaker or headphone jack. On the device the keys play and pause,
+  skip songs, mute channels 1 to 9, toggle repeat and switch between a tracker view and a waveform view. A local web studio
+  started on a Mac accepts files exported by the author's Pyxel MIDI to MML tool, MIDI files, S3M modules or MML text, previews
+  them with the same engine and bakes them into a header file of up to 640 KB, then builds and uploads the sketch. It needs
+  Node.js, arduino-cli, the M5Stack board package and the M5Cardputer library. Two original demo songs are included. The README
+  warns that converted songs keep their original authors' rights, and that converting an S3M with the fully pure MML mode
+  carries the original waveforms. The notes are in Japanese with an English summary. Not an official Pyxel or M5Stack product.
+status: active
+authors:
+  - name: haruka_apps
+    url: https://github.com/harukaappscreate
+source: https://github.com/harukaappscreate/cardputer-pyxel-mml
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. THIRD_PARTY_NOTICES.md covers the sound design that follows Pyxel 3.0.5 (MIT, Takashi Kitao)
+  and four unchanged files from the author's Pyxel MIDI to MML tool (MIT) kept in vendor/.
+distribution: source-only
+install_notes: >-
+  Install arduino-cli with the M5Stack board package and the M5Cardputer library, start the studio with the supplied script on a
+  Mac, add songs and press the write button with the Cardputer-Adv in download mode (power off, hold G0 while plugging in USB-C,
+  release after a second or two). The ESP32-S3's ROM download mode is the way back, and the original firmware is replaced by the
+  player until another image is flashed.
+brick_risk: false
+tags: [chiptune, sequencer, tracker, midi, converter, web, open-source]
+image:
+  url: https://raw.githubusercontent.com/harukaappscreate/cardputer-pyxel-mml/main/images/studio.png
+  alt: "Browser studio for the Cardputer-Adv Pyxel MML player: a file drop area, a playlist with the demo songs NEON DRIFT and SKYLINE PULSE, an audio preview bar and a USB port selector with a write button"
+  credit: haruka_apps
+  source_url: https://github.com/harukaappscreate/cardputer-pyxel-mml
+  first_party: true
+versions:
+  - version: main @ f7569af
+    date: 2026-12-06
+    url: https://github.com/harukaappscreate/cardputer-pyxel-mml/commit/f7569afc6c6741ce2275dc925775151e28c95c09
+    notes: No tagged releases; this is the latest commit.

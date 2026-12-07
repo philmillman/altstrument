@@ -1,0 +1,62 @@
+device: m-vave-blackbox
+name: Disposition
+summary: >-
+  Experimental ambient micro-looper firmware for the M-VAVE ANN Blackbox on stock V17: it records in the background, then stretches, reverses or overdubs the last phrase through reverb, delay and pitch-shifted snippets. The same engine also builds as a VST3, CLAP and LV2 plug-in.
+description: >-
+  Rights warning: the release package keeps the boot head and configuration of an exact stock V17 file, which the build reads
+  from the owner's own copy, and the project says that such donor-derived packages are not wholly original GPL code and still
+  need a distribution review. The repository holds no stock file. The firmware listens to the guitar input, and tapping
+  Capture plays back what was just played; the PARA knob edits the highlighted control. It has a granular Stretch loop, a
+  Tape loop with speed and direction changes, Env-triggered repeats, a wet section with baseline, delay and slip modes, overdub
+  with an optional latch, a full-screen confirmation before a layered loop is released, and a two-way USB audio path. A browser
+  emulator and the desktop plug-ins run the same engine without a pedal, and a browser page checks a pedal and a firmware file
+  without flashing. The README says it was tested on one Blackbox V17, while the release notes say the exact release packages
+  have not been flashed and mark each release as an experimental pre-release; the docs require a supervised first install with
+  the simpler passthrough build. Its platform layer comes from the author's blackbox-fm1 work, Felucca and Felucca BSP. The
+  project is independent and not supported by M-VAVE.
+status: active
+authors:
+  - name: guysoft
+    url: https://github.com/guysoft
+source: https://github.com/guysoft/disposition-mvave-blackbox-pedal
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file says the original source is GPL-3.0-only, which is why GitHub reports no licence. Imported platform code under
+  vendor/platform keeps its own notices (GPL-3.0-only and MPL-2.0, with Apache-2.0, MIT, LGPL-2.1 and OFL material listed in its
+  LICENSING.md). The LICENSE file adds that generated donor-derived firmware contains vendor material, is not wholly original
+  GPL code and needs a separate distribution review.
+homepage: https://disposition.kitch.win/
+distribution: download
+requires_stock: M-VAVE ANN Blackbox firmware V17; the exact donor file is pinned by SHA-256
+install_notes: >-
+  Build with the pinned V17 donor file or take the .fwsc from a release, back up the pedal first, and install with the repository's
+  supervised pilot tooling; the docs begin with the passthrough profile and warn against pasting an updater command from another
+  project. The package keeps the first 0x4000 bytes of the stock file. Installing overwrites part of the stock sound bank
+  (0xE0000 to 0xE5000) as OTA staging, and the release notes say a stock .fwsc is not a full backup. The plug-in and browser
+  emulator write nothing to a pedal.
+brick_risk: false
+tags: [looper, granular, fx, ambient, performance, experimental, usb-audio]
+image:
+  url: https://raw.githubusercontent.com/guysoft/disposition-mvave-blackbox-pedal/main/docs/images/performance.png
+  alt: "Disposition Performance screen on a 240 by 240 display: six rotary knobs, Wet Mode, Route and Loop Mode selectors, a Wet On light and a held-loop waveform on a dark background"
+  credit: guysoft
+  source_url: https://github.com/guysoft/disposition-mvave-blackbox-pedal
+  first_party: true
+versions:
+  - version: v0.5.0
+    date: 2026-12-06
+    url: https://github.com/guysoft/disposition-mvave-blackbox-pedal/releases/tag/v0.5.0
+    notes: Pre-release. Adds VST3, CLAP and LV2 plug-in builds for Linux, Windows and macOS next to the granular V17 package; the release notes say the packages are unflashed.
+  - version: v0.4.1
+    date: 2026-12-06
+    url: https://github.com/guysoft/disposition-mvave-blackbox-pedal/releases/tag/v0.4.1
+    notes: Pre-release. Granular V17 package with source.
+  - version: v0.4.0
+    date: 2026-12-06
+    url: https://github.com/guysoft/disposition-mvave-blackbox-pedal/releases/tag/v0.4.0
+    notes: Pre-release. Granular and passthrough V17 packages with source.
+  - version: v0.3.0
+    date: 2026-11-30
+    url: https://github.com/guysoft/disposition-mvave-blackbox-pedal/releases/tag/v0.3.0
+    notes: Initial release; no files attached.

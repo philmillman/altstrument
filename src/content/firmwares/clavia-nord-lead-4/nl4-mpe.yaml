@@ -1,0 +1,40 @@
+device: clavia-nord-lead-4
+name: NL4 MPE
+summary: Source and build tools for an OS 1.32 modification that adds MPE to the Nord Lead 4, with per-note pitch bend, pressure and CC74 from an external controller such as a LinnStrument or Osmose.
+description: >-
+  NL4 MPE patches the operating system of the Nord Lead 4 and adds a Lower Zone with member channels 2 to 16 on top of the
+  global channel. Each note gets its own pitch bend with a range of 48, 24, 12 or 2 semitones, plus Y (CC74) and Z
+  (channel or poly pressure) values. Y can be sent to the program's Wheel morph, Velocity morph or the filter frequency,
+  and Z can also drive voice level, with response curves and an option to scale Z by note velocity. The settings are
+  seven new entries at the end of the MIDI menu. The keyboard's own keys are unchanged, since the instrument sends no
+  per-note expression. The repository holds Python tools, ARM patch sources and research notes; you build the updater
+  yourself from Clavia's official OS 1.32 download. The author says the code was written with Claude Code under their
+  direction and tested on one unit only.
+status: active
+authors:
+  - name: Nordseele
+    url: https://github.com/nordseele
+source: https://github.com/nordseele/NL4_MPE
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  GPL-3.0-or-later with an additional permission in LICENSE-EXCEPTION.md that lets a modified version be combined with the
+  Nord Lead 4 operating system and DSP program. It covers the repository's code only, not Clavia's firmware. The
+  repository tree holds no firmware or binary files, and the README asks users not to share build output.
+homepage: https://github.com/nordseele/NL4_MPE
+distribution: patch-your-own
+requires_stock: "1.32"
+install_notes: >-
+  Download Clavia's Update Nord Lead 4 OS v1.32 disk image, put it in vendor/, then run tools/rebuild.sh and the Docker
+  based patch build described in the README, which writes a copy of the official updater carrying the modified os.cab.
+  Back up programs and performances with Nord Sound Manager first, and check that the keyboard starts in Update mode
+  (power on holding Shift and Store). The OS update program and loader are not part of os.cab, so a bad OS is recovered by
+  entering Update mode and installing the official OS 1.32. The README names opening the unit and reprogramming its
+  flash only as the worst case, and the author's notes treat the Shift and Store route as confirmed on a Lead 4.
+brick_risk: false
+tags: [mpe, midi, os, synth, mod]
+versions:
+  - version: main @ f8551ab
+    date: 2026-11-20
+    url: https://github.com/nordseele/NL4_MPE/commit/f8551abb1d609ef25b207e2f4059b4af5ba56630
+    notes: No tagged releases; this is the latest commit.

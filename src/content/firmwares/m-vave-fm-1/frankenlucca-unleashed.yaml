@@ -4,17 +4,17 @@ kind: tool
 summary: >-
   Felucca 1.8.4 reworked as a .rfm1 core for the Remote FM-1 app on Android tablets and phones: 32 voices, four-part layer and split modes, over 60 engines, more than 1,700 built-in presets and generative sequencers. It cannot be flashed onto an FM-1.
 description: >-
-  The README calls this a fantasy custom firmware: it keeps Felucca 1.8.4's workflow, sequencer, modulation matrix and project format, but its memory use, 32-voice allocator and effects are written for a WebAssembly core running in Remote FM-1 for Android, not for the unit's own chip, and it says plainly that it cannot be installed on a physical FM-1. The 41 added engines are ports of open-source work from Mutable Instruments (Plaits, Elements, Rings, Braids, Beads, Clouds, Warps), Stallion, Caravel, Saadet, Quantum GammaWave and Erica Synths' LXR-02 drum voice. Other additions are four-part layer and split modes, four generative sequencers (Grids, Marbles, a TB-303 pattern generator and a harmony composer), a MIDI capture looper, a chord-extension follower, a second LFO per track, 44 insert effects, 17 reverbs and granular processors, a master compressor with kick ducking, 80 more DX7 voices and 10 sample sets. The release notes record 242 automated tests passing under the wasm3 interpreter, and the README says real-device testing is on flagship Android tablets and phones. Releases v0.1 to v0.11 appeared within about twelve hours on 2026-11-29, and v0.12 to v0.39 followed over the next four days; the list keeps the latest and the milestone releases. Later releases add a widescreen 480x272 layout, touchscreen control from the Android app, Scala .scl and .kbm tuning import, and two more engines (a sung-text voice and an eight-operator synth). From v0.40 the layout is 480x360, and v0.60 renames the firmware FrankenLucca Unleashed. v0.70 adds desktop VST3, CLAP and LV2 plugin builds and v0.80 brings the engine count to 61 with 1,807 presets, and v0.90 to 62. v1.00 to v1.15 add a WebAssembly user-DSP engine, a procedural noise engine (64 engines in all), Standard MIDI file import and export and a live browser demo, and v2.00 drops the .rfm1 file for a native bundle. The repository keeps its Felucca-Unleashed name.
+  The README calls this a fantasy custom firmware: it keeps Felucca 1.8.4's workflow, sequencer, modulation matrix and project format, but its memory use, 32-voice allocator and effects are written for a WebAssembly core running in Remote FM-1 for Android, not for the unit's own chip, and it says plainly that it cannot be installed on a physical FM-1. The 41 added engines are ports of open-source work from Mutable Instruments (Plaits, Elements, Rings, Braids, Beads, Clouds, Warps), Stallion, Caravel, Saadet, Quantum GammaWave and Erica Synths' LXR-02 drum voice. Other additions are four-part layer and split modes, four generative sequencers (Grids, Marbles, a TB-303 pattern generator and a harmony composer), a MIDI capture looper, a chord-extension follower, a second LFO per track, 44 insert effects, 17 reverbs and granular processors, a master compressor with kick ducking, 80 more DX7 voices and 10 sample sets. The release notes record 242 automated tests passing under the wasm3 interpreter, and the README says real-device testing is on flagship Android tablets and phones. Releases v0.1 to v0.11 appeared within about twelve hours on 2026-11-29, and v0.12 to v0.39 followed over the next four days; the list keeps the latest and the milestone releases. Later releases add a widescreen 480x272 layout, touchscreen control from the Android app, Scala .scl and .kbm tuning import, and two more engines (a sung-text voice and an eight-operator synth). From v0.40 the layout is 480x360, and v0.60 renames the firmware FrankenLucca Unleashed. v0.70 adds desktop VST3, CLAP and LV2 plugin builds and v0.80 brings the engine count to 61 with 1,807 presets, and v0.90 to 62. v1.00 to v1.15 add a WebAssembly user-DSP engine, a procedural noise engine (64 engines in all), Standard MIDI file import and export and a live browser demo, and v2.00 drops the .rfm1 file for a native bundle. The repository was renamed from Felucca-Unleashed to FrankenLucca at v2.10. v2.10 to v2.60 add engines up to 70, an oversampled DSP rework, a creator command line that compiles Plugdata, Faust and C modules to .wasm, a universal preset and bank format with a Surge XT patch library, and a bridge for the Novation Launchkey 49 MK4.
 status: active
 authors:
 - name: cibernakaq
   url: https://github.com/cibernakaq
-source: https://github.com/cibernakaq/Felucca-Unleashed
+source: https://github.com/cibernakaq/FrankenLucca
 source_status: open
 license: GPL-3.0-only
 license_notes: >-
   The README and LICENSE give GPL-3.0-only. LICENSING.md and CREDITS.md list the ported parts and their own licences, among them Mutable Instruments code (MIT, with some GPL-3.0-or-later), Dexed's msfa (Apache-2.0), snes_spc (LGPL-2.1-or-later), Felucca-Engines (MIT) and felucca-bsp (MPL-2.0). The Erica Synths LXR-02 drum voice is used under LICENSES/LXR-NOTICE.md. The repository commits no .fwsc or .rfm1 files and no M-VAVE firmware.
-homepage: https://github.com/cibernakaq/Felucca-Unleashed
+homepage: https://github.com/cibernakaq/FrankenLucca
 based_on: m-vave-fm-1/felucca
 distribution: download
 install_notes: >-
@@ -22,127 +22,151 @@ install_notes: >-
 brick_risk: false
 tags: [emulator, synth-engine, sequencer, fx, generative, drums, granular, fork, platform]
 versions:
+- version: v2.60
+  date: 2026-12-08
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v2.60
+  notes: "Adds a hardware bridge so a DAW can drive the mixer, sends, mutes and transport, and a pressure-controlled punch-in effect, with the paired Novation Launchkey 49 MK4 integration. Pairs with FrankenLucca Studio 2.6.0."
+- version: v2.50
+  date: 2026-12-08
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v2.50
+  notes: "Introduces a structured preset and bank format for all 70 engines without the old name and category limits, a larger library and browser, a rewritten dual-scene Surge engine and a Surge XT factory patch pack with an optional larger expansion pack. Pairs with FrankenLucca Studio 2.5.0."
+- version: v2.40
+  date: 2026-12-07
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v2.40
+  notes: "Adds a creator command line that compiles Plugdata, Faust and C modules to .wasm for the user DSP engine, with MIDI and MPE events passed through, and twelve example modules. Pairs with FrankenLucca Studio 2.4.0."
+- version: v2.30
+  date: 2026-12-07
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v2.30
+  notes: "Adds three engines (MOSAIC, ATTRACTOR and SPECTRA), taking the count to 70, a neural-network engine path on Qualcomm NPUs and a redesigned interface."
+- version: v2.20
+  date: 2026-12-07
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v2.20
+  notes: "Adds the PULSAR, SCANNED and NEURAL engines, a vocoder that takes WAV, MP3, FLAC and OGG files or the microphone, and an interactive Tessera screen."
+- version: v2.10
+  date: 2026-12-07
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v2.10
+  notes: "Adds a further set of engines and effects and reworks the 480x360 interface. The repository is renamed FrankenLucca."
 - version: v2.00
   date: 2026-12-07
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v2.00
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v2.00
   notes: "Stops shipping .rfm1 cartridges and releases a native bundle for the Android app, desktop plugins and a prepared Raspberry Pi 5 and ARM64 board port instead, with a browser demo that now takes a microphone input and dropped files. Upgrades the DSP across all 64 engines with oversampling, better antialiasing and interpolation, 44.1 kHz drums and reverbs and more realistic vocal and string models."
 - version: v1.15
   date: 2026-12-07
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v1.15
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v1.15
   notes: "Modernises the DSP across the engine roster, adds a 16-channel General MIDI backing bus that leaves the four live tracks free, and gives the browser demo an Android-style workstation console. Adds an ordered installation guide."
 - version: v1.14
   date: 2026-12-07
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v1.14
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v1.14
   notes: "Adds import and export of Standard MIDI files, folding one-track, four-track and larger songs onto the four parts, with drums taken from channel 10 and General MIDI programs mapped to engines."
 - version: v1.13
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v1.13
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v1.13
   notes: "Reworks the SAMPLE engine with cubic interpolation, a multimode filter, loop crossfades, a SoundFont and SFZ parser and 64 presets, and adds a second data pack of CC0 SoundFont samples and a vessel-style ocarina voice."
 - version: v1.12
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v1.12
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v1.12
   notes: "Launches a live 480x360 browser demo of the workstation, finishes a loudness and headroom audit of all engines and adds Novation Launchkey 49 MK4 colour and display feedback with FrankenLucca Studio 1.1.2."
 - version: v1.11
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v1.11
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v1.11
   notes: "Turns the VA PRO engine into a three-oscillator analog model with 36 presets and adds three display palettes and an online docs hub."
 - version: v1.10
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v1.10
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v1.10
   notes: "Adds a procedural NOISE PRO engine with eight algorithms and 24 presets, taking the count to 64 engines and 1,917 presets, plus singing lyric files."
 - version: v1.00
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v1.00
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v1.00
   notes: "Milestone release with 63 selectable engines and 1,788 presets, running multi-core native code on Android. Adds a programmable USER DSP engine that loads WebAssembly modules compiled from Faust, Plugdata or C, and 50 insert effects."
 - version: v0.90
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.90
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.90
   notes: Brings the engine count to 62 with a bioacoustic physical-modelling engine and a wavetable editor suite, plus voice allocation and spread options, a soft limiter, Bank Select and Program Change, 14-bit NRPN and autosave. Pairs with FrankenLucca Studio v0.9.0.
 - version: v0.80
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.80
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.80
   notes: "Adds four engines (an electric piano and mallet voice, a bass synth, a dark-ambient voice and a spectral wavetable synth), taking the count to 61 with 1,807 built-in presets. Adds organ drawbar and Guru-600 1.5 upgrades, a Space Echo style multi-head delay, vertical fader and punch-in FX pad layouts and a Windows DAW plugin build. Pairs with FrankenLucca Studio v0.8.0."
 - version: v0.70
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.70
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.70
   notes: "Adds a four-seed morphing synth engine (57 engines in all), eight VA PRO filter topologies, .sfz multi-sampling and native VST3, CLAP and LV2 desktop plugin builds. Pairs with FrankenLucca Studio v0.7.0."
 - version: v0.60
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.60
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.60
   notes: "Renames the firmware FrankenLucca Unleashed, with its own .rfm1 file name and icon, and adds a workstation protocol that lets the Android app step engines, pick parts, latch the arpeggiator and tap tempo. Includes anti-click DSP fixes. Pairs with Remote FM-1 for Android v0.6.0."
 - version: v0.50
   date: 2026-12-06
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.50
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.50
   notes: "Expands the ANALOG engine to 48 presets, retunes the VOICE and VOX PRO engines, fills the full height with the preset browser and gives the arpeggiator 26 modes with page-specific visuals. Pairs with Remote FM-1 for Android v0.5.0."
 - version: v0.40
   date: 2026-12-05
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.40
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.40
   notes: "Moves the interface to a 480x360 layout with direct touch control, adds a 16-voice VA PRO analog engine with five filter models, a 40-slot modulation matrix, a chaotic LFO, per-note parameter locks and deeper Plaits and Braids editors. Pairs with Remote FM-1 for Android v0.4.0."
 - version: v0.39
   date: 2026-12-03
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.39
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.39
   notes: Adds direct touchscreen control through the Remote FM-1 app (v0.3.3-fb1), covering the parameter cards, the mixer faders and several graphic editors, and import of Scala .kbm keyboard maps next to .scl scales.
 - version: v0.38
   date: 2026-12-03
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.38
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.38
   notes: Adds a Scala .scl microtuning importer, a 48 dB/oct eight-pole ladder filter, a sidechain duck insert effect, eight hardware macros and more detailed visualizers in the widescreen layout.
 - version: v0.37
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.37
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.37
   notes: Adds a 480x272 widescreen layout through an optional framebuffer extension; hosts that do not use it keep the 240x240 screen.
 - version: v0.35
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.35
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.35
   notes: Adds a transposing sequence arpeggiator, the VOX SING bilingual text-to-singing engine and the HYPER8 eight-operator synth (55 engines), 18 twin-filter modes and a 64-step LFO.
 - version: v0.33
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.33
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.33
   notes: Adds 611 presets converted from Surge XT's factory set, in 15 banks, with 177 wavetables, a preset and bank browser under SAVE > FILES, and 92 more curated presets in the SURGE engine, for 1,509 built-in presets.
 - version: v0.32
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.32
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.32
   notes: Rolls up the Surge XT work of v0.29 to v0.32. The twin filter gains three modes (16 in all), the audio FM page gets six waveshapers, a 16-voice SURGE engine and a Surge wavetable importer arrive (53 engines) and three insert effects (tape, rotary and exciter) bring the total to 44.
 - version: v0.28
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.28
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.28
   notes: Rolls up v0.25 to v0.28. SELECT turns pages within a button group and the pages follow the signal chain; a preset search, a two-layer sequencer that stacks Tessera on the Skiff sequencer, five more arpeggiator modes, the PHYS 2 waveguide and VOX PRO vocal engines (52 engines), loudness trims for the presets and 34 showcase presets.
 - version: v0.24
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.24
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.24
   notes: Adds a browser for WAV files in /data/samples and four user sample slots in the GRNSM engine, with import of 8 to 32-bit PCM and float files, capture of live input into a slot and export back to WAV.
 - version: v0.23
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.23
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.23
   notes: Adds the GRNSM granular sampler engine with eight play modes and a third serial insert effect slot with four new effects (multiband compressor, destroy, phaser and maximizer).
 - version: v0.18
   date: 2026-12-02
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.18
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.18
   notes: First of six releases (v0.18 to v0.23) on a roadmap modelled on a MiniFreak. Adds a 24-slot modulation matrix per track, per-voice MPE with polyphonic aftertouch and a fixed MIDI out channel with pitch chance per step.
 - version: v0.17
   date: 2026-12-01
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.17
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.17
   notes: Ports the Tessera generative suite by Theo Dainis, with 13 live pattern generators, modular cords, long-form piece planning, 61 microtonal scales and a stereo widener insert.
 - version: v0.12
   date: 2026-12-01
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.12
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.12
   notes: Reworks the multitimbral PARTS pages with layer and split modes and adds an optional perceptual curve for levels and effects. The release page lists 47 engines and 943 factory presets.
 - version: v0.11
   date: 2026-11-29
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.11
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.11
   notes: Brings the engine count to 47 and the factory presets to 943, with the Stallion RODEO, MARE, FMX and HYBRID engines, a universal INIT preset on every engine, and more track effects and reverbs.
 - version: v0.8
   date: 2026-11-29
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.8
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.8
   notes: Adds the Caravel synthesis pack, the AFTERBURNER reverb, a capture looper, a chord-extension detector and a second LFO per track, for 43 engines.
 - version: v0.6
   date: 2026-11-29
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.6
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.6
   notes: Adds the Mutable Instruments engines and effects, the HEX drum synth and the four generative sequencers, for 40 engines.
 - version: v0.3
   date: 2026-11-29
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.3
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.3
   notes: Alpha pre-release that adds the P5 REV4 polysynth, the GammaWave additive and drum engines and the DLY 2 delay.
 - version: v0.1
   date: 2026-11-29
-  url: https://github.com/cibernakaq/Felucca-Unleashed/releases/tag/v0.1
+  url: https://github.com/cibernakaq/FrankenLucca/releases/tag/v0.1
   notes: Alpha pre-release with 32 voices, the four-part modes and 31 engines.

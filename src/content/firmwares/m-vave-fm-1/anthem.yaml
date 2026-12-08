@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: ANTHEM
 summary: >-
-  Generative firmware for the FM-1 in which up to four Langton's-ant-style walkers paint a grid and sing the note of each cell, with time that can run backwards, wave terrain synthesis and a chord arpeggiator. Early; not yet run on a real FM-1.
+  Generative firmware for the FM-1 in which up to four Langton's-ant-style walkers paint a grid and sing the note of each cell, with time that can run backwards, wave terrain synthesis and a chord arpeggiator. Early; the README says it has been tested on a real FM-1.
 description: >-
-  Up to four ants walk a grid of cells, and on each step an ant reads the colour under it, turns by its rule, repaints the cell and sings that cell's note. There are nine rules, from Langton's ant to square, mirror and spiral families, and a seed sets the starting ground. Nothing is random, so a seed and rule always give the same song, and the rule runs exactly backwards: OCT- steps the colony back and un-paints it, OCT+ goes forward, and SEL freezes the paint so the walk becomes a loop. A cell's note comes from a map with step counts across and up, folded into a range of octaves, with 48 scales. The sound is wave terrain synthesis, where the painted grid is a landscape of heights and each note traces an orbit over it. The keys only set the root or, on the ARP page, the chord the ants sing. It carries eight presets and eight user slots that store the colony too, and from Dinghy it has MIDI clock sync, MIDI in and out, USB audio and a backup page. The README warns that it has only been tested on a computer and not on a physical FM-1, and the project says it was written with Claude.
+  Up to four ants walk a grid of cells, and on each step an ant reads the colour under it, turns by its rule, repaints the cell and sings that cell's note. There are nine rules, from Langton's ant to square, mirror and spiral families, and a seed sets the starting ground. Nothing is random, so a seed and rule always give the same song, and the rule runs exactly backwards: OCT- steps the colony back and un-paints it, OCT+ goes forward, and SEL freezes the paint so the walk becomes a loop. A cell's note comes from a map with step counts across and up, folded into a range of octaves, with 48 scales. The sound is wave terrain synthesis, where the painted grid is a landscape of heights and each note traces an orbit over it. The keys only set the root or, on the ARP page, the chord the ants sing. It carries eight presets and eight user slots that store the colony too, and from Dinghy it has MIDI clock sync, MIDI in and out, USB audio and a backup page. The README says it was tested on a real FM-1 but to use it at your own risk, and the project says it was written with Claude.
 status: active
 authors:
 - name: Eric St-Jacques
@@ -17,7 +17,7 @@ homepage: https://github.com/jaak-stjaaques/Anthem
 based_on: m-vave-fm-1/dinghy
 distribution: source-only
 install_notes: >-
-  Build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README says to keep stock firmware or another firmware ready to flash back, and that holding OCT- at power-on starts the USB rescue mode, with the Firmware Hub's rescue page explaining the way back to the official firmware. It says nothing has been installed on a real FM-1, so treat it as untested.
+  Build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README says to keep stock firmware or another firmware ready to flash back, and that holding OCT- at power-on starts the USB rescue mode, with the Firmware Hub's rescue page explaining the way back to the official firmware. Its warning reads that it was tested on a real FM-1, but use at your own risk.
 brick_risk: false
 tags: [generative, sequencer, synth-engine, arpeggiator, scales, midi, usb-audio, experimental]
 image:
@@ -27,7 +27,7 @@ image:
   source_url: https://github.com/jaak-stjaaques/Anthem
   first_party: true
 versions:
-- version: main @ e584892
-  date: 2026-11-26
-  url: https://github.com/jaak-stjaaques/Anthem/commit/e584892b9a6ba29e640ebecd91767994a3772c5c
-  notes: No tagged releases; this is the latest commit. The README names it version 0.1.7.
+- version: 0.1.7
+  date: 2026-12-08
+  url: https://github.com/jaak-stjaaques/Anthem/releases/tag/v0.1.7
+  notes: First tagged release, on the commit the previous row tracked. Moves the orbit shape into a table to leave more room in the audio interrupt and fixes two edge cases a sanitizer found. The later commits only change the README warning and the Firmware Hub card.

@@ -1,0 +1,33 @@
+device: elektron-octatrack
+name: octa-bt-pt
+summary: Local web tool that sets default values for the Octatrack's effects and which effects load into FX1 and FX2 for a new project, fixes the AMF multiply bug, and builds a flashable OS 1.40C image from your own Elektron download.
+description: >-
+  A Streamlit page lists the effect parameters the author confirmed on a unit, with their ranges and displayed values,
+  and writes only the values you changed to a patch spec. A script turns the spec into patches that change values
+  rather than code, applies them to the OS file and checks the result by unpacking it again. The tool refuses any OS file
+  whose hash is not 1.40C. It is Mac-oriented, as setup builds elektron-firmware-tool locally. The repository includes
+  no Elektron firmware, the setup script downloads the OS from Elektron's own site, and the author says built images must
+  not be shared. Output is a CF-card .bin or a MIDI .syx, and the flashing guide notes the build has only been flashed on
+  an MKII.
+status: active
+authors:
+  - name: Bryan Tysinger
+    url: https://github.com/bryantysinger
+source: https://github.com/bryantysinger/octa-bt-pt
+source_status: open
+license: MIT
+license_notes: Covers the repository's own code; it does not extend to Elektron's firmware or to elektron-firmware-tool.
+distribution: patch-your-own
+requires_stock: 1.40C
+install_notes: >-
+  Run make setup, make os, make recon and make streamlit, pick values, then make generate and make patch-image. Copy the
+  .bin to the root of the CF card and use PROJECT > OS UPGRADE, or send the .syx over 5-pin DIN MIDI. Back up first.
+  The bootloader is untouched: to recover, hold FUNC while powering on, press TRIG 3 for MIDI UPGRADE and send the stock
+  1.40C .syx over DIN MIDI.
+brick_risk: false
+tags: [patcher, fx, bugfixes, python]
+versions:
+  - version: main @ e970dd0
+    date: 2026-08-23
+    url: https://github.com/bryantysinger/octa-bt-pt/commit/e970dd0f9841ce5f648c2a257342cb8a3a05b54a
+    notes: No tagged releases; this is the latest commit.

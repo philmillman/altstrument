@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+name: FM-1 Transporter multiboard
+kind: tool
+summary: >-
+  Derived workspace of FM-1 Transporter and MvaveFM1Unbricker that adds board profiles for RP2040 boards other than the XIAO, a Windows launcher with a self-test and a read-only first-contact check, for recovering an FM-1 that shows no USB device.
+description: >-
+  The RP2040 board is wired to the FM-1's USB D+, D- and ground, with VBUS left unconnected, and sends the key that puts the chip into its ROM download mode. Board profiles in JSON (pins, LEDs, flash, clock) drive both the CMake build and a Python tool, with profiles for the DollaTek RP2040 Core Board Type-C, the Raspberry Pi Pico and the XIAO RP2040, a generic board that stays disabled until its pinout is validated, and RP2350 boards refused. The workspace adds a board self-test, a read-only first-contact phase that dumps the flash twice and compares the reads before anything is written, and a double-click launcher for Windows 11. The recovery wizard backs up the flash, previews what it would write and writes only after WRITE is typed, never touching 0x0000 to 0x3FFF or the data from 0x93000. The README has an Italian step-by-step tutorial and says only the XIAO has run on real hardware, while the DollaTek profile is build-verified and simulated. The JieLi loader is fetched and hash-checked rather than included.
+status: active
+authors:
+- name: Nicodesy06
+  url: https://github.com/Nicodesy06
+source: https://github.com/Nicodesy06/FM1Trasmitter-for-pico
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT and credits kurogedelic for the original and the multiboard contributors for the port, and says Pico-PIO-USB and the recovery directory (MvaveFM1Unbricker) keep their own MIT licences. UPSTREAM.md lists the upstream commits, which were imported unchanged before the changes. The repository holds the project's own UF2 builds with a placeholder in place of JieLi's loader, which is fetched by the user.
+based_on: m-vave-fm-1/fm1-transporter
+distribution: download
+requires_stock: V15
+install_notes: >-
+  Run FM1-Transporter.bat on Windows 10 or 11, or the fm1-board-tool command, to build or splice the UF2 for your board with JieLi's loader (fetched and checked by hash) and copy it to the board in BOOTSEL mode, then run the board self-test before wiring anything to the FM-1. The recovery step needs the official V15 package from M-VAVE, which is not included. The wizard makes a two-read backup and a dry run first, and refuses writes in the boot head and the user data area, so it follows the same recovery model as FM-1 Transporter.
+brick_risk: false
+tags: [flasher, loader, utility, backup, recovery, rp2040]
+versions:
+- version: claude/fm1-dollatek-rp2040-3fe703 @ 36fadb1
+  date: 2026-10-11
+  url: https://github.com/Nicodesy06/FM1Trasmitter-for-pico/commit/36fadb14bb3bf384b55528b9da93720f78399c45
+  notes: No tagged releases; this is the latest commit.

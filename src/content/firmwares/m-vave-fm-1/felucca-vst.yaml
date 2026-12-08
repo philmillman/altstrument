@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: felucca-vst
+kind: tool
+summary: >-
+  Builds a Felucca-based FM-1 firmware as a VST3, Audio Unit or LV2 plugin and standalone app by compiling the firmware's own browser-emulator sources natively, with the FM-1 panel as the editor.
+description: >-
+  The build script compiles a firmware's web emulator entry file (Felucca's felucca_web.c) as a native library and wraps it with JUCE, so the engines, sequencer, effects, menus and screen are the firmware's own code and a new firmware release means a rebuild. The window draws the FM-1 panel with its screen, knobs, keys and buttons, and the plugin can follow the DAW transport and clock. Each plugin instance loads a private copy of the core, so two instances are two separate FM-1s, and a power cycle starts a fresh boot. Builds target VST3 on macOS, Windows and Linux, Audio Unit on macOS and LV2 on Linux, plus a standalone app. The default firmware is GHOULBOX, and any firmware built on Felucca that keeps Felucca's emulator file can be used, with the plugin taking the firmware's name. USB audio, MIDI out, the editor, firmware updates, TRS MIDI, the battery and user sample slots are not emulated.
+status: active
+authors:
+- name: Craig Dodd
+  url: https://github.com/cdodd
+source: https://github.com/cdodd/felucca-vst
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says the project is GPL-3.0-only like the firmware it builds and that it is built with JUCE under the AGPLv3, so a distributed build's combined source has to be offered under those terms. The VT323 font is under the SIL Open Font License.
+distribution: source-only
+install_notes: >-
+  Build from source next to the firmware's repository with build.sh (macOS and Linux) or build.ps1 (Windows), which needs CMake and Python with Pillow and fontTools, a C toolchain (Visual Studio with clang-cl on Windows) and a 5 to 15 minute first build that fetches JUCE. An install option copies the plugin to the DAW's plugin folders. Nothing is written to an FM-1.
+brick_risk: false
+tags: [emulator, vst, vst3, lv2, plugin]
+image:
+  url: https://raw.githubusercontent.com/cdodd/felucca-vst/main/docs/panel.png
+  alt: "felucca-vst plugin window: the FM-1 panel with a colour screen showing a waveform and parameter bars, labelled knobs, two rows of buttons and two rows of keys"
+  credit: Craig Dodd
+  source_url: https://github.com/cdodd/felucca-vst
+  first_party: true
+versions:
+- version: main @ 91addee
+  date: 2026-10-15
+  url: https://github.com/cdodd/felucca-vst/commit/91addeeb989b64b8fc5d61bb35a73c8618ef6e16
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,55 @@
+device: elektron-digitone-ii
+name: DigiRust
+summary: Browser and macOS patcher that builds a Digitone II OS 1.12 image with sound, kit, pattern and phrase generators aimed at IDM and rhythmic noise, live drone latching, Control All macros and PAGE shortcuts such as break, shuffle and gate.
+description: >-
+  DigiRust adds four generators to the Digitone II. A Patch Generator makes a sound for the selected track, a Kit Generator fills all 16 tracks, a Pattern
+  Generator writes a whole pattern and a Phrase Generator writes a sequence for one track, with its own length and clock. They take their direction from
+  the author's taste for IDM, rhythmic noise and electroacoustic music and have a Brutality control on the rhythmic paths. Other additions are Control All
+  macros on a held TRACK press, a drone latch that keeps a live audio track's gate open, and PAGE shortcuts for lock roll, break, shuffle, gate and a
+  compressor copy to the bank.
+
+  You supply Elektron's official Digitone II OS 1.12 file. The patcher checks it by SHA-256, refuses an already modified image and writes a local copy,
+  and the browser and macOS app builds are byte for byte identical. The repository holds the patch recipe, the additions, the site and the app source, and
+  no complete firmware. The author reports running an earlier build on a unit, while the 1.5 and 1.6 additions were checked only on the host and in an emulator.
+  The README and DISCLAIMER warn that a modified image can leave the unit unusable and that recovery cannot be guaranteed. The author says
+  reinstalling stock through the startup recovery worked on a healthy unit.
+status: active
+authors:
+  - name: Nuno Zimas
+    url: https://github.com/nzimas
+source: https://github.com/nzimas/digirust
+source_status: patcher-only
+license: MIT
+license_notes: >-
+  The MIT licence covers the DigiRust-authored code, documentation and patch material. It does not cover Elektron's firmware. The bundled container tool
+  under Vendor/ is Marcel Bierling's MIT-licensed elektron-firmware-tool, and the additions include GCC support routines under GPLv3 with the runtime
+  exception, with their texts kept in Resources/.
+homepage: https://nzimas.github.io/digirust/
+distribution: patch-your-own
+requires_stock: "1.12"
+install_notes: >-
+  Open the browser patcher or the macOS app, give it the official Digitone II OS 1.12 .syx and download the verified Digitone_II_OS1.12_DigiRust.syx. The
+  patcher stops there; send the file with Elektron Transfer as for an OS update. Back up your data first and keep the official OS file. If the unit does not
+  start, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the official file over DIN MIDI, which the author tested on a healthy unit.
+brick_risk: false
+tags: [generative, patcher, performance, drone, randomizer, web, macos]
+video:
+  url: https://www.youtube.com/shorts/BoazPrfJgIs
+  title: Digitone II - DigiRust Generative mod
+  credit: Nuno Zimas
+  first_party: true
+  found_via: https://github.com/nzimas/digirust#readme
+versions:
+  - version: v1.6.0
+    date: 2026-11-27
+    url: https://github.com/nzimas/digirust/releases/tag/v1.6.0
+    notes: Includes the unpublished 1.5.0. PAGE + FILTER becomes a phrase engine that sets the track's own length and clock, and break, shuffle and gate follow the length that plays. Checked on the host and in an emulator, not yet on a unit.
+  - version: v1.4.0
+    date: 2026-11-26
+    url: https://github.com/nzimas/digirust/releases/tag/v1.4.0
+  - version: v1.3.0
+    date: 2026-11-24
+    url: https://github.com/nzimas/digirust/releases/tag/v1.3.0
+  - version: v1.2.0
+    date: 2026-10-12
+    url: https://github.com/nzimas/digirust/releases/tag/v1.2.0

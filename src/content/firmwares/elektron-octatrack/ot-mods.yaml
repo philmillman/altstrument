@@ -1,0 +1,36 @@
+device: elektron-octatrack
+name: ot-mods
+summary: Octatrack MKI mods built on octabam for OS 1.40C. Four machines (SAMPLER, RESAMPLE, LOOPER, RELOOPER) record on one key, plus soft-step ACCENT, PAGE LOOP, per-track trig mode and TRIG MUTE. Two builds, one with only the samplers.
+description: >-
+  The four sampler machines set up recording when chosen: SAMPLER and RESAMPLE take the inputs or the Octatrack's own
+  sound with the red key, normalise the take and save it to the card as a WAV already assigned to the track, while LOOPER
+  and RELOOPER record loops of the track and play from RAM at once. ACCENT adds soft and full steps on the trig keys,
+  PAGE LOOP loops the page being edited, TRACK TRIG MODE remembers chromatic, slots or slices per track, and TRIG MUTE
+  mutes a trig without deleting it. The full build also carries REC THRESHOLD, MUTE MODES, TAPE ECHO, MINI VERB and ATA
+  WRITE GUARD from other octabam authors. The installer clones octabam at a pinned commit, adds these modules and builds
+  from your own OS 1.40C download; no Elektron firmware is in the repository. The author reports every mod running on an
+  MKI, the samplers-only build not yet flashed and the MKII untested. The sampler machine list uses code from the
+  Octatrick project.
+status: active
+authors:
+  - name: Hteah
+    url: https://github.com/Hteah
+source: https://github.com/Hteah/ot-mods
+source_status: open
+license: MIT
+license_notes: Covers the repository's own code; octabam and the carried modules keep their own terms, and the sampler machine-list code has its own notice in overlay/modules/smpl.
+based_on: elektron-octatrack/octabam
+distribution: patch-your-own
+requires_stock: 1.40C
+install_notes: >-
+  Run ./install.sh on macOS or Debian, Ubuntu or WSL2 (it fetches the official 1.40C OS from Elektron and installs build
+  tools), copy the resulting .bin to the root of the CF card and use PROJECT > SYSTEM > OS UPGRADE. Back up the card first.
+  The bootloader is untouched: to go back, flash the stock .bin the same way, or if the unit will not start, hold FUNC at
+  power on, press TRIG 3 for MIDI UPGRADE and send the stock .syx over DIN MIDI.
+brick_risk: false
+tags: [sampler, looper, sequencer, performance, patcher]
+versions:
+  - version: main @ 10d8fcc
+    date: 2026-11-13
+    url: https://github.com/Hteah/ot-mods/commit/10d8fcc80c3a83248c09fcff73d7c328afb89678
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,42 @@
+device: elektron-digitone-ii
+name: DN2 DT2 firmware research
+summary: Source-only builder, with a browser patcher, that turns your own Digitone II OS 1.11 and Digitakt II OS 1.16 files into a Digitone II image with six Digitakt II sample Machines, a recorder, a SEM filter and 42-channel USB audio.
+description: >-
+  The mod adds the Digitakt II's sample Machines (ONESHOT, WERP, STRETCH, REPITCH, GRID and SLICE) next to the Digitone II's own FM TONE, WAVETONE,
+  FM DRUM and SWARMER. It also adds a Sample Manager and a Recorder reached by pressing VOICE, which can resample the main mix, an
+  initialised sample filesystem on flash the stock OS does not use (about 20 GB reported in Transfer on the tested unit), 42-channel class-compliant USB
+  audio with the main mix, 16 stereo tracks, three effect returns and the physical inputs, and, in the R027 candidate, a SEM filter type.
+
+  The repository holds source, build recipes, manifests and research notes, and no firmware or samples. Builds take your own copies of Digitone II OS 1.11
+  as the recipient and Digitakt II OS 1.16 as the donor of machine code and UI assets, check them by size and SHA-256, and extract the donor parts locally.
+  The command-line builder reproduces targets up to R022 and the browser patcher builds R027. The README lists R012 as the stable target and R027 as an
+  owner-tested candidate whose USB audio has not been checked. It lists open problems, among them an unresolved iPhone USB freeze, untested endurance and
+  hung notes under investigation. FORMAT SAMPLES erases the sample area, including other mods' data stored there. The README credits the DN2 research and
+  dnfw tooling of angellinares/dn2_firmware_explore and mischa85's elektron-firmware-tool.
+status: active
+authors:
+  - name: armio
+    url: https://github.com/armio
+source: https://github.com/armio/dn2-dt2-firmware-research
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GNU AGPL version 3 text and the README states AGPL-3.0-or-later with component notices retained (THIRD_PARTY.md). The licence
+  does not cover Elektron's firmware, which the builder reads from your own files, or the private sample bank that the historical R011, R008, R003 and
+  T1E2 targets need.
+based_on: elektron-digitone-ii/dn2-firmware-explore
+homepage: https://armio.github.io/dn2-dt2-firmware-research/
+distribution: patch-your-own
+requires_stock: "1.11"
+install_notes: >-
+  Back up projects, Sounds and samples, and keep the official Digitone II OS. Select your Digitone II OS 1.11 and Digitakt II OS 1.16 files in the browser
+  patcher, build and download the .syx, then send it with Elektron Transfer as an OS update. If the unit stays on SUCCESS! REBOOTING, switch it off and
+  on. If sample uploads do not work, SETTINGS, SYSTEM, FORMAT SAMPLES sets up sample storage and erases the sample area; do not use FORMAT +DRIVE for this.
+  If the unit does not start, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the official file over DIN MIDI.
+brick_risk: false
+tags: [machines, sampler, recorder, usb-audio, filter, patcher, research]
+versions:
+  - version: main @ 952662e
+    date: 2026-11-11
+    url: https://github.com/armio/dn2-dt2-firmware-research/commit/952662e0f2f65870a2d18c44bd9055bdd1717cb9
+    notes: No tagged releases; this is the latest commit. The README names R027 as the current candidate and R012 as the stable target.

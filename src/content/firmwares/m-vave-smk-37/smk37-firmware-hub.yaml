@@ -1,0 +1,28 @@
+device: m-vave-smk-37
+name: SMK-37 Firmware Hub
+kind: tool
+summary: >-
+  Browser installer that writes 18 FM-1 community firmwares, ported to the SMK-37 Pro, Elite and MKE-P37 by the hub's author, over Web MIDI, with a news feed and a list of SMK-37 tools.
+description: >-
+  The repository is the built site and holds three .fwsc packages (Pro, Elite, MKE-P37) for each of 18 FM-1 firmwares, plus a second JIANT FM build for the newer V10.8.96 release. They are the author's own ports, made in forks of the original projects, and none is a stock M-VAVE package. The page writes the chosen package over Web MIDI in Chrome or Edge, and the page says it refuses a package built for another model and leaves the bootloader, the key calibration and BTIF data, the stock resources and the key table untouched. Cards link each firmware's upstream FM-1 project, its fork and a short SMK-37 guide, and some open a browser simulator. The JIANT V10.8.96 build has no flash saving and cannot be switched away from over Web MIDI, and a warning dialog explains how to leave it. A second tab lists new SMK-37 projects, and a third lists backup, recovery, bootloader and emulation tools. The installer code comes from Felucca, and the ports use genkigenki's fm1-to-smk37 board layer.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+source: https://github.com/andrewrasta/smk37
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and LICENSE is the GPL v3 text. Each bundled firmware stays under the licence of its upstream project. None of the packages in firmware/ matches M-VAVE's licensed FM-1 or SMK-37 blobs.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37
+install_notes: >-
+  Open the page in Chrome or Edge with the keyboard on a USB data cable and pick a firmware. The page advises a full 1 MiB flash backup first and recommends installing jvitkauskas' m-bootloader, which adds a recovery menu and Web MIDI flashing that does not depend on the running firmware. Without it, holding OCTAVE- and OCTAVE+ for five seconds opens the USB download mode, where a backup or another firmware can be written with M-Flasher.
+brick_risk: false
+tags: [installer, flasher, web-midi, web, usb-midi, emulator]
+versions:
+- version: main @ 9f16c3c
+  date: 2026-12-08
+  url: https://github.com/andrewrasta/smk37/commit/9f16c3caa9f8d5a9e6b0e094773dafef9175b566
+  notes: No tagged releases; this is the latest commit. Splits the page into Firmwares, a news feed and a tools list.

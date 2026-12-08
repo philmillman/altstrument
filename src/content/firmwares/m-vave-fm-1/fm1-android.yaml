@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: FM-1 for Android
+kind: tool
+summary: >-
+  Offline Android app (arm64, Android 8 or newer) with a touch FM-1 panel that plays eight community firmwares compiled from source, including SLOOP, Felucca, X0X, Melodee and Skiff. It runs on the phone and writes nothing to a real FM-1.
+description: >-
+  The panel is drawn in Kotlin with multitouch, six finishes, keyboard lighting and a collapsible header. Each instrument is a native engine built from a pinned upstream source tree: SLOOP 2.8, Felucca 1.6.1, X0X 1.1.0, Melodee 1.4.5, FoMni 0.4, Jangada 1.0.1, Skiff 1.4 and a portable preview of FM1 Open V14 that may differ from hardware and lacks its factory sound bank. The app admits only packages that match its registry, with no arbitrary firmware loader. SLOOP has named project copies, backups, checked import and export, WAV trimming and import into the user sample slots, and loop or song rendering to stereo WAV. The other instruments keep private autosaves. It needs no account and no network permission. The README says it has been tested in an emulator and that physical-device listening, latency and sound parity are unverified. It derives from Virtual FM-1, and the same author has an iOS counterpart in PocketFM.
+status: active
+authors:
+- name: HolidayMan
+  url: https://github.com/HolidayMan
+source: https://github.com/HolidayMan/fm1-android
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says project-owned code is GPL-3.0-only and the vendored fm1-emu crates are MIT, with each bundled firmware and resource keeping its own terms in the NOTICE files. The notices say the Casio CZ-1 and Sequential Prophet factory programs of Melodee keep their owners' rights with no redistribution licence, and that Jangada's Hugelton sample pack rights are reserved. The repository holds no firmware binaries or generated assets, which are fetched into a local cache when the app is built.
+distribution: source-only
+install_notes: >-
+  Build on Apple Silicon macOS with Java, Rust, Python, the Android SDK and NDK and LLVM: run scripts/prepare.py, then Android/build.sh --core, and install the APK with adb. The preparation step clones the pinned upstream sources and downloads size and checksum-checked release packages. No binary release is published, and the app runs firmware in emulation without flashing an FM-1.
+brick_risk: false
+tags: [emulator, android, mobile]
+image:
+  url: https://raw.githubusercontent.com/HolidayMan/fm1-android/main/docs/screenshot.png
+  alt: "FM-1 for Android in landscape: SLOOP 2.8 on a drawn FM-1 panel with blue buttons and keys, knobs, and a screen showing a sequencer note grid"
+  credit: HolidayMan
+  source_url: https://github.com/HolidayMan/fm1-android
+  first_party: true
+versions:
+- version: main @ be7a89a
+  date: 2026-10-21
+  url: https://github.com/HolidayMan/fm1-android/commit/be7a89a2833c55a1f357d9d15035f1dbe92ff84a
+  notes: No tagged releases; this is the latest commit. The README calls it app version 0.3.0.

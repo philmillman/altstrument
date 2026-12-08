@@ -1,0 +1,43 @@
+device: m-vave-smk-37
+name: FM-106 SMK-37
+summary: >-
+  Port of PattF's FM-106 Juno-106 emulation to the SMK-37 Pro, Elite and MKE-P37: six dual-core voices, 128 factory
+  and 128 user patches, a 64-step sequencer and fader banks for filter, envelope, oscillator and effects.
+description: >-
+  Fork of PatttF/fm-106 with the SMK-37 changes on its default smk37 branch. It is based on an early FM-106 state that
+  its release labels v0.7, so it lacks the later FM-1 releases up to 1.02 that the upstream entry lists. Keys use the
+  factory velocity calibration, the pads play the white keys or toggle sequencer steps, and the four fader banks
+  switch between filter, envelope, oscillator and effect parameters. The SMK37.md says the Starrykey 37 Play uses the
+  Pro package, and lists the flash ranges the port never writes.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: PattF
+  url: https://github.com/PatttF
+source: https://github.com/andrewrasta/fm-106
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The fork's LICENSE is the GPL v3 text and its LICENSING.md states GPL-3.0-only. The fork's tree also holds a
+  build/FM-1.fwsc whose git blob (ce49cc1595b67347c68a3ac7463017f9fa8c19dd, 699,956 bytes) is the FM-1 V15 image that
+  M-VAVE licenses for redistribution in m-vave/fm1_open, and it carries three Juno-106 patch banks (presets/*.syx)
+  with no stated origin; the 128 factory patches in the firmware are decoded from original Juno-106 SysEx.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge, or run tools/fm1_install.py from the fork with the
+  package for your model from the release. The port's SMK37.md asks for a full 1 MiB flash backup first, with your
+  model's stock package and M-VAVE's updater at hand, and for the USB cable to stay connected until the keyboard
+  restarts. The installer refuses a package for another model. The SMK37.md says the build never writes the
+  bootloader, the key calibration, the stock resources or the key table, and M-VAVE's updater returns the unit to the
+  stock firmware. The document does not report hardware testing.
+brick_risk: false
+tags: [synth-engine, usb-audio, midi, velocity, emulator, fork]
+versions:
+- version: v0.7-smk37.1
+  date: 2026-12-07
+  url: https://github.com/andrewrasta/fm-106/releases/tag/v0.7-smk37.1
+  notes: >-
+    First release: FM-106 packages for the SMK-37 Pro, Elite and MKE-P37, built on a pre-1.0 FM-106 state.

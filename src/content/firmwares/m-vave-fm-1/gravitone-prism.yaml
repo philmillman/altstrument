@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: Gravitone Prism
+summary: >-
+  Original polyphonic synth for the FM-1 in beta, six voices by default: eight oscillator models, dual-core engine, ten-slot mod matrix, chord strum, arpeggiator and four patch banks, with a browser installer, emulator and patch manager.
+description: >-
+  The beta runs eight oscillator models with frequency and cross-modulation between oscillators and filters, a ten-slot
+  modulation matrix and stereo effects, spread over both cores of the chip. Playing aids are a chord strum and an arpeggiator,
+  and sounds are kept in four patch banks. An optional installer step writes 43 factory presets by the author over Bank A.
+  The project site offers the installer, a browser emulator that matches the panel controls, a patch manager for managing
+  banks offline and a download of the .fwsc, and the repository adds a native WAV renderer for offline captures. The hardware
+  notes record passing tests on the author's unit with the newer flash chip, with CPU use of 11 to 44 percent for one to eight
+  notes. It is built on fm1-base and felucca-bsp, and borrows interaction ideas from CoralFlower and InfeKt-FM1 without
+  copying their code.
+status: active
+authors:
+- name: Roterodamus
+  url: https://github.com/roterodamus
+source: https://github.com/roterodamus/Gravitone-Prism
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md says the original code, site and generated parameter metadata are GPL-3.0-only. fm1-base and felucca-bsp keep
+  their per-file licences, including the MPL-2.0 installer and OTA libraries, and the Barlow, Terminus, Tiny5, Bitcount
+  and Font Awesome fonts are SIL OFL 1.1. The three JieLi SDK packaging files (Apache-2.0) are fetched at build time. A
+  stock restore uses a package the user obtains separately from M-VAVE.
+homepage: https://roterodamus.github.io/Gravitone-Prism/index.html
+distribution: browser-installer
+install_notes: >-
+  Back up the FM-1, then open the installer from the project site in Chrome or Edge over USB; it updates the application and
+  keeps an installed bootloader. The README recommends installing m-bootloader with M-Flasher for USB recovery, but the
+  step is optional and the site's own bootloader write is limited to units with the older Puya flash chip. If the browser cannot update
+  stock firmware, write the .fwsc with M-Flasher and import the factory Bank A file in the Patch Manager. Stock firmware
+  goes back through M-Flasher, which can replace the bootloader.
+brick_risk: false
+tags: [synth-engine, polyphonic, oscillator, arpeggiator, chords, patch, presets, emulator, web]
+versions:
+- version: master @ 40f5556
+  date: 2026-12-08
+  url: https://github.com/roterodamus/Gravitone-Prism/commit/40f5556
+  notes: No tagged releases; this is the latest commit. The README calls the build 1.0.0-beta.1.

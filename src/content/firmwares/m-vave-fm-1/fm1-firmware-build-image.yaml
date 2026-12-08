@@ -1,0 +1,26 @@
+device: m-vave-fm-1
+name: fm1-firmware-build-image
+kind: tool
+summary: >-
+  Signed, reproducible container images that run JieLi's closed Linux x86-64 compiler on a Mac or other non-x86 host when building FM-1 firmware. They hold only glibc and the C++ runtime, and you mount your own copy of the toolchain.
+description: >-
+  JieLi's clang for the AC79's pi32v2 CPU is a Linux x86-64 binary, so build setups on other machines run it in a linux/amd64 container. This repository publishes two minimal images built from Wolfi packages: a plain one with no shell, for builds that start a container per tool call, and one with busybox added, for builds that keep a container running and exec each tool in it, as fm1-base does. Both run as a non-root user and are about 5 MB compressed. The toolchain itself is not in the images and is mounted from the user's own copy, so nothing of JieLi's is redistributed. The images are signed keyless by the repository's workflow with build provenance and an SBOM, can be rebuilt byte for byte from the lock files, and are refreshed every five days from Wolfi's newest packages after a vulnerability scan. The README tells builds to pin an image by digest and lists the current digests in images.lock. The README thanks the authors of Felucca, fm1-base and GHOULBOX, whose builds it serves.
+status: active
+authors:
+- name: Drew Robinson
+  url: https://github.com/ocean
+source: https://github.com/ocean/fm1-firmware-build-image
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The repository's own files are MPL-2.0. The images contain Wolfi's builds of other software under their own licenses (glibc and libxcrypt under the LGPL, the GCC runtime libraries under the GPL with the runtime exception, busybox under GPL-2.0), listed per image in PACKAGES.md, and the README gives a written offer for the corresponding source.
+distribution: source-only
+install_notes: >-
+  Pull an image from ghcr.io/ocean/fm1-firmware-build-image by digest, mount your own JieLi toolchain read-only and run its compiler inside the container; for Felucca-family builds set JIELI_DOCKER_IMAGE to the digest of the wolfi image, and for fm1-base use the wolfi-shell one. The README documents verifying the signature and attestation with cosign and the GitHub CLI. It writes nothing to an FM-1.
+brick_risk: false
+tags: [sdk, utility, platform, open-source]
+versions:
+- version: main @ 821aafb
+  date: 2026-12-08
+  url: https://github.com/ocean/fm1-firmware-build-image/commit/821aafbb374b43e49cbbbfc2d0a9f5a3128067eb
+  notes: No tagged releases; this is the latest commit.

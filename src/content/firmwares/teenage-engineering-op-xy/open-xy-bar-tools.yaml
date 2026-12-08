@@ -1,0 +1,47 @@
+device: teenage-engineering-op-xy
+name: Bar tools
+summary: Open-XY extension for OP-XY OS 1.2.1 that plays from the selected bar with Shift + Play, loops a bar with BAR + Shift + Play, and shows the playing and looped bar in the bar menu, with a setting for how the jump lands.
+description: >-
+  A pattern holds up to four bars of 16 steps. Bar tools adds three shortcuts to the stock sequencer. Shift + Play starts from the selected bar, BAR + Shift + Play starts from
+  it and keeps repeating it, and BAR + Play loops the bars that are playing or ends a loop. Other tracks follow the bar that lines up with the selected track's bar, as if the
+  song had played from the top. You can keep editing other bars while a loop runs. The bar menu marks the playing bar with a dot and shows the looped bar in grey, and with the menu
+  locked open a tap of BAR shows the next bar and Shift + BAR closes it. An open-xy page in the stock settings sets whether a jump lands at once at the same place in the bar, at
+  once from the bar's first step, or when the playing bar ends.
+
+  Loops end when the pattern, song or project changes and are not saved with the project. The README says the extension needs several SDK capabilities (bar_menu and shift_play
+  claims, loop_bars, notify and play_from actions, and sequencer_change and setting events) and does not say which SDK release first has them. It points to a QA.md checklist to run
+  on the device and to host tests. The commit history is short, all within about a week.
+status: active
+authors:
+  - name: blen2r
+    url: https://github.com/blen2r
+source: https://github.com/blen2r/open-xy-bar-tools
+source_status: open
+license: MIT
+license_notes: >-
+  The repository holds source and tests only, with no OP-XY OS file. Builds link the extension into a modified copy of the user's own OP-XY OS through the Open-XY SDK.
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Clone the Open-XY SDK next to the repository, run python ../open-xy/sdk.py test --extension extensions/bar_tools, then pass --extension extensions/bar_tools with --machine to the
+  SDK's build command against your own stock os.ldr. Follow the Open-XY install guide for writing the OS and keep the stock OS, since the Open-XY authors say a faulty image may
+  not be recoverable.
+brick_risk: true
+tags: [sdk, sequencer, performance, looper, patch]
+versions:
+  - version: v2.0.0
+    date: 2026-11-10
+    url: https://github.com/blen2r/open-xy-bar-tools/tree/v2.0.0
+    notes: Git tag; no GitHub release page. Adds the Play shortcuts, the transition setting and the locked bar menu.
+  - version: v1.2.0
+    date: 2026-11-08
+    url: https://github.com/blen2r/open-xy-bar-tools/tree/v1.2.0
+    notes: Git tag; no GitHub release page.
+  - version: v1.1.0
+    date: 2026-11-07
+    url: https://github.com/blen2r/open-xy-bar-tools/tree/v1.1.0
+    notes: Git tag; no GitHub release page.
+  - version: v1.0.0
+    date: 2026-11-05
+    url: https://github.com/blen2r/open-xy-bar-tools/tree/v1.0.0
+    notes: Git tag; no GitHub release page.

@@ -1,0 +1,25 @@
+device: m-vave-fm-1
+name: HATE
+summary: >-
+  Experimental four-part instrument for the FM-1: synthesized drums, a bass with ACID, SUB and REESE modes, a six-operator FM part and a sampler, with a clip launcher and mixer. A development snapshot that has not been flashed to a unit.
+description: >-
+  The firmware is organised around four fixed parts. DRUM has twelve fixed-point voices, BASS offers three synthesis modes, DX is a two-voice six-operator FM engine and SAMPLER plays four slots of PCM with trim, loop and reverse modes. The target application has CLIPS, PART MUTE, MIXER, GLOBAL and SOUND pages and an internal clock from 40 to 240 BPM with swing. It builds on the FM-1 Core platform and links with an open PI32v2 LLVM toolchain in CI, which produces a diagnostic .fwsc package as a build artifact. The project's own docs say no device has been flashed, that sample import, project saving, MIDI capture and the shared effects graph are unfinished, and that the package's product identity still has to be checked against a real unit. There are no releases. The docs add a rule of confirming the board revision, backing up and testing recovery before any device write. Host tests and a PC twin simulator are in the repository.
+status: active
+authors:
+- name: bassedefinition
+  url: https://github.com/bassedefinition
+source: https://github.com/bassedefinition/HATE-fm1
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement in the README. The docs say the FM-1 Core platform it builds on is MIT-licensed, with a vendor binary engine and boot resources that keep their own permissions.
+distribution: source-only
+install_notes: >-
+  Not ready to install. The CI workflow builds a diagnostic .fwsc package with tools/build_fm1.sh, but the project's docs say no device has been flashed and the package's identity is unchecked. The docs ask for a hardware revision check, a full backup and a tested recovery path before any write.
+brick_risk: false
+tags: [drums, sampler, fm, synth-engine, groovebox, emulator, sequencer]
+versions:
+- version: main @ 844d6db
+  date: 2026-12-07
+  url: https://github.com/bassedefinition/HATE-fm1/commit/844d6db09a8c7c2982a2ac4d83b88cd71914f18d
+  notes: No tagged releases; this is the latest commit.

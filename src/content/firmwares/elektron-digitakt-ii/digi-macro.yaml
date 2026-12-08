@@ -1,0 +1,42 @@
+device: elektron-digitakt-ii
+also_devices: [elektron-digitone-ii]
+name: digi_macro
+summary: elekloader mod that adds a macro mode to the Digitakt II (OS 1.17) and Digitone II (OS 1.12). Hold PAGE and press MOD, and encoders A to H become eight macro knobs that each move up to four parameters across tracks you choose.
+description: >-
+  Macros work like the stock modulation: they ride on top of the sound and are not written into the kit, so they are for playing live and cannot be recorded or
+  parameter-locked. A setup screen, opened with FUNC and an encoder push, picks the parameters, the depth of each and the tracks it acts on, and a macro can be
+  named. The setup is stored on the unit and returns after a restart. A PERSONALIZE setting, MACRO SETUP, keeps one setup per project or one per kit, and copying a
+  pattern or kit takes its setup along. Macro setups sit in spare room in the project file, and a project saved with them still opens on the official OS without
+  macros. Machine-specific parameters and the LFOs cannot be chosen as targets yet.
+
+  The Digitakt II build has run on a unit. The Digitone II build has only run in an emulator, and the README calls the mod experimental. There is no download:
+  tools/build.sh patches the mod into your own OS file, which it identifies by checksum, and the result holds Elektron's firmware, so the author asks that it is not shared.
+  The build uses elekloader as a git submodule that points at the author's own fork of it.
+status: active
+authors:
+  - name: toonst
+    url: https://github.com/toonst
+source: https://github.com/toonst/digi_macro
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 2 text, and the README and the mods' mod.json state GPL-2.0-or-later. The repository holds no Elektron firmware.
+distribution: patch-your-own
+requires_stock: Digitakt II OS 1.17 or Digitone II OS 1.12
+install_notes: >-
+  Clone the repository with --recurse-submodules, install Python, a C compiler and an m68k ColdFire cross-compiler, and run tools/build.sh on your own official
+  .syx or its .zip. It writes out/macro-dt2.syx or out/macro-dn2.syx, which you send with Elektron Transfer as an OS update. To go back, send the official
+  .syx the same way. If the unit does not start, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the official file over the MIDI ports, not USB.
+brick_risk: false
+tags: [performance, ui, patcher, parameter-locks]
+image:
+  url: https://raw.githubusercontent.com/toonst/digi_macro/main/docs/img/macro-screen.png
+  alt: Monochrome 512 by 256 preview of the macro screen, with a MAC badge on the left and eight rows of knobs, some with a parameter name such as RESO or FREQ and others empty with a dotted cross
+  credit: toonst
+  source_url: https://github.com/toonst/digi_macro#readme
+  first_party: true
+versions:
+  - version: main @ ac5c237
+    date: 2026-11-05
+    url: https://github.com/toonst/digi_macro/commit/ac5c237620042835e067056418809296c24e39c4
+    notes: No tagged releases; this is the latest commit.

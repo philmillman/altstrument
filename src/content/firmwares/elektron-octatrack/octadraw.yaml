@@ -1,0 +1,32 @@
+device: elektron-octatrack
+name: OctaDraw
+kind: tool
+summary: Browser-based pixel editor for the Octatrack's 128 by 64 one-bit screen that exports ColdFire assembly, PNG previews and a JSON description, for people writing their own Octatrack firmware modules.
+description: >-
+  A small Python program serves the editor on localhost. Screens are built from layers such as text, shapes, tables, lists with checkboxes, multisliders, scrollbars, waveforms and imported PNGs, with reusable components and named visibility states, and a project holds up to 48 screens. Export writes one assembly routine per screen plus a draw routine, the layer and command data as JSON, designer notes and 1:1 and 6x PNG previews, all produced from the same draw commands. Layers named with a leading dollar sign become text slots that the host code fills with live strings. The bundled fonts are public-domain X11 fonts, and a script extracts the Octatrack's own fonts from an OS update file you supply, for use on your own machine only. The README says it was built for the author's custom OT1 firmware and that output for other machines would need a modular export layer. A test script assembles the examples and checks them against the editor in an emulator, with no firmware involved.
+status: active
+authors:
+  - name: Nordseele
+    url: https://github.com/nordseele
+source: https://github.com/nordseele/octadraw
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The editor and tools are GPL-3.0-or-later. The draw routine, the code OctaDraw generates and the demo host are MIT, so exported screens can go into any firmware module. The bundled fonts keep their own licences.
+distribution: source-only
+requires_stock: OS 1.40C for the fonts script; the editor itself needs no unit
+install_notes: >-
+  Needs Python 3.9 or later and Pillow. Create a virtual environment, install requirements.txt, run octadraw.py and open http://127.0.0.1:8077/, or double-click OctaDraw.command on macOS. Assembling the export needs an m68k-elf assembler (m68k-elf-as -mcpu=5407). Nothing is written to an Octatrack.
+brick_risk: false
+tags: [editor, display, codegen, sdk]
+versions:
+  - version: v0.13
+    date: 2026-10-21
+    url: https://github.com/nordseele/octadraw/releases/tag/v0.13
+    notes: Checkboxes on list rows and grid layouts for lists.
+video:
+  url: https://www.youtube.com/watch?v=yNRahR6SXeg
+  title: Octadraw quick demo
+  credit: M B
+  first_party: true
+  found_via: https://github.com/nordseele/octadraw#readme

@@ -1,0 +1,26 @@
+device: elektron-analog-rytm
+name: rytm-rs
+kind: tool
+summary: Rust crate for reading and writing Analog Rytm projects over SysEx. It wraps libanalogrytm through rytm-sys and models patterns, kits, sounds, settings and global data with range-checked getters and setters. Written for OS 1.70; MIDI transport is left to you.
+description: >-
+  The crate represents a whole project as nested structs, with a query type for each of pattern, kit, sound, settings
+  and global data (songs are not covered). Sysex encoding and decoding is hidden behind calls that update the project
+  from a response or turn a part of it into a message. All 34 machine types have parameter-lock getters, setters and
+  clearers, values use the ranges shown on the device, and copying between objects is supported. Serialising a project
+  to JSON is included but the author calls it experimental, since the output is around 32 MB. Documentation is on
+  docs.rs. The SysEx format is undocumented by Elektron.
+status: dormant
+authors:
+  - name: Ali Somay
+    url: https://github.com/alisomay
+source: https://github.com/alisomay/rytm-rs
+source_status: open
+license: MIT
+distribution: source-only
+requires_stock: "1.70"
+tags: [sdk, library, rust, sysex]
+versions:
+  - version: main @ 5638457
+    date: 2024-12-07
+    url: https://github.com/alisomay/rytm-rs/commit/5638457daeb8359870d3d05b23edee480db89f45
+    notes: No tagged releases; this is the latest commit. The crate version in Cargo.toml is 0.1.3.

@@ -1,0 +1,42 @@
+device: elektron-octatrack
+name: OType
+kind: tool
+summary: Scripting language for the Octatrack MKI (OS 1.40C), as C and assembly sources for an on-unit compiler and VM that read .OTY scripts from the CF card, with a VS Code checker and simulator. For firmware authors; it ships no interface.
+description: >-
+  A script is a text file in /SCRIPTS on the card, one command per line, compiled by the unit itself when scripts are
+  loaded. Commands reach trigs, trig conditions, micro-timing, parameter and sample locks, parts, scenes, machines and
+  sample slots, and files on the card (saving a take as a WAV, building a sliced chain from a folder). Version 1.1 adds
+  live scripts that run with the sequencer, MIDI in and out, and recorder commands; 1.2 is listed as coming. The
+  repository holds the engine as firmware sources with a contract for integrating it, a language reference, a cookbook
+  of tested recipes, a Learn series and command reference published as a separate docs site, and a VS Code extension
+  with a checker that runs scripts against a bank file from your card. The authors say it is not a ready-made product,
+  that it is used in their own OT1 firmware (not found as a public repository), that it has been tested on an MKI only,
+  and that the standalone engine is verified in an emulator. No firmware or Elektron bytes are included, and no
+  support is offered.
+status: active
+authors:
+  - name: Nordseele
+    url: https://github.com/nordseele
+source: https://github.com/nordseele/otype
+source_status: open
+license: GPL-3.0-only
+license_notes: The README says GPL-3.0 and the LICENSE file is the GPL v3 text, with no "or later" statement of its own.
+homepage: https://nordseele.github.io/otype-docs/
+distribution: source-only
+requires_stock: 1.40C
+install_notes: >-
+  Not a standalone install. Build the engine with the m68k-elf toolchain and python3 (build/build.py), then integrate it
+  into your own Octatrack firmware tool, which has to place the binary in memory and add the entry jump to the stock OS.
+  Scripts and the checker run on a computer and need no flashing.
+tags: [scripting, sdk, language, editor]
+image:
+  url: https://raw.githubusercontent.com/nordseele/otype/main/docs/img/vscode-script.png
+  alt: VS Code window with a highlighted OType script for a simple beat, with a menu entry, parameters and functions for kick, snare and hats on three tracks
+  credit: Nordseele
+  source_url: https://github.com/nordseele/otype
+  first_party: true
+versions:
+  - version: main @ 8f4773b
+    date: 2026-10-22
+    url: https://github.com/nordseele/otype/commit/8f4773b9f98a20e56aa7624cbbd8a701ecbff8a7
+    notes: No tagged releases; this is the latest commit. The README describes version 1.1.

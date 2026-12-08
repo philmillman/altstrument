@@ -1,0 +1,32 @@
+device: teenage-engineering-op-xy
+name: CPU warning
+summary: Open-XY extension that shows stock's red cpu chip in place of a muted track's M when the OP-XY's DSP overruns a block, naming the heaviest part (a track, AUX 5, TAPE, FX I, FX II or master) so you know what to lighten.
+description: >-
+  The extension reads the Open-XY SDK's cpu_load event, which reports the DSP board's load about twice a second. It shows the badge only when a block in the window overran its period,
+  which is audible as a click, and names the part that took most of the slowest block rather than the heaviest part on average. A slow block that still finished counts as headroom and
+  shows nothing, and the cpu page under Project keeps its peak rows for that. The badge stays about three seconds after the last overrun and takes priority over other extensions'
+  indicators. Load that no timed part accounts for, such as mixing and untimed engines, names no part.
+
+  The README says it needs an SDK checkout that has the cpu_load event with peak_parts and the cpu indicator, and the entry has not checked which SDK release carries them. The repository
+  was created on one day and holds a single extension with host tests for the trigger, hold and labels.
+status: active
+authors:
+  - name: codebrulee
+    url: https://github.com/codebrulee
+source: https://github.com/codebrulee/opxy-cpu-warning
+source_status: open
+license: MIT
+license_notes: >-
+  The repository holds source and a host test only, with no OP-XY OS file. Builds link the extension into a modified copy of the user's own OP-XY OS through the Open-XY SDK.
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Run python ../open-xy/sdk.py test --extension . from an SDK checkout that has the cpu_load event, then build with the SDK's build command, passing --extension . and --machine, against your
+  own stock os.ldr. Follow the Open-XY install guide for writing the OS and keep the stock OS, since the Open-XY authors say a faulty image may not be recoverable.
+brick_risk: true
+tags: [sdk, utility, patch]
+versions:
+  - version: main @ e0116de
+    date: 2026-11-18
+    url: https://github.com/codebrulee/opxy-cpu-warning/commit/e0116deb3e4bb69b6b5a9df0c3a209b365e0c9c5
+    notes: No tagged releases; this is the latest commit.

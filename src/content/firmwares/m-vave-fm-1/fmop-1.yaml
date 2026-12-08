@@ -3,7 +3,7 @@ name: fMOP-1
 summary: >-
   M-VAVE's FM1 Open V14 with its screens redrawn in the style of the Teenage Engineering OP-1: a colour per knob, a tape-deck home page, an operator constellation for the DX7 engine, shaped drum pads and a fader mixer.
 description: >-
-  Only the screen code, app/screen.c, is modified, so the sound engines, sequencer, MIDI behaviour and file formats are those of FM1 Open V14. Knobs 1 to 4 are blue, green, white and orange, and anything a knob changes is drawn in its colour. HOME becomes a tape deck with two turning reels and a lane for each of the eight tracks, and the DX7 synth page draws the algorithm as carriers and modulators with a waveform scope. Envelopes, LFO pages, the 303, PSG and pluck engines, the drum and sampler pads, the mixer and the sequencer have new drawings, the sequencer showing a small piano roll for melodic tracks and a lane per pad for drums. The repository is an import of m-vave/fm1_open rather than a GitHub fork, with no releases, and a GitHub Actions job builds the package as a workflow artifact.
+  Only app/screen.c is modified, so the sequencer, MIDI behaviour and file formats are those of FM1 Open V14. On a DX7 track, ALGORITHM picks one of six engines (classic, tone, cluster, pluck, pad, digital) that set up the FM patch and make K1 to K4 four macros; the macros edit the real operator values, and the engine choice itself is not saved. Knobs 1 to 4 are blue, green, white and orange, and anything a knob changes is drawn in its colour. HOME becomes a tape deck with two turning reels and a lane for each of the eight tracks, and the DX7 synth page draws the algorithm as carriers and modulators with a waveform scope. Envelopes, LFO pages, the 303, PSG and pluck engines, the drum and sampler pads, the mixer and the sequencer have new drawings, the sequencer showing a small piano roll for melodic tracks and a lane per pad for drums. The repository is an import of m-vave/fm1_open rather than a GitHub fork, with no releases, and a GitHub Actions job builds the package as a workflow artifact.
 status: active
 authors:
 - name: webstoremoment-boop
@@ -21,6 +21,10 @@ install_notes: >-
 brick_risk: false
 tags: [ui, sequencer, sampler, emulator, fork, fm]
 versions:
+- version: main @ eee32a4
+  date: 2026-12-07
+  url: https://github.com/webstoremoment-boop/fMOP---1/commit/eee32a471f1ae638658360013eeef21cd4527798
+  notes: No tagged releases; this is the latest commit. Since the previous row ALGORITHM on a DX7 track picks one of six engines (classic, tone, cluster, pluck, pad, digital) that set up the FM patch and turn K1 to K4 into four macros, and the long status messages are shortened to make room in flash.
 - version: main @ 3e8f0a0
   date: 2026-12-06
   url: https://github.com/webstoremoment-boop/fMOP---1/commit/3e8f0a0447ae342efe2c094b4abe183f9535fdd1

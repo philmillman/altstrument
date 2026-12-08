@@ -1,0 +1,67 @@
+device: akai-mpc-sample
+name: SampleBoot
+summary: Boot menu for the MPC Sample that holds the stock app and any number of custom OSes, in several versions each, on one SD card; turn the encoder, push it, and the chosen system starts. The stock firmware is not changed.
+description: >-
+  A launcher written in C that starts from the card's autorun folder on firmware 1.3.0.12, or from an autorun.sh at
+  the top of the card on 1.4.0.8 with Developer Mode on. After a splash screen it shows a full-screen carousel with
+  one entry per system, each with its own name and image, and starts the one on screen after a countdown with beeps
+  that follow the Main Volume knob. The stock Akai app is always one of the entries, and the last choice comes first
+  next time. An OS is added by copying its own release folder into autorun/mods/, so several versions of Melodee, SampQOL
+  OS or MPC Simple can sit side by side. Systems that work out the card location from their own folder get an empty
+  sampleboot.inplace file instead. If a chosen system does not start within 60 seconds, the stock app starts, and a
+  log of the last ten boots is kept on the card. Every colour of the menu is set in a config file, with a theme editor
+  page that runs offline in a browser and a Python helper that adds OSes straight from their release zips. The README
+  lists the systems that were tried, among them SampQOL OS, Melodee, MPC Simple, MPC 600 S, Rhythmer OS, DFOS, MPCTRACKER
+  and MPC SXL. SampleBoot ships none of them.
+status: active
+authors:
+  - name: Alessandro D'Esposito
+    url: https://github.com/pxcm
+source: https://github.com/pxcm/SampleBoot
+source_status: open
+license: MIT
+homepage: https://sampleboot.com/
+distribution: download
+requires_stock: 1.3.0.12 or 1.4.0.8
+install_notes: >-
+  Unzip the release and copy its autorun folder, and its autorun.sh for firmware 1.4, to the top of the SD card, after
+  moving aside any autorun folder from another OS, which then goes into autorun/mods/ as one of the systems. On 1.4,
+  hold Shift and press Pad 8, switch on Developer Mode under Dev Enhancements (the MPC records that it was switched
+  on), insert the card and answer Yes to the autorun question. To return to stock, remove the card or rename the autorun
+  folder. If the MPC hangs, hold the power button until it switches off, remove the card and rename autorun.
+brick_risk: false
+tags: [launcher, loader, os, ui, boot-splash]
+image:
+  url: https://raw.githubusercontent.com/pxcm/SampleBoot/main/docs/images/sampleboot-hero.png
+  alt: Three SampleBoot menu screens side by side, the stock AKAI firmware 1.3.0.12 entry on black, then two sample entries named CustomOS v1.0 and v2.0 with artwork, each with browse hints
+  credit: Alessandro D'Esposito
+  source_url: https://github.com/pxcm/SampleBoot#readme
+  first_party: true
+versions:
+  - version: v1.0.6
+    date: 2026-12-03
+    url: https://github.com/pxcm/SampleBoot/releases/tag/v1.0.6
+    notes: OS release folders, including SampQOL OS 0.5.0, can be copied into mods as they are.
+  - version: v1.0.5
+    date: 2026-12-01
+    url: https://github.com/pxcm/SampleBoot/releases/tag/v1.0.5
+    notes: Draws the menu through DRM on a real MPC with firmware 1.4.0.8, which fixes a black screen, and smooths the splash.
+  - version: v1.0.4
+    date: 2026-11-28
+    url: https://github.com/pxcm/SampleBoot/releases/tag/v1.0.4
+    notes: Adds firmware 1.4.0.8, started from an autorun.sh at the top of the card.
+  - version: v1.0.3
+    date: 2026-11-24
+    url: https://github.com/pxcm/SampleBoot/releases/tag/v1.0.3
+    notes: Systems with sampleboot.inplace, such as Am MOD, no longer get the root-file binds.
+  - version: v1.0.2
+    date: 2026-11-17
+    url: https://github.com/pxcm/SampleBoot/releases/tag/v1.0.2
+    notes: Adds the sampleboot.inplace file, a boot history log and notes for OS authors.
+  - version: v1.0.1
+    date: 2026-11-16
+    url: https://github.com/pxcm/SampleBoot/releases/tag/v1.0.1
+    notes: SampQOL OS 16 USB outputs work when started from SampleBoot.
+  - version: v1.0.0
+    date: 2026-11-16
+    url: https://github.com/pxcm/SampleBoot/releases/tag/v1.0.0

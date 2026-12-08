@@ -1,0 +1,54 @@
+device: m-vave-fm-1
+name: FM1-Necroform
+summary: >-
+  Eight-operator FM synth for the FM-1 with free operator routing, optional PCM playback per operator, a twelve-slot mod matrix, two LFOs, an impulse-response reverb with import and a SNES-style echo.
+description: >-
+  Each of the eight operators can be routed freely, and any operator can play a PCM sample in place of its oscillator.
+  The patch has a twelve-slot modulation matrix and two LFOs. Effects are a chorus, an algorithmic reverb fitted to impulse
+  responses that can be imported, and a SNES-style echo that saves with each patch while reverb and chorus stay global. An
+  Operator Overview page, opened with SEQ, helps build the algorithm, and the EDIT page jumps between parameter categories.
+  Windows GUI tools and Python scripts upload prepared PCM samples and compiled reverb impulse responses over USB MIDI. The
+  build sits on the fm1-rust board support crate and the WaveGraph audio library, with a DX7 routing table adapted from
+  Google's music-synthesizer-for-android. The author calls v0.1.0 experimental, built for a personal unit with the newer
+  flash chip and untested elsewhere. Saving over a patch slot asks for no confirmation.
+status: active
+authors:
+- name: Erydis666
+  url: https://github.com/Erydis666
+source: https://github.com/Erydis666/FM1-Necroform
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT and the README says it covers the project-owned firmware and utility scripts. THIRD-PARTY-NOTICES.md
+  lists the exceptions: the fm1-rust BSP contains MPL-2.0 files, including code adapted from Felucca, WaveGraph is
+  Apache-2.0 OR MIT, the DX7 routing table adapts Apache-2.0 code from Google, and Cargo dependencies keep their own licences.
+  The corresponding source is committed as source.zip. The package excludes stock firmware, the bootloader, user samples,
+  impulse responses and DX7 banks, and the nine built-in PCM assets are generated procedurally.
+based_on: m-vave-fm-1/fm1-rust
+distribution: download
+requires_stock: M-Bootloader installed
+install_notes: >-
+  Needs an FM-1 that already runs M-Bootloader. Hold REC while switching on to enter download mode, take a full flash backup
+  in M-Flasher, then install outputs/fm1-dual-core-usb-operator-overview.fwsc from FM1-Necroform.zip as application firmware
+  with the bootloader left in place. The install guide says the build was configured for the author's flash map and its PCM
+  pool only accepts blank or recognised sectors, so other units and firmware histories are unqualified. Recovery goes through
+  M-Flasher and the backup.
+brick_risk: false
+tags: [synth-engine, fm, sampler, reverb, fx, python, experimental]
+versions:
+- version: v0.1.3
+  date: 2026-12-08
+  url: https://github.com/Erydis666/FM1-Necroform/releases/tag/v0.1.3
+  notes: Adds an ENV page that draws the envelopes, with an option to show all of them at once, and a UI colour palette choice on GLO.
+- version: 0.1.2
+  date: 2026-12-07
+  url: https://github.com/Erydis666/FM1-Necroform/releases/tag/0.1.2
+  notes: The patch slot list marks slots that already hold a patch with an asterisk.
+- version: v0.1.1
+  date: 2026-12-07
+  url: https://github.com/Erydis666/FM1-Necroform/releases/tag/v0.1.1
+  notes: Shows the slot of the loaded patch on the home and edit screens.
+- version: v0.1.0
+  date: 2026-12-07
+  url: https://github.com/Erydis666/FM1-Necroform/releases/tag/v0.1.0
+  notes: First release; the author calls it experimental and tested on one unit with the newer flash chip.

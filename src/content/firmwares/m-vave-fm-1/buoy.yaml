@@ -1,0 +1,44 @@
+device: m-vave-fm-1
+name: BUOY
+summary: >-
+  Drone and exploration firmware for the FM-1 where the effects are the synth: an always-on oscillator sea runs through three retuned bell effects (resonator, pitch shifter, filter bank), with a 32-step sequencer and 48 scales.
+description: >-
+  An oscillator called the sea never stops and always sits on the scale's root. The keys do not play it. They retune three
+  bells, which are effects the sea passes through, and the envelope sets how much sea reaches each bell. The bells are a tuned
+  comb resonator, a two-grain pitch shifter that moves the sea to the note and can stack intervals into a shimmer, and a bank
+  of band-pass filters on the note and its overtones. Envelope, LFO, arpeggiator, sequencer and scale all act on the bells,
+  and any combination of bells can be held while playing over them. The sea offers sine, triangle, saw, square, glass, reed,
+  voice, organ and noise waves with a detuned second oscillator. There is one 32-step sequencer with rests and ties, 48
+  scales, eight presets and eight user slots, reverb and echo, and MIDI in and out with clock. The README says it was designed
+  by the author and written with Claude. Its warning says it was tested on a real FM-1, while a later line still says it has
+  not been installed on one.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/BUOY
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. LICENSING.md keeps the notices of Dinghy, Felucca and
+  SLOOP and lists the separately licensed assets, including the IBM Plex Mono font.
+homepage: https://github.com/jaak-stjaaques/BUOY
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Make a full backup first and check that the recovery tool can open it, then install buoy_0.2.1.fwsc with M-Flasher (Install
+  firmware) or with tools/fm1_install.py, which asks before writing. The docs point to the Firmware Hub rescue guide for
+  returning to official firmware. The README warns that installing is at the user's own risk.
+brick_risk: false
+tags: [fx, drone, synth-engine, scales, sequencer, arpeggiator, reverb, delay, midi, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/BUOY/main/docs/screenshots/home.png
+  alt: "BUOY home page: a signal path line from SEA C3 to BELL 3 E4 to SPACE, three bell buoys over a teal wave with bell 2 held, and four mix rows: sea dry 0%, bells 80%, reverb 45%, echo 20%"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/BUOY
+  first_party: true
+versions:
+- version: v0.2.1
+  date: 2026-11-26
+  url: https://github.com/jaak-stjaaques/BUOY/releases/tag/v0.2.1
+  notes: Checks presets loaded from flash value by value, and lightens the bells (spread off, fewer prism overtones) when the CPU runs short of time instead of crackling.

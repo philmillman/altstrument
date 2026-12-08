@@ -1,0 +1,45 @@
+device: m-vave-smk-37
+name: JIANT FM SMK-37 (Andrew Rasta)
+summary: >-
+  Port of juanjiant-bit's JIANT FM bio-synthetic groovebox to the SMK-37 Pro, Elite and MKE-P37, as a full-flash
+  v0.9.18 build and a RAM-only V10.8.96 BIO pre-release.
+description: >-
+  Fork of juanjiant-bit/JIANT with the SMK-37 changes on its default smk37 branch. The v0.9.18 build keeps flash
+  saves, the song generator and Web MIDI switching. The V10.8.96 BIO build, merged from upstream's V10.8.96 and a pre-
+  release here, does not fit the SMK-37's smaller code space with those features: it has no flash saves, no generator
+  and no in-firmware Web MIDI switching, so settings are lost at power-off. Upstream's own JIANT entry mentions an
+  SMK-37 build from source, which is a separate line. The hub marks both builds as tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: juanjiant-bit
+  url: https://github.com/juanjiant-bit
+source: https://github.com/andrewrasta/JIANT
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The fork's LICENSE is the GPL v3 text and its LICENSING.md states GPL-3.0-only, inherited from Felucca as for
+  upstream JIANT.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge, or run tools/fm1_install.py from the fork with the
+  package for your model. Take a full 1 MiB flash backup first, as the SMK37.md advises. The RAM-only V10.8.96 build
+  refuses a Web MIDI install while it runs. To leave it, install jvitkauskas' m-bootloader first and use its SEQ PLAY
+  recovery menu, or hold OCTAVE- and OCTAVE+ for five seconds to open the USB download mode and write a backup or
+  another firmware with M-Flasher. M-VAVE's updater also returns the unit to stock.
+brick_risk: false
+tags: [synth-engine, sequencer, fx, fm, generative, fork]
+versions:
+- version: V10.8.96-smk37.1
+  date: 2026-12-08
+  url: https://github.com/andrewrasta/JIANT/releases/tag/V10.8.96-smk37.1
+  notes: >-
+    Pre-release. JIANT FM V10.8.96 BIO as a RAM-only build, with MKE-P37 added to the Pro and Elite packages.
+- version: v0.9.18-smk37.1
+  date: 2026-12-07
+  url: https://github.com/andrewrasta/JIANT/releases/tag/v0.9.18-smk37.1
+  notes: >-
+    First release: JIANT FM v0.9.18 packages with flash saves for the SMK-37 Pro, Elite and MKE-P37.

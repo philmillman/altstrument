@@ -1,0 +1,47 @@
+device: akai-mpc-sample
+name: GRIDZILLA 1.4
+summary: Closed-source workflow mod for the MPC Sample on firmware 1.4.0.8 that adds a grid and piano-roll editor, instruments, an arranger, a mixer with inserts and nine Henry Skillz effects, and starts by itself from the SD card after a one-time setup.
+description: >-
+  The firmware 1.4 build of GRIDZILLA, which also exists as a separate firmware 1.3 release line. It holds a Grid
+  editor and a Melodic piano roll, instruments and banks, a song Arranger, a Mixer with four insert slots per pad and
+  on the master, Flex Beat, and the nine insert effects from the Henry Skillz kit (heat, pump, bus compressor, channel
+  strip, para EQ, tube strip, bass focus, crush, saturator). Setup needs Developer Mode and Custom Plug-In Support
+  switched on, a one-time Yes to an autorun prompt, and a restart. The installer then adds a small compiled callback
+  under /data and an audio configuration file on the unit, so later restarts load GRIDZILLA from the card without a
+  prompt; the installation guide describes removing that again. The repository holds only documentation, images and
+  notices, the application source is not published, and the release package is about 800 MB. The author shows newer Mixer, Arranger and articulation screens that are not
+  in the public package.
+status: active
+authors:
+  - name: TechMasterFlex
+    url: https://github.com/ZootedandRebooted
+source_status: binary-only
+license: unspecified
+license_notes: >-
+  The repository's LICENSE file is Apache-2.0, but the repository holds only documentation and images. The release
+  package has no stated licence and the application source is not published. It includes the Henry Skillz effects
+  under that project's MIT notice and Roboto Mono under its own licence.
+homepage: https://github.com/ZootedandRebooted/GRIDZILLA-1.4
+distribution: download
+requires_stock: MPC Sample 1.4.0.8 (d87ac8c12e9)
+install_notes: >-
+  Back up the SD card, switch on Developer Mode and Custom Plug-In Support under Dev Enhancements (Shift and Pad 8),
+  copy the package's WaveGrid folder and autorun.sh to the card root, insert it and accept the one-time autorun
+  prompt, then restart with the card in. The installer deletes its own autorun.sh when it succeeds, and the launcher
+  refuses any other firmware build. To get stock back for one start, remove the card or create a file named
+  DISABLE_AUTOSTART in the WaveGrid folder. To remove the persistent startup callback, copy Recovery/autorun.sh to the
+  card root and accept the removal prompt. The guide warns that deleting the callback payload alone can interfere with
+  audio start-up, so use the removal installer.
+brick_risk: false
+tags: [sequencer, mixer, fx, editor, performance, ui, sampler]
+image:
+  url: https://raw.githubusercontent.com/ZootedandRebooted/GRIDZILLA-1.4/main/mixer.png
+  alt: Mixer screen with three channel strips, A01, A02 and MST, each with mute and solo buttons and a fader, and a decibel scale from plus 12 to minus infinity at left
+  credit: TechMasterFlex
+  source_url: https://github.com/ZootedandRebooted/GRIDZILLA-1.4#readme
+  first_party: true
+versions:
+  - version: v1.4.0
+    date: 2026-11-27
+    url: https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0
+    notes: Compiled build for firmware 1.4.0.8 with the automatic-startup installer and all nine Henry Skillz effects.

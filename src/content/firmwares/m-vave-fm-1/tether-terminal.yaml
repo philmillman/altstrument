@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: TETHER Terminal
+summary: >-
+  Firmware that turns the FM-1 into the keys, knobs, screen and lights for FM-1 firmwares running on a computer in the FM-1 Tether plugin. The hardware's controls go to the DAW over MIDI channel 16 and the plugin sends the screen back.
+description: >-
+  Each key, button and encoder is sent as a note or controller on MIDI channel 16, so a DAW routes the panel to the selected track like any keyboard. The screen and lights are not sent through the DAW: the plugin, a fork of fm1-emu kept in a second repository, opens the FM-1's MIDI port itself and sends changed screen rectangles and light levels as SysEx, and the unit shows a waiting page of its own when no plugin instance has focus. The instance on the selected track owns the screen, found by a numbered ping that the unit answers with a heartbeat. MASTER works by pickup after a track change. The README measures a partial screen update at a median of 6 ms on a real unit and lists the limits, among them that only Logic Pro has been tried. The protocol is described at the top of app/app.c, and a Rust host crate and a tool that plays pictures to a unit are included. The README calls it work in progress with nothing released yet. It is built on fm1-base.
+status: active
+authors:
+- name: Vincent Cibelli
+  url: https://github.com/GurYN
+source: https://github.com/GurYN/fm1-tether
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The firmware under app/ is MPL-2.0, as fm1-base; the host crate and the controller profiles are MIT, with their own license file in host/.
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+requires_stock: Needs the FM-1 Tether plugin from the fm1-emu-tether repository on the computer
+install_notes: >-
+  Build with build.sh next to a checkout of fm1-ctl with its toolchain set up, which produces app/build/tether.fwsc to flash with M-Flasher, then build and install the plugin from fm1-emu-tether, copy the controller profile into its controllers folder and pick the TETHER Terminal profile on a DAW track. No release package is published; the FM-1's boot ROM allows reflashing if an install fails.
+brick_risk: false
+tags: [controller-mode, emulator, midi, usb-midi, daw]
+image:
+  url: https://raw.githubusercontent.com/GurYN/fm1-tether/main/docs/img/terminal-waiting.png
+  alt: "TETHER Terminal 0.1.0 on the FM-1's screen: a waiting page saying no instance has the focus and the panel goes out on MIDI channel 16, with last sent MASTER 64"
+  credit: Vincent Cibelli
+  source_url: https://github.com/GurYN/fm1-tether#readme
+  first_party: true
+versions:
+- version: main @ ef5e852
+  date: 2026-12-08
+  url: https://github.com/GurYN/fm1-tether/commit/ef5e85292daf99ce4858444b2063aeb5ef7c6ac6
+  notes: No tagged releases; this is the latest commit.

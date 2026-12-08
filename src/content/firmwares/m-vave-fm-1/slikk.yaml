@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: Slikk
+summary: >-
+  Six-track groovebox firmware for the FM-1 derived from Skiff 2.7.2. Adds a bar-based SONG timeline with clip editing, a redesigned screen with a single accent colour and its own project save format.
+description: >-
+  Keeps Skiff's engines, 64-step sequencer, patterns, songs, PERFORM mode and web editor, and changes how songs and
+  the screen work. SEQ > SONG shows every track's song list as clips on a bar timeline, with a bar cursor, ranges, copy,
+  cut, paste, delete and insert, rests and an END marker for a pass that stops early. The screen has a new layout, a
+  pixel font and one highlight colour for whatever is active, and refusal messages state the reason and the way out
+  together. SMK-37 support from Skiff was removed, so this is FM-1 only. Slikk reads Skiff's saved projects, but Skiff
+  cannot read Slikk's, so going back to Skiff loses what Slikk saved since. Skiff's manual covers the rest. The unit
+  still identifies itself over USB as Felucca, so existing installers and editors find it.
+status: active
+authors:
+- name: Daniel Breiner
+  url: https://github.com/DanielBreiner
+source: https://github.com/DanielBreiner/slikk
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Modified version of Skiff, itself a modified Felucca; changes are marked in the sources. Bundled fonts and ported
+  DSP keep their own licences (LICENSES/, LICENSING.md).
+based_on: m-vave-fm-1/skiff
+distribution: download
+install_notes: >-
+  No hosted installer. Download slikk-0.1.0.fwsc from the release and run python tools/fm1_install.py on it from a
+  clone of the repository (needs mido and python-rtmidi). The install takes about two minutes. The update loader is
+  Skiff's unchanged, so the recovery steps in SKIFF_README.md (returning to official firmware, an FM-1 that does not
+  start) apply. Back up projects in the editor first.
+brick_risk: false
+tags: [sequencer, synth-engine, drums, fm, fx, performance, editor, emulator, usb-audio, midi]
+versions:
+- version: 0.1.0
+  date: 2026-12-07
+  url: https://github.com/DanielBreiner/slikk/releases/tag/v0.1.0
+  notes: First release, based on Skiff 2.7.2; adds the SONG timeline, a redesigned screen and project layout 3.

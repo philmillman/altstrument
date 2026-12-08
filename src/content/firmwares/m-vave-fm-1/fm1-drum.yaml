@@ -1,0 +1,47 @@
+device: m-vave-fm-1
+name: FM-1 Drum
+summary: >-
+  Sample-based drum sequencer for the FM-1 forked from X0X: eight sample lanes, a waveform adjuster screen, 64-step pattern tools with ratchets and Euclidean fill, per-lane effects and punch-in effects, plus kit upload and slicing tools.
+description: >-
+  Eight lanes sit on the black keys, each playing a mono 22.05 kHz IMA ADPCM sample with a hi-hat choke group, and the factory kit
+  of 11 sounds is rendered at build time by a 909 model. The adjuster screen, opened with EDIT, shows the waveform with start and end
+  markers and sets start, end, pitch, decay, filter, drive, crush, reverse, level, pan and sends, all of which a step can lock
+  and REC can record. The sequencer has 64 steps, swing, chance and cycle conditions, step locks, motion recording, a song
+  mode, two- to four-hit ratchets and a Euclidean fill. Each lane has drive, filter and crush, with a shared reverb and tape delay,
+  a master compressor with pump and punch-in effects while a key is held: stutter, half speed, reverse and tape stop. A Python
+  uploader loads your own kits, and loops can be sliced onto the eight lanes or the output resampled into a lane. The screen
+  has optional ASCII-style decoration. The README says the first release ran on one real FM-1 with the newer flash chip and
+  that the factory samples need improvement.
+status: active
+authors:
+- name: bmontt
+  url: https://github.com/bmontt
+source: https://github.com/bmontt/fm1-drum
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only, inherited from X0X and Felucca, with the file headers kept. The cymbal samples of the
+  factory kit come from ER-99 (GPL-3.0) and the rest of the kit is rendered from the 909 model ported from 9W9. fm1-base parts are
+  MPL-2.0, and the Barlow and Terminus fonts are SIL OFL 1.1. Felucca's non-GPL assets are not included. The project says
+  files it did not use, including X0X's break generator, stay out of the public repository.
+homepage: https://github.com/bmontt/fm1-drum
+based_on: m-vave-fm-1/x0x
+distribution: download
+install_notes: >-
+  Install fm1-drum-0.1.0.fwsc with the web firmware switcher the release names or with M-Flasher, after keeping a snapshot of the
+  current firmware and, if possible, m-bootloader. The firmware's flash map keeps the app slot, the update loader's staging
+  area and one reserved sector out of reach of the storage and sample code. The README says not to run X0X's install and rescue
+  scripts that the repository still contains.
+brick_risk: false
+tags: [drums, sequencer, sampler, fx, groovebox, fork]
+image:
+  url: https://raw.githubusercontent.com/bmontt/fm1-drum/main/docs/img/steps.png
+  alt: "FM-1 Drum steps screen: lane 2 SNARE selected over a grid of eight lanes by sixteen steps with coloured step blocks, the tempo 124 at the top right, and four knobs START, END, PITCH and DECAY below"
+  credit: bmontt
+  source_url: https://github.com/bmontt/fm1-drum
+  first_party: true
+versions:
+- version: v0.1.0
+  date: 2026-12-08
+  url: https://github.com/bmontt/fm1-drum/releases/tag/v0.1.0
+  notes: Pre-release; the first image to run on a real FM-1, one unit with the newer flash chip. The old flash chip, the take store and full-effects CPU load are untested.

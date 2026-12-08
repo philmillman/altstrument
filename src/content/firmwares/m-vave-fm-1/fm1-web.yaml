@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: fm1-web
+kind: tool
+summary: >-
+  Browser page that installs community FM-1 firmwares over USB MIDI with a guided connect, identify, choose and install flow, plus a Mac terminal tool that saves a snapshot of the whole flash before each switch and restores it when you switch back.
+description: >-
+  Rights warning: the repository hosts 25 firmware packages of other projects as unchanged release files, each said to be under its project's GPL-3.0 or MPL-2.0 licence, and the picker also lists M-VAVE's stock V16 and V15 and Baud Girl's closed FM-1+VA with links to their own download and install pages. The page is plain static files for Chrome or Edge with Web MIDI and SysEx. It reads the identity of the firmware on the unit first, checks a package's size, SHA-256 and identity before installing, and writes only after a get-ready list. In the browser it can save a 1 MiB snapshot of the unit before a switch and put it back later, named from a CRC of the firmware files in it, using the experimental helper from M-Flasher's web library. The Mac tool is the same picker in the terminal on top of M-Flasher, handles a unit in download mode and can install m-bootloader. A built-in demo mode runs every step on a simulated FM-1. The README says the page has run on one real FM-1 with the newer flash chip and that a refused helper, a lost cable and starting from M-VAVE or Baud Girl firmware were not tried on hardware.
+status: active
+authors:
+- name: Brody Montag
+  url: https://github.com/bmontt
+source: https://github.com/bmontt/fm1-web
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the NOTICE says the update engine, copied from the X0X web installer by Leo Kuroshita, is GPL-3.0-only. The vendored M-Flasher web library is MIT. The hosted firmware files are unchanged release files under their own projects' licences, which data/catalog.json and about.html list with a hash and a link to the source of each version. NOTICE states that M-VAVE's firmware and Baud Girl FM-1+VA are not in the repository.
+homepage: https://bmontt.github.io/fm1-web/
+distribution: browser-installer
+install_notes: >-
+  Open the page in Chrome or Edge on a computer over HTTPS and follow the steps; the URL parameter ?demo runs everything against a simulated unit. The Mac tool is set up with mac/setup.sh, which builds M-Flasher from source, and run with mac/fm1. A switch can lose the presets of the firmware left behind unless a snapshot was saved, which only the helper and the Mac tool do. A unit stuck in download mode after a stopped install needs the Mac tool; the Mac tool also installs m-bootloader as an option.
+brick_risk: false
+tags: [flasher, backup, web-midi, catalog, macos]
+image:
+  url: https://raw.githubusercontent.com/bmontt/fm1-web/main/docs/img/picker.png
+  alt: "The fm1 firmware switcher page: a grouped list of FM-1 firmwares on the left with SLOOP selected and, on the right, a pixel-art infinity logo with SLOOP v2.8.5, a description and a Connect FM-1 button"
+  credit: Brody Montag
+  source_url: https://github.com/bmontt/fm1-web#readme
+  first_party: true
+versions:
+- version: main @ 6fad726
+  date: 2026-12-08
+  url: https://github.com/bmontt/fm1-web/commit/6fad7262b5dd72f3319293ec4c2e281e0345aec9
+  notes: No tagged releases; this is the latest commit.

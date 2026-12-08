@@ -1,0 +1,35 @@
+device: elektron-tools
+name: analog-emu
+kind: tool
+summary: Emulator that boots your own Analog Rytm (MKI and MKII), Analog Four (MKI and MKII), Syntakt or Digitakt MK1 OS file, with a clickable front panel, virtual MIDI ports and a writable emulated flash. Meant for testing modified firmware before flashing it.
+description: >-
+  The device is chosen from the OS file you supply, and the window draws its panel with keys, knobs and display. The
+  control CPU runs the real OS. The analog voice circuits are not emulated, so the Analog Rytm's voices are stubbed,
+  the Analog Four and the Syntakt's four analog tracks are played from models the author built from what the OS sends
+  them, and the Syntakt's digital tracks run the OS's own DSP program on a second emulated CPU. OS upgrades sent from
+  Transfer or elektroid run against the emulated flash, and a Digitakt build has the OS's USB stack. The README says it
+  started as a fork of rouletrro, a Digitakt MK1 emulator in Rust, and marks the project as work in progress. It is
+  used to test trig-seedr and Sidecar for the Rytm. No firmware is included and the repository ignores .syx files and
+  card images.
+status: active
+authors:
+  - name: trigcondition
+    url: https://github.com/trigcondition
+source: https://github.com/trigcondition/analog-emu
+source_status: open
+license: MIT
+license_notes: The LICENSE copyright line names the rouletrro authors and the rytm-emu contributors.
+based_on: elektron-digitakt/rouletrro
+distribution: source-only
+requires_stock: Analog Rytm MKII 1.73 and 1.74, Analog Four MKII 1.56, Analog Rytm MKI 1.74, Analog Four MKI and Analog Keys 1.56, Syntakt 1.42, Digitakt MK1 1.53 and 1.54
+install_notes: >-
+  Build with cargo build --release, supply the OS .syx for the device from Elektron yourself, and make a card image
+  with the dtcard tool. docs/INSTALL.md walks through it from installing Rust. Nothing in the emulator reaches a real
+  unit.
+brick_risk: false
+tags: [emulator, research, rust]
+versions:
+  - version: main @ 2ac0f1f
+    date: 2026-11-01
+    url: https://github.com/trigcondition/analog-emu/commit/2ac0f1f09e0c126d314b87de494f8da2848cfa8b
+    notes: No tagged releases; this is the latest commit.

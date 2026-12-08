@@ -1,0 +1,71 @@
+device: elektron-analog-rytm
+also_devices: [elektron-syntakt]
+name: trig-seedr
+summary: Pattern generator for the Analog Rytm MKII (OS 1.74) and Syntakt (OS 1.42), added as an elekloader mod. It adds pages behind TRIG that fill a track with trigs, notes, locks and micro timing from seeds, Euclid, a drum-pattern map or a Turing-style loop.
+description: >-
+  A third page behind the TRIG key sets a recipe per track: where the trigs come from (the track itself, random with
+  drum roles, Euclidean, a map of drum patterns, another track, or a drifting loop), then pages for placement, velocity
+  and accents, notes and scales, two lanes of parameter locks, trig conditions, retrigs, and groove-based micro timing.
+  YES writes a take so it can be heard, FUNC + YES keeps it and NO restores the original. What it writes is ordinary
+  pattern data that plays and saves on a stock OS. Each release is checked in the analog-emu emulator, and the project
+  lists which releases have also run on a Rytm and a Syntakt. The author calls the 0.x line a beta. The Analog Four
+  MKII and Digitone II are planned. No Elektron firmware is included, and groove tables for your own use can be made
+  from a copy of Ableton Live you own.
+status: active
+authors:
+  - name: a1o1
+    url: https://github.com/a1o1
+source: https://github.com/a1o1/trig-seedr
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The README gives GPL-2.0-or-later, as elekloader. lib/map_data.c, the drum-pattern map taken from Mutable
+  Instruments' Grids, is GPL-3.0-or-later, so a build that includes it, as the mod does, is GPL-3.0-or-later as a whole.
+  No Elektron firmware is included in the repository.
+homepage: https://a1o1.github.io/trig-seedr/
+distribution: patch-your-own
+requires_stock: Analog Rytm MKII OS 1.74; Syntakt OS 1.42
+install_notes: >-
+  Build with elekloader and analog-emu checked out beside it, an m68k-elf cross compiler and your own stock OS file
+  (tools/build_release.sh for the Rytm, tools/build_release_st.sh for the Syntakt), then send the result with Elektron
+  Transfer as an OS update. The build is not for sharing, because it contains Elektron's firmware. Back up projects first.
+  The mod leaves the bootloader alone. A unit that does not start recovers from the STARTUP menu (hold FUNC at power on,
+  press TRIG 4 for OS UPGRADE) by sending the stock .syx over 5-pin DIN MIDI, so keep a DIN interface at hand.
+brick_risk: false
+tags: [sequencer, generative, euclidean, ui, patcher]
+image:
+  url: https://raw.githubusercontent.com/a1o1/trig-seedr/main/docs/screens/take.png
+  alt: Emulator screenshot of trig-seedr's TAKE page for track BD, showing SEED, VARY, PHRS and CVAR knobs, a METR, BEAT and QUAL row, and a strip of trig marks along the bottom
+  credit: a1o1
+  source_url: https://github.com/a1o1/trig-seedr
+  first_party: true
+versions:
+  - version: v0.9.0
+    date: 2026-11-24
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.9.0
+    notes: Adds TURING, a drifting loop source and live page, on both devices.
+  - version: v0.8.0
+    date: 2026-11-20
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.8.0
+    notes: Adds the Syntakt build, described as ready for testing.
+  - version: v0.7.1
+    date: 2026-11-17
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.7.1
+  - version: v0.7.0
+    date: 2026-11-16
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.7.0
+  - version: v0.6.0
+    date: 2026-11-16
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.6.0
+  - version: v0.5.1
+    date: 2026-11-16
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.5.1
+  - version: v0.5.0
+    date: 2026-11-16
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.5.0
+  - version: v0.4.1
+    date: 2026-11-16
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.4.1
+  - version: v0.4.0
+    date: 2026-11-16
+    url: https://github.com/a1o1/trig-seedr/releases/tag/v0.4.0

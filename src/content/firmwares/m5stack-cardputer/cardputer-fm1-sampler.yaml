@@ -1,0 +1,33 @@
+device: m5stack-cardputer
+also_devices: [m-vave-fm-1]
+name: SAMPLER for FM-1
+summary: >-
+  27-key sampler and drum machine for the Cardputer ADV, played over Bluetooth MIDI by an FM-1 whose firmware sends BLE MIDI. It records from the built-in microphone or loads WAVs from the SD card and has punch-in effects, 8 patterns and kits.
+description: >-
+  The 27 sample slots line up with the FM-1's 27 keys, and the Cardputer's own keyboard plays the same slots like a piano in a kit mode or a melodic mode that pitches one sample across the keys. Recordings start on sound, stop after quiet, are normalised and saved as WAV; WAVs of any common bit depth and sample rate can be loaded. The edit page covers start and end, one-shot, gate and loop modes, reverse, tuning, ADSR, a resonant low-pass filter, choke groups, crop and trim. The drum machine has 8 patterns of 8 to 64 steps with accents, swing and live recording, and follows the FM-1's clock and PLAY/STOP, or sends its own. Fourteen punch-in effects are held with alt and a key: loops, rolls, half time, gate, reverse, octave shifts, tape stop, filter sweeps and bit crushing. Samples live in about 96 KB of RAM, which gives roughly 4.5 to 17 seconds depending on the quality setting, and 17 built-in sounds sit in flash. The README tested it with Melodee on the FM-1 and lists which other FM-1 firmwares should or should not work. It needs the Cardputer ADV, not the original.
+status: active
+authors:
+- name: Reytian
+  url: https://github.com/Reytian
+source: https://github.com/Reytian/cardputer-fm1-sampler
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. THIRD-PARTY-NOTICES.md lists the libraries the firmware links, including M5Unified and M5GFX (MIT), NimBLE-Arduino (Apache-2.0) and the Arduino ESP32 core (LGPL-2.1-or-later).
+distribution: download
+requires_stock: M5Launcher on the Cardputer ADV and a FAT32 microSD card
+install_notes: >-
+  Copy fm1-sampler-cardputer-adv.bin from the release to the SD card and install it from M5Launcher, which keeps Launcher in place; or build with PlatformIO. Running pio run -t upload instead writes the whole flash and replaces M5Launcher and any other apps, which can be restored by flashing them again over USB.
+brick_risk: false
+tags: [sampler, drums, sequencer, ble-midi, handheld, esp32-s3]
+image:
+  url: https://raw.githubusercontent.com/Reytian/cardputer-fm1-sampler/main/docs/guide/img/play.png
+  alt: "Sampler home page on the Cardputer screen in kit mode: a grid of short sound labels such as KIK, SNR and CLP laid out like the keyboard, snare selected, with tempo and a hint bar"
+  credit: Reytian
+  source_url: https://github.com/Reytian/cardputer-fm1-sampler#readme
+  first_party: true
+versions:
+- version: v0.3.0
+  date: 2026-12-07
+  url: https://github.com/Reytian/cardputer-fm1-sampler/releases/tag/v0.3.0
+  notes: First public release; ships the Cardputer ADV app image with a checksum file.

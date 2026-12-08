@@ -1,0 +1,41 @@
+device: sequential-prophet-12
+name: P12 MPE
+summary: Source and build tools for a Main OS 1.4.2.3 modification that adds MPE to the Prophet 12, with per-note bend, pressure and CC74 and up to twelve independent voices from an external controller.
+description: >-
+  P12 MPE changes the Prophet 12's main processor code and the program of its six DSPs. It supports an MPE Lower Zone
+  that follows the controller's MPE Configuration Message, with per-note pitch bend, pressure and CC74. Voice modes are
+  Single, Pair and 12 Voices, giving up to twelve independent notes, or six in Stack mode. CC74 can feed a mod matrix
+  source named Y: Timbre and optionally the low-pass cutoff, and the matrix also names X: Pitchbend and Z: Pressure.
+  Stack, Split and the arpeggiator work per note or fall back to plain notes. Eight new rows in the Global menu, also
+  reachable over NRPN, hold the settings. The repository has the source and build tools only; the build checks the SHA-256
+  of the official update you supply. The author says the code was written with Claude Code under their direction and
+  tested on one unit with a LinnStrument and an Osmose.
+status: active
+authors:
+  - name: Nordseele
+    url: https://github.com/nordseele
+source: https://github.com/nordseele/P12_MPE
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  GPL-3.0-or-later with an additional permission in LICENSE-EXCEPTION.md that lets a modified version be combined with the
+  Prophet 12 operating system and DSP program. It covers the repository's code only, not Sequential's firmware. The
+  repository tree holds no firmware image, and the README asks users not to share the files the build produces.
+homepage: https://github.com/nordseele/P12_MPE
+distribution: patch-your-own
+requires_stock: 1.4.2.3
+install_notes: >-
+  Download P12_Keyboard_Main_1.4.2.3.syx from Sequential into firmware/official/releases/1.4.2.3/ (SHA-256 starting
+  502715fe), build the Docker based MIPS compiler image, unpack the main OS and run tools.make_mpe_image to write
+  firmware/patched/p12-mod.syx; the build refuses any other input. Send that file over 5-pin MIDI like an official OS
+  update, at low volume and without headphones the first time. Back to stock by sending the official 1.4.2.3 file over
+  DIN again; the DSPs get their program from the main processor at every boot, so that restores them too. Only if the unit
+  no longer accepts an update does the README name rewriting the PIC32 with an ICSP programmer, from a flash read made
+  beforehand.
+brick_risk: false
+tags: [mpe, midi, os, synth, dsp, mod]
+versions:
+  - version: main @ a1c8762
+    date: 2026-11-20
+    url: https://github.com/nordseele/P12_MPE/commit/a1c8762a0d5357765ca4cedc9c1788994eb322b0
+    notes: No tagged releases; this is the latest commit.

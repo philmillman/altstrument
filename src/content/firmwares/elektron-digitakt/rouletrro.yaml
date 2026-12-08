@@ -1,0 +1,26 @@
+device: elektron-digitakt
+name: rouletrro
+kind: tool
+summary: Digitakt MK1 emulator in Rust that boots the unit's own OS 1.53 on an emulated ColdFire CPU, with a clickable panel, OLED, live audio and an eMMC card image with the +Drive. Bring your own OS file.
+description: >-
+  The emulator (the dtemu crate, run as the digitakt binary) models the ColdFire V4e CPU with its EMAC unit, the interrupt controllers, timers, DMA, audio port, an eMMC card the OS accepts and the panel controller's serial protocol. The OS boots from reset to its main screen, mounts a +Drive image, loads samples and plays sequences with sound. It saves and resumes machine snapshots. A block compiler built on Cranelift runs hot code at about twice the interpreter's speed, and CI checks the CPU core against Unicorn's M68K on random instructions. Companion binaries inspect firmware sections, snapshots and card images, and one adds WAV files to the card. MIDI, USB, the audio inputs, Overbridge and the panel microcontroller's own firmware are not modelled. The README describes it as a reimplementation of the machine documented in digiemu's Digitakt MK1 notes, and the analog-emu entry says it started as a fork of this repository. No firmware is included, and the repository ignores firmware-derived files.
+status: active
+authors:
+  - name: Ondrysak
+    url: https://github.com/Ondrysak
+source: https://github.com/Ondrysak/rouletrro
+source_status: open
+license: MIT
+license_notes: >-
+  The repository has no LICENSE file; Cargo.toml declares license = "MIT", which is the only licence statement.
+distribution: source-only
+requires_stock: Digitakt MK1 OS 1.53 (Digitakt_OS1.53.syx; the MAIN OS inside is checked by hash and other versions are refused)
+install_notes: >-
+  Build with cargo build --release (Linux needs the ALSA development package), put Elektron's OS file at fw/Digitakt_OS1.53.syx and start the digitakt binary with a card image path and a snapshot path. Nothing in the emulator reaches a real unit.
+brick_risk: false
+tags: [emulator, research, rust]
+versions:
+  - version: main @ 3f7a833
+    date: 2026-10-01
+    url: https://github.com/Ondrysak/rouletrro/commit/3f7a833a078622e5524abbb51840bd2136b23a83
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,26 @@
+device: m-vave-cube-baby
+name: Cube Baby Studio (macOS, web, Android)
+kind: tool
+summary: >-
+  Editor for the M-VAVE Cube Baby with a native macOS app, a browser version and an early Android app, covering a parameter editor with drawn pedals, a local tone library, impulse response conversion and a MIDI monitor. The documentation is in Portuguese.
+description: >-
+  The macOS app, written in Swift with CoreMIDI, reads presets A, B and C, edits the 13 parameters by block (amp, modulation, delay, reverb and cabinet) and has a simulator for use without a pedal. Live sending to RAM starts switched off, and writing a preset or an impulse response asks for confirmation, takes a backup and reads the data back afterwards. IR Studio converts WAV files of common formats to the 512-sample, 48 kHz form the pedal takes. A MIDI lab logs the last events of a connection, and a command-line tool lists devices and reads the pedal. The Web folder holds a browser version with the same editor, library and IR tools that connects over Web MIDI with optional temporary sending and no persistent writes. The Android folder holds a first offline app in a WebView, with no USB access yet. The protocol code is adapted from CubeControl. The notes list which operations have been seen on a real unit and say no real write had been run at the time. The author states the software does not change the pedal's firmware.
+status: active
+authors:
+- name: Leonardo Porto
+  url: https://github.com/leoportogtr86
+source: https://github.com/leoportogtr86/cubebaby-studio
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file, and the README says the license is still to be decided by the owner. THIRD_PARTY_NOTICES.md reproduces the MIT notice of CubeControl, from which the protocol code is adapted.
+distribution: source-only
+install_notes: >-
+  Build the macOS app with scripts/build-app.sh on macOS with Swift 6, or run the web version from the Web folder with Node 22 and Python 3 and open it in Chrome or Edge. No release is published. The docs ask for a backup of the pedal's bank or IR sector before any write, and the app compares it with the current contents and reads the data back afterwards. It writes presets and impulse responses and not firmware.
+brick_risk: false
+tags: [editor, usb-midi, midi, sysex, presets, ir, macos, android, web-midi]
+versions:
+- version: main @ 082f7f1
+  date: 2026-12-08
+  url: https://github.com/leoportogtr86/cubebaby-studio/commit/082f7f1084140f60aedb7d353fc478d8a6e967de
+  notes: No tagged releases; this is the latest commit.

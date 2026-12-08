@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: DERELICT
+summary: >-
+  Dark ambient firmware for the FM-1, forked from Felucca 1.8.4. Adds 33 dark presets across the engines, four slow patterns in C Phrygian, a power-on scene, four brutalist colour themes and an idle screen scene. Engines, sequencer and project format are Felucca's.
+description: >-
+  DERELICT changes the look, the sounds and what the unit does at power-on, and leaves Felucca's engines, sequencer, editor protocol, storage and update loader as they are. The 33 presets are appended to each engine's factory list, and the four patterns follow Felucca's thirteen. After boot, PLAY starts a four-part scene at 76 BPM with long delay and reverb. The four palettes (SLAB, VOID, SODIUM, RUST) come after Felucca's ten, and a new title screen and an idle scene appear after 90 seconds without input. Felucca and DERELICT open each other's projects. On the first start the last session is copied into the first empty project slot. The repository carries a fork of Felucca-Engines on the same branch as a submodule, plus the backup and install tools. The README says it is an independent fork that Hügelton Instruments does not make or support.
+status: active
+authors:
+- name: enquel
+  url: https://github.com/enquel
+source: https://github.com/enquel/derelict
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE and LICENSING.md follow Felucca: GPL-3.0-only for the firmware, MIT for the engines submodule (the enquel/derelict-engines fork of Felucca-Engines), MPL-2.0 for the felucca-bsp hardware layer, Apache-2.0 for files from JieLi's AC79 SDK that go into each package, and ported DSP code (DaisySP, Rings, msfa, snes_spc) under its own licences. The repository holds CC0 sample files and OFL fonts.
+homepage: https://github.com/enquel/derelict
+based_on: m-vave-fm-1/felucca
+distribution: download
+install_notes: >-
+  Download the .fwsc from the release, install Python 3 with mido and python-rtmidi, then run tools/fm1_backup.py to save a backup and tools/fm1_install.py to install over USB. To go back, install a Felucca package with the same tool or use Felucca's web installer, which also offers the official firmware. The default branch is called derelict.
+brick_risk: false
+tags: [ambient, drone, presets, synth-engine, sequencer, fork]
+image:
+  url: https://raw.githubusercontent.com/enquel/derelict/derelict/docs/derelict-hero.png
+  alt: "Four FM-1 screen captures: the DERELICT title screen in grey and orange and in brown and blue, and the idle scene with a ringed planet over a concrete tower, in grey and orange and in teal"
+  credit: enquel
+  source_url: https://github.com/enquel/derelict
+  first_party: true
+versions:
+- version: v0.1
+  date: 2026-12-07
+  url: https://github.com/enquel/derelict/releases/tag/v0.1
+  notes: First release, based on Felucca 1.8.4, with 33 dark presets, four patterns, a power-on scene, four colour themes, a title screen and an idle scene. Package identity FM-1_2049.

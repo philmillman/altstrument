@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+name: GB-1
+summary: >-
+  Game Boy (DMG) sound chip as a synth on the FM-1, with a take recorder and looper, a chain mode that plays saved takes as a song and a four-lane step sequencer. The same chip and driver also run in a browser page.
+description: >-
+  The core is an emulation of the original Game Boy audio unit: two pulse channels with sweep and envelopes, a wave channel with 32 four-bit samples and a noise channel, clocked from the 4.19 MHz master clock. A sound driver on top writes registers at 64 Hz for vibrato, arpeggio, portamento and pitch bend. A library of 128 patch slots starts with 29 factory patches. AUTHENTIC mode uses one chip with legato, POLY mode renders several chips at once. The recorder keeps eight takes in flash, CHAIN strings up to 16 steps of takes with live next-step jumps, and STEP holds patterns of up to 64 steps with swing. The unit can also act as a controller for the web page, with patch transfer over control changes on MIDI channel 16. The firmware is a port of the browser code to integer C on the Felucca platform, by way of SID-1. The README says version 0.1 and the 0.2 recorder were tried on a real FM-1 and that the 0.3 chain and step modes passed the computer tests but had not yet run on hardware. The repository also carries M-VAVE's V15 image, unmodified, for the installer's restore button.
+status: active
+authors:
+- name: Amy (DjRaptorG)
+  url: https://github.com/DjRaptorG
+source: https://github.com/DjRaptorG/gb-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE and LICENSING.md state GPL-3.0-only. The platform files keep their authors' headers (Leo Kuroshita for Felucca with SLOOP's changes, zvenson for Dinghy, putchdev for SID-1 and OPN-1). The bundled firmware/stock/FM-1_015.fwsc is M-VAVE's V15 image (git blob ce49cc15), which M-VAVE publishes under Apache-2.0 and which is not under the GPL. The font is SIL OFL 1.1.
+homepage: https://djraptorg.github.io/gb-1/
+based_on: m-vave-fm-1/sid-1
+distribution: browser-installer
+install_notes: >-
+  Use the web installer from Chrome or Edge with the FM-1 on USB: it shows the unit's identity, checks the package hash, asks for a backup, writes, and waits for the restart as FM-1_935. The command line installer tools/fm1_install.py does the same with the .fwsc from the release, and an interrupted install can be run again. Holding OCT- at power-on starts the USB rescue. The installer can restore M-VAVE's V15. Takes, patterns and chains are stored in flash that other Felucca-platform firmwares may overwrite.
+brick_risk: false
+tags: [chip-sound, chiptune, synth-engine, looper, sequencer, emulator, web, usb-midi, midi]
+versions:
+- version: v0.3
+  date: 2026-12-07
+  url: https://github.com/DjRaptorG/gb-1/releases/tag/v0.3
+  notes: Adds CHAIN mode, STEP mode, overwrite and clear confirmations, on-screen messages, chirps and channel 16 reports. Not yet tried on hardware when released.
+- version: v0.2
+  date: 2026-12-07
+  url: https://github.com/DjRaptorG/gb-1/releases/tag/v0.2
+  notes: Adds the take recorder and looper, MIDI out with LOCAL OFF, patch transfer with the web page and the web installer.

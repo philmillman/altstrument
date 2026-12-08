@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: Android USB MIDI Bridge
+kind: tool
+summary: >-
+  Android app that forwards notes from a USB-only MIDI keyboard to an FM-1 plugged into the same USB hub, or to a MIDI interface wired to it, using a tablet or phone as the USB host.
+description: >-
+  A USB keyboard and an FM-1 are both USB devices, so connecting them to each other does nothing. The app makes the Android device the host between them: it reads the keyboard's chosen port and sends everything on unchanged on the same channel, dropping only clock and active sensing. The target is picked automatically by name, and the FM-1 shows up as a Jieli USB composite device. It runs as a foreground service that survives a screen-off, reconnects when devices return, and has an all notes off button. A virtual MIDI device lets other apps send notes into the same stream. It needs a USB hub, which can be a cheap Y cable, and the README discusses charging and powered hubs. The author wrote it for an M-Audio Keystation 49 MK3 playing an FM-1, and says two later apps, Synth Spyglass and FM-1 Mirror plus Spyglass, grew out of it. The README says the FM-1 never sends MIDI over USB, so it cannot be the source. It writes nothing to the FM-1.
+status: active
+authors:
+- name: pfkellogg
+  url: https://github.com/pfkellogg
+source: https://github.com/pfkellogg/android-usb-midi-bridge
+source_status: open
+license: MIT
+distribution: download
+install_notes: >-
+  Download the APK from the latest release, open it on the tablet and allow installs from that source. It is a debug-signed sideload build, so Play Protect may warn. Plug the keyboard and the FM-1 (or a MIDI interface) into a USB hub connected to the Android device, open the app, check the FROM and TO pickers and tap the big button to switch it on. Build from source with Gradle, JDK 17 and the Android SDK.
+brick_risk: false
+tags: [usb-midi, midi, android, utility]
+image:
+  url: https://raw.githubusercontent.com/pfkellogg/android-usb-midi-bridge/main/docs/screenshot.png
+  alt: "MIDI Bridge app switched on: FROM keyboard and TO MIDI interface to FM-1 pickers, a green ON button reading tap to stop, an All notes off button and the start of a status card"
+  credit: pfkellogg
+  source_url: https://github.com/pfkellogg/android-usb-midi-bridge
+  first_party: true
+versions:
+- version: "1.5"
+  date: 2026-09-29
+  url: https://github.com/pfkellogg/android-usb-midi-bridge/releases/tag/v1.5
+  notes: The target also picks an FM-1 plugged in over USB, so a keyboard and an FM-1 on one hub work without a MIDI interface.
+- version: "1.4"
+  date: 2026-09-29
+  url: https://github.com/pfkellogg/android-usb-midi-bridge/releases/tag/v1.4

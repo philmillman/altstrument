@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+name: ChordLooper Companion
+summary: >-
+  Modified FM1 Open V14 firmware that lets the FM-1's keys work apart from its sound under the control of the ChordLooper app. Early work with no release yet; General MIDI sounds and songs that play without a computer are still plans.
+description: >-
+  The repository is a copy of M-VAVE's FM1 Open V14 source with a few changes listed in MODIFICATIONS.md. The MIDI router obeys Local Control (controller 122) from USB or Bluetooth, so the keys can be sent out without changing the panel settings. USB audio to the computer is sent at unity gain, independent of the master level. To make room in the program image, the sixteen demo arrangements, the factory bank in the preset browser and the full DX7 operator editor were removed. The docs folder holds a plan for General MIDI sounds, a ChordLooper protocol over SysEx and a backing band that plays songs and setlists on the unit itself. The plan marks these as not built. ChordLooper is a separate closed-source program that talks to the firmware over MIDI. The build notes describe a test of an unchanged FM1 Open build flashed to an FM-1 and a pending test of recovering from an interrupted flash. The repository carries M-VAVE's stock V15 recovery image (sdk/firmware/FM-1_015.fwsc), which M-VAVE distributes under Apache-2.0. The project says M-VAVE does not make, endorse or support it.
+status: active
+authors:
+- name: Kris Coppieters
+  url: https://github.com/zwettemaan
+source: https://github.com/zwettemaan/ChordLooperCompanion
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md states GPLv3 only for M-VAVE's APP sources, with M-VAVE's additional permission to link the binary SDK. The SDK engine library is proprietary and may be redistributed in binary form for M-VAVE FM1 devices. The bundled recovery image sdk/firmware/FM-1_015.fwsc is the licensed V15 blob (git blob ce49cc15) that M-VAVE publishes under Apache-2.0. Third-party parts keep their own licences (THIRD_PARTY.md). GitHub reports the licence as unrecognised because of the custom text.
+homepage: https://chordlooper.com
+based_on: m-vave-fm-1/fm1-open
+distribution: source-only
+requires_stock: V15 or V16
+install_notes: >-
+  Builds only on Windows x64 with JieLi's toolchain 2.5.3, as described in README_BUILD.md, and flashes from Chrome or Edge over WebMIDI with the page the build produces. No package is published. The build notes ask for testing on a spare unit and say a way back from an interrupted flash is not proven yet. The standard FM-1 updater can return the unit to V15. Back up projects, voices and samples first.
+brick_risk: false
+tags: [sequencer, midi, usb-midi, usb-audio, chords, looper, fork, open-source]
+versions:
+- version: main @ dc8d34a
+  date: 2026-12-08
+  url: https://github.com/zwettemaan/ChordLooperCompanion/commit/dc8d34a7579f9ff8657fe1f7c08a59448b99a84a
+  notes: No tagged releases; this is the latest commit.

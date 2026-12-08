@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: FM1-GK
+summary: >-
+  Groove Keystone firmware for the FM-1, a fork of M-VAVE's open firmware that boots into a live performance page: 24 song slots of drum and bass patterns sent from a web app, played from the white keys, with an on-device step editor.
+description: >-
+  GK keeps the official pages of M-VAVE's FM1 Open V14 and boots into a pad page with two scenes of twelve slots (intro, four
+  variations, four fills, outro), played from sixteen white keys with queued changes at the end of the pattern. Patterns come from
+  the Groove Keystone web app over USB or BLE MIDI and are stored in flash, along with song slots and user presets. Drums and bass
+  use the FM-1's own engines (303, DX7, pluck, 808 and sampler); kits can be sent as samples, and a second build reads kits,
+  bass sample sets and songs from the m-card microSD instead. The SEQ page has a drum grid and a bass piano roll with triplet
+  grids and copy and paste, and the final mix gets chorus, EQ and a compressor. Only tracks 1 and 8 run, because tracks 2 to 7 are set
+  off, and flashing the official V15 brings all eight back. The default-branch README is still the official V14 text, and the
+  GK documentation is in docs/GK-FIRMWARE.md. The author reports it runs on a real FM-1.
+status: active
+authors:
+- name: JeghamRahim
+  url: https://github.com/JeghamRahim
+source: https://github.com/JeghamRahim/FM1-GK
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The application source is GPL-3.0-only with an additional permission to link with M-VAVE's binary SDK (LICENSE.md). The
+  engine library sdk/lib/libfm1_engine.a is proprietary with no source and, per THIRD_PARTY.md, may be redistributed in binary
+  form for M-VAVE FM1 devices only. The repository bundles M-VAVE's licensed V15 recovery image, sdk/firmware/FM-1_015.fwsc
+  (Apache-2.0), whose git blob matches ce49cc15. Third-party parts keep their own licences.
+homepage: https://github.com/JeghamRahim/FM1-GK
+based_on: m-vave-fm-1/fm1-open
+distribution: download
+requires_stock: Coming from M-VAVE's own firmware, the GK workbench page needs its force-flash migration option
+install_notes: >-
+  Flash release/GK-16LANES.fwsc, or GK-16LANES-SD.fwsc for the microSD build, with M-Flasher (for example M-Flasher firmware
+  --restart GK-16LANES.fwsc), or open release/GK-Workbench.html in Chrome and use Device update with the backup box ticked. The
+  sample bank and songs on the unit stay in place. The docs say the SD build needs kits on the card or the drums cost much
+  more CPU, and that the official V15 firmware returns the unit to stock.
+brick_risk: false
+tags: [drums, groovebox, sequencer, sampler, synth-engine, editor, fork]
+versions:
+- version: gk-sd @ 1459bbe
+  date: 2026-12-08
+  url: https://github.com/JeghamRahim/FM1-GK/commit/1459bbe
+  notes: No tagged releases; this is the latest commit of the default branch gk-sd, which holds the built .fwsc files in release/.

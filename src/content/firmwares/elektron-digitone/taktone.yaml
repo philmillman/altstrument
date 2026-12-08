@@ -1,0 +1,37 @@
+device: elektron-digitone
+name: taktone
+summary: Patchers that convert a stock or modded Digitakt 1.53 or 1.54 OS file into firmware for the original Digitone, so Digitakt firmware and its mods run on Digitone hardware. An extended package adds four scenes and Sophie machines on the second ColdFire chip.
+description: >-
+  The Digitone mk1 has nearly the same hardware as the Digitakt mk1, plus extra buttons and a second ColdFire processor with its own FPGA. taktone-core adapts the
+  buttons, LEDs, audio and shutdown saving of a Digitakt image for it, keeps the mods and boot version of the file you give it, and writes two .syx files, a
+  recovery-addressed one for first installation or the startup menu and a regular one for updating a unit already running taktone. It is built to accept mods made with
+  elekloader, but cannot convert every mod. taktone-extended is a proof of concept on stock Digitakt 1.53 that reaches the second ColdFire, with four scenes on the
+  track buttons and the Digisophie engine running there.
+
+  You supply Digitone OS 1.43 and the Digitakt OS you want to convert, and the repository holds no Elektron firmware. The 1.53-based mods tried on hardware ran, and the 1.54 profile
+  has not been run on a unit. Projects are not converted between the two instruments, and the +Drive must be formatted after the first installation. The README warns that
+  everything on the machine is erased and that you need a DIN MIDI interface to go back.
+status: active
+authors:
+  - name: water-feature
+    url: https://github.com/water-feature
+source: https://github.com/water-feature/taktone
+source_status: open
+license: MIT
+license_notes: >-
+  The root LICENSE.txt is MIT, with the author's own work covered by it. The patcher packages carry the GPL text for the GPL components they include, among them the
+  elekloader container code and codecs (GPL-2.0-or-later), the digiemu ColdFire decoder (GPL) and the elekloader machine integration source (GPL-2.0-or-later). The Sophie
+  engine from digisophie is MIT. The README says no new licence is assigned to the author's original contributions beyond these.
+distribution: patch-your-own
+requires_stock: Digitone OS 1.43 plus Digitakt OS 1.53 or 1.54
+install_notes: >-
+  Put the original Digitone_and_Digitone_Keys_OS1.43.syx and the Digitakt OS file in firmware/, add the Digitakt firmware or mod you want to convert and run python3 patch.py in
+  taktone-core. First install from stock Digitone through Transfer over USB with the file ending in -recovery.syx, which the author confirmed on hardware, then format the +Drive
+  from SETTINGS, SYSTEM. To go back, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the original Digitone OS over DIN MIDI. The startup menu cannot receive it over USB.
+brick_risk: false
+tags: [port, patcher, scenes, os, research]
+versions:
+  - version: main @ b184fd2
+    date: 2026-11-28
+    url: https://github.com/water-feature/taktone/commit/b184fd28a446175ddb6ec9629ae0373c0ffb34f9
+    notes: No tagged releases; this is the latest commit.

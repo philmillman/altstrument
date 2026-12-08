@@ -1,0 +1,32 @@
+device: teenage-engineering-op-xy
+name: Performance recorder
+summary: In-development Open-XY extension that records your scene switches, mutes and punch-ins on the OP-XY as a new song when you hold Record, press Arrange and then Play, with an overdub mode and a one-step undo.
+description: >-
+  Holding Record and pressing Arrange arms a new-song take, and pressing Arrange again with Record held switches to an overdub of the selected song. Play on the arranger or song page starts it.
+  While it records, scene choices wait for the scene's end and mutes wait for the next scene boundary. Punch-ins are logged against the segment they fall in. Stop plans a song from the take, reusing
+  scenes that match, and writes it whole or not at all, with a popup that says why when it cannot. Shift + Stop on the arranger or song page undoes the last take. The code holds a take log, a planner and
+  a session, each with host tests.
+
+  The README and extension note both say it is in development. It needs extension events and actions (scene boundaries, scene select, track mute, arrangement reads and writes, punch-ins) that the README says are in
+  the author's open-xy fork and not yet in Open-XY itself, so it does not build against the upstream SDK.
+status: active
+authors:
+  - name: codebrulee
+    url: https://github.com/codebrulee
+source: https://github.com/codebrulee/opxy-performance-recorder
+source_status: open
+license: MIT
+license_notes: >-
+  The repository holds source and tests only, with no OP-XY OS file. Builds link the extension into a modified copy of the user's own OP-XY OS through the Open-XY SDK.
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Needs the codebrulee/open-xy fork of the SDK, which provides the events the extension uses. Build it into an OS image with the SDK's build command against your own stock os.ldr, following the
+  Open-XY install guide, and keep the stock OS, since the Open-XY authors say a faulty image may not be recoverable.
+brick_risk: true
+tags: [sdk, sequencer, songs, scenes, recorder, patch]
+versions:
+  - version: main @ 7f17dc7
+    date: 2026-11-18
+    url: https://github.com/codebrulee/opxy-performance-recorder/commit/7f17dc7b7113ac9e196020a344c86a2004e2d474
+    notes: No tagged releases; this is the latest commit.

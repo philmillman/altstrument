@@ -1,7 +1,8 @@
 device: elektron-octatrack
+also_devices: [elektron-digitakt, elektron-digitakt-ii, elektron-digitone, elektron-analog-rytm, elektron-analog-four, elektron-model-cycles, zoom-multistomp]
 name: Modwerk
 kind: tool
-summary: Module SDK and web mod shop (formerly Octamod) built on octabam, for writing DSP56300 and ColdFire modules and assembling Octatrack firmware from them.
+summary: Web mod shop and module SDK (formerly Octamod), built on octabam, that assembles firmware from community modules for the Octatrack and, in preview or research, six other Elektron machines, and installs its own extra effects on the Zoom MS-70CDR.
 description: >-
   Rights warning: since 2026-11-29 the site serves a prebuilt Octatrack base
   image, which is built from Elektron's OS 1.40C and so contains Elektron's
@@ -10,7 +11,15 @@ description: >-
   effects in DSP56300 assembly or playback and system patches in ColdFire
   assembly, with Python manifests describing controls, placement and
   compatibility; the site and shop assemble modules into an image, either from
-  that base or in the browser from your own OS file. The SDK is marked
+  that base or in the browser from your own OS file. Since November 2026 the
+  site also builds firmware for other Elektron machines from the owner's own OS
+  file, each on a hook core derived from Elekloader's: the Digitakt, Digitone,
+  Analog Rytm MKII (the largest set after the Octatrack) and Model:Cycles (OS
+  1.13) are in preview, and the Digitakt II and Analog Four MKII are at the
+  research stage, with downloads of the Analog Four MKII build still disabled.
+  For the Zoom MS-70CDR it installs more than 30 of its own .ZDL effects from
+  the browser over USB MIDI, optionally on a MIDISTOMP base patched from Zoom's
+  2.10 updater. The SDK is marked
   experimental and native builds need a locally prepared toolchain. The project
   states that original and generated images must not be shared and that
   flashing can leave a device unusable.
@@ -29,12 +38,15 @@ license_notes: >-
   their own licences.
 homepage: https://modwerk.app/
 distribution: patch-your-own
-requires_stock: 1.40C
+requires_stock: Octatrack OS 1.40C; Model:Cycles OS 1.13; MS-70CDR 2.10; other machines need the OS their Modwerk base names
 install_notes: >-
   Needs Git, Node.js 24 and Python 3.12+ for the SDK. A signed-in member installs the site's prebuilt base without
   an OS file; otherwise the browser builds the base from your own OS 1.40C file. The first install needs a
   CompactFlash card. The flashing guide's recovery path is to hold FUNC at power-on, press TRIG 3 for MIDI UPGRADE and send the official
   OS over DIN MIDI; it says recovery is not guaranteed if the startup menu cannot complete an update.
+  The other Elektron machines' builds are downloaded or sent over USB from each machine's page. For the Zoom pedal,
+  effects are written as files over USB and a power cycle loads them; the optional MIDISTOMP base is flashed once in
+  update mode, and Zoom's own updater is the way back.
 brick_risk: false
 tags: [sdk, fx, machines, editor]
 versions:

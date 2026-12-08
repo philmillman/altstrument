@@ -1,0 +1,67 @@
+device: 1010music-bento
+name: bento_enhanced
+summary: Patches your own copy of Bento 1.6.8 to add an Analog oscillator and FM to the synth engine, aftertouch sequencing, trigger conditions, step retriggers and hold shortcuts. Build it with a script or in the browser.
+description: >-
+  The project patches 1010music's firmware on your computer, so no stock files
+  are included. The synth engine gains an Analog oscillator type next to the
+  Wavetable one, through-zero FM (a sub oscillator into its oscillator, and
+  OSC1 into OSC2) with a per-oscillator FM envelope, the FM amounts as Mod
+  Matrix destinations with piano-roll automation lanes, and the two FM
+  envelopes as Mod Matrix sources. The sequencer records and plays back
+  per-note pad pressure as aftertouch on External tracks and on Bento's own
+  instruments, and adds trigger conditions, per-step retriggers with velocity
+  ramps, pad defaults with step locks and hold-to-inspect steps. Hold shortcuts
+  cover tracks, clip launch and the mixer, and an on-card record keeps crash
+  and stall information. A per-track compressor and a drum synth track are
+  listed as next. Projects that use the mod's features may not play correctly
+  on stock firmware. The repository also holds reverse-engineering notes on the
+  Bento's two-microcontroller layout and its UI framework, and credits
+  bento-community-lab for several ports and for much of its OS documentation.
+  The author states the project is not affiliated with 1010music.
+status: active
+authors:
+  - name: romanjeff
+    url: https://github.com/romanjeff
+source: https://github.com/romanjeff/bento_enhanced
+source_status: open
+license: GPL-3.0-or-later
+license_notes: Covers the repository's own code and documentation. 1010music's firmware is not included and no rights over it are granted. The repository moved from MIT to GPL on 2026-10-25, when it began carrying mods built on bento-community-lab.
+homepage: https://romanjeff.github.io/bento_enhanced/
+based_on: 1010music-bento/bento-community-lab
+distribution: patch-your-own
+requires_stock: 1.6.8
+install_notes: >-
+  Download firmware 1.6.8 (bento1.bin and bento2.bin) from 1010music, then
+  either drop the files on the web patcher page, which runs in the browser and
+  checks the result against the release's published hash, or follow BUILDING.md
+  to build the same kit with a Python script on Windows (through WSL), Linux or
+  Intel macOS. Copy the resulting bento1.bin and bento2.bin to the SD card and
+  install them with the usual update procedure. The mod never touches the
+  bootloader, so installing the stock pair again, which the kit includes in a
+  restore folder, is the way back. Each release names the stock version it
+  needs; releases up to v3.40 were built on 1.6.1. Use v4.47 rather than v4.46,
+  which could get into a reset loop at boot; the author reports no loop on v4.47
+  and describes no data loss from it.
+brick_risk: false
+tags: [synth-engine, sequencer, performance, midi, research, python]
+versions:
+  - version: v4.47
+    date: 2026-11-19
+    url: https://github.com/romanjeff/bento_enhanced/releases/tag/v4.47
+    notes: Starts every boot clean, which removes the cause of the v4.46 boot loop.
+  - version: v4.46
+    date: 2026-11-18
+    url: https://github.com/romanjeff/bento_enhanced/releases/tag/v4.46
+    notes: Adds FM amounts as Mod Matrix destinations with piano-roll lanes, and FM envelopes as sources. The author marks it as prone to a boot loop; use v4.47.
+  - version: v4.44
+    date: 2026-11-18
+    url: https://github.com/romanjeff/bento_enhanced/releases/tag/v4.44
+    notes: FM on Wavetable oscillators, matching the Analog ones.
+  - version: v3.60
+    date: 2026-10-30
+    url: https://github.com/romanjeff/bento_enhanced/tree/v3.60
+    notes: Git tag; no GitHub release page.
+  - version: v3.40
+    date: 2026-10-27
+    url: https://github.com/romanjeff/bento_enhanced/tree/v3.40
+    notes: Git tag; no GitHub release page.

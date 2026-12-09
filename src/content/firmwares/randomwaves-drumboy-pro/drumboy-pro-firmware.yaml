@@ -1,0 +1,36 @@
+device: randomwaves-drumboy-pro
+name: Drumboy Pro firmware
+summary: Randomwaves' own open-source firmware for the Drumboy Pro, with sample and synth layers, LFOs, parallel sends, filters, effects, reverb and 128-beat song banks, plus the bootloader source and hardware design.
+description: >-
+  The repository holds the application firmware (STM32CubeIDE, C and C++ against the STM32 HAL), the bootloader source, the update-file builder, the KiCad hardware design and reference SD card contents. Version 1.10 lets each of the ten layers be a sample or a synth voice, adds LFOs, per-layer sends to two filters, two effects and a reverb, a master EQ, 128-beat song banks and overview screens for the signal chain. Projects and drumkits from earlier firmware are converted at the first start, with the old files kept in System/Backup. The DSP is written without CMSIS-DSP or other libraries.
+status: active
+authors:
+  - name: Randomwaves
+    url: https://github.com/Randomwaves
+source: https://github.com/Randomwaves/Drumboy-Pro
+source_status: open
+license: MIT
+homepage: https://www.randomwaves.io/#drumboy-pro
+community:
+  - label: Randomwaves Discord
+    url: https://discord.gg/5atevNH6UU
+distribution: download
+install_notes: >-
+  Copy Drumboy_Pro_Fw_01_10.bin to the root of the SD card, replace the card's System/Image folder with the .bmp images from the repository's reference SD card (without them the device reports a system file error), then switch on. The bootloader checks the header, size and CRC-32, writes the file and starts V1.10. The update never touches the bootloader, so a failed update can be repeated with a new copy of the file; if a write fails, the shipped bootloader deletes the file. Files from V1.10 do not open in earlier firmware, so keep the backups the first start makes in System/Backup. The bootloader V2.00 source in the repository is marked as untested on hardware and cannot be installed from the SD card. An ST-LINK on the SWD pins is the other documented way to flash.
+brick_risk: false
+tags: [official, groovebox, drum-machine, sampler, synth-engine, sequencer, fx, lfo, open-source]
+video:
+  url: https://www.youtube.com/watch?v=EiRRHaaMlps
+  title: "Drumboy Pro Edition: BeatMaking Redefined"
+  credit: Randomwaves
+  first_party: true
+  found_via: https://www.randomwaves.io/
+versions:
+  - version: "1.10"
+    date: 2026-12-04
+    url: https://github.com/Randomwaves/Drumboy-Pro/commit/c4b4dc2ce9a5fe4c2dbc9926d7eb3b1a3bea0fb7
+    notes: Adds sample and synth layers, LFOs, parallel sends, 128-beat banks and the GLOBAL DSP and ABOUT views, with sync fixes in the last commit. The update file was rebuilt as Drumboy_Pro_Fw_01_10.bin. Git commit; no GitHub release page.
+  - version: "1.01"
+    date: 2026-08-30
+    url: https://github.com/Randomwaves/Drumboy-Pro/commit/858322d2745f6d8341071d807cdf19c31085d17f
+    notes: The first commit, which added the hardware design and the V1.01 update file. Git commit; no GitHub release page.

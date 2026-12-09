@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+name: normalbyproxy synth
+summary: >-
+  SH-101-style voice with an MS-20-style self-oscillating filter for the FM-1, with the effects of the normalbyproxy app, a step sequencer with a piano roll, 16 preset slots and a screen styled after the app's synth panel. It is built from source on GitHub Actions.
+description: >-
+  A firmware derived from M-VAVE's FM1 Open V14 that replaces the stock synth with the voice of the normalbyproxy synth app. Its pages cover the LFO, oscillator, mixer and sub modes, a filter with key tracking, an envelope, a main page with mono or poly voices, glide and an analogue-feel control, and an effects page with low-pass, high-pass, distortion, reverb and a tempo-synced delay. The step sequencer edits on a piano roll, with overlapping notes playing legato and gliding. There are preset lists by type, a randomise and init patch and 16 save slots, the keys play the synth, and DIN, USB and Bluetooth MIDI notes play it too. The screen follows the app's near-black, cream and orange look in a 240 by 240 layout with a splash screen built from the app's design frame. The Braids engine and the unreachable stock pages were removed to fit the flash. There is no release: the README tells you to take the firmware package from the artifacts of the latest GitHub Actions build, which a workflow also builds into an updater page.
+status: active
+authors:
+  - name: sanomies
+    url: https://github.com/sanomies
+source: https://github.com/sanomies/m-vave-fm-1-Normal-by-Proxy
+based_on: m-vave-fm-1/fm1-open
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is M-VAVE's FM1 APP licence, GPL-3.0-only with a section 7 permission to link the binary FM1 SDK; GitHub reports it as NOASSERTION. SDK binaries keep their terms in THIRD_PARTY.md. The committed sdk/firmware/FM-1_015.fwsc is the file M-VAVE licenses under Apache-2.0 (git blob ce49cc1595b67347c68a3ac7463017f9fa8c19dd). The splash screen is made from normalbyproxy's design file (room photo, logo and web address in assets/splash/), and the repository states no permission for that artwork.
+homepage: https://github.com/sanomies/m-vave-fm-1-Normal-by-Proxy#readme
+distribution: source-only
+requires_stock: V15 or FM1 Open
+install_notes: >-
+  Open Actions, then Build firmware, then the latest run and its fm1-synth-firmware artifact, and flash FM1_OFFICIAL_OPEN.fwsc with M-VAVE's FM1 workbench. A later commit also builds an updater page with the firmware inside. The README gives no recovery notes; M-VAVE's workbench returns the FM-1 to its original V15.
+brick_risk: false
+tags: [synth-engine, subtractive, sh-101, ms-20, sequencer, fx, midi]
+versions:
+  - version: main @ 5246005
+    date: 2026-12-08
+    url: https://github.com/sanomies/m-vave-fm-1-Normal-by-Proxy/commit/5246005
+    notes: No tagged releases; this is the latest commit.

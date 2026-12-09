@@ -1,0 +1,38 @@
+device: m-vave-chocolate
+name: Chocolate MIDI Editor
+kind: tool
+summary: >-
+  Browser editor for the M-VAVE Chocolate and, since 0.2.0, the Chocolate Plus foot controllers over Web MIDI that sets the mode,
+  what each switch sends, the MIDI channel and the expression pedal, with a backup and restore file.
+description: >-
+  The page runs in Chrome or Edge with no install. It connects over USB, shows the pedal's mode and per-switch settings, lets the
+  user change the MIDI channel, the TRS jack and expression pedal behaviour, and writes the changes to the device after a
+  review step. Backup saves the unit's settings as a .bin file and Restore writes one back; the README asks for a backup before
+  any change. A developer panel offers MIDI input and output selection and a log. The SysEx packet format follows Chocolate
+  Studio, and the settings layout follows the captures in cbix's mvave-chocolate-sysex, checked against a pedal. The site is
+  static, with a workflow that deploys it to Cloudflare Workers when a release is published; the repository names no hosted
+  address.
+status: active
+authors:
+- name: Yudai Kobayashi (yudaikobayashi)
+  url: https://github.com/yudaikobayashi
+source: https://github.com/yudaikobayashi/chocolate-midi-editor
+source_status: open
+license: MIT
+license_notes: The LICENSE file is the MIT text, copyright 2026 Yudai Kobayashi.
+distribution: browser-installer
+install_notes: >-
+  Nothing is flashed. There is no hosted page named in the README, so run it locally with npm install and npm run dev and open
+  http://127.0.0.1:8788 in Chrome or Edge, with the pedal connected by USB. Use Backup first. The README says it is not made or
+  supported by M-VAVE and is used at your own risk.
+brick_risk: false
+tags: [editor, midi, usb-midi, web, backup]
+versions:
+- version: v0.2.0
+  date: 2026-12-09
+  url: https://github.com/yudaikobayashi/chocolate-midi-editor/releases/tag/v0.2.0
+  notes: Adds Chocolate Plus support (mode, MIDI channel, TRS jack, switch A to D commands, pedal command, backup and restore) and a new look.
+- version: v0.1.0
+  date: 2026-12-09
+  url: https://github.com/yudaikobayashi/chocolate-midi-editor/releases/tag/v0.1.0
+  notes: First release.

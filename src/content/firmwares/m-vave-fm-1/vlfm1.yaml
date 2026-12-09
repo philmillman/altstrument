@@ -1,0 +1,35 @@
+device: m-vave-fm-1
+name: VLFM1
+summary: >-
+  Monophonic wind synthesizer firmware inspired by the Yamaha VL70-m, played from a MIDI wind controller or the keys, with
+  wind settings, voice selection, editing and six saved Custom slots.
+description: >-
+  Written in C, it plays the two VL70-m factory preset banks from voice data the user builds locally, and runs on both CPU
+  cores at 360 MHz. The browser page builds, plays or installs the firmware from a VL70-m ROM the user supplies, together
+  with an optional Windlist library; the repository holds source, generators and a staging profile, not Yamaha data. It adds
+  USB MIDI and audio, Bluetooth MIDI, an effects engine and the ten onboard demos. An optional compressed profile adds 37
+  Windlist voices but can underrun on cold preset changes followed quickly by a note.
+status: active
+authors:
+- name: Going Digital (Peter Knight)
+  url: https://github.com/going-digital
+source: https://github.com/going-digital/VLFM1
+source_status: open
+license: unspecified
+license_notes: >-
+  No LICENSE file. NOTICE.md says the application and build tools are published for inspection and a project-wide
+  redistribution licence has yet to be selected. The platform patch derives from fm1-base and felucca-bsp (mostly MPL-2.0),
+  and the Yamaha ROM contents are separate local inputs.
+homepage: https://going-digital.github.io/VLFM1/
+distribution: browser-installer
+install_notes: >-
+  The browser page builds the package from the user's own VL70-m ROM and installs it over WebMIDI; the manual also uses the
+  fm1-base installer from the build checkout. The manual says that if the identity check reports another community or
+  open firmware, M-VAVE's stock FM-1.fwsc is restored through M-UPGRADE first.
+brick_risk: false
+tags: [synth-engine, midi, usb-audio, usb-midi, ble-midi]
+versions:
+- version: main @ 2841a89
+  date: 2026-12-08
+  url: https://github.com/going-digital/VLFM1/commit/2841a89
+  notes: No tagged releases; this is the latest commit.

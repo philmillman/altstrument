@@ -1,0 +1,44 @@
+device: behringer-kick
+name: kick-emulator
+kind: tool
+summary: >-
+  Runs the open-source KICK app, compiled to WebAssembly, in a browser tab with a clickable front panel, audio and Web MIDI,
+  and loads firmware bundles built from changed source; it does not flash a real unit.
+description: >-
+  The repository compiles the app from Music Tribe's published KICK source (see the KICK source code entry), added as a
+  submodule, with Emscripten and a small JUCE platform layer for the browser. The page draws the front panel, where the
+  screen, pads, keys, encoders and touch strip work, plays sound through Web Audio, records from the browser's audio input and
+  talks to MIDI devices through Web MIDI. A .kfw bundle built from modified source can be loaded into the page and kept in the
+  browser. The README says the original release does not build as it is, so the port replaces missing pieces such as the font
+  and the serial port library, and that the factory samples are absent. A USB update from the page is switched off because
+  nobody has tested it on a unit. It is separate from the desktop KickEmulator, and unofficial.
+status: active
+authors:
+- name: joshuadam
+  url: https://github.com/joshuadam
+source: https://github.com/joshuadam/kick-emulator
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the AGPL v3 text and docs/overview.md states AGPL-3.0-or-later. The app it builds is a git submodule of
+  MusicTribeOpenSource/0700-AAM, under the same licence; the open font SourceSans3 carries its own licence file. No firmware
+  image is committed.
+homepage: https://kick-emulator.joshuadam.com/
+distribution: browser-installer
+install_notes: >-
+  Open the hosted page in a browser that supports WebAssembly threads and Web MIDI. To build it yourself, run tools/setup.sh,
+  tools/build-firmware.sh, tools/build-site.sh and python tools/serve.py on Linux, macOS or Windows with Git Bash. Nothing is
+  written to a device; the page's USB update path is off.
+brick_risk: false
+tags: [emulator, web, sampler, sequencer, open-source]
+image:
+  url: https://raw.githubusercontent.com/joshuadam/kick-emulator/main/docs/images/device.png
+  alt: Rendered front panel of the emulated KICK with a black screen reading kick-emulator, four rows of lit pads, knobs, a touch strip and a jog wheel
+  credit: joshuadam
+  source_url: https://github.com/joshuadam/kick-emulator
+  first_party: true
+versions:
+- version: main @ 862438f
+  date: 2026-12-08
+  url: https://github.com/joshuadam/kick-emulator/commit/862438f56cf75df0e57b8c7cc728ff63b7c64683
+  notes: No tagged releases; this is the latest commit.

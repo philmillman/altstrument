@@ -1,0 +1,39 @@
+device: m-vave-mk-300
+name: OpenMK300
+summary: >-
+  Work in progress toward replacement firmware for the MK-300 as a bass processor: a C99 DSP engine with neural amp and cabinet IR blocks, a pi32v2 firmware target, a web editor and a desktop test rig. Not installable on a pedal yet.
+description: >-
+  The repository has four parts. core-dsp is a freestanding C99 engine at 48 kHz with 16 chain slots and parallel A/B
+  paths, holding a gate, compressor, octaver, pitch shifter, synth, neural amp model, cabinet IR and tuner. fw-mk300
+  is a firmware target for the pedal's JieLi AC792N that builds an application image and a packaged .fwsc offline, but
+  its own flash plan lists missing start-up code, flash and USB-MIDI drivers and an untested loader. web-editor is a
+  TypeScript editor over Web MIDI and Web Serial with a simulator of the 480 by 320 stage screen, and pc-harness is a
+  desktop rig for offline listening and CPU benchmarks. The hardware notes come from static study of the stock firmware
+  and mark the audio path, pin map and a recovery button combination as still open. The project lists the pedal's
+  hardware flashing status as no-go and asks for a flash dump, an external programmer and PCB photos. No M-VAVE
+  firmware image is committed.
+status: active
+authors:
+  - name: webadrianok12
+    url: https://github.com/webadrianok12
+source: https://github.com/webadrianok12/OpenMK300
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README gives no licence. pc-harness/third_party holds miniaudio.h, which
+  has its own public-domain or MIT-0 terms. The firmware_dump folder is empty and ignored by git, so the stock firmware
+  the author studied is not in the repository; the docs quote its hashes and offsets only.
+distribution: source-only
+install_notes: >-
+  Nothing to install on a pedal yet. ./scripts/verify.sh runs the offline build, tests and web editor build, and the
+  web editor starts with npm run dev. The README and docs/FW_FLASH_PLAN.md say not to flash any image to a unit
+  without a verified full 8 MiB flash backup and an external recovery path. The current image leaves the bootloader
+  area empty, so writing it as a full image would erase the bootloader, and the plan says a recovery method
+  (a boot mode or an external SPI programmer) is not yet confirmed.
+brick_risk: true
+tags: [bass, amp-sim, nam, ir, fx, editor, web, research, open-source]
+versions:
+  - version: main @ 2b7b182
+    date: 2026-12-09
+    url: https://github.com/webadrianok12/OpenMK300/commit/2b7b1822d90e0a8aed372a69843b9d2a40e87496
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+runs_on: [trimui-brick]
+name: FM1 Link
+kind: tool
+summary: >-
+  Small TrimUI Brick app that checks the handheld can send MIDI notes and knob sweeps to an FM-1 running Tonitor over USB, with a status light and buttons to choose the track and knob.
+description: >-
+  A test program written in C with SDL2 for the Brick's Knulli port menu. It looks for the FM-1 on the USB-C port, turns a status light green when found, and plays a slow note every few seconds on Tonitor track 1. The buttons hold a note, change the note, choose Tonitor track 1 to 6, sweep a chosen macro, filter, reverb or delay control, send all notes off and rescan for the unit. It writes a log file to send with a bug report. A GitHub Actions workflow builds the ARM64 port in Docker. The repository has two commits, no release and no licence file.
+status: active
+authors:
+- name: waxfangs
+  url: https://github.com/waxfangs
+source: https://github.com/waxfangs/fm1link
+source_status: open
+license: unspecified
+license_notes: >-
+  No licence file or licence statement was found in the repository.
+distribution: source-only
+requires_stock: Tonitor
+install_notes: >-
+  Build with make port, or run build-docker.sh to build for ARM64 in Docker, then copy dist/ports to the Brick's ports folder. Connect the FM-1 running Tonitor with a USB-C data cable and start FM1 Link from Ports. The app only sends MIDI and writes nothing to the FM-1.
+brick_risk: false
+tags: [handheld, midi, tonitor, test-tool]
+versions:
+- version: main @ d3de317
+  date: 2026-12-07
+  url: https://github.com/waxfangs/fm1link/commit/d3de317833634cdb36783838978a27adad5a8366
+  notes: No tagged releases; this is the latest commit.

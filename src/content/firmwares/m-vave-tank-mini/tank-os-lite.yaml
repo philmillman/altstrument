@@ -1,0 +1,39 @@
+device: m-vave-tank-mini
+name: Tank OS Lite
+summary: >-
+  Early C firmware for the Tank Mini that exposes a text protocol over USB serial and a footswitch escape to the USB download mode, with Python tools to back up, package, write and restore the unit. No effects yet and not tested on a pedal.
+description: >-
+  A first firmware for the Tank Mini's JieLi AC791N, written in C and built with the Pi32v2 compiler into an
+  application image. It starts the USB serial class, answers a small set of text commands, reads the footswitches
+  at start-up so that holding one while powering on enters the USB download mode, and can be told over serial to
+  reboot into that mode. It does not process audio. The tools read the whole flash into a backup, pack the image
+  into the pedal's application area with a JLFS packager, check the chip against the backup before erasing, verify
+  the write and restore the backup on request. The README says the bootloader, VM, BTIF, USR and key/MAC areas are
+  left alone and that the firmware has not been run on a pedal. The USB driver is a copy of felucca-bsp.
+status: active
+authors:
+  - name: Yuri Rangel
+    url: https://github.com/xxyurirangelxx
+source: https://github.com/xxyurirangelxx/Tank-OS-Lite
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file at its root and the README gives no licence. src/felucca/ holds unchanged copies of
+  felucca-bsp files under MPL-2.0 (its own LICENSE and NOTICE.md), and tools/jlfs and tools/third_party/jl-uboot-tool are
+  MIT copies. The jl-uboot-tool copy includes a 24 KB USB loader binary (wl82loader.bin) that the tools check by hash.
+  The repository contains no M-VAVE firmware image.
+distribution: source-only
+install_notes: >-
+  Build with python build.py, which needs Python 3 and a Pi32v2 compiler in .toolchain/. With the pedal in download
+  mode, tools/backup.py reads a full backup, make_image.py combines it with the build, and flash.py (with --dry-run
+  first) writes only the application area after the backup check; restore.py puts the backup back. Holding any
+  footswitch while powering on returns to the download mode, or tankos_link.py boot --yes does it from the running
+  firmware; the README says this escape is not yet validated on hardware, and that the footswitch is read only at start-up.
+  The backup holds the unit's key and MAC and should stay private.
+brick_risk: false
+tags: [platform, usb-cdc, research, open-source]
+versions:
+  - version: main @ 7545ebd
+    date: 2026-12-09
+    url: https://github.com/xxyurirangelxx/Tank-OS-Lite/commit/7545ebd8d4ac31b00a50ce16ac183b8f919662df
+    notes: No tagged releases; this is the latest commit.

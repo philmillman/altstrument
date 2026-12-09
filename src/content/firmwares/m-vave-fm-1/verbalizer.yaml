@@ -2,18 +2,19 @@ device: m-vave-fm-1
 name: Verbalizer
 kind: firmware
 summary: >-
-  Port of The Verbalizer, a Propeller vocal-tract instrument, to a voice that plays phonemes from the keys beside the stock sound in M-VAVE's open FM-1 firmware, or as the whole instrument in a second build.
+  Port of The Verbalizer, a Propeller vocal-tract instrument, to a build of M-VAVE's open FM-1 firmware in which the Verbalizer is the whole instrument, playing phonemes from the keys. It has run on one FM-1.
 description: >-
   The engine is the Propeller original's vocal-tract model translated to portable integer C, with its output checked
   sample for sample against the original assembly run in an emulator. It runs at 20 kHz and is resampled to the FM-1's
   44.1 kHz. Each key moves through trigger, sustain and release phases with a phoneme for each, in a words mode, a
   trigger-sustain-release mode and a formants mode that exposes the 13 tract parameters. MIDI notes with velocity, pitch
-  bend, the sustain pedal and controllers 102 to 119 are handled. The combined FM-1 build patches five files of M-VAVE's
-  open V14 firmware so the Verbalizer plays beside the stock instrument, adds a page opened with the SCL button, keeps the knobs
-  across restarts with SAVE and cuts the stock DX7 factory library from 128 voices to 4 to make room. A second build removes
-  the stock instrument and screens and leaves the Verbalizer as the whole instrument, with sixteen added words and fourteen
-  consonants. The README says both build and package and also run in the SDK's browser simulator, but neither has been run on an FM-1;
-  storing more than one sound and the original's stereo spatializer are not done.
+  bend, the sustain pedal and controllers 102 to 119 are handled. The firmware patches M-VAVE's open V14 firmware and
+  removes the stock instrument, sequencer, effects, samples, DX7 library and their screens, so the Verbalizer starts on
+  its own page and plays four voices. SAVE keeps the knobs across restarts, and the Bluetooth page stays. Sixteen words and
+  fourteen consonants are added to the original's sounds. An earlier build that kept the stock instrument alongside had
+  time for only three voices and was dropped on 2026-12-09. The README says the Verbalizer-only build was flashed to one
+  FM-1 and plays four voices with no dropped blocks, and that testing so far is one device and one afternoon; storing more
+  than one sound and the original's stereo spatializer are not done.
 status: active
 authors:
 - name: Dan Ray
@@ -24,18 +25,23 @@ license: MIT
 license_notes: >-
   The LICENSE file is MIT. The vocal tract derives from Chip Gracey's VocalTract, which Parallax also released under MIT.
   The README says a built firmware is a modified version of M-VAVE's GPL-3.0 application, so firmware builds and
-  firmware/fm1_open.patch are GPL-3.0, while the engine and the glue files stay MIT.
+  firmware/fm1_open_only.patch are GPL-3.0, while the engine and the glue files stay MIT.
 based_on: m-vave-fm-1/fm1-open
 distribution: source-only
 requires_stock: V14 open firmware sources
 install_notes: >-
   No package is published. firmware/install.py copies the engine into a checkout of m-vave/fm1_open at commit 4c7496d,
-  applies the patch and trims the factory bank, then the SDK's Build.ps1 needs JieLi's Windows PI32v2 toolchain 2.5.3 and
-  writes FM1_OFFICIAL_OPEN.fwsc. The README says to have a recovery method and the official firmware file ready before
-  flashing, because the build still reports itself as the official V14.
+  removes the stock sources and applies the patch, then the SDK's Build.ps1 needs JieLi's Windows PI32v2 toolchain 2.5.3.
+  The README says to
+  have a recovery method and the official firmware file ready before flashing, because the build still reports itself as
+  the official V14.
 brick_risk: false
 tags: [voice, synth-engine, speech, midi, emulator]
 versions:
+- version: main @ 6d13046
+  date: 2026-12-09
+  url: https://github.com/antfriend/MVAVE-FM1-Verbalizer/commit/6d13046
+  notes: No tagged releases; this is the latest commit. Since the previous row it drops the combined build and keeps only the Verbalizer-only firmware, which ran on a real FM-1 with four voices after a fix that skips settled vocal tracts and a branch-free CORDIC.
 - version: main @ c8424db
   date: 2026-11-18
   url: https://github.com/antfriend/MVAVE-FM1-Verbalizer/commit/c8424dbaab0cc2fd61c8a275b414af1b88b18662

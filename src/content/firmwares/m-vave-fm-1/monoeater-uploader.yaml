@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+name: Monoeater Uploader
+kind: tool
+summary: >-
+  Windows app for switching between FM-1 firmware packages: it lists the .fwsc files in a folder and flashes the chosen
+  one over USB MIDI with a two-press confirmation, built on fm1-base's installer script.
+description: >-
+  The app is a Python and Tkinter window that scans a folder of .fwsc packages, shows each one's identity, size and date,
+  marks the one already on the unit, and flashes a selected package after a second press within 2.5 seconds. The flashing
+  is done by fm1_install.py, the USB-MIDI installer from fm1-base, which the repository carries with its MPL-2.0 header.
+  It was written for swapping firmware between songs: the unit is silent while it rewrites itself, and the app touches MIDI
+  only while checking or flashing and runs at low CPU priority. A demo mode runs without a unit. The repository has an
+  English and an Indonesian manual, a web page with a clickable copy of the app, and a workflow that builds a
+  self-contained Windows executable with PyInstaller. It ships no firmware; the firmwares folder is left to the user.
+status: active
+authors:
+- name: monoeater
+  url: https://github.com/monoeater
+source: https://github.com/monoeater/FM_1-Monoeater-Firmware-Uploader
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README gives no licence statement. fm1_install.py carries an MPL-2.0 header
+  with copyright lines for Charles Vestal and Leo Kuroshita; uploader.pyw has no header. No firmware file is committed.
+homepage: https://monoeater.github.io/FM_1-Monoeater-Firmware-Uploader/
+distribution: source-only
+install_notes: >-
+  Install Python 3.12 with the mido and python-rtmidi packages, put .fwsc files in the firmwares folder and run
+  Monoeater-Uploader.bat; the repository's build workflow also makes a packaged Windows executable. Close any DAW that
+  holds the FM-1's MIDI port first. The README says that if a flash is cut off the FM-1 waits in update mode and the flash
+  can be repeated, and that holding OCT- while switching on and installing M-VAVE's firmware goes back to stock. The FM-1's
+  mask-ROM USB download mode is the further fallback.
+brick_risk: false
+tags: [flasher, utility, windows, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/monoeater/FM_1-Monoeater-Firmware-Uploader/main/docs/img/uploader.png
+  alt: "Monoeater Uploader window in demo mode: a list of five FM-1 firmware files with size and date, an upload button per row, a confirm button on the third and a wide orange PRESS AGAIN button"
+  credit: monoeater
+  source_url: https://github.com/monoeater/FM_1-Monoeater-Firmware-Uploader
+  first_party: true
+versions:
+- version: main @ aa7ff56
+  date: 2026-12-09
+  url: https://github.com/monoeater/FM_1-Monoeater-Firmware-Uploader/commit/aa7ff5615fa8936389b72ff8d6e14aeb82581d79
+  notes: No tagged releases; this is the latest commit.

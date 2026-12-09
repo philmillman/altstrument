@@ -1,0 +1,69 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: LIVEnPERF
+summary: >-
+  Live-performance firmware for the FM-1 and the SMK-37 Pro and Elite, forked from SLOOP: a setlist of songs with 16 sounds each, a SHOW mode that writes nothing to memory, bar-quantised song changes and MIDI pedal control.
+description: >-
+  A fork of SLOOP 2.8.5 that keeps its sound engines and reshapes the interface for playing on stage rather
+  than sequencing: a fixed tree of setlist, songs, optional parts and sounds, a stage screen, and a rehearsal
+  and a SHOW mode. In SHOW every control is a performance gesture and nothing is saved. Song and part changes
+  land on the bar, with count-in, fills and endings. Punch, drop and latch gestures, four performance knobs,
+  note patterns, layering of up to three tracks, a 24-pattern bank and user grooves are added. A MIDI pedalboard
+  maps 13 actions to a CC or a note, and a MIDI remote lets another keyboard press the unit's buttons. On the
+  SMK-37 the pads can pick songs, notes or the song's sounds, with faders and pad pressure; its hardware layer comes from Snoop37.
+  A browser emulator, a web editor and a companion app are published with it. The author calls it a public beta
+  and says it was tried in the emulator and on SMK-37 Pro and Elite units.
+status: active
+authors:
+  - name: Jimmhy Araya
+    url: https://github.com/jimmhyaraya
+source: https://github.com/jimmhyaraya/livenperf
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only for the code, inherited from Felucca and SLOOP. Felucca's icon atlas, panel image and
+  Hügelton sample pack are separate assets that the firmware does not use (SLOOP's drum kit is CC0), and msfa (Apache-2.0)
+  is used for the FM6 engine. GitHub shows the licence as GPL-3.0. The repository's docs/ folder holds the project's own
+  .fwsc packages and SLOOP 2.8.5's package; none of them matches M-VAVE's licensed FM-1 or SMK-37 images.
+homepage: https://livenperf.jimmhy.band/
+distribution: browser-installer
+requires_stock: FM-1, SMK-37 Pro or SMK-37 Elite
+install_notes: >-
+  Use the beta installer on the project site in Chrome or Edge, or tools/fm1_install.py with --model fm1, pro or elite,
+  and keep the unit connected until it reports that the install has finished. If an install is interrupted on an SMK-37
+  Pro or Elite, 0.8 and later start in update mode at the next power-on so the install can be run again; the author tested
+  this on the Pro only. On the FM-1, USB rescue is entered by holding OCT- at power-on. The author recommends a rescue
+  cable (a Seeed XIAO RP2040 with FM-1 Transporter) as the last resort and describes recovery in the manual.
+brick_risk: false
+tags: [live, performance, setlist, midi, pedalboard, sequencer, synth-engine, drums, editor, web]
+image:
+  url: https://raw.githubusercontent.com/jimmhyaraya/livenperf/livenperf/docs/manual/img/escenario-show.png
+  alt: LIVEnPERF stage screen in SHOW mode on a 240 by 240 display, with song S01, part 1, four named sounds, filter, space, distortion and loop knob readouts, 90 BPM and punch, drop and latch boxes
+  credit: Jimmhy Araya
+  source_url: https://github.com/jimmhyaraya/livenperf#readme
+  first_party: true
+versions:
+  - version: v0.9
+    date: 2026-12-08
+    url: https://github.com/jimmhyaraya/livenperf/releases/tag/v0.9
+    notes: Adds a pattern bank of up to 24 patterns shared by all songs, user grooves of up to 64 steps, live drum recording in the grid, user sounds U01 to U32 and velocity-scaled filter opening on SMK-37. The third user-sample area shrinks to 76 KB. Pre-release.
+  - version: v0.8
+    date: 2026-12-08
+    url: https://github.com/jimmhyaraya/livenperf/releases/tag/v0.8
+    notes: Boots on a factory song after a reset, adds saving a sound to a chosen slot and a held-HOME gesture over MIDI, and lets an interrupted SMK-37 install resume from update mode. Pre-release.
+  - version: v0.4
+    date: 2026-12-05
+    url: https://github.com/jimmhyaraya/livenperf/releases/tag/v0.4
+    notes: Adds a depth mark on every screen, level-by-level navigation with the presets knob, show-mode controls for punch, drop and latch, and the stage knob names. Pre-release.
+  - version: v0.3
+    date: 2026-12-05
+    url: https://github.com/jimmhyaraya/livenperf/releases/tag/v0.3
+    notes: Pre-release; the release page has no description.
+  - version: v0.2
+    date: 2026-12-03
+    url: https://github.com/jimmhyaraya/livenperf/releases/tag/v0.2
+    notes: Adds songs and a setlist, the stage screen with rehearsal and SHOW modes, scenes, note patterns, layering and 22 built-in drum grooves, and removes the note sequencer from the interface. Not yet measured on an FM-1. Pre-release.
+  - version: v0.1
+    date: 2026-12-03
+    url: https://github.com/jimmhyaraya/livenperf/releases/tag/v0.1
+    notes: Base release, SLOOP 2.8.5 with its own boot screen.

@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+name: FM-1 Mirror (davidzion1)
+kind: tool
+summary: >-
+  iPhone and iPad app, forked from David Ryan's FM-1 Mirror, that shows the FM-1's screen over USB-C or Bluetooth MIDI
+  from firmware with Big Screen or the fm1-base mirror, with a chord guide, five colour looks and a demo mode.
+description: >-
+  The fork adds support for the Big Screen protocol of M-VAVE's Open firmware and its variants, which also answers over
+  Bluetooth MIDI, next to the fm1-base mirror protocol of the original. Over Bluetooth the picture arrives about half a
+  second late, and over the cable without delay. The app starts mirroring by itself when an FM-1 is plugged in or paired,
+  shows the playing sound's name where the firmware reports it, keeps the display awake and offers a full-screen view and
+  layouts for a foldable iPhone Duo. It has English and German interfaces, a chord guide with the keys to hold, and a demo
+  that replays a recorded session without a unit. A long press on the status line records a new demo. The repository holds
+  a Swift package with the wire-format decoders and tests, and an English and a German guide. It needs iOS 17 or later and
+  builds with Xcode 26; there is no App Store release.
+status: active
+authors:
+- name: davidzion1
+  url: https://github.com/davidzion1
+- name: David Ryan (davidpryan)
+  url: https://github.com/davidpryan
+source: https://github.com/davidzion1/FM1-Mirror
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The README states MPL-2.0 for the fork and for the original by David Ryan; the repository has no LICENSE file. The
+  committed demo.syx (also under the package's test fixtures) is a recorded screen stream from a LOOM-8 session, not
+  firmware.
+based_on: m-vave-fm-1/fm1-mirror-ios
+distribution: source-only
+install_notes: >-
+  Open FM1Mirror.xcodeproj in Xcode 26 or later, set a signing team and run on an iPhone or iPad. The FM-1 needs firmware
+  that sends its screen: Big Screen on M-VAVE's Open firmware for Bluetooth and USB-C, or a firmware with the fm1-base
+  mirror for USB-C. The guide describes installing both, which writes firmware to the unit through other tools; the app
+  itself writes nothing to the unit.
+brick_risk: false
+tags: [ios, usb-midi, ble-midi, midi, chords, scales, ui, fork]
+versions:
+- version: main @ a4abf35
+  date: 2026-12-09
+  url: https://github.com/davidzion1/FM1-Mirror/commit/a4abf3595a3d840c7edab31de784cbcd9008ef8b
+  notes: No tagged releases; this is the latest commit.

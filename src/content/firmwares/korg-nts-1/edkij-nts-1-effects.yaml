@@ -1,0 +1,33 @@
+device: korg-nts-1
+name: edkij NTS-1 effects
+summary: >-
+  Six user effects for the original NTS-1, built with the logue SDK and written with ChatGPT's help: an infinite overdub delay, a glitch delay, an octaver, a gain and saturation stage, and two ensemble choruses.
+description: >-
+  InfiniD layers incoming audio into a loop of up to about 25 seconds with overdub and decay controls. GlitchB
+  captures, repeats and degrades short fragments of the input, with a hold that freezes the buffer. OctaClean
+  shifts pitch by up to two octaves either way. AmpClean adds gain from -6 to +36 dB with soft-clipping saturation.
+  StereoCh and SwarmCh are wide multi-voice choruses, the second built on independently moving voices. Most effects
+  come in separate builds for the modulation, delay and reverb slots, because each slot has its own effect API. The
+  author says the ideas and testing are theirs while AI helped write the code. The units are for the first-generation
+  NTS-1 digital kit only. The repository holds the C source, a project folder for each variant and the built units.
+status: active
+authors:
+  - name: edkij
+    url: https://github.com/edkij
+source: https://github.com/edkij/NTS-1-logue-sdk-custom-abilities
+source_status: open
+license: CC0-1.0
+license_notes: >-
+  The LICENSE file is the CC0 1.0 Universal text. The repository's built .ntkdigunit files are the author's own units.
+distribution: download
+install_notes: >-
+  Download the .ntkdigunit files for the slot you want from the NTS-1 release and load them with Korg's NTS-1 digital
+  Librarian or logue-cli. On Linux a large unit may need the ALSA MIDI SysEx buffer raised to 65536 if the transfer
+  stalls. To rebuild, copy a project folder into a copy of the SDK's dummy effect template for nutekt-digital and run make.
+brick_risk: false
+tags: [delfx, modfx, revfx, delay, chorus, pitch-shift, glitch, saturation, ai-assisted, nts-1]
+versions:
+  - version: NTS-1
+    date: 2026-08-27
+    url: https://github.com/edkij/NTS-1-logue-sdk-custom-abilities/releases/tag/NTS-1
+    notes: Rolling release named NTS-1 that holds the current units. Its assets were replaced up to 2026-09-10, when StereoCh 0.4 was added.

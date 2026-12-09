@@ -1,0 +1,30 @@
+device: m-vave-fm-1
+name: FM1-xchord
+summary: >-
+  Chord and scale MIDI controller for the FM-1: every key plays a chord or a note over USB and Bluetooth MIDI, with a 16-step sequencer and a small preview sound. It comes as standalone firmware and as an add-on module for fm1-dock.
+description: >-
+  The keys light the chosen root and scale, and in scale mode each lit key plays the diatonic chord on its pitch with its own complexity (triad to 11), inversion, octave and sus setting. White-key mode plays the scale's chords in order from the lowest key with the black keys as modifiers that stick to a key, and notes mode sends single notes and names a chord when several keys are held. Further features are strum, velocity modes, 16 presets, two banks of CC knobs, a 16-step sequencer with chord or note steps and a CC per step, and a preview sound (electric piano, dub stab or pad) that is off by default. It is built from one core in two forms: a standalone firmware with its own USB-MIDI and Bluetooth LE MIDI, and a module for fm1-dock 1.0.1 or later (m-vave-fm-1/fm1-dock) that sends through the dock's Bluetooth. The project page has a web installer and a browser emulator page. The README calls it a beta, tested on a real FM-1 and in the FM-1 emulator, and says saves are written only on units with the original flash chip.
+status: active
+authors:
+  - name: xrcstrecords
+    url: https://github.com/xrcstrecords
+source: https://github.com/xrcstrecords/fm1-xchord
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only because it reuses GPL code from AMBx (a fork of AMB-1) on Felucca's platform, fm1-dock and Velo. The Bluetooth code is Optimist's (GPL-3.0-only OR MPL-2.0, used as GPL-3.0-only), the radio start-up tables captured from M-VAVE's stock V15 are Apache-2.0 and the fonts are SIL OFL 1.1. The repository's docs/fw folder holds the project's own xchord-0.4.4.fwsc build.
+homepage: https://xrcstrecords.github.io/fm1-xchord/
+distribution: browser-installer
+install_notes: >-
+  Standalone: use the web installer on the project page in Chrome or Edge with a USB data cable, or run tools/fm1_install.py with xchord-0.4.4.fwsc. The README says the way back to stock firmware is M-VAVE's own updater. Add-on: install fm1-dock, drop xchord.dock on its console page, then hold HOME on the FM-1 and pick XCHORD. A unit with an unexpected flash chip does not save settings.
+brick_risk: false
+tags: [controller, midi, chords, scale, sequencer, bluetooth-midi, usb-midi, dock-module]
+versions:
+  - version: 0.4.4
+    date: 2026-12-08
+    url: https://github.com/xrcstrecords/fm1-xchord/releases/tag/v0.4.4
+    notes: Gives the package its own identity, FM-1_45100404; nothing else changes. The release holds xchord-0.4.4.fwsc, xchord.dock and SHA256SUMS.
+  - version: 0.4.3
+    date: 2026-12-08
+    url: https://github.com/xrcstrecords/fm1-xchord/releases/tag/v0.4.3
+    notes: Steps on the sequencer page that are in scale stay lit and empty steps stay dark.

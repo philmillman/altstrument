@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: SEQOSC
+summary: >-
+  Instrument for the FM-1 where a step sequencer of up to 32 steps runs at audio rate as the oscillator, then zooms down into clicks, so a key becomes a tempo and a chord a polyrhythm, with four resonant bands that ring on each click.
+description: >-
+  One pass round the pattern is one cycle of the wave, so the steps are the waveform and changing a step changes the tone. The ZOOM control slows the pattern by octaves until each step is a separate click, a key then sets a tempo and a chord plays as a polyrhythm. Four resonant band-pass filters, tuned to harmonics of the held key or to fixed notes, ring when a click strikes them, with Q up to 400. The pattern can start from fourteen shapes including sine, saw, square and number sequences such as binary, Rule 30, primes, Fibonacci and Morse, can mutate a step at a time, and can be drawn from played notes, so a melody becomes a waveform. PLAY runs the pattern as a melody of its own levels, and ARP can let the pattern choose the notes and rests. There are an envelope aimed at the bank or the pitch, an LFO that includes a tape stop on zoom, echo, hall and crush effects, 48 scales, eight sounds and eight user slots. It has six voices and a time guard that releases the oldest voice when a block runs long, with a load readout. From Dinghy it has MIDI clock sync, MIDI in and out, USB audio, mirror and a backup page, and the release carries builds for the SMK-37 Pro, Elite and MKE-P37. The README says it has not yet been installed on a physical FM-1.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/Seqosc
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. LICENSING.md keeps the upstream notices and lists separately licensed assets such as the IBM Plex Mono font. The JieLi SDK files are read from the builder's own checkout.
+homepage: https://github.com/jaak-stjaaques/Seqosc
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Download seqosc-0.0.1.fwsc from the v0.0.1 release and install it with tools/fm1_install.py over USB; the release also has seqosc-0.0.1-smk37.fwsc, -smk37-elite.fwsc and -smk37-mke.fwsc and a SHA256SUMS file. Or build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README says it has not been installed on a physical FM-1, so treat it as untested.
+brick_risk: false
+tags: [synth-engine, sequencer, generative, fx, filter, arpeggiator, scales, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/Seqosc/main/docs/screenshots/home.png
+  alt: "SEQOSC HOME page at audio rate: chord C4 E4 G4, sixteen step bars forming a wave over a cyan sine trace, with settings ZOOM AUDIO, SMOOTH 55%, BANK 0 and GLIDE OFF"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/Seqosc
+  first_party: true
+versions:
+- version: v0.0.1
+  date: 2026-12-08
+  url: https://github.com/jaak-stjaaques/Seqosc/releases/tag/v0.0.1
+  notes: First release. Packages for the FM-1 and for the SMK-37 Pro, Elite and MKE-P37 are attached, with a checksum file.

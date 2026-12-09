@@ -1,0 +1,37 @@
+device: designburg-vibe-fm-mk1
+name: PIKOVIBE
+summary: >-
+  Break machine for the VIBE FM: nine built-in recorded kits cut into sixteen slices, 38 punch-in effects and a "ghost" that plays slices and effects by itself on dice. It adds live input kits, a tape, a touch stage and DAW parameters; it runs in the Playground and plugin.
+description: >-
+  The VIBE FM edition of PIKOVIBE runs the same app and engine as the FM-1 edition and wraps them in what the VIBE FM adds. Sixteen pads and the white keys play the slices of a kit's groove, SHIFT with pads 1 to 11 or the black keys hold effects, and the ghost presses the same controls in the manner of Erica Synths' Pikocore XL. The nine kits are built into the firmware (1.5 MB in all), and an optional bank file can replace them. F3 LIVE records two bars of the audio input and cuts them into a kit, SHIFT with F3 overdubs, and F6 THRU runs the input through the effects and the tape. From 2.3 the Playground and plugin open on a 960 by 540 stage that is played by mouse or touch, every slice goes out as a MIDI drum note with start, stop and clock, and thirty values appear as DAW parameters. In a DAW it follows the host's tempo and bar lines. It was tested in the Playground, the plugin and the SDK's checks but not on VIBE Box hardware, which has not shipped. The VIBE FM edition is built with the VIBE FM SDK into a WebAssembly file and a plugin zip.
+status: active
+authors:
+  - name: ewlusky
+    url: https://github.com/ewlusky
+source: https://github.com/ewlusky/pikovibe
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT and notes a port of pikocore by Zack Scholl (MIT) and that the VIBE FM SDK files it builds with are Apache-2.0 and not part of the repository. The built-in kits come from the FM-1 edition's bank, which is cut from the Amen loops carried by CHOPPAH, breaks of Lyn Collins, Dennis Coffey and the Incredible Bongo Band records, and sample-pack and stem material (fm1/bank/SOURCES.md); the repository states no permission for the commercial recordings. FATED is PPEAK's "fated encounter" (CC BY 4.0).
+homepage: https://github.com/ewlusky/pikovibe#readme
+based_on: m-vave-fm-1/pikovibe
+distribution: browser-installer
+install_notes: >-
+  Load pikovibe.wasm in the VIBE FM Playground with "Load your own .wasm", or drop pikovibe.zip onto the VIBE FM plugin window. There is no install on hardware yet, because the VIBE FM Mk1 has not shipped, so hardware use is untested. The release also carries the FM-1 edition's .fwsc and pikovibe-kits.pvb.wav, the kits as a bank file.
+brick_risk: false
+tags: [drums, break, sampler, sequencer, fx, generative, looper, performance, sdk, web]
+image:
+  url: https://raw.githubusercontent.com/ewlusky/pikovibe/main/docs/screens.png
+  alt: "Four PIKOVIBE screens on the VIBE FM: page tabs above a blue break waveform cut into sixteen slices, a row of eleven effect keys and four value boxes"
+  credit: ewlusky
+  source_url: https://github.com/ewlusky/pikovibe#readme
+  first_party: true
+versions:
+  - version: 2.3.0
+    date: 2026-12-08
+    url: https://github.com/ewlusky/pikovibe/releases/tag/v2.3.0
+    notes: Adds the stage for the Playground and plugin, MIDI out with clock and thirty DAW parameters. The release holds pikovibe.wasm, pikovibe.zip, the kit bank, the FM-1 4.0.1 package and a screenshot.
+  - version: 2.0.0
+    date: 2026-12-07
+    url: https://github.com/ewlusky/pikovibe/releases/tag/v2.0.0
+    notes: A new firmware that runs the FM-1 3.6.1 app and engine on the VIBE FM, in place of the earlier tape looper.

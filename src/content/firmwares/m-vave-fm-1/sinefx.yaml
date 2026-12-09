@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: SINEFX
+summary: >-
+  One sine voice through fourteen effects in series and a Wasp-style filter for the FM-1: each press of FX rerolls the order and settings of the whole chain, with levels matched from roll to roll.
+description: >-
+  The effects are never edited by hand. Pressing FX rolls a new order and new settings for all fourteen: fold, drive, sub, ring, shift, crush, vowel, phaser, chorus, flange, slice, tape, reverse and reverb. WILDNESS sets how far the roll strays, HISTORY returns to any of the last eight rolls, SEL locks the order so only settings change, and SEL with FX shuffles only the order. A test tone measures each new chain, a leveler and a limiter keep one roll about as loud as the next, and the README gives a typical spread of 0.4 to 1.5 dB over 40 rolls. After the chain comes a 12 dB state-variable filter modelled on the Doepfer A-124 Wasp, with a morph from low-pass through band-pass and high-pass to notch, its own dirt and envelope. There is an arpeggiator, a 32-step sequencer with an auto-roll that makes a new chain every few bars, 48 scales, four voices or one gliding voice, and eight sounds with eight user slots, where SAVE keeps the whole roll. From Dinghy it has MIDI clock sync, MIDI in and out, USB audio, mirror and a backup page. The release also carries builds for the SMK-37 Pro, Elite and MKE-P37. The README says it was tested on a real FM-1.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/SineFx
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. LICENSING.md keeps the upstream notices and lists separately licensed assets such as the IBM Plex Mono font. The JieLi SDK files are read from the builder's own checkout.
+homepage: https://github.com/jaak-stjaaques/SineFx
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Download sinefx-0.0.1.fwsc from the v0.0.1 release and install it with tools/fm1_install.py over USB; the release also has sinefx-0.0.1-smk37.fwsc, -smk37-elite.fwsc and -smk37-mke.fwsc and a SHA256SUMS file. Or build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README warns to use it at your own risk.
+brick_risk: false
+tags: [synth-engine, fx, generative, filter, arpeggiator, sequencer, scales, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/SineFx/main/docs/screenshots/home.png
+  alt: "SINEFX HOME page: a scope trace above a strip of coloured blocks for the effect chain, with settings WILDNESS 50%, HISTORY NOW, CHAIN WET 100% and GLIDE OFF"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/SineFx
+  first_party: true
+versions:
+- version: v0.0.1
+  date: 2026-12-08
+  url: https://github.com/jaak-stjaaques/SineFx/releases/tag/v0.0.1
+  notes: First release. Packages for the FM-1 and for the SMK-37 Pro, Elite and MKE-P37 are attached, with a checksum file.

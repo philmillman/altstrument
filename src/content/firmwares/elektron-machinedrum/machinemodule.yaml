@@ -1,0 +1,44 @@
+device: elektron-machinedrum
+name: MachineModule
+kind: tool
+summary: Windows and macOS standalone instrument and VST3 that runs the Machinedrum's own voice and master-effects DSP code in an emulator, using a firmware file you supply; a desktop port of the MPC plug-in.
+description: >-
+  A JUCE interface around the sound engine of sd88me's MPC plug-in, with 16 track pads, SYN, AMP/EFX, ROUTE and LFO
+  pages, a master effects page for the original reverb, delay, EQ and dynamix routines, kit import from SysEx and an
+  optional multi-output layout. It loads Machinedrum OS 1.63 or the UW X.13 firmware as a .syx update or an 8 MB
+  flash image and keeps the path only, so no Elektron code is in the source or the downloads. ROM sample machines
+  need an extracted sample file in the same folder. There is no sequencer, RAM recording or input machines. Native
+  JIT execution of the voices and effects is used for speed. The README gives validation reports and CPU
+  figures measured by the author. The project credits sd88me, shnolk's Monomodule and the Gearmulator DSP emulator.
+status: active
+authors:
+  - name: AcidReff
+    url: https://github.com/AcidReff
+source: https://github.com/AcidReff/MachineModule
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The README and THIRD_PARTY_NOTICES.md state AGPL-3.0-only for the wrapper and the code taken from the MPC plug-in;
+  bundled emulator code (GPL-3.0), asmjit and Musashi keep their own licences.
+based_on: akai-mpc-live/machinemodule-mpc
+distribution: download
+requires_stock: Machinedrum OS 1.63 or UW X.13 (supplied by you)
+install_notes: >-
+  Download the build from the releases page (macOS Universal zip, or the Windows build in v0.4.4), choose your own
+  firmware file with the FIRMWARE button and set an audio device. The macOS builds are ad-hoc signed and not
+  notarised, so Open Anyway in Privacy and Security may be needed. Copy the whole VST3 bundle folder for use in a DAW.
+brick_risk: false
+tags: [emulator, synth-engine, drums, vst3]
+versions:
+  - version: v0.4.6
+    date: 2026-10-16
+    url: https://github.com/AcidReff/MachineModule/releases/tag/v0.4.6
+    notes: Turns on native ARM JIT for voices and master effects on Apple silicon; the author reports about 25 percent lower CPU use in Ableton, as a user observation.
+  - version: v0.4.5
+    date: 2026-10-16
+    url: https://github.com/AcidReff/MachineModule/releases/tag/v0.4.5
+    notes: Apple silicon fallback build that keeps the interpreter as the default.
+  - version: v0.4.4
+    date: 2026-10-14
+    url: https://github.com/AcidReff/MachineModule/releases/tag/v0.4.4
+    notes: Adds voice JIT on x64; the release carries the Windows x64 build.

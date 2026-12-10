@@ -1,0 +1,40 @@
+device: m-vave-pocket-amp
+also_devices: [m-vave-fm-1, m-vave-smc-pad-pocket]
+kind: tool
+name: Pocket Updater
+summary: >-
+  Native macOS app that identifies M-VAVE devices over USB MIDI, verifies firmware packages and installs them on the
+  Pocket AMP and FM-1, with backup and restore, and reads out SMC-PAD Pocket flash.
+description: >-
+  The app checks a package's SHA-256 against its device profile before it writes, backs up the original firmware and
+  restores official packages, using native helpers for the FM-1's ROM mode on macOS 14 or later. Pocket AMP updates
+  follow Pocket AMP Tools' OTA state machine. For the SMC-PAD Pocket and the Donner STARRYPAD MINI it reads the flash
+  twice over a private MIDI port and compares the two 512 KiB reads. Installing on pads, over USB HID or Bluetooth
+  RCSP with a Jieli hash-pair step, is marked experimental and not confirmed on hardware, and the docs say not to
+  start one without a way to recover the same unit. No firmware is included; packages are supplied by the user or
+  fetched from a GitHub release link the user pastes. Builds come from the repository's CI as ad hoc signed, not
+  notarized, macOS zips.
+status: active
+authors:
+- name: zentreq
+  url: https://github.com/zentreq
+source: https://github.com/zentreq/pocket-updater
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and the README says GPL-3.0-only for the updater. Third-party notices for the build
+  dependencies are kept in the source and the app bundle. The README says no proprietary device firmware is in the
+  repository, and the tree holds none.
+distribution: download
+install_notes: >-
+  No release page: download the zip from a successful macOS CI run on the Actions tab, or build it with
+  tools/PocketFXSwift/build.sh on a Mac. Back up the device first. The README warns that an accepted package or passing
+  CI is no guarantee of flashability. The pad installers are experimental, and the project says physical recovery of a pad is not
+  established.
+brick_risk: true
+tags: [flasher, backup, utility]
+versions:
+- version: main @ 913df4b
+  date: 2026-12-09
+  url: https://github.com/zentreq/pocket-updater/commit/913df4ba6b63ed872b5aad8d42864279f19b26dc
+  notes: No tagged releases; this is the latest commit. The README names version 0.3.20.

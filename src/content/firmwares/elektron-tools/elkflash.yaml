@@ -1,0 +1,36 @@
+device: elektron-tools
+also_devices: [elektron-analog-rytm, elektron-analog-four, elektron-digitone]
+name: elkflash
+kind: tool
+summary: Command-line flasher that sends an Elektron OS .syx to a unit over USB with the MIDI RPC upgrade commands, as Transfer does. It refuses files whose bootstrap is not stock, can skip the on-unit YES prompt, and has a stall check for Windows.
+description: >-
+  The tool lists MIDI ports, reads a unit's version and limits, and runs an upgrade with a dry-run mode that sends nothing
+  beyond reads. It writes the file in chunks sized from the limits the device reports, resends a chunk after a bad
+  checksum and can follow the device's own offsets. Before writing it checks the file's section table and compares the
+  bootstrap's SHA-256 with stock releases, and it refuses anything else with no override, so modified builds that keep the
+  stock bootstrap pass and the startup-menu recovery stays available. An optional --no-confirm skips the UPGRADE OS NOW
+  prompt, and the README lists the risks of that. On Windows a watchdog and a Plug and Play wait handle a MIDI service that
+  hangs and an Analog Four MKII that stalls on restart. The author flashed the Analog Four MKII, Analog Rytm MKII and
+  Digitone on hardware, lists other Elektron devices as checked but not flashed, and does not support the Octatrack,
+  Machinedrum or Monomachine. Only hashes are stored, no firmware.
+status: active
+authors:
+  - name: Iced-Cream
+    url: https://github.com/Iced-Cream
+source: https://github.com/Iced-Cream/elkflash
+source_status: open
+license: MIT
+homepage: https://github.com/Iced-Cream/elkflash
+distribution: source-only
+install_notes: >-
+  Python tool: run python -m elkflash from a checkout; Windows needs nothing else, macOS and Linux need python-rtmidi. The
+  unit must be on USB in a USB MIDI or Overbridge mode with its OS running. You supply the OS file. Back up projects first.
+  If an upgrade fails, the startup-menu OS upgrade over DIN MIDI with a stock file still works, because elkflash only sends
+  files with a stock bootstrap.
+brick_risk: false
+tags: [flasher, sysex, python, usb, windows]
+versions:
+  - version: main @ e35bf01
+    date: 2026-11-13
+    url: https://github.com/Iced-Cream/elkflash/commit/e35bf01ed6aa2a1e80455062b5b9623eb941d255
+    notes: No tagged releases; this is the latest commit.

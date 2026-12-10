@@ -1,0 +1,45 @@
+device: elektron-digitakt
+name: Digi CMI
+summary: Fairlight CMI-style sampler for the Digitakt mk1 as an elekloader mod. Track 1 becomes an eight-voice instrument that plays one sample across the keyboard, with loop modes, 8-bit RETRO, stereo spread and wavetable engines cut from the sample.
+description: >-
+  Adds a CMI machine to the FUNC + SRC list, usable on track 1 only; tracks 2 to 8
+  then act as its voices. Notes from track 1's trigs and from MIDI play the sample
+  from C3. Loop controls offer forward, reverse and ping-pong loops snapped to zero
+  crossings, with hold or sustain looping. RETRO steps the playback down to 8-bit
+  at several sample rates, SPRD alternates notes left and right, and a second page
+  shows the waveform with a playhead per note. The TIME engine cuts sixteen single
+  cycles from the sample and steps or crossfades through them, and the HARM engine
+  rebuilds those cycles from their first 32 harmonics. A small CPU meter appears in
+  the title bar. It conflicts with Digi Poly, dt8poly, DIGISLICER, Digi EQ and Digi
+  Matrix. Builds up to 0.14 and 0.25 ran on the author's unit; the other versions
+  were checked only in the digiemu emulator, and the latest, 0.42, has not been
+  heard on hardware. OS 1.53 addresses are only partly checked.
+status: active
+authors:
+  - name: neutronrabbit
+    url: https://github.com/neutronrabbit
+source: https://github.com/neutronrabbit/digicmi
+source_status: open
+license: MIT
+license_notes: Digi Poly code in mods/digicmi comes from digi1_mods and keeps its own MIT notice. No Fairlight code or samples are used.
+based_on: elektron-digitakt/digi1-mods
+distribution: patch-your-own
+requires_stock: "1.54"
+install_notes: >-
+  Build the .elemod from source with the elekloader SDK against your own official
+  OS 1.54 file (the repo has no firmware and no prebuilt mod), then add it in
+  elekloader together with the core and machine-pages mods and send the resulting
+  .syx with Elektron Transfer. The README says elekloader never touches the
+  bootloader, so flashing the official OS file restores the unit.
+tags: [machines, sampler, synth-engine, polyphony, wavetable]
+image:
+  url: https://raw.githubusercontent.com/neutronrabbit/digicmi/main/media/02-page1.png
+  alt: Emulator capture of the Digi CMI first page on a Digitakt, showing the sample name SUBAQUATIC and knobs for TUNE, RETRO, ENG, SAMP, SPRD and LEV
+  credit: neutronrabbit
+  source_url: https://github.com/neutronrabbit/digicmi#screens
+  first_party: true
+versions:
+  - version: v0.42
+    date: 2026-11-15
+    url: https://github.com/neutronrabbit/digicmi/tree/v0.42
+    notes: Git tag; no GitHub release page. Adds the HARM harmonic synth engine.

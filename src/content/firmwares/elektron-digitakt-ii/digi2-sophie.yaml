@@ -1,0 +1,36 @@
+device: elektron-digitakt-ii
+name: Digi2Sophie
+summary: SOPHIE for the Digitakt II (OS 1.17), a metallic percussion machine with seven models (FUSE, STACK, SPLIT, SHARD, PIPE, BOOM, KICK), built from FM and phase modulation with feedback, a crusher, drive and a ring delay. An elekloader mod.
+description: >-
+  A port of Matt Estela's Sophie voice from Schwung to the Digitakt II's DSP, with the PIPE and BOOM models taken from
+  Digisophie on the Digitakt mk1. The README credits the instrument and its design to those authors and describes this
+  repository as the adaptation to the Digitakt II's two SRC pages and frame. It has eleven parameters.
+
+  It needs core-dt2 1.3 and machines-dt2 (Digi2Core). On a unit all seven models and both pages worked; four SOPHIE
+  tracks played clean and a fifth started to crunch. A unit has run version 0.2.1.
+status: active
+authors:
+  - name: gdeo607
+    url: https://github.com/gdeo607
+source: https://github.com/gdeo607/Digi2Sophie
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. sphe_entry.s is AGPL-3.0-or-later (derived from DigiKit); the README says the DSP object, and
+  so the built .elemod, combines the two and should be passed on under the AGPL's terms. No Elektron firmware is
+  included.
+based_on: ableton-move/schwung-sophie
+distribution: patch-your-own
+requires_stock: "1.17"
+install_notes: >-
+  Link elemods/sophie-0.2.1.elemod with core-dt2 1.3 and machines-dt2 onto your own official OS 1.17 .syx using python -m
+  elekloader.patch from the author's elekloader dt2-stack branch. Send the result with Elektron Transfer and do not share
+  it, because it contains Elektron's OS. The bootloader is not touched. If the unit does not start, hold FUNC while
+  powering on, press TRIG 4 (OS UPGRADE) and send the official .syx over the MIDI DIN ports.
+brick_risk: false
+tags: [machines, synth-engine, percussion, fm, patcher]
+versions:
+  - version: main @ e753337
+    date: 2026-11-24
+    url: https://github.com/gdeo607/Digi2Sophie/commit/e753337eddfdc4c9b38c619012782472c1e21807
+    notes: No tagged releases; this is the latest commit. The built mod is version 0.2.1.

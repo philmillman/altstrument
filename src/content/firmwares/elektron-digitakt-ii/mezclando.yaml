@@ -1,0 +1,41 @@
+device: elektron-digitakt-ii
+name: Mezclando
+summary: Transition mode for the Digitakt II (OS 1.17) that brings the tracks of a reference pattern into the playing pattern one at a time, with their trigs and sounds, so patterns can be mixed live without stopping playback.
+description: >-
+  SONG opens the mode. You pick a reference pattern, press a TRIG key to replace that track with the reference's version,
+  set track levels on encoders A to H, mute with FUNC plus TRIG and undo the last import. YES loads the whole reference
+  pattern with its kit using the stock copy and paste. FUNC plus SONG and TRK plus SONG keep the stock SONG functions.
+  Mezclando only calls the firmware's own copy, paste, undo, level and mute functions and stores nothing of its own.
+
+  The author provides a browser patch page that builds the file from your own OS 1.17 .syx locally and checks the result
+  against a published SHA-256. A more complete version with extra DJ-style effects is mentioned as in development and is
+  not part of the repository. English and Spanish READMEs.
+status: active
+authors:
+  - name: Oicul
+    url: https://github.com/Lucioic
+source: https://github.com/Lucioic/mezclando
+source_status: open
+license: GPL-3.0-or-later
+license_notes: The LICENSE file is GPL-3.0 and NOTICE.md states GPL-3.0-or-later. The repository holds no Elektron firmware; dist/ and docs/catalog/ hold the built .elemod mod and the core it needs.
+homepage: https://lucioic.github.io/mezclando/
+distribution: patch-your-own
+requires_stock: "1.17"
+install_notes: >-
+  Use the patch page or build from source with an m68k-elf GCC, and supply your own official Digitakt_II_OS1.17.syx; the
+  1.0.0 result must have the SHA-256 the README gives. Back up the +Drive, then send the file with Elektron Transfer
+  (DROP). Only the main OS is changed; the bootloader is untouched. To restore, send the official 1.17 file the same way,
+  or if the unit does not start, hold FUNC while powering on, choose TRIG 4 (OS UPGRADE) and send it over MIDI DIN only.
+brick_risk: false
+tags: [performance, patterns, mixing, patcher, ui]
+image:
+  url: https://raw.githubusercontent.com/Lucioic/mezclando/main/docs/img/tracks.png
+  alt: Monochrome 512 by 256 TRACKS screen of Mezclando showing eight track level meters labelled T1 to T8, with T1 and T3 highlighted, and a cocktail glass icon at the right edge
+  credit: Oicul
+  source_url: https://github.com/Lucioic/mezclando#readme
+  first_party: true
+versions:
+  - version: v1.0.0
+    date: 2026-11-04
+    url: https://github.com/Lucioic/mezclando/releases/tag/v1.0.0
+    notes: First public release.

@@ -1,0 +1,34 @@
+device: elektron-digitakt-ii
+also_devices: [elektron-digitakt, elektron-analog-four, elektron-analog-rytm]
+name: elektron-screen-tool
+kind: tool
+summary: Python script that reads an Elektron instrument's screen over MIDI SysEx and shows it live in the terminal or a resizable window, with snapshots, GIF, MIDI and audio-synced video recording. A derivative of jakobbak's screendump.
+description: >-
+  Supports the Digitakt, Digitakt II, Analog Four MKII and Analog Rytm MKII, and
+  the Octatrack on a modded unit; other models are listed as unmapped and can be
+  probed with a trace mode that sends a single read request. Over USB the capture
+  reaches 26 to 30 frames a second, over 5-pin DIN about 3. The window mode scales
+  in whole-number steps for OBS window capture and can pair with an audio input to
+  write an MP4 through ffmpeg. Nothing is written to the instrument. Elektron
+  Transfer must be closed because it holds the USB MIDI ports. The README credits
+  the capture and decoding routines to jakobbak's screendump and adds Digitakt II
+  support, the window and the audio recording.
+status: active
+authors:
+  - name: Fadedlimes
+    url: https://github.com/Fadedlimes
+source: https://github.com/Fadedlimes/elektron-screen-tool
+source_status: open
+license: MIT
+based_on: elektron-digitakt/screendump
+distribution: source-only
+install_notes: >-
+  Single Python 3 script; install python-rtmidi, plus sounddevice for audio,
+  ffmpeg for video and tkinter for the window. Run it with --list-midi to find
+  the ports, then screendump -x --instrument dtii --gui. Nothing is flashed.
+tags: [screen, display, midi, sysex, python, utility]
+versions:
+  - version: main @ 00d829c
+    date: 2026-11-07
+    url: https://github.com/Fadedlimes/elektron-screen-tool/commit/00d829cb35bbf9407d643c6eb98a9a5e607d9825
+    notes: No tagged releases; this is the latest commit.

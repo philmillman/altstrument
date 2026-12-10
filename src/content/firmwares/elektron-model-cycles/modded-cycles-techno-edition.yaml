@@ -1,0 +1,57 @@
+device: elektron-model-cycles
+name: Modded Cycles Techno Edition
+summary: One patched OS for Model:Cycles 1.13 with 22 extra machines (909, 808, 606 and 707 percussion, acid and growl basses, FM, sampler, granular, wavetable), a filter and insert effect on every track, sidechain, a master DJ EQ, 6-channel USB audio and a companion plug-in.
+description: >-
+  Built on the Modded-Cycles toolchain. A browser builder or a Python patcher takes your own official OS 1.13 file,
+  applies the mods, checks the result against an expected hash and writes a .syx; the repository never holds Elektron
+  code. The added machines include a rumble kick, modal metal, Braids, a supersaw, a six-operator FM machine that reads
+  DX7 voice banks you supply, a MIDI machine and sample-based SAMPLER, GRANULAR and WAVETABLE machines, with sample
+  locks per step. Other changes cover a second LFO per track, Turing-machine LFO waves, an arpeggiator with chords, a
+  CPU monitor and CPU budget, and screen changes. A VST3, AU and standalone plug-in for Mac, Windows and Linux shows the
+  machine knobs and follows the track picked on the unit; it is under a different licence from the firmware. A
+  Model:Samples build is offered as experimental and was installed through the startup menu on a real unit. The author
+  says the firmware has been played on hardware, tests every part in emulation, and treats it as experimental. The
+  release notes describe a series of crash fixes, most tested in emulation only.
+status: active
+authors:
+  - name: mbreilly
+    url: https://github.com/mbreilly
+  - name: 18nelli18
+    url: https://github.com/18nelli18
+source: https://github.com/mbreilly/Modded_cycles_techno_edition
+source_status: open
+license: MIT
+license_notes: >-
+  MIT for the firmware tooling, copyright m_reilly, 18nelli18 and Modded-Cycles contributors. The plugin/ folder is
+  AGPL-3.0, and third-party code listed in THIRD-PARTY-NOTICES.md keeps its own licence. The README says no Elektron
+  firmware is included; the patch data holds hashes and replacement bytes only, and no OS image was seen in the tree.
+homepage: https://mbreilly.github.io/Modded_cycles_techno_edition/
+based_on: elektron-model-cycles/modded-cycles
+also_devices: [elektron-model-samples]
+distribution: browser-installer
+requires_stock: "1.13"
+install_notes: >-
+  Drop your official model-cycles_OS1.13.syx on the web builder (or run patch.py from the release zip), download the
+  patched .syx and send it with Elektron Transfer over USB or through the startup menu over MIDI IN. For a Model:Samples
+  pick that option and supply both official OS files; the startup menu route over MIDI IN is the one the author tested.
+  Back up projects and samples first. Only the main OS changes, so sending the official file again restores stock; set
+  tracks that use added machines back to stock machines before returning.
+brick_risk: false
+tags: [machines, drums, synth-engine, sampler, fm, fx, filter, usb-audio, lfo, vst3, au]
+versions:
+  - version: v1.22
+    date: 2026-12-03
+    url: https://github.com/mbreilly/Modded_cycles_techno_edition/releases/tag/v1.22
+    notes: Fixes a crash when a machine in use was swapped out of fast memory during pattern, kit or project changes.
+  - version: v1.21
+    date: 2026-12-02
+    url: https://github.com/mbreilly/Modded_cycles_techno_edition/releases/tag/v1.21
+    notes: Per-step sample locks on SAMPLER, GRANULAR and WAVETABLE tracks.
+  - version: v1.20
+    date: 2026-12-02
+    url: https://github.com/mbreilly/Modded_cycles_techno_edition/releases/tag/v1.20
+    notes: Turing LFO waves now step at the same rate as RND.
+  - version: v1.19
+    date: 2026-12-01
+    url: https://github.com/mbreilly/Modded_cycles_techno_edition/releases/tag/v1.19
+    notes: Fixes a crash when the PAGE menu switched Mod from PTN to TRK.

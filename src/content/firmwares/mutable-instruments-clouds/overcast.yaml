@@ -1,0 +1,50 @@
+device: mutable-instruments-clouds
+name: Overcast
+summary: Clouds firmware that turns the module into a four-voice chord synth with Ensemble Strings, Tonewheel Organ, Vox Choir and FM Glass Pad engines, chord tables, chorus, tape delay and plate reverb, set up from a browser page.
+description: >-
+  The four slots each hold a complete sound: an engine, a chord from one of four
+  tables of 12 (Lush, Just/Drone, Neo-Riemannian, Maqam), one of eight voicings,
+  a Juno-style filter, an attack/release envelope, and drone or triggered play.
+  V/OCT sets the chord root, a CV picks the chord, and a gate on TRIG fires a
+  triggered slot. The audio input passes through the effects, and a clock on the
+  POS jack times the delay. A browser setup page remaps knobs and CV, edits the
+  chord tables and starting values, and builds the flash file; once v0.9 is on
+  the module it can send only the setup in about 22 seconds. The source builds
+  inside Mutable Instruments' eurorack tree as a submodule, and the author says
+  the release build reproduces the released WAV byte for byte. Called Poly-4
+  before v0.9. Tested on an original Clouds; clones are untested.
+status: active
+authors:
+  - name: almogzach
+    url: https://github.com/almogzach
+source: https://github.com/almogzach/overcast
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, with portions copyright Emilie Gillet (Mutable
+  Instruments). GitHub reports it as NOASSERTION because of the extra lines.
+  The eurorack submodule keeps its own licences (software MIT, hardware
+  CC BY-SA 3.0).
+homepage: https://almogzach.github.io/overcast/
+distribution: download
+requires_stock: Clouds with the stock audio bootloader
+install_notes: >-
+  Unpatch the module and play the firmware WAV from the download page into IN L
+  at about 75 percent volume while holding FREEZE at power-up. A green fill means
+  it worked; four red blinks mean the signal was too weak or noisy, so adjust
+  the level and play it again. Flashing leaves the bootloader, calibration and
+  saved sounds alone. To go back, play the official Clouds update file the same
+  way.
+brick_risk: false
+tags: [chords, synth-engine, reverb, delay, chorus, editor]
+image:
+  url: https://raw.githubusercontent.com/almogzach/overcast/main/docs/img/setup-page.png
+  alt: "The Overcast setup page: a sketch of the Clouds panel for slot 1 (Ensemble) with its knob functions, and drop-down menus on the right for remapping each knob and CV jack"
+  credit: almogzach
+  source_url: https://github.com/almogzach/overcast#readme
+  first_party: true
+versions:
+  - version: main @ 987ea3c
+    date: 2026-12-10
+    url: https://github.com/almogzach/overcast/commit/987ea3cc97de23208ff863a57464ce1408bc8d28
+    notes: No tagged releases; this is the latest commit. The changelog lists v0.9 as the first public release.

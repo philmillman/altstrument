@@ -1,0 +1,34 @@
+device: elektron-tools
+also_devices: [elektron-analog-rytm, elektron-analog-four, elektron-digitone]
+name: elkbench
+kind: tool
+summary: Local MCP server that gives AI agent sessions shared tools for testing Elektron units and emulators. Sessions claim a unit, run test plans, flash an OS, capture screens and USB audio and take Total Recall images, and a hardware run needs the person's go.
+description: >-
+  A per-PC daemon owns the MIDI ports, ASIO and the Overbridge Engine connection, and a per-session launcher serves the MCP
+  tools. Units are claimed by one session at a time through a lock tool with a hook and a desktop pane for Claude Code.
+  Plans run in an emulator first, and a hardware run or flash needs an emulator pass of the same steps and the person's
+  approval. Other tools check plans, run batches of emulator runs with statistics, read the data store, record and check USB
+  audio, and use a configurable write policy. It wraps the author's analoghealth, elkflash and analog-emu and digiemu
+  emulators. Tested on the Analog Rytm MKII, Analog Four MKII and Digitone; Digitakt support is untried on hardware. It is
+  aimed at people testing mods and does not ship firmware.
+status: active
+authors:
+  - name: Iced-Cream
+    url: https://github.com/Iced-Cream
+source: https://github.com/Iced-Cream/elkbench
+source_status: open
+license: GPL-2.0-or-later
+license_notes: The LICENSE file holds GPL version 2 and the README grants the later-version option.
+homepage: https://github.com/Iced-Cream/elkbench
+distribution: source-only
+install_notes: >-
+  Needs Windows or Linux and Python 3.11 or newer. Register launcher.py with an MCP client, for example claude mcp add
+  elkbench -- python launcher.py, and set paths in config.toml for analoghealth, elkflash and the emulators. Flashing and
+  hardware plans only run after a claim, an emulator pass and the person's approval.
+brick_risk: false
+tags: [mcp, ai, testing, emulator, flasher, audio, python]
+versions:
+  - version: main @ ab4cb9a
+    date: 2026-11-14
+    url: https://github.com/Iced-Cream/elkbench/commit/ab4cb9a33e6a3f9cba8cd99aba2995529fe8d971
+    notes: No tagged releases; this is the latest commit.

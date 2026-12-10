@@ -1,0 +1,38 @@
+device: elektron-digitakt-ii
+name: Digi2ElixirPotionsDRUM
+summary: ELIXIR, a drum-synthesis machine for the Digitakt II (OS 1.17) with four voice models (drum, snare, cymbal, hi-hat), each with a pitch sweep and a transient, written after the voices of the LXR drum machine firmware. An elekloader mod.
+description: >-
+  One machine holds four models chosen with the MODEL knob. DRUM phase-modulates a carrier with a sine, SNARE adds
+  band-passed noise, and CYMBAL and HIHAT use two square modulators. It has eleven parameters over two SRC pages. The DSP
+  voice is built with DigiKit's patch kit, and the voice models follow the LXR firmware's drum, snare, cymbal and
+  hi-hat code.
+
+  It needs core-dt2 1.3 and machines-dt2 (Digi2Core) and takes machine type 12. A unit has run version 0.3.1. The repository
+  includes host tests that render example sounds and check that no setting produces NaN or runaway output.
+status: active
+authors:
+  - name: gdeo607
+    url: https://github.com/gdeo607
+source: https://github.com/gdeo607/Digi2ElixirPotionsDRUM
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README says GPL-3.0-only, except lxm_entry.s, which is AGPL-3.0-or-later (derived
+  from DigiKit); the README says the DSP object combines the two under section 13 of both licences. The voice models
+  follow the LXR firmware, which the README credits as GPL-3.0. No Elektron code or firmware is included.
+based_on: sonic-potions-lxr/lxr-firmware
+distribution: patch-your-own
+requires_stock: "1.17"
+install_notes: >-
+  Link elemods/elixir-0.3.1.elemod with core-dt2 1.3 and machines-dt2 onto your own official OS 1.17 .syx using python -m
+  elekloader.patch from the author's elekloader dt2-stack branch. Send the result with Elektron Transfer and do not share
+  it, because it contains Elektron's OS. It does not work with DrumVoice or older LXR test builds. The bootloader is not
+  touched. If the unit does not start, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the official .syx
+  over the MIDI DIN ports.
+brick_risk: false
+tags: [machines, synth-engine, drum-synth, patcher]
+versions:
+  - version: main @ 2982ff3
+    date: 2026-11-24
+    url: https://github.com/gdeo607/Digi2ElixirPotionsDRUM/commit/2982ff3bfb14171a442f2e19a2285bfe7f558f64
+    notes: No tagged releases; this is the latest commit. The built mod is version 0.3.1.

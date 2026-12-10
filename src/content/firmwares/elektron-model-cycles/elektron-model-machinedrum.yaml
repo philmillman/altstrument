@@ -1,0 +1,34 @@
+device: elektron-model-cycles
+name: Elektron-Model-Machinedrum
+summary: Browser patcher that adds three Machinedrum machines, TRX-B2, TRX-SD and TRX-CH, to your own Model:Cycles OS 1.13, ported sample for sample from the Machinedrum UW OS 1.63 DSP code.
+description: >-
+  Built on the Modded-Cycles toolchain. You drop your official Model:Cycles OS 1.13 and Machinedrum UW OS 1.63 files into the
+  page, which reads the knob tables and filter coefficients from the Machinedrum file at build time and returns a
+  patched .syx; the repository holds no Elektron bytes. The machines sit in slots 7 to 9 with a PUNCH switch and
+  extra controls, and TRX-CH gains a resonance control the Machinedrum does not expose. The C cores were compared sample by
+  sample with the original DSP code in an emulator. TRX-B2 and TRX-SD are reported tested on a real Model:Cycles and
+  TRX-CH in emulation only. A command-line builder produces the same output. Flashing needs a MIDI interface on the
+  TRS MIDI input, which is also how the Startup Menu restores official OS. Notes and some docs are in French.
+status: active
+authors:
+  - name: Talachan12
+    url: https://github.com/Talachan12
+source: https://github.com/Talachan12/Elektron-Model-Machinedrum
+source_status: open
+license: unspecified
+license_notes: No licence file for the project's own work; the bundled toolchain and tweaks carry MIT licence files from drumkilla, Model-TG and Braids.
+homepage: https://talachan12.github.io/Elektron-Model-Machinedrum/
+based_on: elektron-model-cycles/modded-cycles
+distribution: patch-your-own
+requires_stock: Model:Cycles OS 1.13 and Machinedrum UW OS 1.63 (supplied by you)
+install_notes: >-
+  Build the patched .syx in the web page or with python3 tools/build.py, check the printed hash against the one in the
+  README, then flash with FLASH.md. The bootloader is left untouched, so the Startup Menu over MIDI IN can bring back the
+  official OS; keep a MIDI interface on hand and back up projects first.
+brick_risk: false
+tags: [machines, synth-engine, drums, patcher, web]
+versions:
+  - version: main @ 70e1483
+    date: 2026-10-12
+    url: https://github.com/Talachan12/Elektron-Model-Machinedrum/commit/70e1483535c5a6919ff170ce3b79ba4a10c066ac
+    notes: No tagged releases; this is the latest commit.

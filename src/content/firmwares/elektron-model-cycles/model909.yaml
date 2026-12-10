@@ -1,0 +1,41 @@
+device: elektron-model-cycles
+name: model909
+summary: TR-909 drum kit for Model:Cycles OS 1.13 that replaces the six stock machines with circuit-modelled kick, snare, toms, rim and clap, plus hats and cymbals from four WAV files you supply. The experimental branch adds 808 and 606 voices.
+description: >-
+  The kick, snare, toms, rim and clap are integer models of the 909 circuits with constants fitted to recordings of a
+  real unit, written from scratch in C. The hats and cymbals are not modelled: the build step converts four WAVs you
+  provide (closed hat, open hat, crash, ride) into a small ADPCM bank, and none are included in the repository. The
+  v1.0 release is the stable 909-only version. The main branch is marked experimental: it adds 808 and 606 voices on
+  SHAPE and moves some knobs, and has been checked in emulation and on one Model:Samples. Voices run through Model-TG's
+  track stage, and 6-channel USB audio is ticked with it. The same build works on a Model:Samples running the Cycles OS.
+  It does not combine with the MACRO, ACID or Syntakt-engine machines. The README says the web flasher for the
+  experimental version was not public yet, so it has to be built from source with a fork of Modded-Cycles and a
+  ColdFire cross-compiler. The 909 voices are also used by the Supermodel Edition fork.
+status: active
+authors:
+  - name: DMDaudio
+    url: https://github.com/DMDaudio
+source: https://github.com/DMDaudio/model909
+source_status: open
+license: MIT
+license_notes: Written from scratch; builds on Modded-Cycles and Model-TG, both MIT. The README says the repository contains no Elektron firmware and no samples, and that a build containing your own samples should only be shared if their licence allows it.
+based_on: elektron-model-cycles/modded-cycles
+also_devices: [elektron-model-samples]
+distribution: source-only
+requires_stock: "1.13"
+install_notes: >-
+  Build with the tools of DMDaudio's Modded-Cycles fork: encode your four WAVs into a sample bank, then run the build
+  script on your own official model-cycles_OS1.13.syx and send the .syx with Elektron Transfer. A Model:Samples build is
+  packed with a separate script and needs its own official OS file. To go back, install the official OS after clearing
+  patterns that use a machine the stock OS does not have, since the MACHINES menu can freeze otherwise.
+brick_risk: false
+tags: [machines, drums, synth-engine, sampler]
+versions:
+  - version: main @ 2534dc0
+    date: 2026-10-27
+    url: https://github.com/DMDaudio/model909/commit/2534dc00637fe2f9f83833614d0db4103bad28aa
+    notes: Experimental branch with 808 and 606 voices; the latest commit.
+  - version: v1.0
+    date: 2026-10-27
+    url: https://github.com/DMDaudio/model909/releases/tag/v1.0
+    notes: Stable 909-only version.

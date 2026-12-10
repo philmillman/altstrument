@@ -1,0 +1,43 @@
+device: elektron-digitone
+also_devices: [elektron-digitakt]
+name: Flex+
+summary: Elekloader machine mod that routes the audio inputs or other tracks into a track on the Digitone mk1 / Keys (OS 1.44) and Digitakt mk1 (OS 1.54), with a pitch shifter and an oscilloscope on the machine page.
+description: >-
+  Each Flex+ track takes one source, either the left or right input or another track, and runs it through a
+  low-CPU two-tap pitch shifter (plus or minus 24 semitones, gain and dry/wet mix) while the page shows a scope
+  of the chosen input. Internal tracks are tapped after their filter and AMP stage, one block late, and a track
+  cannot select itself. The Digitakt has a regular build and an optional FAST AUDIO build that puts the shifter
+  loop in on-chip memory and needs digihealth. The README says the builds are linted and benchmarked and that
+  the current scope revision still needs hardware verification. Only compiled .elemod files are in the repository.
+status: active
+authors:
+  - name: DigiAlchemydsp
+    url: https://github.com/DigiAlchemydsp
+source_status: binary-only
+license: GPL-2.0-or-later
+license_notes: The README says GPL-2.0-or-later and the LICENSE file is the GPL version 2 text, but the repository holds only built .elemod files and no source.
+homepage: https://github.com/DigiAlchemydsp/Flex-Plus
+distribution: patch-your-own
+requires_stock: 1.44 (Digitone), 1.54 (Digitakt)
+install_notes: >-
+  In elekloader (elektron-tools/elekloader) pick your own stock OS, add the core and companion mods (core-dn1 4.0 and machines 0.2 on
+  the Digitone; core 4.0 and machine-pages 1.1 on the Digitakt) and then the matching Flex+ .elemod, build and
+  send it with Elektron Transfer. Use either the regular or the FAST Digitakt file, not both. To go back, hold
+  FUNC while powering on, choose the OS upgrade entry and send the stock OS; the bootloader is not touched.
+brick_risk: false
+tags: [machines, fx, audio-input, pitch-shift]
+image:
+  url: https://raw.githubusercontent.com/DigiAlchemydsp/Flex-Plus/main/flexbus-syn1.png
+  alt: Flex+ SYN1 page on the Digitone showing a scope trace above TUNE, GAIN and MIX dials and the INPUT cell set to track 1
+  credit: DigiAlchemydsp
+  source_url: https://github.com/DigiAlchemydsp/Flex-Plus
+  first_party: true
+versions:
+  - version: v1.1
+    date: 2026-11-10
+    url: https://github.com/DigiAlchemydsp/Flex-Plus/releases/tag/v1.1
+    notes: Adds the optional Digitakt FAST AUDIO build.
+  - version: v1.0
+    date: 2026-11-07
+    url: https://github.com/DigiAlchemydsp/Flex-Plus/releases/tag/v1.0
+    notes: First release, with a Digitone and a Digitakt build.

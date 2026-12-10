@@ -1,0 +1,46 @@
+device: elektron-analog-rytm
+also_devices: [elektron-analog-four]
+name: analoghealth
+summary: elekloader mod for the Analog Rytm MKII and Analog Four MKII, ported from digihealth. SYSTEM INFO shows CPU, DSP and RAM in the top bar, and REMOTE KEYS presses buttons and turns encoders over USB.
+description: >-
+  Two rows go into SETTINGS. SYSTEM INFO shows CPU and DSP load and free RAM in the top bar, with free sample memory on the
+  Rytm, and a read-only diagnostics channel over USB MIDI answers the same figures to tools/analogusb.py. REMOTE KEYS lets
+  that script press any panel key, turn encoders and, on the Rytm, strike pads and replay a logged performance, while keys
+  held on the panel win over the computer. On the Rytm with core-ar2 0.16 a DSP SETTINGS menu adds checkboxes for sample, FX
+  and UI skipping and for clearing a silent reverb or delay, of which two slightly change the sound. digihealth's FAST AUDIO
+  is not ported. A standalone patcher puts only the remote keys into a stock OS file. The Rytm build is for OS 1.74 and the
+  Analog Four build for OS 1.56; the author reports passes on both units and in an emulator. Until version 1.1 it was
+  called rytmhealth.
+status: active
+authors:
+  - name: Iced-Cream
+    url: https://github.com/Iced-Cream
+  - name: irpina
+    url: https://github.com/irpina
+source: https://github.com/Iced-Cream/analoghealth
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The LICENSE file holds GPL version 2 and the README grants the later-version option. Stock code is referred to by address,
+  length and SHA-256 and the repository holds no Elektron code.
+homepage: https://github.com/Iced-Cream/analoghealth
+based_on: elektron-digitakt/digihealth
+distribution: patch-your-own
+requires_stock: Analog Rytm MKII OS 1.74; Analog Four MKII OS 1.56
+install_notes: >-
+  elekloader mod; needs the device's core (core-ar2 on the Rytm, core-a4 on the Analog Four). Build a custom OS file from
+  your own stock .syx with elekloader and send it with Elektron Transfer. The release file covers the Rytm only; the Analog
+  Four build comes from source with build.py. elekloader never changes the bootloader, so sending the stock file again
+  restores the unit; hold FUNC at power on for the startup menu and choose OS UPGRADE. Remote keys need Python, and on
+  Windows Transfer and Overbridge must be closed.
+brick_risk: false
+tags: [diagnostics, remote-control, usb, utility, ui, elekloader-mod]
+versions:
+  - version: main @ e98e678
+    date: 2026-11-19
+    url: https://github.com/Iced-Cream/analoghealth/commit/e98e678c71372141440f12ee79753c498e3b86ad
+    notes: Latest commit; the README describes analoghealth 1.5 for the Rytm (needs core-ar2 0.16, adds DSP SETTINGS) and 1.2 for the Analog Four, neither released as a file.
+  - version: v1.3
+    date: 2026-11-07
+    url: https://github.com/Iced-Cream/analoghealth/releases/tag/v1.3
+    notes: Rytm release for OS 1.74 with SYSTEM INFO and REMOTE KEYS. The Analog Four build is not in this release.

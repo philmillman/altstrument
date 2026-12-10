@@ -1,0 +1,35 @@
+device: elektron-digitakt-ii
+name: Digi2String
+summary: STRING for the Digitakt II (OS 1.17), a Karplus-Strong string machine with bowed, struck, noise and plucked excitation, stiffness, excitation position, softness, a tone filter and decay set as a time. An elekloader mod.
+description: >-
+  A floating-point port of Alez22's STRING engine from the Digitakt mk1 to the Digitakt II's DSP, with its own SRC page.
+  The README credits the instrument and its design to Alez22 and keeps the STRING name on purpose. Version 0.2.0
+  changed STIFF and POS so that both are audible, which departs from the mk1 behaviour; at STIFF 0 the sound matches the mk1.
+
+  It needs core-dt2 1.3 and machines-dt2 (Digi2Core). A unit has run version 0.3.1.
+status: active
+authors:
+  - name: gdeo607
+    url: https://github.com/gdeo607
+source: https://github.com/gdeo607/Digi2String
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. strg_entry.s is AGPL-3.0-or-later (derived from DigiKit); the README says the DSP object, and
+  so the built .elemod, combines the two and should be passed on under the AGPL's terms. No Elektron firmware is
+  included.
+based_on: elektron-digitakt/digistring
+distribution: patch-your-own
+requires_stock: "1.17"
+install_notes: >-
+  Link elemods/string-0.3.1.elemod with core-dt2 1.3 and machines-dt2 onto your own official OS 1.17 .syx using python -m
+  elekloader.patch from the author's elekloader dt2-stack branch. Send the result with Elektron Transfer and do not share
+  it, because it contains Elektron's OS. The bootloader is not touched. If the unit does not start, hold FUNC while
+  powering on, press TRIG 4 (OS UPGRADE) and send the official .syx over the MIDI DIN ports.
+brick_risk: false
+tags: [machines, synth-engine, physical-modeling, patcher]
+versions:
+  - version: main @ a6bd0b8
+    date: 2026-11-24
+    url: https://github.com/gdeo607/Digi2String/commit/a6bd0b8ec11ce50d04f4faeed0cb5c25dec83e14
+    notes: No tagged releases; this is the latest commit. The built mod is version 0.3.1.

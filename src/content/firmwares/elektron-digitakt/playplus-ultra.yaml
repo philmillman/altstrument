@@ -1,0 +1,38 @@
+device: elektron-digitakt
+name: PLAY+ Ultra
+summary: elekloader mod for the Digitakt mk1 (OS 1.54) that expands the ONESHOT machine's PLAY knob to 30 modes, 26 of them custom, including granular, slicing, tape-style and waveform-processing playback, based on JohanStache's PLAY+.
+description: >-
+  An optimised and extended version of the PLAY+ mod. The 1.1.0 ECO release adds
+  twelve one-shot modes (mosaic, wavefold, bit depth, difference, slew, flip,
+  rectify, dent, palm, double, swing and pulse) to the earlier eighteen, using the
+  LOOP parameter as the mode control. The source avoids extra sample buffers and
+  dynamic memory. The author's notes say the host regression and sanitizer tests
+  pass, but ColdFire compilation checks, cycle budget, p-locks and project
+  persistence still need verification on a unit and the release gate is marked as
+  not passed. The mod needs elekloader core and machine-pages and should not be
+  enabled together with another play-dt mod.
+status: active
+authors:
+  - name: sumuglitch
+    url: https://github.com/sumuglitch
+  - name: JohanStache
+    url: https://github.com/JohanStache
+source: https://github.com/sumuglitch/playplus-ultra
+based_on: elektron-digitakt/play-dt
+source_status: open
+license: GPL-2.0-or-later
+license_notes: No licence file at the repository root; the source folder carries the GPL version 2 text and the README states GPL-2.0-or-later. The original integration is by JohanStache under the same licence.
+distribution: patch-your-own
+requires_stock: "1.54"
+install_notes: >-
+  Add the release .elemod in elekloader together with core and machine-pages and
+  your own stock OS file, then send the resulting .syx with Elektron Transfer.
+  The author advises backing up projects first and keeping the previous version
+  for rollback. The same release is also attached to the sumuglitch/digitakt-mk1-qol
+  repository.
+tags: [machines, sampler, granular]
+versions:
+  - version: playplus-ultra-v1.1.0
+    date: 2026-12-08
+    url: https://github.com/sumuglitch/playplus-ultra/releases/tag/playplus-ultra-v1.1.0
+    notes: Adds 12 one-shot modes (IDs 18 to 29) and speeds up several playback paths.

@@ -1,0 +1,33 @@
+device: elektron-digitakt
+name: reslicer
+summary: elekloader mod for the Digitakt mk1 that adds a RESLICER machine whose GRID knob divides the sample by beat lengths (1/1 down to 1/16T) at the project tempo, with a shuffle option on PLAY.
+description: >-
+  RESLICER plays like the stock SLICE machine, but past the stock grid values the
+  GRID knob selects divisions of the beat, either from the start of the sample or
+  from the start of the note, so slices stay one step long when the tempo changes
+  and for pitched samples. The tempo is measured from the sequencer's step counter,
+  so the grid takes several seconds to settle. A fifth PLAY value, SHFL, plays a
+  random slice or a reversed slice on a share of notes. Nothing is analysed or
+  stored, and the mod patches one function. The README says the host-side
+  arithmetic tests pass, but the mod has not yet been built and played on a unit.
+  It needs elekloader core, machine-pages and seq-events.
+status: active
+authors:
+  - name: tonyrewin
+    url: https://github.com/tonyrewin
+source: https://github.com/tonyrewin/reslicer-digitakt
+source_status: open
+license: GPL-2.0-or-later
+distribution: patch-your-own
+requires_stock: 1.53 / 1.54
+install_notes: >-
+  Build the .elemod for your OS from source with the elekloader SDK (the repo has
+  no firmware and no prebuilt mod), tick it in elekloader together with core 4.0,
+  machine-pages 1.2 and seq-events 0.1 and your own stock OS file, then send the
+  .syx with Elektron Transfer. elekloader never touches the bootloader.
+tags: [machines, sampler, sequencer]
+versions:
+  - version: main @ 1caf3a9
+    date: 2026-10-18
+    url: https://github.com/tonyrewin/reslicer-digitakt/commit/1caf3a939356fb6910b7cc790e15e835ef2c1bb4
+    notes: No tagged releases; this is the latest commit.

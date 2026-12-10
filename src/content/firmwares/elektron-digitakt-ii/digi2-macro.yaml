@@ -1,0 +1,30 @@
+device: elektron-digitakt-ii
+name: Digi2MacroOSC
+summary: MACRO, a macro-oscillator machine for the Digitakt II (OS 1.17) with 25 synthesis models after Plaits, four DX7 patch banks and a graphical model selector. An elekloader mod.
+description: >-
+  One machine (type 11) with five parameters: MODEL picks one of 25 synthesis models, and HARM, TIMBRE, MORPH and MIX shape it.
+  The DSP voice is built from DigiKit's Plaits module, and the knob drawing follows Kari's Digitakt UI 2.1. It needs
+  core-dt2 1.3 and machines-dt2 (Digi2Core) and conflicts with aio-plaits. A unit has run version 0.5.1.
+status: active
+authors:
+  - name: gdeo607
+    url: https://github.com/gdeo607
+source: https://github.com/gdeo607/Digi2MacroOSC
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: The LICENSE file is the AGPL-3.0 text, as DigiKit's DSP it is built from. Plaits is MIT. No Elektron firmware is included; the built mod is under elemods/.
+based_on: elektron-tools/digikit
+distribution: patch-your-own
+requires_stock: "1.17"
+install_notes: >-
+  Link elemods/macro-0.5.1.elemod with core-dt2 1.3 and machines-dt2 onto your own official OS 1.17 .syx using python -m
+  elekloader.patch from the author's elekloader dt2-stack branch. Send the result with Elektron Transfer and do not share
+  it, because it contains Elektron's OS. The bootloader is not touched. If the unit does not start, hold FUNC while
+  powering on, press TRIG 4 (OS UPGRADE) and send the official .syx over the MIDI DIN ports.
+brick_risk: false
+tags: [machines, synth-engine, plaits, dx7, patcher]
+versions:
+  - version: main @ 7127d13
+    date: 2026-11-24
+    url: https://github.com/gdeo607/Digi2MacroOSC/commit/7127d136b3109372fffb62fbdfc2d3b6633f9001
+    notes: No tagged releases; this is the latest commit. The built mod is version 0.5.1.

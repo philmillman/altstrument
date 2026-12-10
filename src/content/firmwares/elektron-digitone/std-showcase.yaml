@@ -1,0 +1,42 @@
+device: elektron-digitone
+also_devices: [elektron-digitakt, elektron-digitakt-ii, elektron-digitone-ii, elektron-analog-rytm, elektron-analog-four, elektron-model-cycles, elektron-model-samples]
+name: MIDI MONITOR (std-showcase)
+summary: >-
+  elekloader mod that adds a MIDI MON row to SETTINGS and a full-screen page listing the last MIDI messages the unit received, with its own pattern, mode and mute changes. Written once against elekloader's std1 events for several devices; checked in emulators only.
+description: >-
+  The page lists notes with their names, CCs with a value bar and the track that took them, program changes, pitch bend,
+  aftertouch, SysEx with its length and first bytes, start, stop and continue, and song position and select, newest first. It
+  also marks the unit's own pattern, record and song mode and mute changes. The key that opened the page clears it and any
+  other key closes it. The source includes only the std1 header and learns the clear key and the line pitch at run time, so
+  the same folder builds for each device with the device and OS fields changed in mod.json. The README lists the Digitakt
+  mk1, Digitone mk1 and Keys, Model:Cycles, Model:Samples, Digitakt II, Digitone II, Analog Rytm MKII and Analog Four MKII,
+  every one checked in an emulator only and none on a unit. It needs std1 cores that are still draft pull requests for most
+  of those devices, and it can also load from the TELOS store on a Digitone mk1 with a local fix.
+status: active
+authors:
+  - name: irpina
+    url: https://github.com/irpina
+source: https://github.com/elekloader/std-showcase
+source_status: open
+license: GPL-2.0-or-later
+license_notes: The README and mod.json state GPL-2.0-or-later, like elekloader's examples.
+based_on: elektron-tools/elekloader
+distribution: patch-your-own
+requires_stock: Digitone mk1 OS 1.44 (mod.json); other devices per the README's table
+install_notes: >-
+  elekloader mod; build it with elekloader's SDK against the device's std core and your own stock OS file, then patch it in
+  beside the core, or send it to the TELOS store on a Digitone mk1. The std cores are on separate elekloader branches until
+  they merge, so a released elekloader cannot build most of the listed devices yet.
+brick_risk: false
+tags: [utility, midi, monitor, ui, elekloader]
+image:
+  url: https://raw.githubusercontent.com/elekloader/std-showcase/main/screens/digitone-mk1-1.44-midi.png
+  alt: Emulator capture of the MIDI MONITOR page on a Digitone mk1 showing lines for stop, start, a SysEx message, pitch bend, program change, two CCs with value bars, a note on and a note off
+  credit: elekloader
+  source_url: https://github.com/elekloader/std-showcase
+  first_party: true
+versions:
+  - version: main @ 400605f
+    date: 2026-11-30
+    url: https://github.com/elekloader/std-showcase/commit/400605ff8f916c4a5f67ab94d9c68f06d44eb8f2
+    notes: No tagged releases; this is the latest commit. The mod is version 0.1.

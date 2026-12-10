@@ -1,0 +1,35 @@
+device: elektron-machinedrum
+name: mds-harness
+kind: tool
+summary: Offline harness that loads a Machinedrum MDS 1.1 user machine into a DSP56300 emulator and renders it from a local web page or a command line, with knobs, a step sequencer, parameter locks and .syx export.
+description: >-
+  Meant to shorten the loop of writing a user machine for MDX X.20: pick a built .mds package, turn its knobs, program
+  trigs and per-step locks, feed a simulated neighbour track to effect machines and hear a rendered WAV in the browser.
+  Editing a machine's assembly or JSON and rendering again rebuilds it, and Export .syx runs the certifier to produce a
+  file for a USR slot. The repository vendors the dsp56300 interpreter, an assembler and the author's own packager and
+  certifier, so it builds without sibling checkouts. It has only been built on Windows with MinGW and uses the plain
+  interpreter. Live audio and a plug-in wrapper are listed as not started.
+status: active
+authors:
+  - name: bento909
+    url: https://github.com/bento909
+source: https://github.com/bento909/mds-harness
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL v3 text and the README states GPLv3 without later-version wording. The vendored
+  dsp56300 emulator is GPLv3. The repository commits two Windows executables, an assembler and a certifier, which the
+  README describes as the author's own tooling, and no Elektron firmware.
+distribution: source-only
+requires_stock: MDX X.20 on the Machinedrum for the machines it makes
+install_notes: >-
+  Build once with CMake and Ninja under MinGW-w64, then run tools/serve.py from the folder that holds your machines and
+  open the local page. Python 3 with the standard library is enough; nothing is sent to the unit unless you load the
+  exported .syx yourself.
+brick_risk: false
+tags: [machines, emulator, sdk, sysex]
+versions:
+  - version: main @ 6999735
+    date: 2026-11-13
+    url: https://github.com/bento909/mds-harness/commit/6999735cd0700af4745835230169caaa22cfd6ef
+    notes: No tagged releases; this is the latest commit.

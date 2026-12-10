@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: Chimes
+summary: >-
+  Wind-chime instrument for the FM-1: six tuned tubes you play from the keys or MIDI, or let a simulated wind strike, with tuning to a scale or chord, tone and decay controls, echo, reverb and rustle.
+description: >-
+  The six chimes use modelled aluminium strikes, twelve of them as lossless masters in the repository with the encoder that packs them into the firmware. The FM-1 screen shows a tree with the chimes hanging from a canopy, and wind moves the sail that strikes the tubes. The chimes can be tuned to a scale or a chord, Tone and Decay shape the ring, and echo, reverb and rustle sit on top. The platform layer comes from Felucca by way of Charles Vestal's FM-1 work, and the project adds recognition of the UC25HQ80 flash chip of newer FM-1 units, which the release notes say has not yet been tested on a unit. The author notes that a round trip through stock V15 and another firmware cleared the saved Chimes preset on the original-chip unit, so presets should be backed up before switching.
+status: active
+authors:
+- name: adamcharleswilsonmusic-code
+  url: https://github.com/adamcharleswilsonmusic-code
+source: https://github.com/adamcharleswilsonmusic-code/chimes
+based_on: m-vave-fm-1/felucca
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and THIRD_PARTY_NOTICES.md state GPL-3.0-only, and LICENSE is the GNU GPL version 3. The Felucca platform code is GPL-3.0-only; the fonts are SIL OFL 1.1. The package carries three JieLi AC79 SDK files (Apache-2.0), read from the SDK at build time and not stored in the repository.
+homepage: https://github.com/adamcharleswilsonmusic-code/chimes#readme
+distribution: download
+requires_stock: V15 or another FM-1 firmware with an update loader
+install_notes: >-
+  Download chimes-1.4.12.fwsc from the release and install it over USB with tools/fm1_install.py (Python 3.9 or newer), or from The Firmware Hub. INSTALL.md says to keep a copy of your current firmware and back up presets first. An interrupted write is repeated with the same command, since the update loader stays reachable. Two failed starts open a safe-mode screen from which USB-MIDI reinstalling still works, and INSTALL.md points to The Firmware Hub's guide for returning to the official firmware.
+brick_risk: false
+tags: [synth-engine, physical-modeling, fx, reverb, delay, midi, generative]
+image:
+  url: https://raw.githubusercontent.com/adamcharleswilsonmusic-code/chimes/main/previews/Wind%20Chimes%20-%20Pearled%20Aluminum.png
+  alt: "Chimes on the FM-1 screen: a bronze ring with six grey cylindrical tubes hanging from it and a small copper striker, in front of dark blue hills"
+  credit: adamcharleswilsonmusic-code
+  source_url: https://github.com/adamcharleswilsonmusic-code/chimes#readme
+  first_party: true
+versions:
+- version: 1.4.12
+  date: 2026-12-10
+  url: https://github.com/adamcharleswilsonmusic-code/chimes/releases/tag/v1.4.12-rc.1
+  notes: Adds recognition of the UC25HQ80 flash chip alongside the original Puya P25Q80. The release page is tagged v1.4.12-rc.1 and marked pre-release, and its title and package are 1.4.12; a v1.4.12 git tag also exists. A physical save and update test on a UC25HQ80 unit is still pending, per the release notes.

@@ -1,0 +1,33 @@
+device: elektron-machinedrum
+name: WTB-03 Packer
+kind: tool
+summary: Browser app that previews Serum wavetables, converts up to eight of them into one WTB-03 package per sample slot and sends it to a Machinedrum UW over MIDI Sample Dump Standard.
+description: >-
+  Written for the WTB-03 user machine on MDX X.20. You pick a folder of Serum tables, listen to a sweep rendered the
+  way WTB-03 plays it, set a frame limit and add tables to a package, which is saved at once as WAV, SysEx and JSON.
+  A size indicator warns above 102,912 samples, the largest slot checked on a Machinedrum MKI. The send step uses the
+  Sample Dump Standard handshake with ACK, WAIT, NAK and cancel handling and replaces the chosen ROM slot of the
+  loaded sample bank. The page runs offline in Chrome or Edge with the File System Access API and Web MIDI, and the
+  README, written in German, states it has not been tested on Machinedrum hardware. Node tests cover the package format
+  and the handshake.
+status: active
+authors:
+  - name: minimal3734
+    url: https://github.com/minimal3734
+source: https://github.com/minimal3734/wtb-03-packer
+source_status: open
+license: unspecified
+license_notes: No licence file or licence statement was found in the repository.
+homepage: https://minimal3734.github.io/wtb-03-packer/
+distribution: browser-installer
+requires_stock: Machinedrum UW with MDX X.20 and the WTB-03 machine
+install_notes: >-
+  Open the hosted page in Chrome or Edge and allow MIDI access, or serve the folder locally with python3 -m
+  http.server. Sending replaces a ROM sample slot in the loaded bank, so back up the unit first.
+brick_risk: false
+tags: [wavetable, sysex, sample-dump, web, machines]
+versions:
+  - version: main @ 0788002
+    date: 2026-12-05
+    url: https://github.com/minimal3734/wtb-03-packer/commit/0788002caf945974f876732524df7ecd23e668ae
+    notes: No tagged releases; this is the latest commit.

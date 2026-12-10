@@ -1,14 +1,14 @@
 device: m-vave-fm-1
 name: Moshpit
 summary: >-
-  Metal groovebox built on Felucca for the FM-1: a high-gain amp and cabinet insert, a metal drum kit, tritone power chords and a bank of riff presets, with a blast-beat toolset planned. Early development, untested on hardware.
+  Metal groovebox built on Felucca for the FM-1: a high-gain amp and cabinet insert, a metal drum kit, tritone power chords and a bank of riff presets, with a library of metal beats including blast beats and gallops. Early development, untested on hardware.
 description: >-
   Moshpit keeps everything in Felucca, its 4-track multi-engine sequencer, and adds metal-specific parts. An AMP insert
   type puts a low cut, two cascaded clipping stages, a cabinet low-pass and a fixed mid scoop on a track. A METAL kit for the
   drum engine has a clicky kick, a cracking snare, tight hats, a floor tom and a trashy crash, and a TRIT chord type adds
   root, flat fifth and octave next to the existing power chord. Riff presets cover a chug, a lead, djent, doom, tremolo and a
   growling FM bass, and MIDI program changes reach every preset by number. The README says the project is in early
-  development and not yet tested on hardware, and a plan document lists blast beats and gallops as later work. Recent commits add a half-time breakdown, an optional bus compressor (GLUE) under MENU > AUDIO and a demo song that a new project starts with.
+  development and not yet tested on hardware, and a plan document records the known limits. The first release, 0.1, has a BEAT library with blast, hammer blast, d-beat, gallop and double-bass patterns. Recent commits add a half-time breakdown, an optional bus compressor (GLUE) under MENU > AUDIO and a demo song that a new project starts with.
   Changes are marked MOSHPIT in the source and the boot screen shows the name with a blood-red palette.
 status: active
 authors:
@@ -23,14 +23,18 @@ license_notes: >-
   1.1 and a snes_spc part is LGPL-2.1 (LICENSES/).
 homepage: https://github.com/aritenou/moshpit-fm1
 based_on: m-vave-fm-1/felucca
-distribution: source-only
+distribution: download
 install_notes: >-
-  There is no release yet. GitHub Actions builds felucca.fwsc as a workflow artifact on each run, which Felucca's
-  tools/fm1_install.py or a local copy of its web installer can write. The README tells users to keep M-VAVE's stock firmware
+  Download moshpit-0.1.fwsc and SHA256SUMS from the 0.1 release and write the package with Felucca's
+  tools/fm1_install.py or another FM-1 flasher. The README tells users to keep M-VAVE's stock firmware
   and points to Felucca's recovery section if an install is interrupted. Felucca's installer can return the unit to stock V15.
 brick_risk: false
 tags: [groovebox, sequencer, drums, fx, synth-engine, chords, fork, experimental]
 versions:
+- version: "0.1"
+  date: 2026-12-10
+  url: https://github.com/aritenou/moshpit-fm1/releases/tag/v0.1
+  notes: First release, with moshpit-0.1.fwsc and licence files. Adds the AMP insert and KICK DUCK, the METAL KIT and a BEAT library (BLAST, HAMMER BLAST, SKANK, D-BEAT, GALLOP, DOUBLE BASS, BREAKDOWN, RIFF KICK), more riff presets, BPM up to 300, and a GLUE bus compressor. The notes say it is not yet tested on a real FM-1.
 - version: main @ f5077fa
   date: 2026-12-09
   url: https://github.com/aritenou/moshpit-fm1/commit/f5077fa

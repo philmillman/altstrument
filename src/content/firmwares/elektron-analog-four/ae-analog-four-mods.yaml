@@ -1,0 +1,40 @@
+device: elektron-analog-four
+name: AE-analog-four-mods
+summary: Build pipeline that patches your own Analog Four / Analog Keys MK1 OS 1.56 .syx with scale lock, 303-style slide, a digital distortion path, a wave and chord oscillator, a random track generator and a resonance limit. MKII ports sit on separate branches.
+description: >-
+  Each mod adds ColdFire assembly routines to unused space in the OS image and
+  a few jumps from stock code into them. The build refuses to touch addresses
+  whose stock bytes differ from the registry, and a verify step reads the
+  finished .syx back and checks every changed byte and that the embedded
+  bootstrap is unchanged. Mods in the OS-1.56 branch: scale lock (35 extra
+  scales), 303 slide, kit persistence, digital path with drive and bit
+  reduction, a DIST page, a digital wave and chord oscillator in place of the
+  noise generator, a random track and a resonance limit. An OS-1.55 branch
+  carries most of them for the older OS, and further branches hold Analog Four
+  MKII OS 1.56 ports, one as a full build pipeline and one as elekloader
+  mods. The README reports the full builds as played on an Analog Four MK1.
+status: active
+authors:
+  - name: hugz202
+    url: https://github.com/hugz202
+source: https://github.com/hugz202/AE-analog-four-mods
+source_status: open
+license: MIT
+license_notes: Covers the mods, tools and documentation; Elektron's firmware is not included and the elektron-firmware-tool downloaded by make setup has its own licence.
+distribution: patch-your-own
+requires_stock: 1.56 (OS-1.55 branch for 1.55)
+install_notes: >-
+  Needs Linux, macOS or Windows with WSL. Put your own official OS 1.56 .syx in
+  stock/ (the build checks it against a checksum), build with make, then send
+  the result with Transfer or any SysEx tool. Only the main OS section is
+  changed; the bootstrap that serves the STARTUP menu is left as stock. If a
+  build does not boot, hold FUNC at power-on, choose OS UPGRADE and send the
+  stock file over DIN MIDI. The docs' HAZARDS.md asks for a back-up of your
+  projects first and no power-off during the first boot.
+also_devices: [elektron-analog-keys]
+tags: [scale, sequencer, distortion, oscillator, chords, ui, bugfixes]
+versions:
+  - version: OS-1.56 @ 56eb1ca
+    date: 2026-10-28
+    url: https://github.com/hugz202/AE-analog-four-mods/commit/56eb1caae6e8a7cb3aad0a0be2703d6b47699112
+    notes: No tagged releases; this is the latest commit on the default branch.

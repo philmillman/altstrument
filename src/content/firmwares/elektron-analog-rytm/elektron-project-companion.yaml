@@ -1,0 +1,34 @@
+device: elektron-analog-rytm
+also_devices: [elektron-digitakt-ii]
+name: Elektron Project Companion
+kind: tool
+summary: Windows editor that opens Elektron Transfer project backups for the Analog Rytm MKII and Digitakt II, moves patterns with their kits and samples between them and exports a merged project to send back with Transfer. Beta.
+description: >-
+  EPC reads .arprj and whole-project .syx files from the Rytm and .dt2prj backups from the Digitakt II. You drag patterns
+  from source projects onto a bank grid for banks A to H, and it carries parameter locks, saved kits and the sounds used by
+  sound locks, rewrites sample slot references and bundles sample audio where it is available. On the Digitakt II it merges
+  sample and preset pools, reusing samples that match. The Rytm side recognises mod storage from Modwerk and elekloader
+  builds through a layout lockfile, which can be fetched from the project's own registry if you allow it. The author tested
+  the merge on a Digitakt II and with OS 1.15C backups, and the Digitakt II OS 1.17 is unverified. It edits backup files on
+  the computer and does not touch the OS.
+status: active
+authors:
+  - name: Claptom-music
+    url: https://github.com/Claptom-music
+source: https://github.com/Claptom-music/elektron-project-companion
+source_status: open
+license: MIT
+homepage: https://github.com/Claptom-music/elektron-project-companion
+distribution: download
+requires_stock: Rytm MKII project version 9 backups; Digitakt II OS 1.15C backups tested
+install_notes: >-
+  Windows only and needs Node.js 24. Download the Beta 0.1 zip from the repository's downloads folder, or build it with
+  powershell -File build.ps1. Keep project-core.cjs beside the exe and link Elektron Transfer on first launch. Import the
+  exported project into a free slot in Transfer and check playback on the unit before relying on it.
+brick_risk: false
+tags: [editor, librarian, projects, patterns, utility, windows, elektron-transfer]
+versions:
+  - version: main @ 166f046
+    date: 2026-11-07
+    url: https://github.com/Claptom-music/elektron-project-companion/commit/166f0461a14972f506a368878a097b6e54e02153
+    notes: No tagged releases; this is the latest commit. The README calls the build Beta 0.1.

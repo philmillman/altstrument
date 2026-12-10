@@ -1,0 +1,38 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: JIANT BIO (standalone MPC)
+summary: Port of the FM-1 firmware JIANT BIO to the standalone Akai MPCs and Force as an app that runs from a USB drive or SD card in place of the MPC app, with the MPC's pads, Q-Links and buttons as the FM-1's panel.
+description: >-
+  JIANT BIO V10.8.92 compiled for the standalone MPCs: six tracks with 8 voices each, the SAMPLE and GRAIN engines, the
+  sequencer, songs and the generator. JIANT's 240 x 240 screen is drawn at double size in the middle of the MPC's
+  touch screen with the FM-1's buttons, knobs and 27 keys around it. The pads play 16 of the keys through four pad
+  banks (the Force uses its bottom four pad rows for all 27), the Q-Links stand in for the encoders and the data wheel
+  selects. The release lists the Live, Live II, One, One+, X, X SE, Key 37, Key 61 and Force as 32-bit ARM builds and
+  the Live III, One G2, Key 37 G2 and XL as aarch64 builds, both in one zip. It needs the MPC's Developer mode, which
+  also turns on SSH. The release is marked a pre-release and says it has not yet been tried on an MPC; the author asks
+  testers to send the log file with a report.
+status: active
+authors:
+- name: juanjiant-bit
+  url: https://github.com/juanjiant-bit
+source: https://github.com/juanjiant-bit/JIANT/tree/ports-live-V10.8.92-live1/ports/mpc-live
+source_status: open
+license: GPL-3.0-only
+homepage: https://juanjiant-bit.github.io/JIANT/
+based_on: m-vave-fm-1/jiant
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with Developer mode on
+install_notes: >-
+  Turn on Developer mode (Preferences, Enhancements, Developer Panel), unzip the release at the top of a FAT32 or exFAT
+  USB drive or SD card so that autorun.sh and the JIANT-FM folder sit at its root, save your project, then insert the
+  drive and answer YES to the autorun prompt. EXIT on the screen, or SHIFT and MAIN held for 2 seconds (SHIFT and
+  NAVIGATE on the Force), gives the MPC app back. The release says nothing on the MPC is changed, the app runs from the
+  drive and RAM, and turning the MPC off and on always starts the stock app; to remove it, delete autorun.sh and the
+  JIANT-FM folder from the drive.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, sampler, granular, fork]
+versions:
+- version: ports-live-V10.8.92-live1
+  date: 2026-12-09
+  url: https://github.com/juanjiant-bit/JIANT/releases/tag/ports-live-V10.8.92-live1
+  notes: Pre-release; not yet tried on an MPC, and the release asks for testers. JIANT BIO V10.8.92 for the Gen1 and Gen2 standalone MPCs and the Force.

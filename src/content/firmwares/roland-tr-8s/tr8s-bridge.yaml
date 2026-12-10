@@ -1,0 +1,41 @@
+device: roland-tr-8s
+name: TR-8S Bridge
+kind: tool
+summary: >-
+  Windows app, Max for Live device and browser page that send Ableton drum racks and samples to a TR-8S over USB, edit
+  kits, play the machine live, and back up and restore the whole unit.
+description: >-
+  The desktop app (Python, Windows) reads Ableton drum racks and loose samples, maps the pads to the TR-8S instruments
+  and writes kits and samples through the USB SysEx protocol, or exports a kit file for the SD card. A pad editor
+  trims, normalises and reformats sounds to fit the unit's sample memory and sets tune, decay, pan and send levels. A
+  live tab drives the instrument knobs with snapshots, macros and MIDI learn, and a set tab recalls kits, patterns and
+  tempo per song for a show. Full backups cover the patterns, kits, user samples and utility settings; they can be
+  checked, compared with the unit or with another backup, and restored selectively. A Max for Live device plays and
+  follows the machine from Live, and a static web page in the repository does kit transfer, backup and restore from
+  Chrome, Edge or Opera over Web MIDI. The USB protocol is reverse-engineered, and the code for it is taken from
+  TR8orS-Kit-Loader.
+status: active
+authors:
+  - name: dmtvision
+    url: https://github.com/dmtvision
+source: https://github.com/dmtvision/tr8s-bridge
+source_status: open
+license: MIT
+license_notes: >-
+  The USB protocol and kit-file modules come from TR8orS-Kit-Loader (MIT, Luka Margiani); THIRD_PARTY_NOTICES.md
+  reproduces its licence.
+distribution: source-only
+requires_stock: 3.00 (the version the author tested against)
+install_notes: >-
+  On Windows 10 or 11 with Python 3.10 to 3.13 and Roland's TR-8S USB driver, download the repository, run install.bat
+  and start TR-8S Bridge.bat. The app's interface is in French. Connect the unit over USB in normal mode, not Storage,
+  with Device ID set to 17. The README says the kit being overwritten is saved first and can be restored, and suggests
+  a first try on a kit that does not matter. The tool writes kits, samples and settings through the stock operating
+  system and flashes no firmware.
+brick_risk: false
+tags: [librarian, sample-manager, backup, sysex, web-midi, ableton, max-for-live, python]
+versions:
+  - version: main @ e8a02cf
+    date: 2026-12-08
+    url: https://github.com/dmtvision/tr8s-bridge/commit/e8a02cf3011cb79c83def777ccccd5b7e3e03f04
+    notes: No tagged releases; this is the latest commit.

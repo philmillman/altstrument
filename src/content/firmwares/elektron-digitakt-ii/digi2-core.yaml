@@ -1,0 +1,37 @@
+device: elektron-digitakt-ii
+name: Digi2Core
+summary: machines-dt2 and sdk-dt2, the two elekloader companion mods that add custom machine types, parameters and a second SRC page to the Digitakt II (OS 1.17). Other Digitakt II machine mods build on them; alone they change nothing.
+description: >-
+  machines-dt2 adds machine types, parameter codes, knob drawers and a second SRC page to the Digitakt II, and turns
+  elekloader's SDK machines into real machines. sdk-dt2 is the DSP side that SDK machines need. Both sit beside
+  elekloader's own core-dt2 1.3, which provides the hook bus and the pattern service. The values the second page uses are
+  saved in spare space in the project record, so a project saved with them still loads on the stock OS.
+
+  The MACRO, ELIXIR, STRING, SOPHIE and DIGISEQ mods from the same author ran together on a unit with these companions.
+  The repository holds source and build scripts only, with no built .elemod. The build needs the author's fork of
+  elekloader (the dt2-stack branch) and an m68k cross compiler.
+status: active
+authors:
+  - name: gdeo607
+    url: https://github.com/gdeo607
+source: https://github.com/gdeo607/Digi2Core
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the AGPL-3.0 text. Per the README, boot.s, knobs.s, sdk.c, sdk_machine.c, sdk_machine.h and dev.h
+  are GPL-2.0-or-later. The repository holds no Elektron code or firmware.
+based_on: elektron-tools/digikit
+distribution: source-only
+requires_stock: "1.17"
+install_notes: >-
+  Build both companions with elekloader's SDK (python -m elekloader.sdk.build) against your own official OS 1.17 .syx,
+  then link them with core-dt2 1.3 and a machine mod using python -m elekloader.patch. Send the result with Elektron
+  Transfer and do not share it, because it contains Elektron's OS. The bootloader is not touched. If the unit does not
+  start, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the official .syx over the MIDI DIN ports.
+brick_risk: false
+tags: [machines, sdk, framework, synth-engine]
+versions:
+  - version: main @ d8e8816
+    date: 2026-11-24
+    url: https://github.com/gdeo607/Digi2Core/commit/d8e88160c98094f87c7187b179cabfdad5102e07
+    notes: No tagged releases; this is the latest commit.

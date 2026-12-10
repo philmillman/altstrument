@@ -1,0 +1,26 @@
+device: randomwaves-synthgirl-mini
+name: Synthgirl Plaits
+summary: Experimental fork of Randomwaves' Synthgirl firmware that adds Mutable Instruments Plaits as a monophonic engine with 24 models, a Plaits page on the touch surface and MIDI CC 20 to 27, and corrects the audio clock to 44.1 kHz.
+description: >-
+  The changes sit on the plaits branch, which is the default; main matches Randomwaves' original. Plaits (version 1.2) replaces the two wavetable oscillators while it is on, and the Synthgirl's EQ, filters, effects and reverb still apply. Eight parameters (model, harmonics, timbre, morph, decay, low-pass gate colour, envelope mode and an on/off switch) are set from a page in the main menu and by MIDI CC on the receive channel. The I2S clock now comes from PLL3 for exactly 44.1 kHz, where the stock setting ran about 21 cents sharp, which also changes the original wavetable sounds. The repository adds a command-line Makefile build and a script that packs update files for the bootloader. Limits listed in the README: monophonic, no velocity, Plaits settings not saved, and the Synthgirl envelope, arpeggiator and oscillator menus affect only the wavetables. The README, in German with an English summary, calls it test firmware not yet fully tested on hardware.
+status: active
+authors:
+  - name: overnetneo
+    url: https://github.com/overnetneo
+source: https://github.com/overnetneo/Synthgirl_plaits
+source_status: open
+license: MIT
+license_notes: >-
+  Synthgirl by Randomwaves is MIT; Plaits and stmlib by Emilie Gillet (Mutable Instruments) are MIT, with the licence text in the source file headers. The repository also holds Randomwaves' own stock update packages (Synthgirl_Fw_01_01.bin and 01_05.bin), which match the blobs in Randomwaves' open-source repository.
+homepage: https://github.com/overnetneo/Synthgirl_plaits
+distribution: download
+requires_stock: "1.05"
+install_notes: >-
+  The card needs the normal Synthgirl layout, including an empty System/Firmware folder, which Git does not store and must be created by hand, or the device reports Firmware Folder Error. Copy 02 Software/Firmware/Synthgirl_Fw_01_91.bin to the card's top level as the only Synthgirl_Fw file and switch on; the bootloader shows UPDATING FIRMWARE V1.91. Delete the file from the card afterwards or it is flashed on every start. Go back to the original by installing Synthgirl_Fw_01_05.bin the same way; the bootloader is not changed. A diagnostic build is made with make DIAG=1.
+brick_risk: false
+tags: [synth, wavetable, plaits, mutable-instruments, midi, open-source]
+versions:
+  - version: plaits @ 5f36fe7
+    date: 2026-10-13
+    url: https://github.com/overnetneo/Synthgirl_plaits/commit/5f36fe7
+    notes: Adds diagnostics storage with a checksum. The packaged firmware in the repository is V1.91. No tagged releases; this is the latest commit.

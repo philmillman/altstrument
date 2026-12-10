@@ -1,0 +1,36 @@
+device: elektron-analog-rytm
+name: DR909
+summary: Sidecar user machine (.rmp) with ten TR-909 style voices for the Analog Rytm MKII, picked by a TYPE knob. Modelled on measurements of a Roland TR-1000, with about 10 MB of data tables kept in the project's sample pool.
+description: >-
+  The machine covers bass drum, snare, low and high toms, rim shot, hand clap, closed and open hats, crash and ride, with
+  tune, decay, attack or snappy knobs where they apply, velocity as the accent and the closed hat choking the open one. The
+  bass drum is modelled, while the other voices are built from measured tables, and the plugin loads them from three WAV
+  files placed in sample rows A001 to A003 of the Rytm project, checking a CRC. It runs 48 kHz mono in plain C with no dynamic
+  memory, and the author measured about 10 microseconds per block against a 125 microsecond budget with no underruns on
+  hardware. The repository holds the voice engines, a desktop renderer, the table packing tools and a prebuilt plugin for the
+  Pi. The tables come from measuring a TR-1000, and the README does not say how their rights were handled.
+status: active
+authors:
+  - name: Mikelar321
+    url: https://github.com/Mikelar321
+source: https://github.com/Mikelar321/dr909-sidecar
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The README says GPL-2.0-or-later to match the Sidecar SDK. The data/ WAVs are measured tables of a Roland TR-1000's 909
+  sounds; the repository states no separate terms for them and says it is not affiliated with Roland.
+based_on: elektron-analog-rytm/sidecar-expander
+distribution: download
+requires_stock: Sidecar 0.5.x
+install_notes: >-
+  Upload release/dr909_v0.5.0.a64.rmp to the Sidecar from its web page, then put the three data WAVs from data/ into rows
+  A001 to A003 of the Rytm project's sample pool unchanged, and pick the DR909 machine on a track. Put the closed and open
+  hats on tracks 9 and 10 for the choke, and set AMP VOL to 127. The Sidecar needs a patched Rytm OS, as described on its
+  entry. Removing the plugin undoes the install.
+brick_risk: false
+tags: [drum-machine, tr-909, user-machine, sidecar, sample-based, modelling]
+versions:
+  - version: main @ f893acf
+    date: 2026-12-09
+    url: https://github.com/Mikelar321/dr909-sidecar/commit/f893acf2eddab4c201f8f0b9dd6f9cc4b75bedef
+    notes: No tagged releases; this is the latest commit. The CHANGELOG and the prebuilt plugin are at 0.5.0.

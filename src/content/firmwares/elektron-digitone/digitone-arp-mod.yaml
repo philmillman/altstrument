@@ -1,0 +1,36 @@
+device: elektron-digitone
+name: Digitone Arp Mod
+summary: Patch builds for Digitone and Digitone Keys OS 1.44 that add a scale-constrained synth arpeggiator, arp output over DIN and USB and a step-programmed MIDI-track arp on track M1. A patcher applies them to your own OS file.
+description: >-
+  The builds extend the arpeggiator in OS 1.44. The synth arp can follow a root and scale, with offsets read as scale
+  degrees, and its notes go out over DIN, USB or both. Track M1 gets a MIDI arp whose later builds hold a 16-step
+  scale-degree pattern with rests, edited with the encoders and saved with the project. The arps on M2 to M4 are not
+  implemented. The author reports hardware operation of the latest build, E11, without independent verification, and
+  one earlier build, E04, failed to finish starting up on a unit and was recovered by reinstalling the stock OS. The
+  repository is a research archive with emulator test notes, and the release holds stock-dependent patch packages
+  rather than complete firmware. Development was paused by the author on 2026-10-20.
+status: dormant
+authors:
+  - name: scotblock
+    url: https://github.com/scotblock
+source: https://github.com/scotblock/digitone-arp-mod
+source_status: patcher-only
+license: unspecified
+license_notes: >-
+  No LICENSE file. The README says no distribution licence has been selected for the project's original
+  contributions and that the repository must not be assumed MIT. The vendored third-party code (digiemu, GPL-2.0-or-later;
+  elektron-firmware-tool, MIT) keeps its own licences per THIRD_PARTY.md.
+distribution: patch-your-own
+requires_stock: "1.44"
+install_notes: >-
+  Download the E11 patch zip from the release, extract it and run its patcher with your own original OS 1.44 file; it
+  checks the SHA-256 of the input, writes a .syx and never talks to the device. Send the result like an OS update. The
+  README advises backing up projects and trying it on a disposable project. If a build fails to start, restore the official
+  stock OS through Elektron's startup-menu upgrade, as the author did after the failed E04 build.
+brick_risk: false
+tags: [arpeggiator, midi, sequencer, patch, scales]
+versions:
+  - version: E11
+    date: 2026-10-20
+    url: https://github.com/scotblock/digitone-arp-mod/releases/tag/patches-2026-10-20-e11
+    notes: Adds synth-style step programming for the M1 MIDI arp. The release also carries the E08F, E09 and E09A packages.

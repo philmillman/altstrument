@@ -1,0 +1,54 @@
+device: elektron-octatrack
+name: AERIA OS
+summary: >-
+  Separate operating system for the Octatrack MKII with a weather-driven multi-effect on the inputs and an eight-track sequencer with eight MIDI tracks, written from scratch rather than patched from Elektron's OS. Beta; the latest build has only run in a simulator.
+description: >-
+  AERIA OS replaces the Octatrack OS and boots from Elektron's untouched bootloader. One face is a chain of up to seven
+  effects on inputs A to D whose knobs are moved by a weather setting, with loop, stars and balloon recorders, sixteen scenes,
+  a crossfader, a master freeze delay, a quad panner, MIDI modules and screensavers. The other face is a sequencer with sample,
+  sub, FM, noise, Karplus-Strong and MIDI machines, parameter locks, ratchets, conditions, a curved clock, a cellular
+  automaton per track and eight MIDI tracks, with USB stems. A MOD page routes three LFOs, a Lorenz attractor and a flock of
+  boids to any knob. The effects are hand-written DSP56300 assembly, partly ported from the author's plugins. The repository
+  has the ColdFire OS source, the DSP engine, a flasher app and a simulator, and its build uses tools from the Modwerk SDK
+  that are not included. The author wrote it with Claude Code. Releases are beta; the README says the v0.9.5 repair
+  release was tested only in a simulator and is not yet confirmed on the unit.
+status: active
+authors:
+  - name: femifleming
+    url: https://github.com/femifleming
+source: https://github.com/femifleming/aeria-os
+source_status: open
+license: unspecified
+license_notes: No licence file or licence statement was found in the repository.
+distribution: patch-your-own
+requires_stock: Octatrack MKII official OS file, to make the installable image
+install_notes: >-
+  The release has AERIA's own MAIN image but not an installable OS file, because that would have to carry a copy of
+  Elektron's bootloader region. Build the OS file with aeria-os/flash/mk_flash.py from your own copy of the official OS
+  file, then install it from the Startup Menu or with the project's macOS flasher. Installing removes the Octatrack OS from
+  the unit until you reinstall it from the card. The bootloader and Startup Menu stay untouched. AERIA OS and the Elektron OS
+  keep saved data in the same battery-backed memory, so back up before switching. Never press TRIG 2 (EMPTY RESET) in the
+  Startup Menu unless you mean to wipe the unit.
+brick_risk: false
+tags: [os, multi-effect, sequencer, groovebox, dsp, weather, midi]
+versions:
+  - version: v0.9.5-beta
+    date: 2026-11-19
+    url: https://github.com/femifleming/aeria-os/releases/tag/v0.9.5-beta
+    notes: Pre-release. Repair build; the headphones carry the main mix from a cold start, level lamps reach full scale, NO always backs out and sequencer locks and MIDI timing are fixed. Tested in a simulator, not yet on the unit.
+  - version: v0.9.3-beta
+    date: 2026-11-13
+    url: https://github.com/femifleming/aeria-os/releases/tag/v0.9.3-beta
+    notes: Pre-release. More DSP room by running the engine from the first core's private memory, and PT2399 at half rate.
+  - version: v0.9.2-beta
+    date: 2026-11-13
+    url: https://github.com/femifleming/aeria-os/releases/tag/v0.9.2-beta
+    notes: Pre-release. Less aliasing in PITCH, GRAINS, AURORA and RING.
+  - version: v0.9.1-beta
+    date: 2026-11-13
+    url: https://github.com/femifleming/aeria-os/releases/tag/v0.9.1-beta
+    notes: Pre-release.
+  - version: v0.9.0-beta
+    date: 2026-11-13
+    url: https://github.com/femifleming/aeria-os/releases/tag/v0.9.0-beta
+    notes: Pre-release.

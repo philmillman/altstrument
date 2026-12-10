@@ -1,0 +1,33 @@
+device: elektron-syntakt
+name: SynPat
+kind: tool
+summary: >-
+  Local web and command-line tool that copies patterns and the kits they use between Syntakt project backups (.stprj) or live projects read over Web MIDI, and writes results to a new file or to an empty project slot.
+description: >-
+  A small Python server with a browser page, plus a command line. Sources and destination can each be a .stprj file or a
+  project read from the Syntakt over USB MIDI; patterns are queued, the queue is checked as a whole, and the result is saved
+  as a new .stprj or written into an empty slot on the unit, with a read-back check. It can also back up a project slot and
+  create a blank project for an empty slot. It converts between project versions 0x0A, 0x0C and 0x0D and leaves version 0x08
+  alone. Writes to the device go only to empty slots, and the tool never overwrites or deletes anything on the unit or on
+  disk. The file format and SysEx protocol were reverse-engineered, and the author reports tests on one Syntakt with OS 1.42;
+  the 0x0C to 0x0A conversion is inferred and unchecked on hardware.
+status: active
+authors:
+  - name: nrdsrfr
+    url: https://github.com/nrdsrfr
+source: https://github.com/nrdsrfr/synpat
+source_status: open
+license: MIT
+distribution: source-only
+requires_stock: Syntakt OS 1.42 (the tested version)
+install_notes: >-
+  Needs Python 3.10 or newer and Chrome or Edge for the device features. Set SYNPAT_DATA to the folder holding your
+  project backups and run ./synpat, or use the Docker image. Close Elektron Transfer and Overbridge first, because they hold
+  the MIDI port. Keep your own backups.
+brick_risk: false
+tags: [librarian, editor, sysex, web-midi, python, backup]
+versions:
+  - version: main @ 30ce393
+    date: 2026-11-25
+    url: https://github.com/nrdsrfr/synpat/commit/30ce393a725f52d97d204b13c04741eb5c1f21cc
+    notes: No tagged releases; this is the latest commit.

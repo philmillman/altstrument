@@ -1,31 +1,34 @@
 device: elektron-digitone-ii
 name: Digiwerk
-summary: "Custom firmware for the Digitone II on OS 1.12 that adds 42-channel USB audio, Déjà vu and in-key LFO waves, new arp modes, a 3-band master compressor, a flanger and a tape echo, built from your own OS file in the browser or by a notarized Mac patcher app."
+summary: "Custom firmware for the Digitone II on OS 1.12 as one build, DW01: 42-channel USB audio, Déjà vu and in-key LFO waves, new arp modes, a master compressor, flanger, morphing reverb, delay wow and filter spread, made in your browser from your own OS file."
 description: >-
   Formerly published as dn2-cfw, a research notebook; version 0.1.0 is the first
-  release under the Digiwerk name. Every build is a base plus a choice of effects
-  for four slots. From 0.3.0 the base adds a USB CONFIG choice, USB MULTI/MIDI,
-  that presents the unit as a class-compliant USB audio device with 42 inputs at
-  48 kHz and 24 bits (16 tracks as stereo pairs, the main mix, three effect
-  returns and the audio inputs). The base also adds LFO waves after RAND: a looping run of random
+  release under the Digiwerk name. Up to 0.3.0 every build was a base plus a choice
+  of effects for four slots; 0.5.0 replaced that menu with one build, DW01, that
+  holds everything. The base adds a USB CONFIG choice, USB MULTI/MIDI, that
+  presents the unit as a class-compliant USB audio device with 42 inputs at 48 kHz
+  and 24 bits (16 tracks as stereo pairs, the main mix, three effect returns and
+  the audio inputs). It also adds LFO waves after RAND: a looping run of random
   values, a version that restarts on each trig, versions that snap the loop to a
-  scale, and from 0.2.0 one that follows the track's key, plus one-cycle and
-  half-cycle LFO modes and the arp modes SHUF, RAND and TM, which also work on
-  MIDI tracks. The effects are a three-band master compressor (CMP3), a flanger
-  (FLNG) and, from 0.2.0, a tape echo (TAPE). A spring reverb (SPNG) shipped in
-  0.2.0, but the author withdrew all six builds that include it (EEES, CEES, EFES,
-  EETS, CFES and EFTS) on 30 Oct 2026: on a Digitone II, CFES and EFTS go silent or
-  buzz within a second of starting while the screen keeps working, and the other
-  four run the same spring code. The Digiwerk Patcher macOS app, or the
-  digiwerk-patch command-line tool, checks that your file is Elektron's original
-  OS 1.12 by hash and saves a build only if it matches the tested result; no
-  Elektron firmware is included. From 0.3.0 the same patcher also runs in the
-  browser, with nothing uploaded.
-  tools/brickcheck runs 12 checks that each build must pass, and recovery from the
-  STARTUP menu over DIN MIDI was tested on the author's unit. The Déjà vu LFO
-  follows Kári Garðarsson's design for the Digitakt II. Kits saved on Digiwerk
-  lose the new settings when opened on stock OS 1.12. The README says the project
-  is part of Modwerk and was made with Claude.
+  scale and one that follows the track's key, plus one-cycle and half-cycle LFO
+  modes and the arp modes SHUF, RAND and TM, which also work on MIDI tracks. From
+  0.5.0 it adds blocking of one track's trigs by another, an LFO that plays the
+  preset pool, a third LFO on MIDI tracks, arp step offsets that move in the
+  track's scale and a few stability fixes. The effects are a three-band master
+  compressor (CMP3), a flanger (FLNG), a morphing reverb (MRB) that goes from a
+  room through a hall to a spring, a slow pitch bend named WOW on Elektron's delay
+  and SPRD, which moves the left and right cutoffs of the multi-mode filter apart.
+  The tape echo from 0.2.0 is no longer in the build. A separate spring reverb
+  shipped in 0.2.0, but the author withdrew all six builds that include it on 30
+  Oct 2026: on a Digitone II, two of them went silent or buzzed within a second
+  of starting. The browser patcher checks that your file is Elektron's original
+  OS 1.12 by hash and saves a build only if it matches the tested result; nothing
+  is uploaded and no Elektron firmware is included. The Mac app of earlier
+  versions is gone. tools/brickcheck runs 12 checks that each build must pass, and
+  recovery from the STARTUP menu over DIN MIDI was tested on the author's unit.
+  The Déjà vu LFO follows Kári Garðarsson's design for the Digitakt II. Kits saved
+  on Digiwerk lose the new settings when opened on stock OS 1.12. The README says
+  the project is part of Modwerk and was made with Claude.
 status: active
 authors:
   - name: naturarum
@@ -37,10 +40,9 @@ homepage: https://naturarum.github.io/dn2-cfw/
 distribution: patch-your-own
 requires_stock: "1.12"
 install_notes: >-
-  Back up projects and the +Drive with Elektron Transfer first. Use the patcher
-  page in a browser, or download Digiwerk Patcher from the release (macOS 13 or
-  later), and drop Elektron's own Digitone_II_OS1.12_dist.zip on it, choose the effects for each slot, and send the resulting .syx
-  to the Digitone II with Transfer. Keep the original OS file, since Elektron's
+  Back up projects and the +Drive with Elektron Transfer first. Open the
+  patcher page in a browser, drop Elektron's own Digitone_II_OS1.12_dist.zip on it
+  and send the resulting .syx to the Digitone II with Transfer. Keep the original OS file, since Elektron's
   page lists only the current version and it is needed to go back. If the unit
   does not start, hold FUNC at power-on, press TRIG 4 (OS UPGRADE) and send the
   stock file over DIN MIDI. If USB CONFIG is set to USB MULTI/MIDI, pick one of
@@ -48,6 +50,10 @@ install_notes: >-
   builds, send another build or Elektron's Digitone_II_OS1.12.syx with Transfer.
 tags: [fx, lfo, arpeggiator, compressor, delay, patcher, research, usb-audio]
 versions:
+  - version: v0.5.0
+    date: 2026-12-10
+    url: https://github.com/naturarum/dn2-cfw/releases/tag/v0.5.0
+    notes: Collapses the eight-build menu into one build, DW01, made in a browser-only patcher (the Mac app is dropped). Adds the MRB morphing reverb, WOW on the delay, SPRD filter spread, track-trig blocking, a preset-pool LFO, a third MIDI-track LFO and in-scale arp offsets, and removes the tape echo from the build.
   - version: v0.3.0
     date: 2026-11-04
     url: https://github.com/naturarum/dn2-cfw/releases/tag/v0.3.0

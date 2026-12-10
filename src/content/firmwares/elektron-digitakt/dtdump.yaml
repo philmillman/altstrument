@@ -1,0 +1,27 @@
+device: elektron-digitakt
+also_devices: [elektron-digitone]
+name: dtdump
+kind: tool
+summary: "Early proof of concept of the Overbridge USB audio protocol: a C program that records all 12 channels of a Digitakt (or Digitone) to a multichannel or twelve mono WAV files, with no Overbridge software. Its author points to overwitch for a maintained bridge."
+description: >-
+  Stefan Rehm's 2019 libusb program, which overwitch credits as the starting point of its USB work. It tries the Digitakt
+  USB product ID and then the Digitone's, and writes 32-bit 48 kHz audio until Ctrl-C. Everything is hard coded for the
+  Overbridge routing the README shows and was tested only on a Digitakt on a pre-release OS 1.11; other devices likely need
+  source changes. Builds with cmake, libusb and libsndfile and includes a udev rule; on Linux it needs real-time priority
+  to avoid dropouts. The last push was in September 2024.
+status: dormant
+authors:
+  - name: droelfdroelf
+    url: https://github.com/droelfdroelf
+source: https://github.com/droelfdroelf/dtdump
+source_status: open
+license: MIT
+distribution: source-only
+install_notes: Build with cmake (needs libusb and libsndfile), set the Digitakt's Overbridge routing as the README shows, and run ./dtdump. On Linux install the supplied udev rule or run as root. It only reads audio from the unit.
+brick_risk: false
+tags: [usb-audio, utility, research]
+versions:
+  - version: master @ ecfecd8
+    date: 2024-09-20
+    url: https://github.com/droelfdroelf/dtdump/commit/ecfecd8b4d773cb04eebd2fb6b3da8478311d16f
+    notes: No tagged releases; this is the latest commit.

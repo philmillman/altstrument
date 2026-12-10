@@ -1,0 +1,32 @@
+device: randomwaves-synthgirl-mini
+name: Synthgirl Emu
+kind: tool
+summary: PC build of Randomwaves' Synthgirl application with a virtual front panel and screen, built with CMake and SDL2 for Windows (MSYS2) and Linux, using a folder as the SD card.
+description: >-
+  A fork of Randomwaves' Synthgirl repository with an emu folder in the application project that compiles the synth code for a computer. It draws the display and the touch panel in a window, maps the keys to the pads, and uses PortAudio for sound and PortMidi for MIDI. A virtual SD card is a folder, set by FF_VOLUME_ROOT in panel_conf.h. The three helper libraries (hwPanelEmulator, mbwmidi and minimalgraphics) are Git submodules from the author's other repositories. The README gives build steps for MSYS2 on Windows and for Ubuntu, and there are no releases or prebuilt binaries. The window title and the on-screen version show V1.01, so it tracks the older application.
+status: active
+authors:
+  - name: Eugene Chernyh (mrf-r)
+    url: https://github.com/mrf-r
+source: https://github.com/mrf-r/Synthgirl-emu
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file carries Randomwaves' copyright (2025). The repository is a fork of Randomwaves/Synthgirl and keeps its hardware files, bootloader and application sources; the emulator code is in the emu branch.
+homepage: https://github.com/mrf-r/Synthgirl-emu/tree/emu
+distribution: source-only
+install_notes: >-
+  Build from source on the emu branch: update the submodules, install the SDL2, libserialport, PortAudio and PortMidi packages, then run cmake_clean_build.sh in the Synthgirl-App-H723 folder and start build-cmake/emu/Emu. It runs on the computer only and writes nothing to a Synthgirl.
+brick_risk: false
+tags: [emulator, pc-app, open-source]
+image:
+  url: https://raw.githubusercontent.com/mrf-r/Synthgirl-emu/emu/emu.png
+  alt: Synthgirl emulator window showing the black screen with coloured oscillator, filter and envelope blocks, between grey button and pad grids
+  credit: mrf-r
+  source_url: https://github.com/mrf-r/Synthgirl-emu/tree/emu
+  first_party: true
+versions:
+  - version: emu @ d27b046
+    date: 2026-11-29
+    url: https://github.com/mrf-r/Synthgirl-emu/commit/d27b04620b45f3aa4441b9d77181511a37f55744
+    notes: No tagged releases; this is the latest commit.

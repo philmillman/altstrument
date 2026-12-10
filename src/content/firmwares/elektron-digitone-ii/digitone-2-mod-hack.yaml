@@ -1,0 +1,32 @@
+device: elektron-digitone-ii
+name: Digitone 2 Mod Hack
+summary: Experimental elekloader build for Digitone II OS 1.12 with a selectable sine synth and a resonant low-pass filter written in C and compiled for the unit's SHARC DSP, as a worked example of machines for the Digitone II.
+description: >-
+  The repository builds a firmware with two machines, SINE in the SYN slot and LOWPASS in the FLTR slot, both run
+  through the stock track pipeline. SINE has level, tune, octave and fine controls, and LOWPASS is a two-pole
+  state-variable filter whose page, response graph and envelope controls follow the stock filter. The source is C
+  compiled with the open Selache toolchain against elekloader's Digitone II machine SDK. A qualification script runs the
+  same checks in the DigiKit emulator and on a unit, saving only to a scratch project slot. The README calls the work
+  experimental, says timing is unqualified and supports OS 1.12 only.
+status: active
+authors:
+  - name: Simon Johansson (simonjohansson)
+    url: https://github.com/simonjohansson
+source: https://github.com/simonjohansson/digitone-2-mod-hack
+source_status: open
+license: GPL-2.0-only
+license_notes: LICENSE is the GPL version 2 text; the README gives no "or later" statement.
+distribution: source-only
+requires_stock: "1.12"
+install_notes: >-
+  Build with mise and the Selache compiler from your own stock OS 1.12 file (checked by SHA-256) and a DigiHealth
+  module for the Digitone II, then send out/c/firmware.syx like an OS update. The author's qualification flashes
+  candidates with elektroid-cli and loads a scratch project afterwards. Keep the stock OS file to go back, and
+  back up your projects.
+brick_risk: false
+tags: [sdk, machines, synth-engine, filter, example]
+versions:
+  - version: main @ a856031
+    date: 2026-10-28
+    url: https://github.com/simonjohansson/digitone-2-mod-hack/commit/a8560317eb35cdae6b27710269f3e87d0a54f216
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,37 @@
+device: elektron-analog-rytm
+also_devices: [elektron-analog-four]
+name: RytmRandomizer
+kind: tool
+summary: Desktop cockpit for the Analog Rytm MKII and Analog Four MKII that listens to MIDI by default, mutates and morphs captured kits against style profiles, and sends live CC/NRPN only after you arm it. Source-available, noncommercial licence.
+description: >-
+  A Tauri window with a bundled Python sidecar. It shows the connected Elektron devices, decodes a live MIDI monitor,
+  captures kits by SysEx into a local sound library and shows all 12 pads with a preview of what the next mutation would
+  change. Mutations are deterministic for a snapshot, profile, depth and seed, and kits can be morphed toward a target or
+  randomized within masks. A wizard builds style profiles from kits, samples, songs and artist names and exports them as
+  signed .rymp files, and a Show Kit Forge arranges banks of Rytm and Analog Four kits. Sending needs an explicit arm and a
+  confirmation for each action and goes to working memory only, as live CC and NRPN. Writing to saved kits and sounds is
+  refused, and the author describes a hardware runtime that loads .rymp files as a future phase. It does not touch the OS.
+status: active
+authors:
+  - name: buzzijose-hub
+    url: https://github.com/buzzijose-hub
+  - name: edward-rosado
+    url: https://github.com/edward-rosado
+source: https://github.com/buzzijose-hub/RytmRandomizer
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  Source-available, not open source: the README allows noncommercial use and says paid products, paid hosting and other
+  revenue-generating uses need a separate commercial license.
+distribution: source-only
+install_notes: >-
+  No releases yet. Build the desktop shell with cargo build --release in desktop/shell (signed installers are pending), or
+  run the Python sidecar and Tauri shell from a checkout as the README describes. It opens in listening mode and sends
+  nothing until armed. Reload the kit on the unit to undo live changes.
+brick_risk: false
+tags: [randomizer, editor, performance, midi, sysex, kits, python, tauri]
+versions:
+  - version: modularize-v1.34 @ 892aaff
+    date: 2026-09-28
+    url: https://github.com/buzzijose-hub/RytmRandomizer/commit/892aaffca2484d1939ba3e133263aaadde2f22de
+    notes: No tagged releases; this is the latest commit on the default branch.

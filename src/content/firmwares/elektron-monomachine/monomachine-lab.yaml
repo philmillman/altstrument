@@ -1,0 +1,34 @@
+device: elektron-monomachine
+name: Monomachine Lab
+kind: tool
+summary: Experimental AU and VST3 instrument and FX insert that run one Monomachine track's DSP code from OS 1.32B in an emulator, using firmware sections you extract locally; the author points to Monomodule for a fuller option.
+description: >-
+  The instrument plays 15 synthesis machine dispatches monophonically and the FX plug-in runs the seven effect
+  machines on audio input. The chain covers distortion, filter, EQ, amplitude envelope, pan and track delay, and it
+  imports Kit SysEx dumps. A setup script extracts only the two DSP sections from your own OS file or Elektron's zip
+  into an ignored local folder, and the repository holds no firmware. It does not include the six-track sequencer,
+  parameter locks, hardware outputs or panel emulation, and bit-exact parity with the hardware is not claimed for every
+  machine. The README links to Monomodule as an independent implementation of the same idea. A manual is in Russian.
+status: active
+authors:
+  - name: Jick238
+    url: https://github.com/Jick238
+source: https://github.com/Jick238/monomachine-lab
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  LICENSE.md states AGPL-3.0-only for the project's own source and documentation, without the full licence text, and
+  grants no rights to Elektron firmware. Third-party notices list the dsp56300 emulator (GPL-3.0), JUCE (AGPLv3 option) and
+  elektron-firmware-tool (MIT) used at setup.
+distribution: source-only
+requires_stock: Monomachine OS 1.32B (supplied by you)
+install_notes: >-
+  Run scripts/bootstrap-macos.sh with your own OS file or zip, then build the plug-ins with CMake. Installing the
+  built plug-ins is left to the user.
+brick_risk: false
+tags: [emulator, synth-engine, fx, vst3]
+versions:
+  - version: v0.1.4
+    date: 2026-08-27
+    url: https://github.com/Jick238/monomachine-lab/tree/v0.1.4
+    notes: Git tag; no GitHub release page.

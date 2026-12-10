@@ -1,0 +1,53 @@
+device: m-vave-blackbox
+name: COMPUTE
+summary: >-
+  Pre-alpha replacement firmware for the Blackbox with a low-latency 48 kHz engine, hot-loadable LLFX effect modules,
+  40 presets with four scenes each, a browser installer and editor, and an LLFX SDK.
+description: >-
+  The engine routes audio through a serial chain of up to 16 slots or a two-slot parallel route, and loads each effect as
+  a native LLFX module that can be installed, updated or removed without reflashing the firmware. The catalog lists 93
+  modules, among them amp, drive, pitch, glitch, granular, reverb and cabinet effects, plus an experimental Neural Amp
+  Modeler player. Presets and scenes are recalled from the footswitches or MIDI. A browser editor and a Copilot control
+  view work over Web MIDI, and the README reports 0.79 ms analog input-to-output latency from one preliminary
+  measurement with three effects. The repository includes the LLFX SDK, module sources, an emulator and tests. The
+  README marks it pre-alpha: NAM playback, USB MIDI, BLE MIDI and USB Audio are unfinished, and the installer defaults
+  to a diagnostic build. It carries code from OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed in
+  NOTICE.md, and says it is not an M-VAVE product.
+status: active
+authors:
+  - name: Alex Knip
+    url: https://github.com/alexknip-volgastimme
+source: https://github.com/alexknip-volgastimme/compute-blackbox
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and NOTICE.md states GPL-3.0-only for the application and integration code. Parts keep their
+  own licences: felucca-bsp files under MPL-2.0, the JieLi AC79 SDK pieces under Apache-2.0, fonts under SIL OFL 1.1,
+  and some modules adapted from MIT code. The repository holds the project's own firmware packages and no M-VAVE
+  firmware image.
+homepage: https://alexknip-volgastimme.github.io/compute.html
+based_on: donner-pocket-x/openpocket
+distribution: browser-installer
+requires_stock: Blackbox with the 1 MiB flash layout and application at 0x4000 (factory V20 or older; V22 and later are refused)
+install_notes: >-
+  Open the installer page in desktop Chrome or Edge, connect one pedal over USB, allow MIDI with SysEx and choose a
+  build; keep power and USB connected throughout. The README says to check the hardware layout first, because factory
+  V22 and later use a different layout and must not be flashed, and to use the page's backup of modules and user space
+  before updates. The package is written to the application slot, which leaves the chip's own boot ROM in place. An
+  interrupted update is finished by reconnecting and resuming with the matching package, and the README names the
+  chip's ROM update mode with a board-specific recovery for a pedal that stops answering; older packages, including the
+  first release, stay in the installer for rolling back. Physical recovery trials are marked as not yet run in the
+  repository's development notes.
+brick_risk: false
+tags: [fx, amp-sim, modular, presets, editor, web, sdk, usb-audio, usb-midi, ble-midi, open-source]
+image:
+  url: https://raw.githubusercontent.com/alexknip-volgastimme/compute-blackbox/main/docs/pedal-ui.png
+  alt: Eight pedal LCD screens rendered by the firmware, showing the main, live scene, presets, load preset, chain, move effect, effect parameter and parallel chain pages in yellow, orange and cyan on black
+  credit: Alex Knip
+  source_url: https://github.com/alexknip-volgastimme/compute-blackbox#readme
+  first_party: true
+versions:
+  - version: main @ 80adad3
+    date: 2026-12-10
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/80adad3d2fb9534787bcbe1b12482e5d891dff89
+    notes: No GitHub releases or version tags. Firmware reports 0.2.2 and the installer lists individual build IDs; this is the latest commit.

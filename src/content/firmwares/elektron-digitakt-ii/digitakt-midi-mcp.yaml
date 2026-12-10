@@ -1,0 +1,27 @@
+device: elektron-digitakt-ii
+name: digitakt-midi-mcp
+kind: tool
+summary: "MCP server in Python that lets an AI assistant drive a Digitakt II over USB MIDI: trigger tracks, send notes and sequences, set parameters through CC and NRPN, switch patterns, control transport with clock, and send raw SysEx."
+description: >-
+  Tools include send_note, trigger_track, send_cc, send_program_change, send_note_sequence, send_nrpn, per-trig note,
+  velocity and length setters, MIDI start, stop and continue, song position, play-with-clock, and SysEx sending. The repository
+  adds a CC and NRPN constants table, parameter map and tests that need a connected unit. Multi-track triggering needs each
+  track's MIDI input channel set to its own number in the Digitakt's MIDI config. The server drives playback and parameters
+  over MIDI and does not touch the firmware, but SysEx and NRPN writes can change patterns on the unit.
+status: active
+authors:
+  - name: feamster
+    url: https://github.com/feamster
+source: https://github.com/feamster/digitakt-midi-mcp
+source_status: open
+license: MIT
+license_notes: The README ends with the single line "MIT"; the repository has no LICENSE file.
+distribution: source-only
+install_notes: Create a Python virtual environment, install requirements.txt and register server.py with an MCP client such as Claude Desktop. Connect the Digitakt II over USB and set per-track MIDI channels as the README describes. The tools write nothing to the firmware.
+brick_risk: false
+tags: [mcp, midi, usb-midi, sequencer, sysex]
+versions:
+  - version: main @ 09f7098
+    date: 2026-10-30
+    url: https://github.com/feamster/digitakt-midi-mcp/commit/09f7098ae2d4dc47dc6bb8a7da330909add41cb6
+    notes: No tagged releases; this is the latest commit.

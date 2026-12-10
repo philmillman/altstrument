@@ -1,0 +1,31 @@
+device: elektron-analog-rytm
+name: Kitsmith
+kind: tool
+summary: Rust desktop app that reads an Analog Rytm MKII's +Drive and projects over USB and lays out samples, sounds, kits and patterns with their references. Moving, copying and kit editing are built but still being checked on hardware.
+description: >-
+  The app finds the Rytm over USB-MIDI, syncs its objects and lists projects and +Drive contents with the 127 sample
+  slots of each. It downloads and parses raw project files to show how kits and patterns refer to samples. Planned and
+  partly built functions are moving and copying samples, kits and patterns between projects, kit editing, playing pads
+  from the app, bulk renaming and uploading, a dependency graph and a search for duplicate or unused samples. According
+  to the project's verification table only the read side is confirmed on OS 1.72, and the write paths are gated on
+  checks against a real unit. Writes are previewed, backed up and read back. It handles project data only and does not
+  touch the OS.
+status: active
+authors:
+  - name: avocadev-labs
+    url: https://github.com/avocadev-labs
+source: https://github.com/avocadev-labs/kitsmith
+source_status: open
+license: MIT
+homepage: https://github.com/avocadev-labs/kitsmith
+distribution: source-only
+requires_stock: OS 1.72 (read side verified)
+install_notes: >-
+  Build and run with cargo run --release. On the Rytm, set USB CONFIG under GLOBAL SETTINGS > SYSTEM to USB-MIDI and the
+  MIDI port input and output to USB. Make your own backup of projects before trying any write function.
+tags: [librarian, editor, sample-management, sysex, rust, utility]
+versions:
+  - version: main @ 90503c2
+    date: 2026-09-12
+    url: https://github.com/avocadev-labs/kitsmith/commit/90503c24c9cc765d7ba0428d1832eea9f0c8aa8b
+    notes: No tagged releases; this is the latest commit.

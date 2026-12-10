@@ -1,0 +1,41 @@
+device: elektron-digitakt
+name: Sidecar | Expander (Digitakt mk1 mod)
+summary: >-
+  Digitakt mk1 OS 1.53 and 1.54 mod that lets each audio track pick a Sidecar machine on its SRC page and sends its trigs and parameters to a Sidecar on a Raspberry Pi over USB MIDI. Checked in an emulator only; never run on a real Digitakt.
+description: >-
+  The mod adds eleven machines to the SRC list: PLAITS, JUNO, DAISYSP, 6-OP FM, MD, TRX-B2 and five user slots (U1 to U5)
+  that show the labels of whatever machine the Sidecar holds in each slot. Trigs, note-offs and parameter values, taken
+  after the Digitakt's own modulation, go out over USB MIDI. Holding UP and pressing YES shows the Sidecar's own pages on the
+  Digitakt's screen. The Sidecar's audio comes back as one stereo mix on the main output when USB CONFIG is set to Overbridge,
+  so the Digitakt's filters and effects do not act on it; the FILTER and AMP pages drive the Sidecar's own filter and amp
+  instead. Sample machines, project and kit information and the Rytm's slot menu are not done. It is built with elekloader
+  from your own stock .syx and needs a Sidecar engine of 0.3.2 or later. The README says the mod has only run in an emulator,
+  and lists the steps for a real unit as untried and at your own risk. No Elektron firmware is in the repository.
+status: active
+authors:
+  - name: trigcondition
+    url: https://github.com/trigcondition
+source: https://github.com/trigcondition/sidecar-digitakt
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 2 text and the NOTICE states "GPL-2.0-or-later". The mod needs elekloader's core and
+  machine-pages mods, which are not in the repository. The NOTICE credits the digitakt-sidecar project for reverse-engineering
+  findings and says none of its code is included.
+based_on: elektron-analog-rytm/sidecar-expander
+distribution: patch-your-own
+requires_stock: Digitakt mk1 OS 1.53 or 1.54
+install_notes: >-
+  Build the .syx from your own stock Digitakt OS file with elekloader (build.sh in the repository), send it with Elektron
+  Transfer as an OS update, and connect the Digitakt to the Pi's USB-A port. Back up projects first. A Digitakt that does
+  not boot recovers from the startup menu: hold FUNC at power on, press TRIG 4 (OS UPGRADE) and send the stock file with
+  Transfer's legacy OS upgrade mode.
+brick_risk: false
+tags: [expander, synth-engine, raspberry-pi, patcher, overbridge, emulator-only]
+versions:
+  - version: main @ a52a518
+    date: 2026-11-10
+    url: https://github.com/trigcondition/sidecar-digitakt/commit/a52a518546cef8150b34a3c16b7e44afe5336a36
+    notes: >-
+      No tagged releases; this is the latest commit. It adds user machines U1 to U5 with the Sidecar's labels and the Sidecar's
+      pages on the Digitakt screen.

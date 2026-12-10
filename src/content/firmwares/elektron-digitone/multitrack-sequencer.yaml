@@ -1,0 +1,39 @@
+device: elektron-digitone
+name: Digitone Multitrack Sequencer
+summary: Elekloader mod that splits a Digitone mk1 MIDI track into eight mono lanes, each with its own pitch per step, MIDI channel, velocity, length and speed, so one track can drive several instruments.
+description: >-
+  Multitrack is switched on per MIDI track and per pattern from the Mod Menu. Each lane is a mono sequence with one
+  pitch per step, sent on its own MIDI channel at its own velocity. Lanes are selected and muted from keys 1 to 8,
+  programmed on the step grid or played in keyboard mode with live recording, and a lane can have its own length and
+  speed for polymeter. The lanes are stored in the MIDI step's eight note slots, so the stock OS saves and copies them
+  with the pattern. Lane settings are kept per pattern and per track. The README says this is a beta that has been
+  tested in the digiemu emulator and not yet on a unit, and that it cannot share a firmware with the machines-dn1 mod,
+  which uses the same mod page. It builds on the elekloader Digitone mk1 core and sequencer-events mod.
+status: active
+authors:
+  - name: morriess
+    url: https://github.com/morriess
+source: https://github.com/morriess/Digitone-Multitrack-Sequencer
+source_status: open
+license: GPL-2.0-or-later
+license_notes: The repository has no LICENSE file; the README states GPL-2.0-or-later, the same as elekloader and the author's Drum Mode.
+distribution: source-only
+requires_stock: "1.44"
+install_notes: >-
+  No release is published yet. Build it with build.sh from your own copy of the stock OS 1.44 file (it fetches
+  elekloader at a fixed commit and needs an m68k cross compiler), then flash the .syx like an OS update. The README
+  says it was tested in an emulator only. Keep the stock file: reflashing it restores the unit. The MIDI track's CHAN
+  must be on, or nothing is sent.
+brick_risk: false
+tags: [midi, sequencer, polymeter, ui]
+image:
+  url: https://raw.githubusercontent.com/morriess/Digitone-Multitrack-Sequencer/main/docs/banner/multitrack-banner.jpg
+  alt: Banner reading Multitrack, Digitone mk1, OS 1.44, elekloader mod, 8 lanes per MIDI track, a channel per lane, beside a dark halftone pattern of parallel rows of note bars
+  credit: morriess
+  source_url: https://github.com/morriess/Digitone-Multitrack-Sequencer
+  first_party: true
+versions:
+  - version: main @ 5b67484
+    date: 2026-12-01
+    url: https://github.com/morriess/Digitone-Multitrack-Sequencer/commit/5b674849f0d7172d23c09794e496572a28f39d86
+    notes: No tagged releases; this is the latest commit (0.2.0, adds length and speed per lane).

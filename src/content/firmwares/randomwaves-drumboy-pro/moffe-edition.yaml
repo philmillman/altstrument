@@ -1,0 +1,50 @@
+device: randomwaves-drumboy-pro
+name: Drumboy Pro Moffe Edition
+summary: Community fork of Randomwaves' Drumboy Pro firmware that adds song mode, Euclidean rhythms, synth and FM layers, harmony and arpeggiator, autosave and resume, project names, sample preview and 20 visuals.
+description: >-
+  A fork of the open-source Drumboy Pro firmware, kept up to date with numbered releases. It chains the five song banks into a song with per-step transpose, adds a Euclidean page, melody layers on a scale keyboard, and built-in synth layers (subtractive and FM, 79 presets, envelopes, LFO, pad hold). Harmony layers follow another layer in key, an ARP page arpeggiates notes from the song, the pads and a MIDI keyboard, and the MIDI input handles running status. Projects and drumkits get names, sessions autosave and can be resumed after a power cut, saving writes a complete copy before replacing the old file, and the Layer Instrument menu previews samples before loading. The 20 full-screen visuals are tied to the audio. The v2.09 commit adds recovery for the button and codec bus and a restart with an error code after a crash. The README says several features were verified by tests but not yet tried on a device, and it is not affiliated with Randomwaves.
+status: active
+authors:
+  - name: daupuck
+    url: https://github.com/daupuck
+source: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file carries Randomwaves' copyright for the original and the author's for the Moffe Edition changes. The release assets include Drumboy_Pro_Fw_01_01.bin, which is the V1.01 package from Randomwaves' own open-source repository (same blob there), kept for rolling back.
+homepage: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/releases
+distribution: download
+requires_stock: "1.01"
+install_notes: >-
+  Back up the SD card, download Drumboy_Pro_Fw_Moffe_XX_YY.bin from the release assets and copy it to the card's top level, as the only Drumboy_Pro_Fw file there, with its exact name. Switch on: the stock bootloader shows UPDATING FIRMWARE and FIRMWARE UPDATED, then moves the package into System/Firmware. A damaged or wrong file is refused before anything is written, and a failed write is retried by copying the file again, since the bootloader starts first. Roll back by installing Drumboy_Pro_Fw_01_01.bin the same way; projects keep working. The separate Moffe bootloader files in the releases are for ST-LINK users and are not needed. The README's newest row is v2.09, but the releases page ends at v2.08 and no v2.09 package is attached.
+brick_risk: false
+tags: [groovebox, sampler, synth-engine, sequencer, song-mode, euclidean, arpeggiator, visuals, open-source]
+versions:
+  - version: main @ f8642b3
+    date: 2026-11-29
+    url: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/commit/f8642b3
+    notes: Latest commit, past the last release. The README calls this build 2.09; it fixes random freezes with bus recovery and bounded waits, and restarts with a code after a crash. No release, tag or package for it yet.
+  - version: "2.08"
+    date: 2026-11-03
+    url: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/releases/tag/v2.08
+    notes: MIDI keyboard plays melody layers and the new ARP page arpeggiates notes.
+  - version: "2.07"
+    date: 2026-11-03
+    url: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/releases/tag/v2.07
+    notes: Second batch of visuals, bringing the total to 20.
+  - version: "2.04"
+    date: 2026-11-03
+    url: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/releases/tag/v2.04
+    notes: Harmony layers that follow another layer in key.
+  - version: "2.02"
+    date: 2026-11-03
+    url: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/releases/tag/v2.02
+    notes: Names for projects and drumkits.
+  - version: "2.01"
+    date: 2026-11-03
+    url: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/releases/tag/v2.01
+    notes: Autosave, resume at power-on and crash-safe saving.
+  - version: "2.00"
+    date: 2026-11-03
+    url: https://github.com/daupuck/Drumboy-Pro-Moffe-Edition/releases/tag/v2.00
+    notes: Synth layers with presets, visuals and a new look.

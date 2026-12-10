@@ -1,0 +1,35 @@
+device: elektron-digitakt-ii
+name: Digi2Digiseq
+summary: DIGISEQ for the Digitakt II (OS 1.17), an elekloader mod that gives each of the 16 tracks its own sequencer type, SNAKE, 185 or ARP, in place of the track's trigs, and can print what a sequencer plays back into the track.
+description: >-
+  Each track picks a TYPE. SNAKE walks eight cells in a 4 by 2 grid along a path, 185 is an eight-stage sequencer with
+  pitch, velocity, length and a mode per stage, and ARP plays an arpeggio from the track's own note trigs. PRINT writes
+  what SNAKE or 185 plays into the track as ordinary note trigs and sets the type back to OFF. The TYPE settings are not
+  stored in the project; printed trigs are.
+
+  This is an adaptation of Robbie's DIGISEQ for the Digitakt mk1; the README credits the sequencer designs to that
+  project and describes the work here as the port to the Digitakt II's hooks, pattern and screens. It needs core-dt2 1.3
+  from the author's elekloader fork. The README calls it experimental, and a unit has run version 0.6.1.
+status: active
+authors:
+  - name: gdeo607
+    url: https://github.com/gdeo607
+source: https://github.com/gdeo607/Digi2Digiseq
+source_status: open
+license: GPL-2.0-or-later
+license_notes: The LICENSE file is the GPL version 2 text and the README states GPL-2.0-or-later. The repository holds no Elektron firmware; the built mod is under elemods/.
+based_on: elektron-digitakt/digiseq
+distribution: patch-your-own
+requires_stock: "1.17"
+install_notes: >-
+  Link elemods/digiseq-dt2-0.6.1.elemod with core-dt2 1.3 onto your own official OS 1.17 .syx using python -m
+  elekloader.patch from the author's elekloader dt2-stack branch. Send the result with Elektron Transfer and do not share
+  it, because it contains Elektron's OS. It conflicts with digisnake-dt2. The bootloader is not touched. If the unit does
+  not start, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the official .syx over the MIDI DIN ports.
+brick_risk: false
+tags: [sequencer, arpeggiator, patcher, trigs]
+versions:
+  - version: main @ 8e4a0e6
+    date: 2026-11-24
+    url: https://github.com/gdeo607/Digi2Digiseq/commit/8e4a0e67a32654e7625f81f862b3a838259eba43
+    notes: No tagged releases; this is the latest commit. The built mod is version 0.6.1.

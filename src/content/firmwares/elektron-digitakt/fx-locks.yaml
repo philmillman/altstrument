@@ -1,0 +1,27 @@
+device: elektron-digitakt
+name: FX Locks
+summary: Parameter locks on the Digitakt mk1's delay (time, width, feedback) and reverb decay, set from the audio track itself, as an elekloader mod for OS 1.54. Also ships the seq-events helper that many other mods need.
+description: >-
+  On an audio track, hold a trig on the delay or reverb page and turn TIME, WID, FDBK or DEC like any other lock. When the step
+  plays, the shared delay or reverb jumps to the locked value and keeps it until that track's next trig. Delay TIME locks snap
+  to the Digitakt's own note values. The locks are stored in step lock slots 48 to 51, which no audio machine uses, so they save
+  with the pattern and copy and paste with the trig. Two tracks locking the same knob at once resolve to the higher track.
+  It can share a build with machine-pages, but a machine-pages machine that keeps extra values in slots 46 to 52 clashes with
+  it on that track. Needs seq-events, which the release also contains.
+status: active
+authors:
+  - name: ceredmeat
+    url: https://github.com/ceredmeat
+source: https://github.com/ceredmeat/digitakt-fx-locks
+source_status: open
+license: GPL-2.0-or-later
+license_notes: The LICENSE file is the GPL v2 text and the README states GPL-2.0-or-later.
+distribution: patch-your-own
+requires_stock: "1.54"
+install_notes: Load fxlocks in elekloader together with core and seq-events, build your OS from your own official OS 1.54 file and flash it. No .syx is shared in the repository.
+tags: [fx, delay, reverb, sequencer]
+versions:
+  - version: Digitakt-FX-Locks
+    date: 2026-11-16
+    url: https://github.com/ceredmeat/digitakt-fx-locks/releases/tag/Digitakt-FX-Locks
+    notes: Release of FX Locks 0.2, with the seq-events helper mod attached.

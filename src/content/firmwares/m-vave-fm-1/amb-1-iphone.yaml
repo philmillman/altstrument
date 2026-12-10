@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+kind: tool
+name: AMB-1 for iPhone
+summary: >-
+  Offline iPhone web app that runs AMB-1's generative engine in Safari, laid out like the FM-1's panel, and can be
+  added to the Home Screen.
+description: >-
+  The page compiles Charles Vestal's AMB-1 engine, unchanged at v1.3.3, to WebAssembly and plays it through an
+  AudioWorklet, with a service worker so it works offline. The screen follows the FM-1 panel: seven pages of four
+  knobs, PLAY, REC (freeze), EDIT (next chord) and SAVE buttons, presets, mode, bell octave and one octave of keys that
+  set the scale. Knobs are dragged, a double tap shows the value, and holding a button explains it. An Awake setting
+  keeps the screen on, because Safari may stop the sound when the phone locks. It runs on the phone only and does not
+  talk to an FM-1. The README says it is not affiliated with M-VAVE, Brian Eno or Hügelton Instruments.
+status: active
+authors:
+- name: kalebwf
+  url: https://github.com/kalebwf
+source: https://github.com/kalebwf/amb-1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The repository has no LICENSE file. The README states that the AMB-1 engine, the WebAssembly API, the AudioWorklet
+  and src/index.html are used under the Mozilla Public License 2.0.
+homepage: https://kalebwf.github.io/amb-1/
+based_on: m-vave-fm-1/amb-1
+distribution: browser-installer
+install_notes: >-
+  Open the page in Safari on an iPhone, tap Begin, then use Share and Add to Home Screen. It writes nothing to an FM-1.
+  To host it yourself, build with build.sh (needs Emscripten and Node) and serve dist/ over HTTPS.
+brick_risk: false
+tags: [emulator, web, ios, generative, ambient, fork]
+versions:
+- version: main @ 8a1ca2d
+  date: 2026-12-09
+  url: https://github.com/kalebwf/amb-1/commit/8a1ca2db72054929a8c90afc6062c9527b579f8b
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,49 @@
+device: elektron-tools
+also_devices: [elektron-digitakt-ii, elektron-digitone-ii, elektron-analog-four, elektron-syntakt]
+name: Digi-Roll Studio
+kind: tool
+summary: Native desktop sequencer in Rust that edits patterns for Digitakt II, Digitone II and Analog Four on one shared clock, reads them off the boxes and writes them back with a backup and a byte comparison.
+description: >-
+  Built from the digi-roll browser piano roll, it takes several boxes into one session, each with its own pattern,
+  and plays them from a common clock. A piano roll, a drum step editor, ghost tracks, key and scale tools, a pattern
+  generator, a kit builder that browses a box's +Drive sound library, song mode with scenes, live recording from a
+  keyboard and Standard MIDI File import are included. A mixer page reads levels, pan and mutes from a Digitone II
+  or Syntakt and sends them back as CC. The SysEx protocol code is ported from elk-herd. Every write to a box
+  backs up the destination pattern first, checks the OS build against an allowlist, asks for confirmation, changes
+  only the bytes that differ and reads the result back. Pattern writes are reported as verified on hardware for
+  Digitakt II 1.17, Digitone II 1.12 and Analog Four 1.56. The README calls it beta software, and Syntakt support was
+  contributed in release 0.5.5. Releases come as installers for Windows, macOS on Apple silicon and Linux.
+status: active
+authors:
+  - name: zooloo303
+    url: https://github.com/zooloo303
+source: https://github.com/zooloo303/digi-roll-studio
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and the LICENSE file is the GPL v3 text. The protocol code is ported from elk-herd
+  by mzero (BSD-2-Clause). The repository commits single-pattern and project dump fixtures captured from the author's
+  own boxes; none of them is an Elektron OS file.
+homepage: https://zooloo303.github.io/digi-roll/studio/
+based_on: elektron-tools/digi-roll
+distribution: download
+requires_stock: Digitakt II 1.17, Digitone II 1.12 or Analog Four 1.56 for pattern writes
+install_notes: >-
+  Install the package for your platform from the releases page, connect the boxes over USB and let the app find their
+  MIDI ports. Writes are limited to OS builds on the allowlist and need confirmation. The author recommends trying it
+  on throwaway projects first; backups of overwritten patterns are kept locally and can be restored from the app.
+brick_risk: false
+tags: [sysex, editor, sequencer, midi, piano-roll, rust]
+versions:
+  - version: v0.6.1
+    date: 2026-11-23
+    url: https://github.com/zooloo303/digi-roll-studio/releases/tag/v0.6.1
+    notes: Fixes drum step toggling during playback and adds Shift-drag velocity and a uniform Kit Builder tile size.
+  - version: v0.6.0
+    date: 2026-11-23
+    url: https://github.com/zooloo303/digi-roll-studio/releases/tag/v0.6.0
+    notes: Adds the Drum Steps editor and a track-led Kit Builder, and restores pattern writes for Digitakt II 1.17, Digitone II 1.12 and Analog Four 1.56.
+  - version: v0.5.5
+    date: 2026-09-17
+    url: https://github.com/zooloo303/digi-roll-studio/releases/tag/v0.5.5
+    notes: Adds reading and writing Syntakt patterns, contributed by Tomokiiiiii and measured on OS 1.40.

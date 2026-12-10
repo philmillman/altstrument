@@ -1,0 +1,37 @@
+device: elektron-analog-rytm
+name: AE-analog-rytm-mods
+summary: Build pipeline that patches your own Analog Rytm MK1 OS 1.74 .syx with Machinedrum TX-8 and TX-9 style machines, a chorus send and a sidechain-style duck page. Builds on rytm1_mods; an MKII port is on a separate branch.
+description: >-
+  Four mods: seven TX machines that add BD, SD, toms and an 808-style kick to the
+  machine lists, a chorus as a third send effect on a second AMP page, a duck
+  page where one track's hits pull the other voices down, and a measuring build
+  that shows processor load. Several build targets combine them. The repository
+  extends the rytm1_mods pipeline (an MK1 port of the MKII rytm-mods project) and
+  moves it to OS 1.74. A verify step checks every changed byte and the embedded
+  bootstrap. The README reports the full build as played on an Analog Rytm MK1;
+  the CPU probe has not been flashed on 1.74. An OS-1.74-MK2 branch carries
+  elekloader ports of three of the mods for the MKII.
+status: active
+authors:
+  - name: hugz202
+    url: https://github.com/hugz202
+source: https://github.com/hugz202/AE-analog-rytm-mods
+source_status: open
+license: MIT
+license_notes: Covers the mods, tools and documentation; Elektron's firmware is not included and the elektron-firmware-tool downloaded by make setup has its own licence.
+based_on: elektron-analog-rytm/rytm1-mods
+distribution: patch-your-own
+requires_stock: "1.74"
+install_notes: >-
+  Needs Linux, macOS or Windows with WSL. Put your own official Analog Rytm MK1
+  OS 1.74 .syx in stock/ (the build checks it against a checksum), build with
+  make, then send the result with Transfer. Only the main OS is changed; the
+  bootstrap behind the STARTUP menu is left as stock. If a build does not boot,
+  hold FUNC at power-on, choose OS UPGRADE and send the stock file over DIN MIDI.
+  Back up your projects first and do not power off during the first boot.
+tags: [machines, fx, chorus, sidechain, drums]
+versions:
+  - version: OS-1.74 @ 161eaad
+    date: 2026-10-18
+    url: https://github.com/hugz202/AE-analog-rytm-mods/commit/161eaad5ff14fba55fc36dc98448a621172e8cbe
+    notes: No tagged releases; this is the latest commit on the default branch.

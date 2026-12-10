@@ -1,0 +1,26 @@
+device: elektron-digitakt-ii
+name: dt_song_mgmt
+kind: tool
+summary: Python script that dumps the 16 song slots of a Digitakt II project from an Elektron Transfer .dt2prj file into separate files with an HTML setlist, and restores a folder of slots back into the project under a new project name.
+description: >-
+  Transfer stores the project as LZ4-compressed 32 KiB blocks. The script decompresses it, copies the 16 song slots of
+  3,072 bytes each, and on restore recompresses the project so the device can import it. A restore overwrites the
+  .dt2prj after writing a .bak, and slots missing from the folder are cleared to empty songs. SPEC.md documents the file
+  layout. Song row labels are not decoded correctly yet, and the README lists that as a to-do.
+status: active
+authors:
+  - name: zhelnov
+    url: https://github.com/zhelnov
+source: https://github.com/zhelnov/dt_song_mgmt
+source_status: open
+license: unspecified
+license_notes: No licence file or licence statement was found in the repository.
+distribution: source-only
+install_notes: Run python dt_song_mgmt.py on a .dt2prj file exported from Elektron Transfer; it works on the project file and does not write to the device.
+brick_risk: false
+tags: [songs, project-files, backup, librarian, research]
+versions:
+  - version: main @ acf656c
+    date: 2026-10-14
+    url: https://github.com/zhelnov/dt_song_mgmt/commit/acf656cbed0585578998c5883f787557afa419ee
+    notes: No tagged releases; this is the latest commit.

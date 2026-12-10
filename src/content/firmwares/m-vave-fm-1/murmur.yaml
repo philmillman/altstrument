@@ -1,0 +1,48 @@
+device: m-vave-fm-1
+kind: firmware
+name: murmur
+summary: >-
+  Live granular effect: the FM-1 records the last few seconds of USB audio input and a flock of grains moves through
+  that buffer, with effects, an arpeggiator and presets.
+description: >-
+  murmur makes no sound of its own and needs an audio input, either a computer playing into the FM-1 as a USB sound card
+  or a class-compliant USB audio interface plugged into the FM-1 in host mode. The FM-1 does not power its USB port, so
+  the interface needs a powered hub or a charge-splitting OTG cable. Incoming sound goes into a rolling buffer and grains
+  read from it following a simulated flock, which sets both read position and stereo placement. Six flock species change
+  how the grains move. The firmware also has reverb, delay, drive, chorus, an arpeggiator, an LFO, a screen saver that
+  shows the flock, factory and user presets, and MIDI. The project site has a manual, a browser emulator and an installer.
+  The grain engine follows Mutable Instruments Clouds by way of KARMA's fixed-point port, and the USB audio input comes from
+  JIANT FM.
+status: active
+authors:
+- name: substatica
+  url: https://github.com/substatica
+source: https://github.com/substatica/murmur-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and the README says GPL-3.0-only. docs/SOURCES.md logs the third-party parts, among them
+  Clouds code by Emilie Gillet under the MIT licence. The release package is the project's own build, not an M-VAVE image.
+homepage: https://substatica.github.io/murmur-fm1/
+distribution: browser-installer
+install_notes: >-
+  Open the web installer in Chrome or Edge with the FM-1 connected by USB, or install the .fwsc from the release with
+  fm1-base's tools/fm1_install.py. The FM-1 always starts in computer mode, so it can be updated again. Needs
+  a USB audio source for any sound.
+brick_risk: false
+tags: [granular, fx, usb-audio, generative, emulator, open-source]
+image:
+  url: https://raw.githubusercontent.com/substatica/murmur-fm1/main/docs/img/intro.png
+  alt: "murmur boot screen on the FM-1: the word MURMUR in blue with 0.1-BETA beneath it and a curved stream of small white squares along the left edge"
+  credit: substatica
+  source_url: https://github.com/substatica/murmur-fm1
+  first_party: true
+versions:
+- version: 0.1.1-beta
+  date: 2026-12-09
+  url: https://github.com/substatica/murmur-fm1/releases/tag/v0.1.1-beta
+  notes: Adds the web installer, the manual and a browser emulator; the package identity is FM-1_68000101.
+- version: 0.1-beta
+  date: 2026-12-09
+  url: https://github.com/substatica/murmur-fm1/releases/tag/v0.1-beta
+  notes: First numbered beta.

@@ -1,0 +1,39 @@
+device: elektron-digitakt-ii
+name: digitakt-ii-splash-screens
+summary: Three byte patches and a build script that make the Digitakt II pick among all five of its boot animations, by evening out the selector weights and seeding the random generator from a hardware counter. Applied to your own OS file.
+description: >-
+  The author found that the firmware chooses among five boot animations with a pseudo-random generator that is never
+  seeded, so the same one appears on every boot. The patches change four selector thresholds, replace the generator's
+  constant term with a read of a free-running counter and discard the first draw. The build script decodes your OS .syx,
+  patches only the main OS section, recompresses it and recomputes the checksum and HMAC trailer with mischa85's
+  elektron-firmware-tool, checking the expected bytes before each write.
+
+  It was tested on one unit running OS 1.16, where all five animations appeared over repeated restarts. TECHNICAL.md
+  documents the addresses. The repository contains no Elektron firmware or artwork.
+status: active
+authors:
+  - name: octplane
+    url: https://github.com/octplane
+source: https://github.com/octplane/digitakt-ii-splash-screens
+source_status: open
+license: MIT
+license_notes: The MIT licence covers the scripts and documentation written for the project. NOTICE.md says it grants no rights in Elektron firmware.
+distribution: patch-your-own
+requires_stock: "1.16"
+install_notes: >-
+  Build elektron-firmware-tool, put your own Digitakt II OS 1.16 .syx in the folder and run ./build.sh with it and an
+  output name, then send the result with Elektron Transfer. The bootloader and updater are not modified. If the unit does
+  not start, hold FUNC while powering on, press TRIG 4 (OS UPGRADE) and send the official .syx over MIDI DIN.
+brick_risk: false
+tags: [boot-splash, ui, patch, research]
+image:
+  url: https://raw.githubusercontent.com/octplane/digitakt-ii-splash-screens/main/screenshots/splash-2-boombox.jpg
+  alt: Photograph of a Digitakt II display showing a pixel-art boombox boot animation, with two speakers and a cassette deck in light blue on black, above the Digitakt II logo
+  credit: octplane
+  source_url: https://github.com/octplane/digitakt-ii-splash-screens#readme
+  first_party: true
+versions:
+  - version: main @ d5e0669
+    date: 2026-09-25
+    url: https://github.com/octplane/digitakt-ii-splash-screens/commit/d5e0669947dce9ef4a1645f7680fe7086980211c
+    notes: No tagged releases; this is the latest commit.

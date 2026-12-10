@@ -1,0 +1,38 @@
+device: elektron-analog-rytm
+name: LEDrum
+summary: Drum voice for the Sidecar | Expander, packaged as a Pi user machine (.rmp). An oscillator with FM or additive mixing, pitch and amp envelopes, a multimode filter, transient samples and distortion, adapted from the Erica Synths LXR-02 voice.
+description: >-
+  The machine makes kicks, toms, snares, hats and zaps from sine, triangle, saw, rectangle, noise or PWM sources with a sine
+  modulator, a pitch envelope up to 72 semitones, a state-variable filter, an amp envelope with an adjustable curve, a short
+  pitch snap or one of 12 LXR transient samples, and a waveshaper. Sixteen knobs are spread over two pages on the Sidecar, and
+  a plain trig plays the TUNE pitch while other notes transpose it. The DSP is the LXR-02 drum voice rewritten for float
+  processing at 48 kHz, with new envelopes, a new filter and a new knob mapping, and the LXR wavetables and transient samples
+  are used unchanged. It was tested on a Pi 5 with the Touch Display 2. The author says it is not affiliated with Erica
+  Synths, and warns that a user machine is native code that runs inside the Sidecar engine without a sandbox.
+status: active
+authors:
+  - name: amnmkkr
+    url: https://github.com/amnmkkr
+  - name: Erica Synths
+    url: https://github.com/erica-synths
+source: https://github.com/amnmkkr/ledrum
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The whole is GPL version 3. The LXR wavetables and transient samples are Erica Synths' GPL-3.0-only code with the
+  additional terms in lxr/NOTICE.md, and the bundled Sidecar plugin SDK and packer stay GPL-2.0-or-later.
+based_on: elektron-analog-rytm/sidecar-expander
+distribution: source-only
+requires_stock: Sidecar on a Pi 5 with plugin API 3 (API 2 also packaged)
+install_notes: >-
+  Copy ledrum-0.1.0-pi5.rmp from the Sidecar community machine registry into /Plugins on the Sidecar's SD card and restart.
+  To build it yourself, run build.sh on Linux or WSL with an AArch64 cross-compiler; the result matches the registry's
+  hash only with the same compiler version. The Sidecar needs a patched Rytm OS, as described on its entry. Removing the
+  .rmp file undoes the install.
+brick_risk: false
+tags: [drum-machine, synth-engine, user-machine, sidecar, fm, lxr-port]
+versions:
+  - version: v0.1.0
+    date: 2026-11-17
+    url: https://github.com/amnmkkr/ledrum/tree/v0.1.0
+    notes: Git tag; no GitHub release page.

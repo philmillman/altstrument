@@ -5,9 +5,11 @@ description: >-
   In velocity mode each gate follows the mapped note and its DAC output follows
   that note's velocity. In CC mode the DACs track CC 69 to 76 instead. SysEx
   mode lets a host set all eight gates and the 12-bit DAC values directly with
-  packed messages. A companion VST3 plugin for macOS, built on CoreMIDI,
-  sends those messages and offers per-gate channel, note and DAC mode
-  settings (velocity, pitch, CC or off). The firmware is AVR C built with
+  packed messages. A companion VST3 plugin for macOS sends those messages and offers
+  per-gate channel, note and DAC mode settings (velocity, pitch, CC or off),
+  a settings panel for the MIDI output and a choice between fixed-size and
+  shorter SysEx updates. Since v1.2.0 the bridge is written in Rust with a
+  native editor. The firmware is AVR C built with
   avr-gcc.
 status: active
 authors:
@@ -28,12 +30,28 @@ install_notes: >-
 brick_risk: false
 tags: [midi, cv-converter, sysex, vst]
 image:
-  url: https://raw.githubusercontent.com/thorinf/tram8-plus/main/assets/vst-ui.png
-  alt: tram8+ VST3 bridge window listing gates 1 to 8 with columns for MIDI channel, note, DAC mode and DAC channel and value
+  url: https://raw.githubusercontent.com/thorinf/tram8-plus/main/assets/tram8-gpui-editor.png
+  alt: tram8+ editor window with rows for gates 1 to 8, each setting MIDI channel, note, DAC mode (velocity, pitch or CC), DAC channel and value
   credit: thorinf
   source_url: https://github.com/thorinf/tram8-plus#readme
   first_party: true
 versions:
+  - version: v1.2.1
+    date: 2026-12-10
+    url: https://github.com/thorinf/tram8-plus/releases/tag/v1.2.1
+    notes: Keeps the VST3 editor at a fixed size when Settings opens or gate controls are edited, and aligns the colour-matched dropdowns with their cells.
+  - version: v1.2.0
+    date: 2026-12-09
+    url: https://github.com/thorinf/tram8-plus/releases/tag/v1.2.0
+    notes: Rewrites the macOS VST3 bridge in Rust with a native editor, keeping existing project settings and MIDI mappings. Works with firmware v1.1.0 and later.
+  - version: v1.1.1
+    date: 2026-12-09
+    url: https://github.com/thorinf/tram8-plus/releases/tag/v1.1.1
+    notes: Adds a bridge settings panel for MIDI output and SysEx updates, defaulting to fixed-size updates with an Efficient option for shorter messages.
+  - version: v1.1.0
+    date: 2026-12-09
+    url: https://github.com/thorinf/tram8-plus/releases/tag/v1.1.0
+    notes: Firmware packs the full-state SysEx frame into 19 bytes and still accepts the old 20-byte frame, so install the firmware before the bridge. Fixes MIDI learn cancellation and validates saved note mappings; the bridge keeps short gate pulses for one audio block and saves its state in a versioned format.
   - version: v1.0.0
     date: 2026-05-17
     url: https://github.com/thorinf/tram8-plus/releases/tag/v1.0.0

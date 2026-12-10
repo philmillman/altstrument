@@ -1,0 +1,52 @@
+device: elektron-digitone
+also_devices: [elektron-digitakt, elektron-digitakt-ii, elektron-digitone-ii, elektron-analog-rytm, elektron-analog-four, elektron-model-cycles, elektron-model-samples, elektron-octatrack]
+name: telos
+summary: >-
+  elekloader OS layer: flash a build with telos once, then send .elemod mods to a store on the unit over USB and switch them on and off from SETTINGS, with the unit linking them at every boot. Runs on a Digitone mk1; other devices are emulator-only or newer.
+description: >-
+  A build made with telos gives a MODS (TELOS) page in the unit's SETTINGS, with one row per mod in the store, its state and
+  APPLY & RESTART. Mods are sent as .elemod files with the telos command, which also lists, switches, removes and clears
+  them; the unit keeps the store in a reserved 2 MB of the +Drive's raw sectors with a two-copy directory and a CRC check on
+  every file. A crash guard restarts into a boot that links nothing once, and a project saved under telos remembers which
+  mods were running and offers to restore them on load. Mods must be +Drive mods without patch sites. The table in the README
+  shows Digitone mk1 and Digitone Keys on OS 1.43 and 1.44 (run on a unit on 1.44), Analog Four MKII on OS 1.56 and Analog
+  Rytm MKII on OS 1.74 (run on a unit), and Digitakt mk1, Digitakt II, Digitone II, Octatrack and Model:Cycles and
+  Model:Samples in emulators only. Releases are marked as pre-releases. telos is part of elekloader.
+status: active
+authors:
+  - name: irpina
+    url: https://github.com/irpina
+  - name: Iced-Cream
+    url: https://github.com/Iced-Cream
+source: https://github.com/elekloader/telos
+source_status: open
+license: GPL-2.0-or-later
+license_notes: The README states GPL-2.0-or-later and the LICENSE file is the GPL version 2 text. The vendored drive loader is elekloader's, under the same licence.
+based_on: elektron-tools/elekloader
+distribution: patch-your-own
+requires_stock: Digitone mk1 OS 1.43 or 1.44; other devices per the README's table
+install_notes: >-
+  Build your OS with telos and the device's elekloader core from your own stock file, flash it like any OS update, then send
+  .elemod mods with the telos command (pip install git+https://github.com/elekloader/telos) while the unit is on USB and
+  Elektron Transfer and Overbridge are closed. Back up projects first. The unmodified stock OS file puts the unit back.
+brick_risk: false
+tags: [loader, mods, usb, store, elekloader]
+image:
+  url: https://raw.githubusercontent.com/elekloader/telos/main/brand/telos-header.png
+  alt: telos logo, a yellow rounded letter t beside the word telos in white on black, captioned the elekloader os
+  credit: elekloader
+  source_url: https://github.com/elekloader/telos
+  first_party: true
+versions:
+  - version: v0.4.2
+    date: 2026-12-06
+    url: https://github.com/elekloader/telos/releases/tag/v0.4.2
+    notes: Pre-release. Digitakt mk1 machine mods sent to the store now get their own pages, which needs machine-pages 1.12 or newer; other devices' files are unchanged from 0.4.1.
+  - version: v0.4.1
+    date: 2026-12-04
+    url: https://github.com/elekloader/telos/releases/tag/v0.4.1
+    notes: Pre-release. Adds files for the Analog Four MKII and Analog Rytm MKII.
+  - version: v0.4
+    date: 2026-12-04
+    url: https://github.com/elekloader/telos/releases/tag/v0.4
+    notes: Pre-release. First release with files for the Digitone mk1, Digitakt mk1, Digitakt II, Digitone II, Octatrack, Model:Cycles and Model:Samples.

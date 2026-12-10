@@ -1,0 +1,35 @@
+device: elektron-digitakt-ii
+name: EUC+
+summary: "elekloader mod that adds generated melodies to the Digitakt II's stock Euclidean sequencer: each Euclid hit takes a note from a scale-degree pool, a phrase shape and a seeded, lockable random sequence. Tested in an emulator only."
+description: >-
+  EUC+ is switched on per track and is off by default. It changes only the note of each Euclid hit as it plays and does
+  not rewrite patterns, so projects stay plain stock projects. A NOTES page sets pitch, range, phrase shape and length,
+  scale and root (the pattern's own or any of the 35 scales), and a RANDOM page sets variance, seed, lock and amount. It
+  works on audio tracks, where the sample is repitched, and on MIDI tracks; hits with parameter locks keep their stock
+  note.
+
+  The README says the first hardware build has not been confirmed on a unit, and that settings reset at power-on. There
+  are no prebuilt files: setup scripts for Linux fetch the toolchain, elekloader and the emulator. The repository's
+  default branch is claude/euclid-plan.
+status: active
+authors:
+  - name: joesciii
+    url: https://github.com/joesciii
+source: https://github.com/joesciii/eucplus
+source_status: open
+license: GPL-2.0-or-later
+license_notes: The LICENSE file is the GPL version 2 text and the README states GPL-2.0-or-later. The repository holds no Elektron firmware.
+distribution: source-only
+requires_stock: "1.17"
+install_notes: >-
+  Build the .syx from your own official OS 1.17 file with tools/build_eucplus.sh, then send it with Elektron Transfer. The
+  author advises backing up projects first and rehearsing recovery: hold FUNC at power-on, choose TRIG 4 (OS UPGRADE, never
+  TRIG 2 or 3, which erase data) and send the official .syx over 5-pin DIN MIDI. Elekloader mods leave the bootloader
+  untouched.
+brick_risk: false
+tags: [sequencer, euclidean, generative, scales, patcher]
+versions:
+  - version: claude/euclid-plan @ bf55d47
+    date: 2026-11-08
+    url: https://github.com/joesciii/eucplus/commit/bf55d47b17b6bd92fa58a352ab20cceed4ee264f
+    notes: No tagged releases; this is the latest commit on the default branch.

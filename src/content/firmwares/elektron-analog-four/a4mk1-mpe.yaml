@@ -1,0 +1,34 @@
+device: elektron-analog-four
+name: a4mk1-mpe
+summary: MPE Lower Zone for the Analog Four MK1 on OS 1.56, as a mod for the AE-analog-four-mods build framework. Four poly voices follow member channels 2 to 5, with per-note bend, slide and pressure routed to the sound's modulation sources.
+description: >-
+  Channel 1 is the manager channel and channels 2 to 5 carry one poly voice
+  each, with a member pitch bend range of 48 semitones. Note-on velocity, per-note
+  bend, CC74 and channel pressure arrive at the sound's VELOCITY, PITCH BEND, MOD
+  WHEEL and AFTERTOUCH modulation sources, so the stock SOUND SETUP menus route
+  them. An MPE configuration message sets the member count. It is only active
+  while poly mode is on. An optional per-kit on/off switch is available when the
+  mod is built together with a4mk1-arplocks. The author reports testing with a
+  ROLI Seaboard RISE on an Analog Four MK1.
+status: active
+authors:
+  - name: ClaidArremer
+    url: https://github.com/ClaidArremer
+source: https://github.com/ClaidArremer/a4mk1-mpe
+source_status: open
+license: MIT
+based_on: elektron-analog-four/ae-analog-four-mods
+distribution: source-only
+requires_stock: "1.56"
+install_notes: >-
+  Copy mods/0013-mpe into your checkout of AE-analog-four-mods, append the
+  registry file to its allocations, supply your own OS 1.56 .syx and build with
+  make custom. It cannot share an image with the wave oscillator or resonance
+  limit mods. The framework leaves the bootstrap untouched, and the README says
+  the stock OS can always be reflashed.
+tags: [mpe, midi, polyphony]
+versions:
+  - version: main @ f58bc85
+    date: 2026-11-16
+    url: https://github.com/ClaidArremer/a4mk1-mpe/commit/f58bc8513b09634734b723cec030341355997468
+    notes: No tagged releases; this is the latest commit.

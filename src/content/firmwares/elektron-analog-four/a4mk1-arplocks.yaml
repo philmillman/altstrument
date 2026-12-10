@@ -1,0 +1,33 @@
+device: elektron-analog-four
+name: a4mk1-arplocks
+summary: "Parameter locks for the ARP page of the Analog Four MK1 on OS 1.56: hold a trig and turn an ARP control to lock it on that step. A mod for the AE-analog-four-mods build framework, with an MPE on/off switch for a4mk1-mpe."
+description: >-
+  Hold a trig and turn MODE, SPEED, RANGE, N.LEN, LEGATO or one of the extra note
+  controls on the ARP page to lock it for that trig. The locked value is used by
+  the track's arpeggiator until the next trig, and locks are saved with the
+  pattern. The ARP values use lock slots 101 to 108 that the pattern already
+  stores. It also puts the kit-saved MPE switch for a4mk1-mpe on the ARP page's
+  empty knob. The author reports verifying it on an Analog Four MK1.
+status: active
+authors:
+  - name: ClaidArremer
+    url: https://github.com/ClaidArremer
+source: https://github.com/ClaidArremer/a4mk1-arplocks
+source_status: open
+license: MIT
+based_on: elektron-analog-four/ae-analog-four-mods
+distribution: source-only
+requires_stock: "1.56"
+install_notes: >-
+  Copy mods/0015-arp-locks into your checkout of AE-analog-four-mods, append the
+  registry file to its allocations, supply your own OS 1.56 .syx and build with
+  make custom. Include the kit persistence mod so the MPE switch is saved. It
+  cannot share an image with the DIST page, wave oscillator or resonance limit
+  mods. The framework leaves the bootstrap untouched, and the README says the
+  stock OS can always be reflashed.
+tags: [arpeggiator, p-locks, sequencer, mpe]
+versions:
+  - version: main @ a700a0b
+    date: 2026-11-16
+    url: https://github.com/ClaidArremer/a4mk1-arplocks/commit/a700a0b82f9abf9d8f96afcb2fb223f66b6e16e5
+    notes: No tagged releases; this is the latest commit.

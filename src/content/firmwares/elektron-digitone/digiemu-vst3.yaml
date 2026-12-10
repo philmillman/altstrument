@@ -1,0 +1,32 @@
+device: elektron-digitone
+also_devices: [elektron-digitakt]
+name: digiemu-vst3
+kind: tool
+summary: Windows VST3 instrument that runs the Digitone mk1 or Digitakt mk1 OS in an emulator inside a DAW, with the device's screen, keys and encoders. A C++ port of digiemu; you supply your own OS .syx and, for the Digitakt, samples.
+description: >-
+  The plugin emulates the ColdFire CPU and peripherals so the real firmware runs, using Digitone OS 1.44 or Digitakt
+  OS 1.53 from your own .syx file. On the first load it performs the firmware's own first boot, which takes a minute
+  or two. The device's panel is drawn in the plugin window. The +Drive is written in place as a disk image, so the
+  README advises backing up any image you want to keep. The Digitakt stays silent until samples are loaded. It is
+  built from a patched Unicorn and is 64-bit Windows only.
+status: active
+authors:
+  - name: Tuth
+    url: https://github.com/Tuth
+source: https://github.com/Tuth/digiemu-vst3
+source_status: open
+license: GPL-2.0-only
+license_notes: LICENSE is the GPL version 2 text; the plugin links the GPL-2.0 patched Unicorn. THIRD-PARTY.md also lists Capstone (BSD-3-Clause) and the VST 3 SDK (MIT).
+distribution: download
+requires_stock: 1.44 (Digitone) / 1.53 (Digitakt)
+based_on: elektron-tools/digiemu
+install_notes: >-
+  Unzip the release and copy the digiemu.vst3 folder into the VST3 folder, then point the plugin at a folder holding
+  your own firmware .syx, named after the device. No Elektron firmware or factory samples are included. Windows 64-bit only.
+brick_risk: false
+tags: [emulator, vst, windows]
+versions:
+  - version: v1.0.0
+    date: 2026-12-10
+    url: https://github.com/Tuth/digiemu-vst3/releases/tag/v1.0.0
+    notes: First public release.

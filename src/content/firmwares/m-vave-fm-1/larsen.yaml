@@ -1,9 +1,10 @@
 device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
 name: LARSEN
 summary: >-
-  No-input mixing desk for the FM-1: three channels feed back into themselves and every sound is the howl of a loop, tuned to the keys, with no oscillator in the signal path. Not yet run on a real FM-1.
+  No-input mixing desk for the FM-1: three channels feed back into themselves and every sound is the howl of a loop, tuned to the keys, with no oscillator in the signal path. Tested on a real FM-1 according to its release notes.
 description: >-
-  Each of three channels is a feedback loop of a sharp EQ band, a fader for the loop gain, and a saturator. Above the edge (fader 50, a loop gain of 1) a channel howls, and below it the channel rings out and falls silent. A key moves a channel's band to its note in the scale and opens its fader, a short ping decides which pitch wins, and the README's sound check puts the howl within 4 cents of the note from C2 to B6. One knob goes from TAME, where a rider keeps the howl clean, to WILD, where a lopsided saturator lets it clip and jump. Six routings (solo, pair, chain, cross, ring and all) and a loop length of 1 to 16 waves shape the sound, and a limiter that cannot be turned off holds the output near -6 dB. The sequencer holds 32 steps and records knob moves into four motion lanes that replay at half speed, double or backwards. There are an arpeggiator, an LFO, a tempo echo whose return feeds the desk, 48 scales, eight sounds and eight user slots, and from Dinghy it has MIDI clock sync, MIDI in and out, USB audio, mirror and a backup page. The README says it has not been tested on a real FM-1.
+  Each of three channels is a feedback loop of a sharp EQ band, a fader for the loop gain, and a saturator. Above the edge (fader 50, a loop gain of 1) a channel howls, and below it the channel rings out and falls silent. A key moves a channel's band to its note in the scale and opens its fader, a short ping decides which pitch wins, and the README's sound check puts the howl within 4 cents of the note from C2 to B6. One knob goes from TAME, where a rider keeps the howl clean, to WILD, where a lopsided saturator lets it clip and jump. Six routings (solo, pair, chain, cross, ring and all) and a loop length of 1 to 16 waves shape the sound, and a limiter that cannot be turned off holds the output near -6 dB. The sequencer holds 32 steps and records knob moves into four motion lanes that replay at half speed, double or backwards. There are an arpeggiator, an LFO, a tempo echo whose return feeds the desk, 48 scales, eight sounds and eight user slots, and from Dinghy it has MIDI clock sync, MIDI in and out, USB audio, mirror and a backup page. The release notes say it was tested on a real FM-1.
 status: active
 authors:
 - name: Eric St-Jacques
@@ -17,7 +18,7 @@ homepage: https://github.com/jaak-stjaaques/Larsen
 based_on: m-vave-fm-1/dinghy
 distribution: source-only
 install_notes: >-
-  Build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS) or take the package that every push to main builds onto the repository's build branch, and install it with tools/fm1_install.py. The repository has no release page or tag yet. The README says it has not been tested on a real FM-1, so treat it as untested.
+  Build with sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS) or take the package that every push to main builds onto the repository's build branch, and install it with tools/fm1_install.py. The v0.0.2 release page attaches the package, with SMK-37 variants too. The release notes say it was tested on a real FM-1, and the README warns to use it at your own risk.
 brick_risk: false
 tags: [synth-engine, fx, feedback, experimental, sequencer, arpeggiator, scales, midi, usb-audio]
 image:
@@ -27,7 +28,7 @@ image:
   source_url: https://github.com/jaak-stjaaques/Larsen
   first_party: true
 versions:
-- version: main @ 3a493fe
-  date: 2026-12-08
-  url: https://github.com/jaak-stjaaques/Larsen/commit/3a493fe15146e0ba44bb0a63f0776d59a8efa01e
-  notes: No tagged releases; this is the latest commit.
+- version: v0.0.2
+  date: 2026-12-10
+  url: https://github.com/jaak-stjaaques/Larsen/releases/tag/v0.0.2
+  notes: First release, not marked pre-release. Pressing ARP again goes OFF, ON, then LATCH, which keeps the notes playing after the keys are let go. On GLO the keys transpose the sequencer and arpeggiator up and down the scale, and long scale names no longer blank their row. The release attaches packages for the FM-1 and three SMK-37 variants.

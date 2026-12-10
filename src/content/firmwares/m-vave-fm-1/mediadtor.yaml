@@ -1,0 +1,46 @@
+device: m-vave-fm-1
+kind: firmware
+name: MediAdTor
+summary: >-
+  Bluetooth bridge: the FM-1 receives phone audio over Bluetooth and sends it to its line out or, as USB host, to a USB
+  sound card, with a five-band EQ and limiter.
+description: >-
+  The FM-1 takes A2DP audio from a phone or tablet and plays it through the 3.5 mm output or through a class-compliant
+  USB audio interface (UAC 1 or 2, full speed, 44.1 or 48 kHz, 16 or 24 bit) plugged into its USB-C port, also behind
+  powered hubs up to four levels deep. The FM-1 does not supply 5 V on USB, so the card needs a powered hub or OTG cable.
+  The home screen shows phone, FM-1 and card and the next step, which SEL performs. Bluetooth starts only after SEL.
+  A card with more than two outputs can be given an output pair. The README puts the added latency at about 4 to 6 ms on
+  top of Bluetooth. Screens are in English or German. It was tested on a real FM-1 with a Roland S-1 and a Behringer
+  UMC204HD, and the README calls it a beta. It is built on foma and includes M-VAVE's binary SDK library.
+status: active
+authors:
+- name: AdTurntables
+  url: https://github.com/AdTurntables
+source: https://github.com/AdTurntables/MediAdTor
+based_on: m-vave-fm-1/foma
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and the README says GPL-3.0-only. platform/mvave/usbh.c and its tests are MPL-2.0. The
+  platform/mvave folder carries M-VAVE's SDK code under GPLv3 with its linking exception, and the binary library
+  libfm1_engine.a is under M-VAVE's own terms, for FM-1 devices only. LICENSING.md lists who wrote what. No standalone
+  stock firmware image is in the repository.
+homepage: https://adturntables.github.io/MediAdTor/
+distribution: browser-installer
+install_notes: >-
+  Back up the unit with the M-VAVE Workbench, then install mediadtor-0.6.fwsc with the Workbench, the installer page in
+  Chrome or Edge, or tools/flash.py. The project says bootloader and flash layout are not changed. Its docs describe
+  restoring M-VAVE's V15 from the installer page's Rescue tab, the Workbench, or the mask-ROM mode.
+brick_risk: false
+tags: [usb-audio, utility, fx, emulator, open-source]
+image:
+  url: https://raw.githubusercontent.com/AdTurntables/MediAdTor/main/docs/setup-line-out.png
+  alt: "Diagram of setup A: a phone connected over Bluetooth to the FM-1 running MediAdTor, then a 3.5 mm cable to an amp or speakers, with three steps below: connect, plug in, play"
+  credit: AdTurntables
+  source_url: https://github.com/AdTurntables/MediAdTor
+  first_party: true
+versions:
+- version: 0.6-beta
+  date: 2026-12-09
+  url: https://github.com/AdTurntables/MediAdTor/releases/tag/v0.6-beta
+  notes: First public beta, with the guided home screen, Bluetooth starting after SEL and USB host for sound cards.

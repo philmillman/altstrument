@@ -1,0 +1,34 @@
+device: elektron-digitakt-ii
+name: Whiplash
+kind: tool
+summary: "Hermes Agent plugin that lets an AI agent play a Digitakt II over USB MIDI: it sends MIDI clock and transport, bar-quantized pattern changes, named parameter moves and sweeps, written parts and chord progressions through validated tool calls."
+description: >-
+  The plugin keeps its own MIDI clock so sweeps and pattern switches land on bar lines whatever the model's response
+  time. It offers genre and mood beats routed onto a kit map of the 16 tracks, key and chord progression control,
+  arrangements in sections, mix levels, sample-slot selection among samples already in the project, mutes and tempo. An
+  optional listening tool reads the unit's USB audio to report loudness, clipping and timing, and a play-along mode reads
+  the unit's MIDI input. Without a Digitakt it opens a virtual MIDI port so a DAW or soft synth can be used.
+
+  It never sends SysEx and writes no files. The changelog for 0.9.5 says nothing in that release has been tested on a real
+  Digitakt II, with the hardware checks collected in one checklist. A local browser view shows the arrangement while it
+  plays.
+status: active
+authors:
+  - name: hejijunhao
+    url: https://github.com/hejijunhao
+source: https://github.com/hejijunhao/whiplash
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT; its copyright line and the plugin manifest name the author as pgbouncer.
+distribution: source-only
+install_notes: >-
+  Install with Hermes Agent: hermes plugins install hejijunhao/whiplash, pinned to a full commit SHA. It needs Python 3.11
+  or newer and installs mido and python-rtmidi; the listening tool needs numpy and sounddevice as an extra. It writes
+  nothing to the device's firmware.
+brick_risk: false
+tags: [agent, ai, midi, sequencer, hermes, remote-control]
+versions:
+  - version: main @ 540e92b
+    date: 2026-11-19
+    url: https://github.com/hejijunhao/whiplash/commit/540e92bce48dbd0e0402df526913f368f111847c
+    notes: No tagged releases; this is the latest commit. The plugin manifest says version 0.9.5.

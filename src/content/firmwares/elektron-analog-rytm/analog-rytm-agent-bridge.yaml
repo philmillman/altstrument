@@ -1,0 +1,34 @@
+device: elektron-analog-rytm
+name: analog-rytm-agent-bridge
+kind: tool
+summary: MCP server and Rust daemon on macOS that let a coding agent read and edit an Analog Rytm MKII over SysEx and MIDI, with validate-only default, snapshots, readback checks and rollback. Includes a mock device for trying it without hardware.
+description: >-
+  A Rust daemon talks to the Rytm through CoreMIDI and CoreAudio, and a Node layer exposes 32 MCP tools for inspecting
+  patterns, songs, kits, sounds and global settings, proposing and applying changes, triggering tracks, changing
+  patterns, scenes and performance macros, managing sample RAM and recording audio from the unit. Writes are off until
+  you pass --execute; each change snapshots the affected objects as raw SysEx, is applied at a musical boundary, read
+  back and restored if the readback differs. A whole project can also be applied from one JSON file. The author
+  certified it against OS 1.72 and the codecs target 1.70. SysEx codecs come from a fork of rytm-rs, and sample transfer
+  uses a pinned fork of Elektroid. It does not back up the whole device, so save projects to +Drive first. It works on
+  project data and does not touch the OS.
+status: active
+authors:
+  - name: Nick Donohue
+    url: https://github.com/algonormative
+source: https://github.com/algonormative/analog-rytm-agent-bridge
+source_status: open
+license: MIT
+homepage: https://algonormative.github.io/analog-rytm-agent-bridge/
+distribution: source-only
+requires_stock: OS 1.72 (certified); codecs target 1.70
+install_notes: >-
+  Needs macOS, Rust 1.89 or newer and Node 22.14 or newer. Run npm install, then claude mcp add rytm -- npm run mcp to try
+  the mock device. For hardware, follow docs/HARDWARE_SETUP.md, take a +Drive and external backup first, and use
+  npm run mcp:hardware. Commands only write with --execute.
+brick_risk: false
+tags: [mcp, ai, sysex, editor, patterns, sample-management, rust]
+versions:
+  - version: main @ 0d16b39
+    date: 2026-09-02
+    url: https://github.com/algonormative/analog-rytm-agent-bridge/commit/0d16b39123b93edf0577873a2855ab89a65c8344
+    notes: No tagged releases; this is the latest commit.

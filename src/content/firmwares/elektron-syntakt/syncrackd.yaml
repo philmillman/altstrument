@@ -1,0 +1,49 @@
+device: elektron-syntakt
+name: SynCrackd
+summary: >-
+  Sampler patch for Syntakt OS 1.42 that replaces the Twinshot machine with a stereo sample player and adds a sampling page recording from 16 sources, with time stretch, slices, per-project banks and a solo per track.
+description: >-
+  The sample machine runs on any digital track with 64 slots of 16-bit 48 kHz audio, mono or stereo, from a 64 MB pool. It
+  has live start and length, crossfaded loops, sample rate reduction, slices played from the keyboard, time stretch that
+  follows the tempo and transient triggers for the filter envelope. The sampling page records from 16 sources into any slot
+  and keeps takes across a power-off. Sample banks load with the project. A solo per track and one crossfade across the
+  whole unit are added, analog tracks included. Twinshot and CY ALLOY stop working. Stock Transfer sends samples up to 5
+  seconds, so longer ones are recorded on the unit. A patcher script runs in the browser or with Python 3.9 and checks that
+  your file is the exact official OS 1.42 before applying the mod and printing a SHA-256 to compare. The project calls itself
+  alpha, tested in an emulator and on one unit, and warns that sample bank and project formats may change between releases.
+  No Elektron firmware is in the repository or the releases.
+status: active
+authors:
+  - name: Vuulgaris
+    url: https://github.com/Vuulgaris
+source: https://github.com/Vuulgaris/syncrackd
+source_status: open
+license: MIT
+license_notes: >-
+  MIT for the mod's own code. The patcher includes an aplib codec from elektron-model-tweaks, also MIT. The firmware itself
+  is Elektron's and is not part of the repository.
+homepage: https://vuulgaris.github.io/syncrackd/
+distribution: patch-your-own
+requires_stock: Syntakt OS 1.42
+install_notes: >-
+  Back up the +Drive with Elektron Transfer first, because the mod writes to it. Run the release's syncrackd_sleep.py on
+  Elektron's own Syntakt_OS1.42.syx (or use the project's page in a browser), compare the printed SHA-256 with the release
+  notes, and flash the result like any OS update. To go back, flash Elektron's 1.42 the same way; the project says the mod
+  never touches the bootloader or the updater, so the boot menu stays available.
+brick_risk: false
+tags: [sampler, stereo, patcher, time-stretch, sampling]
+video:
+  url: https://www.youtube.com/watch?v=zRZBmGb-m-4
+  title: "SynCrackd: Stereo Sampling Syntakt Mod"
+  credit: VUULGARIS
+  first_party: true
+  found_via: https://github.com/Vuulgaris/syncrackd#readme
+versions:
+  - version: v0.2
+    date: 2026-11-17
+    url: https://github.com/Vuulgaris/syncrackd/releases/tag/v0.2
+    notes: Stock machines rest after about 20 ms of silence, which halves the audio CPU load right after a start. Saves and loads wait for a lighter block, and solo locks last their step's length.
+  - version: v0.1.2
+    date: 2026-10-31
+    url: https://github.com/Vuulgaris/syncrackd/releases/tag/v0.1.2
+    notes: Recording once with the sequencer stopped captures a hand-played note for the TRIG page's LEN. The same image as v0.1 with tidied notes.

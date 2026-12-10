@@ -1,0 +1,32 @@
+device: randomwaves-drumboy-pro
+name: Nemesis
+summary: Independent firmware for the Drumboy Pro with seven synth or sampler parts played by ten step lanes, a tracker, slicing, line-in recording and WAV, stem and MIDI export, plus a browser version that runs the same code.
+description: >-
+  Nemesis replaces the Drumboy Pro's application with a sequencer built around seven parts that can each be a synth voice or a sampler lane, played by ten step lanes of up to 32 steps. It adds a tracker view, p-locks, Euclidean fill, slicing of loops, line-in recording, MIDI clock in and out, a sample browser, per-part delay, reverb, chorus, compressor and amp, and 200 factory presets. A song can be exported as one WAV file, as stems per lane or as a MIDI file. The synth engine is based on Mutable Instruments Plaits, and parts of the stock board and codec code come from Randomwaves' MIT-licensed source. The project's website runs the firmware's own code in a browser for trying it out, with tutorials, a manual and a preset editor. It is labelled Beta 2, and the install notes say to expect bugs.
+status: active
+authors:
+  - name: Sandfrost
+    url: https://github.com/usandfrost
+source: https://github.com/usandfrost/Nemesis
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  README states GPL 3 or later. THIRD_PARTY_NOTICES.md lists parts under their own licences: Plaits and stmlib (MIT), the Drumboy Pro stock board, codec and set-up code (MIT, Randomwaves), the STM32 HAL and CMSIS (BSD-3-Clause, Apache-2.0), FatFs and fonts under the SIL Open Font License. The notice says stock firmware binaries and the samples on the SD card are not part of the project.
+homepage: https://www.sandfrost.app/nemesis/
+distribution: download
+requires_stock: Drumboy Pro with its SD card; the install package is applied through the stock bootloader
+install_notes: >-
+  Download the install package from the project site, back up the whole SD card first, then copy the .bin file and the CATHODE folder (presets and wavetables) to the card's top level and switch on. The stock bootloader installs the file, shows UPDATING FIRMWARE and FIRMWARE UPDATED, then moves it into System/Firmware, which deletes the original firmware file from the card, so the backup matters. The card must be FAT32. To go back, copy the original Drumboy_Pro_Fw file from the backup to the top level of the card; projects made with Nemesis stay in the CATHODE folder and are not read by the original firmware. A failed update shows FIRMWARE ERROR and the bootloader deletes the file, so it can be copied again. The bootloader is not replaced.
+brick_risk: false
+tags: [groovebox, sampler, synth-engine, tracker, sequencer, fx, midi, browser-version, open-source]
+image:
+  url: https://www.sandfrost.app/nemesis/img/screens/sequencer.png
+  alt: "Nemesis sequencer screen: tempo 118, swing 12 percent, pattern P1, and ten coloured step lanes grouped under parts A, B and C"
+  credit: Sandfrost
+  source_url: https://www.sandfrost.app/nemesis/
+  first_party: true
+versions:
+  - version: main @ 26d9751
+    date: 2026-11-15
+    url: https://github.com/usandfrost/Nemesis/commit/26d9751
+    notes: No tagged releases; this is the latest commit. The project calls the current build Beta 2; the install package is on the project site.

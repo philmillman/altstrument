@@ -1,0 +1,34 @@
+device: elektron-analog-rytm
+name: sidecar-emu
+kind: tool
+summary: Cut-down QEMU that boots the Sidecar engine on an emulated Raspberry Pi 4B with stand-in Analog Rytm MKII, Analog Four MKII, Digitakt and Teensy USB devices, for testing Sidecar builds and OS upgrades without hardware. Linux or WSL.
+description: >-
+  The tree keeps only the QEMU files that the raspi4b target needs, plus the author's changes: network and PCIe fixes for the
+  Pi's Ethernet and USB controllers, a Rytm-shaped USB device that connects to analog-emu's link for Overbridge audio and
+  USB MIDI, similar Analog Four and Digitakt stand-ins, a DWC2 gadget whose raw MIDI is exposed on a TCP port, a Teensy 4.1
+  relay stand-in with fault options, a USB 2 hub and an SD card on the Pi 4's card slot. Shell and Python gate scripts boot
+  the engine, enumerate boxes, run two-box and recorder checks and feed elkbench runs. It needs the Sidecar engine kernel
+  image, which is not in the repository. The author says it is a local experiment and not for QEMU upstream, because
+  the changes were written with an AI assistant.
+status: active
+authors:
+  - name: Iced-Cream
+    url: https://github.com/Iced-Cream
+source: https://github.com/Iced-Cream/sidecar-emu
+source_status: open
+license: GPL-2.0-only
+license_notes: >-
+  The README says GPL-2.0 as for QEMU, whose COPYING is version 2; the Sidecar device files carry GPL-2.0-or-later
+  identifiers. The GitHub licence field shows other, because QEMU holds several licences.
+homepage: https://github.com/Iced-Cream/sidecar-emu
+distribution: source-only
+install_notes: >-
+  Build with sidecar/build.sh on Linux or WSL, in the Linux filesystem, then start the engine with sidecar/run-sidecar.sh and
+  your own kernel8-rpi4.img. Emulators and firmware images built from instrument firmware are not part of the repository.
+brick_risk: false
+tags: [emulator, qemu, raspberry-pi, testing, sidecar]
+versions:
+  - version: main @ 633a8b5
+    date: 2026-11-30
+    url: https://github.com/Iced-Cream/sidecar-emu/commit/633a8b51a1d0e8050e778245250ae57a23b29ad6
+    notes: No tagged releases; this is the latest commit on the default branch.

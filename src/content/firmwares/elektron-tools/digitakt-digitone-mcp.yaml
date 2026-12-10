@@ -1,0 +1,47 @@
+device: elektron-tools
+also_devices: [elektron-digitakt, elektron-digitone]
+name: digitakt-digitone-mcp
+kind: tool
+summary: "Pair of MCP servers, one for the original Digitakt and one for the original Digitone, that let an AI assistant trigger tracks, set parameters, run clock-synced patterns over MIDI and export what it plays to a .mid file. Not for the Digitakt II or Digitone II."
+description: >-
+  Both servers are installed and run separately with uvx and share one core. They find the device by its USB MIDI port name
+  and expect per-track MIDI channels, clock and transport receive to be set on the unit. The Digitakt server exposes 57 tools
+  and the Digitone server 50, covering note and track triggers, CC and NRPN parameter changes, trig editing over NRPN and
+  pattern playback with real MIDI clock. Nothing is flashed to the device. The code began as a fork of a Digitakt II MCP
+  project, and an MIT-licensed pattern notation is adapted from mcp-koii.
+status: active
+authors:
+  - name: jamiew
+    url: https://github.com/jamiew
+source: https://github.com/jamiew/digitakt-digitone-mcp
+source_status: open
+license: MIT
+license_notes: The LICENSE file notes that the repository began as a fork of a Digitakt II MCP project that has no licence of its own; every server module has since been rewritten and the remaining parts are transcribed from Elektron's published MIDI tables. THIRD_PARTY_NOTICES.md carries the MIT notice for the mcp-koii code.
+homepage: https://jamiew.github.io/digitakt-digitone-mcp/
+distribution: source-only
+install_notes: >-
+  Needs uv. Register each server with an MCP client, for example claude mcp add digitakt -- uvx digitakt-digitone-mcp digitakt,
+  connect the unit over USB and set per-track MIDI channels, clock receive and transport receive on it; with Overbridge the
+  Overbridge Engine has to be running. It only sends MIDI and does not touch the firmware.
+brick_risk: false
+tags: [mcp, ai, midi, usb-midi, sequencer]
+image:
+  url: https://raw.githubusercontent.com/jamiew/digitakt-digitone-mcp/main/docs/assets/banner.jpg
+  alt: "Rendering of two black Elektron-style boxes with glowing amber screens facing each other, with orange and teal threads of light crossing between them"
+  credit: jamiew
+  source_url: https://github.com/jamiew/digitakt-digitone-mcp
+  first_party: true
+versions:
+  - version: v0.6.0
+    date: 2026-11-28
+    url: https://github.com/jamiew/digitakt-digitone-mcp/releases/tag/v0.6.0
+    notes: Refreshes locked dependencies.
+  - version: v0.5.2
+    date: 2026-11-07
+    url: https://github.com/jamiew/digitakt-digitone-mcp/releases/tag/v0.5.2
+  - version: v0.5.1
+    date: 2026-11-07
+    url: https://github.com/jamiew/digitakt-digitone-mcp/releases/tag/v0.5.1
+  - version: v0.5.0
+    date: 2026-11-07
+    url: https://github.com/jamiew/digitakt-digitone-mcp/releases/tag/v0.5.0

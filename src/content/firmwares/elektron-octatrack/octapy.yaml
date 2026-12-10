@@ -1,0 +1,32 @@
+device: elektron-octatrack
+name: octapy
+kind: tool
+summary: Python library that reads, builds and edits Octatrack project files (project, banks, patterns, parts, scenes, markers) without the hardware, as a port of the ot-tools-io Rust library.
+description: >-
+  Covers the project and bank files for OS 1.40: all five audio machine types, sixteen patterns and four parts per bank
+  with step trigs, parameter locks and trig conditions, scenes and crossfader assignments, recorder buffers and slice
+  markers, and keeps the remaining project settings unchanged on a round trip. A project can start from a bundled blank
+  template, be loaded from a card folder or zip, and be written back to a zip. Arrangements, custom LFO designs, custom
+  arpeggio sequences and per-sample .ot files are not covered. The README names ot-tools-io as the format reference.
+  The repository includes demo scripts for generated Euclidean and acid-style patterns.
+status: active
+authors:
+  - name: Justin (jhw)
+    url: https://github.com/jhw
+source: https://github.com/jhw/octapy
+based_on: elektron-octatrack/ot-tools
+source_status: open
+license: MIT
+license_notes: Stated in the README and in pyproject.toml; the repository has no LICENSE file.
+distribution: source-only
+requires_stock: 1.40B
+install_notes: >-
+  Install with pip install -e . from a checkout (Python 3.8 or later; pydub is the runtime dependency). Nothing is
+  written to the Octatrack itself, so the library only produces files for a CompactFlash card. The bundled template was
+  made on OS 1.40B; back up a card before copying generated projects onto it.
+tags: [library, python, projects, file-io, sdk]
+versions:
+  - version: v0.2.4
+    date: 2026-08-03
+    url: https://github.com/jhw/octapy/tree/v0.2.4
+    notes: Git tag; no GitHub release page.

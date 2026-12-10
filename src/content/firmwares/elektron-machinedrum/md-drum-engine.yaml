@@ -1,0 +1,38 @@
+device: elektron-machinedrum
+name: MD Drum Engine
+kind: tool
+summary: >-
+  Max for Live instrument for Ableton Live that plays 16 tracks of 49 Machinedrum UW machines with per-track effects, LFOs and master processing, running the sound code from the Machinedrum UW OS 1.63 file you supply.
+description: >-
+  The device is built on the ModuleDrum sound core, which runs the Machinedrum's DSP code in an emulator. You point it once
+  at your own Machinedrum UW OS 1.63 .syx file and it reads the machine catalogue and parameters from it; the firmware is
+  never copied into the device or a Live Set. The GND, TRX, EFM, E12 and P-I families are included. Notes 36 to 51 trigger
+  the sixteen tracks, and 513 parameters are exposed to Live's automation. The device has kit save and load in its own .mdkit
+  format, a dice that randomises a track or all tracks, and sixteen techno kits with matching MIDI grooves. It has no
+  sequencer, no parameter locks and cannot import or export hardware kits and patterns. The author says it has not been
+  compared against a real Machinedrum, and that the .amxd has run in Live on macOS but not on Windows. The repository holds
+  the source and the build tools; no release file is published there.
+status: active
+authors:
+  - name: kansuaudio
+    url: https://github.com/kansuaudio
+source: https://github.com/kansuaudio/md-drum-engine
+based_on: elektron-machinedrum/moduledrum
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The LICENSE file is the AGPL version 3 text, copied from ModuleDrum, and the README gives no "or later" statement. The
+  dsp56300 emulator is GPL-3.0, with AsmJit (zlib) and Musashi and SoftFloat under their own notices in licenses/.
+distribution: source-only
+requires_stock: Machinedrum UW OS 1.63 (supplied by you)
+install_notes: >-
+  Needs Ableton Live 12 Suite or Live 12 with Max for Live, and Max 9, on macOS 12 or later or 64-bit Windows 10 or 11.
+  Build the device from source as the README describes, drag the .amxd onto a MIDI track and press Load OS 1.63 to select
+  your own Elektron_SPS1-1UW_OS1.63.syx. Nothing is written to a Machinedrum.
+brick_risk: false
+tags: [emulator, synth-engine, drums, max-for-live, ableton-live, dsp56300]
+versions:
+  - version: main @ a514d73
+    date: 2026-11-25
+    url: https://github.com/kansuaudio/md-drum-engine/commit/a514d73dec6e7a7cb89fba872f56146f0b7857cc
+    notes: No tagged releases; this is the latest commit, which the README calls version 1.0.5.

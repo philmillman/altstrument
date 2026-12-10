@@ -1,0 +1,35 @@
+device: elektron-digitakt-ii
+also_devices: [elektron-digitakt, elektron-analog-rytm, elektron-model-samples]
+name: sample-shepherd
+kind: tool
+summary: Command-line tool that organizes a sample library, renders it per device profile and syncs it to an Elektron sampler through elektroid-cli, after backing up the device's projects and refusing to delete any sample a project uses.
+description: >-
+  Organizing and sorting is done by the separate Fourier Samples program. sample-shepherd adds device profiles, such as
+  a Digitakt II layout with at most 50 files per folder, an export check, and a sync stage that backs up projects,
+  reads which samples they reference, plans uploads and deletes, and carries the plan out in a resumable way. Every
+  command that touches a device has a dry-run option, uploads never overwrite and deletes only run after all uploads
+  succeed and with an explicit confirmation flag.
+
+  The README lists sample sync and project backup for the Digitakt II, Digitakt, Analog Rytm MKI and MKII and Model:Samples,
+  and project backup for Syntakt and the Digitone models, and says only the Digitakt II has been used on real hardware.
+  A Korg Volca Sample 2 is covered by separate commands. The repository contains no audio.
+status: active
+authors:
+  - name: julesyoungberg
+    url: https://github.com/julesyoungberg
+source: https://github.com/julesyoungberg/sample-shepherd
+source_status: open
+license: GPL-3.0-or-later
+license_notes: The pyproject metadata says GPL-3.0-or-later and the LICENSE file is the GPL version 3 text.
+distribution: source-only
+install_notes: >-
+  Install with uv or pipx from the GitHub repository, build elektroid-cli (the README gives macOS steps) and run
+  sample-shepherd config init. Back up the device's projects first and close Elektron Transfer while it runs. It writes
+  samples and projects to the device's file system and does not touch the firmware.
+brick_risk: false
+tags: [samples, sync, backup, cli, librarian]
+versions:
+  - version: main @ 6c54d54
+    date: 2026-12-08
+    url: https://github.com/julesyoungberg/sample-shepherd/commit/6c54d54d216443e5ddeb979279e1d526560d9e8c
+    notes: No tagged releases; this is the latest commit. pyproject.toml says version 0.1.0.

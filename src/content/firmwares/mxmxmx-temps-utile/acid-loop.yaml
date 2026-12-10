@@ -1,0 +1,31 @@
+device: mxmxmx-temps-utile
+name: ACID-LOOP
+summary: Standalone TB-303 style acid bass and 808 kick and hi-hat groovebox for the µTemps build of Temps Utile, with seven classic pattern presets, a master effects rack and four OLED visualiser themes.
+description: >-
+  Replaces the clock firmware with a fixed-point synth engine running from a timer interrupt and sent out of the DAC
+  output (out 4), with gates, accent, kick, hi-hat and bar-reset triggers on the other outputs. The sequencer makes
+  random 16 to 32 step patterns across five scales or loads one of seven pattern presets, and can mutate them with
+  a probability knob. A master effects rack adds tempo-synced delay, reverb, kick ducking and a DJ filter with a
+  limiter. The synth and drum code draws on Mutable Instruments' open-source DSP, and the hardware layer is taken
+  from the Temps Utile firmware. It runs on the Teensy 3.2 only.
+status: active
+authors:
+  - name: Funkelectric
+    url: https://github.com/Funkelectric
+source: https://github.com/Funkelectric/acid-loop
+source_status: open
+license: unspecified
+license_notes: No licence file or licence statement was found in the repository. Parts of it are derived from MIT-licensed Temps Utile and Mutable Instruments code.
+distribution: download
+requires_stock: Teensy 3.2 in a µTemps or Temps Utile module
+install_notes: >-
+  Load the hex file from the release with the Teensy Loader (or the bundled flash scripts), or build with PlatformIO
+  and upload with the teensy-cli protocol. If the module's Teensy has its VUSB pad cut, keep the Eurorack case power
+  on while flashing over USB; the project's docs warn about back-powering the rack otherwise.
+brick_risk: false
+tags: [groovebox, acid, drums, sequencer, open-source]
+versions:
+  - version: v2.1.0
+    date: 2026-12-10
+    url: https://github.com/Funkelectric/acid-loop/releases/tag/v2.1.0
+    notes: Adds the master effects rack with delay, reverb, ducking and DJ filter.

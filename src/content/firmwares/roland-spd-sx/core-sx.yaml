@@ -1,7 +1,7 @@
 device: roland-spd-sx
 name: Core SX
 kind: tool
-summary: Electron editor, MIDI controller and computer instrument for the SPD-SX and SPD-SX Special Edition, with a waveform editor, per-layer effects and a virtual MIDI port for DAWs.
+summary: Tauri editor, MIDI controller and computer instrument for the SPD-SX and SPD-SX Special Edition, with a waveform editor, per-layer effects and a virtual MIDI port for DAWs.
 description: >-
   Core SX opens in one of two modes, detected automatically. In Editor mode it
   browses and edits the kits and waves of an SPD-SX that is in WAVE MGR mode. In
@@ -30,17 +30,21 @@ source_status: open
 license: MIT
 distribution: source-only
 install_notes: >-
-  Needs macOS, Node.js 20 or newer and the Xcode Command Line Tools, because the
-  MIDI module is a native add-on compiled during npm install. Clone the
-  repository, run npm install and npm run dev, or build an unsigned Apple
-  silicon installer with npm run dist:mac:arm64:unsigned. There are no prebuilt
-  downloads. For Editor mode set the unit's USB mode to WAVE MGR, and back up the
+  Needs macOS, Rust, Node.js 20 or newer and the Xcode Command Line Tools. Clone
+  the repository, run npm install in core-sx-app and npm run tauri:dev, or build
+  an unsigned .dmg with npm run tauri:build. The README points to a .dmg on the
+  Releases page, but no release was published as of 2026-12-10, only the v2.0.0
+  tag. For Editor mode set the unit's USB mode to WAVE MGR, and back up the
   unit's contents first, since the editor changes its kit and wave files. To send
   sound into a DAW the README suggests a virtual audio device such as BlackHole
   or Loopback.
 tags: [editor, sampler, midi, daw, macos, desktop, ui, utility]
 versions:
+  - version: v2.0.0
+    date: 2026-12-10
+    url: https://github.com/Agi0411/core-sx/tree/v2.0.0
+    notes: Git tag; no GitHub release page. Rewrites the app on Rust and Tauri with a new interface, game themes, a standalone metronome, external MIDI support, kit transfer bundles and a radial pad-assign wheel.
   - version: main @ a089295
     date: 2026-10-26
     url: https://github.com/Agi0411/core-sx/commit/a08929513e121f9fe3d022244c3bc4dff0ec4b97
-    notes: No tagged releases; this is the latest commit.
+    notes: Initial public release commit, before the v2.0.0 tag.

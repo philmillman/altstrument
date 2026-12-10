@@ -1,0 +1,53 @@
+device: elektron-syntakt
+also_devices: [elektron-digitakt, elektron-digitakt-ii, elektron-digitone, elektron-digitone-ii, elektron-analog-rytm, elektron-analog-four, elektron-model-cycles, elektron-model-samples, elektron-octatrack, elektron-tonverk]
+name: trigwire
+kind: tool
+summary: >-
+  Python library, command line and MCP server that remote-control Elektron instruments over USB MIDI: set parameters by name, play notes and patterns, apply kits and snapshots, and drive Ableton Live through AbletonOSC.
+description: >-
+  Parameter tables come from public MIDI charts and the manuals, so any parameter can be set by name over CC or NRPN.
+  Patterns are JSON files with velocity, probability, micro timing and parameter locks, played on trigwire's own clock or
+  following the device, or streamed for one pass so you can record them live on the box. Kits and snapshots are YAML. It
+  also sends clock and transport, mirrors the CC and NRPN the device sends back, captures and returns SysEx dumps, and
+  reads the device identity and OS version over Elektron's RPC. The MCP server exposes the same operations to an AI
+  assistant. The Syntakt is the reference device and was checked on hardware; the other ten profiles (Digitakt, Digitakt II,
+  Digitone, Digitone II, Analog Rytm MKII, Analog Four MKII, Model:Cycles, Model:Samples, Octatrack MKII and Tonverk) are
+  proved by tests only and marked untested on hardware, with the Octatrack's channel map provisional and Tonverk limited to
+  audio tracks 1 to 8. It cannot edit sequencer steps directly, and nothing is written to the device's firmware.
+status: active
+authors:
+  - name: vkorf
+    url: https://github.com/vkorf
+source: https://github.com/vkorf/trigwire
+source_status: open
+license: MIT
+license_notes: >-
+  The code is MIT. The device parameter tables in src/trigwire/data come from pencilresearch/midi under CC-BY-SA-4.0, with
+  a SOURCE.md beside each table.
+homepage: https://trigwire.korf.us
+distribution: download
+install_notes: >-
+  Needs Python 3.12 or newer and the device connected over USB (the Octatrack through a MIDI interface). Install with pip
+  install trigwire, or run the MCP server with uvx --from trigwire trigwire-mcp. Check the device's MIDI settings first
+  (docs/SETTINGS.md). Applying a kit changes the active kit, and sysex_send can replace data on the unit, so keep backups.
+brick_risk: false
+tags: [remote-control, mcp, ai, python, midi, sysex, ableton-live, library]
+image:
+  url: https://raw.githubusercontent.com/vkorf/trigwire/main/assets/banner.png
+  alt: trigwire banner with the name in heavy black type on either side of a blurred orange shape on a light grey background
+  credit: vkorf
+  source_url: https://github.com/vkorf/trigwire
+  first_party: true
+versions:
+  - version: v0.2.0
+    date: 2026-12-08
+    url: https://github.com/vkorf/trigwire/releases/tag/v0.2.0
+    notes: Adds device profiles for ten more Elektron devices, a --device option and a list_devices command; the Octatrack and Tonverk are partial.
+  - version: v0.1.1
+    date: 2026-12-08
+    url: https://github.com/vkorf/trigwire/releases/tag/v0.1.1
+    notes: Published on PyPI, with the parameter tables packaged and absolute README links.
+  - version: v0.1.0
+    date: 2026-12-08
+    url: https://github.com/vkorf/trigwire/releases/tag/v0.1.0
+    notes: First public release, for the Syntakt on OS 1.42.

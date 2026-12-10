@@ -1,0 +1,42 @@
+device: elektron-analog-four
+name: Sidecar | Expander (Analog Four MKII mod)
+summary: >-
+  Analog Four MKII OS 1.56 mod that lets each sound pick a Sidecar machine on a Raspberry Pi; the machine's audio returns over Overbridge into that voice's filters, drive, amp and effects.
+description: >-
+  A sound chooses a machine (PLAITS, JUNO, DAISYSP, 6-OP FM, MD, TRX-B2 or five user slots) with the MCH knob on the NOISE
+  page. The track's trigs, chords and parameters go to the Sidecar over USB MIDI, and the machine's audio comes back in
+  Overbridge mode through the unit's own track inputs, so the Analog Four's filter, overdrive, amp and effects act on it. The
+  OSC1 knobs take the machine's parameter names, locks and LFOs work on them, and an option gives OSC2's page to the machine
+  too. Holding UP and pressing YES shows the Sidecar's pages on the Analog Four's screen. With no Sidecar, or with every sound
+  set to OFF, the unit plays as stock. It is built from the user's own OS 1.56 file with elekloader's core-a4 and needs
+  Sidecar 0.4.0 on the Pi. The README says it has run on a real Analog Four with a Pi 4 and a Pi 5; a computer session in
+  Overbridge with a machine set is untried. The mod lives in the a4/ folder of the sidecar-mods repository.
+status: active
+authors:
+  - name: trigcondition
+    url: https://github.com/trigcondition
+source: https://github.com/trigcondition/sidecar-mods
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The NOTICE states GPL version 2 or, at your option, any later version for the repository. Releases carry .elemod files and
+  the source of elekloader's core-a4, never a .syx, and no Elektron firmware is included.
+homepage: https://trigcondition.github.io/sidecar-expander/using/analog-four/
+based_on: elektron-analog-rytm/sidecar-expander
+distribution: patch-your-own
+requires_stock: Analog Four MKII OS 1.56
+install_notes: >-
+  Build the .syx from your own Analog-Four_MKII_OS1.56.syx with elekloader's command line, as the release notes show, or
+  with the project's browser patcher (build a4-sa12), then send it with Elektron Transfer as an OS update. Back up projects
+  first and set every sound's machine to OFF before going back to stock. Recovery from a bad image is over MIDI DIN: hold
+  FUNC at power on, press TRIG 4 (OS UPGRADE) and send the stock file with Transfer's legacy mode. The project says this
+  recovery has not been rehearsed for a torn image, so keep a DIN interface at hand.
+brick_risk: false
+tags: [expander, synth-engine, raspberry-pi, patcher, overbridge]
+versions:
+  - version: a4-v0.12
+    date: 2026-11-04
+    url: https://github.com/trigcondition/sidecar-mods/releases/tag/a4-v0.12
+    notes: >-
+      Build SA12 for Sidecar 0.4.0: chords on any track, locks and LFOs on the machine's knobs, OS2 as a machine, the Sidecar's
+      pages on the screen, and a screen that draws only whole frames.

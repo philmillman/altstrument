@@ -1,5 +1,5 @@
 device: m-vave-fm-1
-name: FM-1 Shrink
+name: FM-1 Squeeze
 kind: tool
 summary: >-
   Command-line tool that rebuilds a Felucca or fm1-base firmware project with progressively smaller settings until it fits
@@ -11,24 +11,36 @@ description: >-
   compiles code for size where it was built for speed (leaving the sound engine's units alone), turns off developer-only
   parts such as the USB serial console and debug statistics, and with the --deep switch can also drop features such as the
   second core, multitrack USB recording or USB audio in. It never lowers the firmware's own safety checks, puts the files
-  back if nothing fits and writes the edits as a patch in a git checkout. It works on Felucca-family projects and on apps
+  back if nothing fits and writes the edits as a patch in a git checkout. It was called FM-1 Shrink until December 2026, and the old shrink command still works. The author also offers to run it on a submitted repository and email back the report, patch and a test build. It works on Felucca-family projects and on apps
   built on fm1-base, and runs on the computer, not on the FM-1.
 status: active
 authors:
 - name: pfkellogg
   url: https://github.com/pfkellogg
-source: https://github.com/pfkellogg/fm1-shrink
+source: https://github.com/pfkellogg/fm1-squeeze
 source_status: open
 license: MIT
-homepage: https://aikellogg.com/#/shrink
+homepage: https://aikellogg.com/#/squeeze
 distribution: source-only
 install_notes: >-
-  Run python3 fm1shrink.py report <project> for sizes only, or shrink <project> to apply the steps until the build fits,
+  Run python3 fm1squeeze.py report <project> for sizes only, or squeeze <project> to apply the steps until the build fits,
   from a machine that already builds the firmware. Nothing is written to the FM-1; flash the resulting build with the
   firmware's usual flasher.
 brick_risk: false
 tags: [fm1-base, felucca, build-tools, flash-size, python]
+video:
+  url: https://youtu.be/WIYJnvlhR9w
+  title: "FM-1 Squeeze: Make Your M-VAVE FM-1 Firmware Fit (Free Tool for Firmware Builders) | AIKellogg"
+  credit: AIKellogg
+  first_party: true
+  found_via: https://github.com/pfkellogg/fm1-squeeze#readme
+videos:
+- url: https://youtu.be/FVoRWq0BM4E
+  title: "FM-1 Squeeze, Two Ways: We Squeeze Your M-VAVE FM-1 Firmware, or You Run It Yourself | AIKellogg"
+  credit: AIKellogg
+  first_party: true
+  found_via: https://github.com/pfkellogg/fm1-squeeze#readme
 versions:
 - version: v1.0.0
   date: 2026-11-30
-  url: https://github.com/pfkellogg/fm1-shrink/releases/tag/v1.0.0
+  url: https://github.com/pfkellogg/fm1-squeeze/releases/tag/v1.0.0

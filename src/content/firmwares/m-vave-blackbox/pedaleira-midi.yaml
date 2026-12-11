@@ -1,0 +1,39 @@
+device: m-vave-blackbox
+kind: tool
+name: Pedaleira MIDI
+summary: >-
+  Arduino firmware for a homemade eight-footswitch ESP32 controller that selects 80 presets and effect blocks on the Blackbox over Bluetooth MIDI, plus a desktop app for editing preset names, colours and CC numbers.
+description: >-
+  The ESP32 firmware connects straight to the pedal as a BLE-MIDI client and uses the Blackbox's CC numbers for FX, amp, modulation, delay, reverb and cab, with RGB LEDs, an OLED showing the preset name and 20 banks of four presets.
+  A PC mode, entered by holding a switch at power-on, sends Program Change and CC messages over USB for DAWs and plugins instead. New firmware can be sent over Wi-Fi from a phone. The Python and PySide6 app,
+  in Portuguese, English and Spanish, forwards the controller's MIDI to a virtual port, edits names and block settings, shows live status and makes backups. A simulator builds the firmware on a PC for tests.
+  The repository holds the assembly guide, wiring, a case folder and a protocol description. The pedal's own firmware is not changed.
+status: active
+authors:
+  - name: Nandhe1987
+    url: https://github.com/Nandhe1987
+source: https://github.com/Nandhe1987/pedaleira-midi
+source_status: open
+license: MIT
+homepage: https://github.com/Nandhe1987/pedaleira-midi#readme
+distribution: source-only
+install_notes: >-
+  Build the controller from the bill of materials in the assembly guide and flash firmware/pedaleira_controlador with the Arduino IDE on a classic ESP32 board. On Windows, the desktop app needs loopMIDI
+  for the virtual port; the releases carry PedaleiraMIDI.exe. The Blackbox is not flashed or modified.
+brick_risk: false
+tags: [controller, footswitch, esp32, ble-midi, usb-midi, midi, presets, editor, diy, hardware]
+image:
+  url: https://raw.githubusercontent.com/Nandhe1987/pedaleira-midi/main/docs/img/programa.png
+  alt: "Pedaleira MIDI desktop app on the Presets tab: a connection panel, the current preset B01-P4 Lead Solo with the MOD, DELAY and REVERB blocks lit, and a table of presets with names and block checkboxes"
+  credit: Nandhe1987
+  source_url: https://github.com/Nandhe1987/pedaleira-midi
+  first_party: true
+versions:
+  - version: v1.1.0
+    date: 2026-12-11
+    url: https://github.com/Nandhe1987/pedaleira-midi/releases/tag/v1.1.0
+    notes: The app switches between Portuguese, English and Spanish, and the bridge passes only preset and effect messages on.
+  - version: v1.0.0
+    date: 2026-12-10
+    url: https://github.com/Nandhe1987/pedaleira-midi/releases/tag/v1.0.0
+    notes: First public release.

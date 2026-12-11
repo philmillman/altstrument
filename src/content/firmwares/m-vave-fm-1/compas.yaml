@@ -1,8 +1,8 @@
 device: m-vave-fm-1
 name: Compás
 summary: >-
-  Compás is a bilingual Latin rhythm section for the M-VAVE FM-1: 38 source-labelled groove studies, 6/8 and 12/8
-  support, cued song parts, TR-727 percussion, bass, effects, persistent shows and a browser editor.
+  Bilingual Latin rhythm section for the M-VAVE FM-1 with 38 source-labelled groove studies, 6/8 and 12/8, cued song
+  parts, bass, hand percussion and a TR-727 rack whose hits can be shifted in time and flammed, plus saved shows.
 description: >-
   Compás plays drums, bass and hand percussion as a band. Six song parts sit on the centre white keys; a cued part
   waits for the phrase, counts down the beats and comes in on the boundary, and ALGORITHM sets the next phrase to base,
@@ -17,7 +17,9 @@ description: >-
   proxy voices and studies still awaiting local musician review. Compound-meter studies show dotted-quarter BPM while
   MIDI clock stays at 24 PPQN. Kumbia gets a LEVEL / NIVEL knob from 0 to 100, with OCT−/+ setting its sample clock in
   Hz, and the final digital output conversion is restored to full scale, a 6.02 dB gain correction. ROOM reverb,
-  tempo-synced ECHO, GLUE compression, MIDI clock out and the Sideman reference carry over from 1.2.
+  tempo-synced ECHO, GLUE compression, MIDI clock out and the Sideman reference carry over from 1.2. Version 1.4 adds
+  per-hit early or late timing with a flam on the 727 page, up to 12 dB of make-up gain after the effects, and room for
+  128 hit edits in the saved show.
 
   Written songs arranged from printed editions play from THE SHOW on the GLO page, with a melody guide, hold, coda and
   transpose, and Rebajada slows the whole band to 60 % with the pitch. Supported shows, user rhythms and Kumbia settings
@@ -51,14 +53,13 @@ community:
   url: https://thebigbeat.app/compas/guide
 - label: Compás browser player
   url: https://thebigbeat.app/compas/play/
-- label: Big Beat Editor
-  url: https://thebigbeat.app/editor/
 distribution: browser-installer
 install_notes: >-
   Use the author's installer page in desktop Chrome or Edge with the FM-1 on USB, and keep the cable connected through
-  the write. Choose English or Español there; the release also carries compas-1.3-en.fwsc and compas-1.3-es.fwsc, and
-  the firmware identity stays FM-1_92210003. A firmware update clears the CPS6 journal that holds shows, user rhythms
-  and Kumbia settings, so export the show with Big Beat Editor before installing. The 1.3 qualification says the
+  the write. Choose English or Español there; the release also carries compas-1.4-en.fwsc and compas-1.4-es.fwsc, and
+  the firmware identity is FM-1_92210004 (FM-1_92210003 up to 1.3). A firmware update clears the CPS6 journal (CPS7 from 1.4) that holds shows, user rhythms
+  and Kumbia settings. The project says the current USB editor cannot back up 1.4's expressive hit edits and that a
+  browser .cpshow v3 file is not a complete backup of a connected unit, so expect saved shows to be lost on install. The 1.3 qualification says the
   package writes only the application area (0x4000–0x92FFF) and a staging area, leaving the boot head and device
   identity untouched, and that the hardware recovery route shown by the installer does not depend on Compás. To return
   to official firmware, give an unchanged M-VAVE FM-1 package to the installer's return section. For 1.3, physical
@@ -74,6 +75,10 @@ image:
   source_url: https://thebigbeat.app/compas/
   first_party: true
 versions:
+- version: "1.4"
+  date: 2026-12-11
+  url: https://github.com/TexasRADIO/compas-firmware/releases/tag/compas-v1.4
+  notes: On the 727 page, individual hits can be moved early or late with a Tighten control and given a quieter flam before the hit. Adds up to 12 dB of make-up gain after the effects, with a peak ceiling, a startup master that follows the VOLUME knob, key-light scanning, and CPS7 storage of up to 128 hit edits across a sixteen-song show (browser shows use .cpshow v3). The browser conductor shows meter, pulse, lane and queued section. The package identity changes to FM-1_92210004, and installing clears saved shows.
 - version: '1.3'
   date: 2026-11-24
   url: https://github.com/TexasRADIO/compas-firmware/releases/tag/compas-v1.3

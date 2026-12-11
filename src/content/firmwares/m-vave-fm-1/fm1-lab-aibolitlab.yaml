@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: FM1-LAB (AiBolitLab)
+kind: tool
+summary: >-
+  Research repository on FM-1 SPI NOR chip and LCD compatibility, with offline Python tools, hash-pinned virtual test scenarios and a four-file patch that lets CS-1 0.3.4 accept the UC25HQ80 flash chip.
+description: >-
+  The notes separate the two known flash chips, Puya P25Q80 (JEDEC 856014) and UC25HQ80 (B36014), from LCD behaviour, and compare Felucca, stock V15 and V16, Baud Girl, MODFM1, Beetle and Clipper builds.
+  The tools inspect firmware packages, check the flash-chip gates in a build and run a CPU-level virtual test suite. The CS-1 patch admits both chip IDs in the app, application recovery and RAM loader, and
+  the virtual tests show settings and bank data persisting on both modelled chips. The author says the patch has not been tried on a physical unit and that a full hardware rewrite cycle is unconfirmed.
+  The repository ships no firmware, dumps or SDK; inputs are supplied by the user and pinned by hash.
+status: active
+authors:
+  - name: AiBolitLab
+    url: https://github.com/AiBolitLab
+source: https://github.com/AiBolitLab/FM1-LAB
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The lab code and documents are GPL-3.0-only (RIGHTS.json lists each file) and the CS-1 patch derives from CS-1, which is GPL-3.0-only. Notices for fm1-emu (MIT) and m-bootloader (MIT) are kept in notices/.
+  The licensing review says it does not clear every upstream artifact, which is why no firmware build is released.
+homepage: https://github.com/AiBolitLab/FM1-LAB#readme
+distribution: source-only
+install_notes: >-
+  Run tools/verify_publication.py to check the package. The reproduction guide explains how to supply hash-pinned inputs for the virtual tests. The CS-1 patch applies to upstream CS-1 commit 5dce8fa and has to be built and flashed
+  by the user; the author gives no recovery guarantee. The tools themselves write nothing to an FM-1.
+brick_risk: false
+tags: [research, emulator, flash-chip, reverse-engineering, python]
+versions:
+  - version: research-2026-12-10
+    date: 2026-12-10
+    url: https://github.com/AiBolitLab/FM1-LAB/releases/tag/research-2026-12-10
+    notes: Source snapshot with the CS-1 dual-NOR patch and checksums; no firmware files.

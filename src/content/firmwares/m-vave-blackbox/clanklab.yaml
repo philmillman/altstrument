@@ -1,0 +1,33 @@
+device: m-vave-blackbox
+name: ClankLab
+summary: >-
+  OpenPocket-based firmware for a Blackbox on factory V20 that adds three bass presets, a clean reference and two EQ-only profiles that bring out the metallic string attack, with a matching Windows monitoring app.
+description: >-
+  ClankLab started as a Windows bass processor whose attack controls follow the note around 2.8 kHz and 5 kHz. The Blackbox 1.9 package ports its DSP into isod89's OpenPocket v42 as a patch plus two C files.
+  It adds presets 25 CLANK DRY, 26 CLANK A and 27 CLANK B, which use only the EQ block, and works on 64-frame blocks at 44.1 kHz. The build is reproducible from a pinned OpenPocket commit and the JieLi toolchain.
+  The README says it has been tested offline only: first boot, output level, latency and processor margin still need a check on a real pedal. It targets V20 only, because V22 and V23 use a different flash layout.
+  The release carries a source archive, and the Windows app has its own release.
+status: active
+authors:
+  - name: Malatiel
+    url: https://github.com/Malatiel
+source: https://github.com/Malatiel/ClankLab
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md puts the BlackBox firmware, its DSP, the OpenPocket patch and the integration test under GPL-3.0-only, with OpenPocket's third-party parts under their own licences (notice file in the release).
+  The Windows application and its original DSP have no licence yet: the author reserves all rights. The optional Dingwall Bridge amp model is a separate download whose author has to give permission to redistribute it.
+homepage: https://github.com/Malatiel/ClankLab#readme
+based_on: donner-pocket-x/openpocket
+distribution: download
+requires_stock: M-VAVE Blackbox factory firmware V20
+install_notes: >-
+  Back up presets and save the official BlackBox_020 package first. Install ClankLab-1.9-BlackBox-V20.zip with a local copy of OpenPocket's installer that includes the layout check from its pull request 35;
+  the public installer page does not offer this build. Going back uses the same installer to restore the V20 package, which it checks by identity, size and SHA-256. The release is marked a pre-release.
+brick_risk: false
+tags: [fx, bass, eq, fork, windows]
+versions:
+  - version: blackbox-v1.9
+    date: 2026-12-11
+    url: https://github.com/Malatiel/ClankLab/releases/tag/blackbox-v1.9
+    notes: Pre-release with the firmware package and its source archive; tested offline only.

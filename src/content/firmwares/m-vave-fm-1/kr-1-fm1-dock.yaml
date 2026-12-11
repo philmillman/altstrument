@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: KR-1 for fm1-dock
+summary: >-
+  Module for fm1-dock that plays the rhythms of the Korg KR-55 on the FM-1, using the libkrypton engine, with A, B and C
+  variations, intro and fill, swing, a mixer with volume and pan, and MIDI clock sync.
+description: >-
+  Runs as a module inside fm1-dock rather than as a firmware of its own. The sound comes from libkrypton, a KR-55 sound and
+  rhythm engine by the same author. The 16 white keys pick a rhythm group, the black keys C#5, D#5 and F#5 latch variation A,
+  B or C, and PLAY, SEQ and SEL start the transport, trigger an intro or fill and cycle the pages. Two mixer pages set volume
+  and pan, swing has ONLY and ALL modes, and settings are saved to flash with SAVE. The screen draws the beat lamps, the rhythm
+  name in the variation's colour and the rhythm keys, and the button lights follow fm1-dock's panel-light convention. This first
+  version is dry: the reverb bus is compiled out. The repository has no README; the description comes from its UI guide
+  (docs/ui.md), a unit test file and the build scripts. SMK-37 support is not implemented.
+status: active
+authors:
+  - name: cmatsuoka
+    url: https://github.com/cmatsuoka
+source: https://github.com/cmatsuoka/fm1-dock-module-kr-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository has no LICENSE file and GitHub detects none. The module source (kr-1/kr1_module.c) carries an SPDX header
+  of GPL-3.0-only, which matches fm1-dock's module interface. libkrypton is MIT and is fetched at build time at a pinned
+  commit; the small-label font is CC BY 3.0 and the display font is DejaVu Sans Mono, both only as generated bitmaps.
+distribution: source-only
+requires_stock: fm1-dock
+install_notes: >-
+  Run build.sh with FM1_DOCK pointing at an fm1-dock checkout and the JieLi toolchain installed, which builds the module through
+  fm1-dock's tools/hbmod.py. The repository gives no deployment steps of its own. A module is not a firmware, so fm1-dock's USB
+  rescue and updater stay in place.
+brick_risk: false
+tags: [drum-machine, rhythm, korg-kr-55, module, platform, open-source]
+versions:
+  - version: main @ 4ec7edc
+    date: 2026-12-11
+    url: https://github.com/cmatsuoka/fm1-dock-module-kr-1/commit/4ec7edc16c7a55bcf3bf5be4dea6a633c3590b49
+    notes: No tagged releases; this is the latest commit.

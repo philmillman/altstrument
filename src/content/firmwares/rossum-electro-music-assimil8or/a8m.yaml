@@ -2,8 +2,9 @@ device: rossum-electro-music-assimil8or
 name: A8M (Assimil8or Machines)
 summary: Replacement Assimil8or firmware that lets any channel run a DSP drum or synth voice instead of a sample, and adds Tallent Edition effects, two extra reverbs and a calibration editor.
 description: >-
-  A8M keeps the stock sampler and its preset format, so existing presets load unchanged. Each channel of a preset can
-  be a sampler or a voice picked from the TRX, EFM, PI, GND or MNM families, which give Machinedrum-style drum voices
+  A8M keeps the stock sampler and its preset format, so existing presets load unchanged. Each channel of a preset
+  can hold up to eight zones, each a sample or a voice picked from the TRX, EFM, PI, GND or MNM families or a wavetable
+  voice that plays waves cut from the user's own WAV files, which give Machinedrum-style drum voices
   and voices ported from the MNMD project, with pitch, level, pan, bit depth, an envelope and CV routes. The effects
   from the Tallent Edition (EQ, filter, compressor, sends, reverb, delay, grain and Time Lock) are built in, with two
   more reverb engines and a start delay per channel. The firmware also adds an editable calibration table, linked
@@ -24,19 +25,25 @@ license_notes: >-
 based_on: rossum-electro-music-assimil8or/tallent-edition
 distribution: download
 install_notes: >-
-  Copy the release's app file to the root of the front microSD card and run Utility > Load Software on the stock
+  Copy the release's app file to the root of the front microSD card (from v2026.4.1 on, several images such as
+  app.2026.4.1 and app.og can sit there and Load Software lets you pick one) and run Utility > Load Software on the stock
   firmware, then reboot as the screen asks. Later updates use the firmware's own Load Software, which verifies the file,
   keeps the previous version as app.bak on the module's internal card and restarts by itself. To return to stock, load
   Rossum's app file from the card the same way; Load Software recognises stock builds.
 brick_risk: false
 tags: [sampler, drums, synth-engine, reverb, calibration, eurorack, cv]
 image:
-  url: https://raw.githubusercontent.com/delstardotstar/a8m/main/docs/images/gallery.png
-  alt: Eight A8M screens on black, showing a channel list with TRX, EFM and PI voices, a voice family picker, a model list, a pitch page, two reverb pages, a calibration table and an audio health page
+  url: https://raw.githubusercontent.com/delstardotstar/a8m/main/docs/manual/img/08-zones.png
+  alt: A8M ZONES screen for zone 1 of 2, listing PAD, SW-SAW, SINE and SW-ENS with pitch offsets from +2.50 to -5.00, a level bar on the left and CONT, PITCH and XFADE options at the bottom
   credit: delstardotstar
   source_url: https://github.com/delstardotstar/a8m#readme
   first_party: true
 versions:
+  - version: v2026.4.1
+    date: 2026-12-11
+    url: https://github.com/delstardotstar/a8m/releases/tag/v2026.4.1
+    notes: >-
+      Each channel can have up to eight zones, each a sample or a machine, with ZONE SETUP for range, selection, hold and mix modes. Adds three wavetable machines that play waves cut from your own WAV files, a user manual, reworked Machinedrum- and Monomachine-style voices that follow the originals more closely, and Load Software that lets several images sit on the card. Existing presets with machines can sound different. Fixes zone selection by CV to match stock.
   - version: v2026.4.0
     date: 2026-11-15
     url: https://github.com/delstardotstar/a8m/releases/tag/v2026.4.0

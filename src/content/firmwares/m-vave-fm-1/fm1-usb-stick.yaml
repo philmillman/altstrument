@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: fm1-usb-stick
+kind: tool
+summary: >-
+  C library and patches that add USB mass-storage host support and a read-only FAT16/FAT32 reader to fm1-base firmware, so an FM-1 app can read files from a USB stick.
+description: >-
+  The code comes from the author's MDJ firmware. It has a Bulk-Only Transport and SCSI read layer, a read-only FAT reader with
+  MBR, GPT or no partition table, long file names and directory listing, and a small wrapper that mounts a stick on the FM-1's USB host port.
+  Two patches add a mass-storage class to felucca-bsp's USB host and a usb_host_msc build setting to fm1-base; a second, cleaner set of patches
+  for the current versions of both is in upstream/. PC tests run the code against a simulated stick. The reader is read-only, handles FAT16 and
+  FAT32 with 512-byte sectors, one logical unit and synchronous reads from the main loop. While the port acts as a USB host a computer cannot
+  see the FM-1, so the README advises keeping a way back to device mode, such as holding a button at power-on. It is a building block for firmware
+  authors, not a firmware you install.
+status: active
+authors:
+  - name: mlcmgmt
+    url: https://github.com/mlcmgmt
+source: https://github.com/mlcmgmt/fm1-usb-stick
+source_status: open
+license: MIT
+license_notes: >-
+  The code in src/ and tests/ is MIT (LICENSE). The patches in patches/ change MPL-2.0 files of felucca-bsp and fm1-base and are MPL-2.0
+  (LICENSE-MPL-2.0.txt). GitHub shows no licence because the repository carries both.
+homepage: https://github.com/mlcmgmt/fm1-usb-stick#readme
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+requires_stock: fm1-base at commit c8e05997 for the main patches
+install_notes: >-
+  Not an installer. Apply the patches to fm1-base and felucca-bsp, set usb_host and usb_host_msc in your app's fm1.toml, copy src/ into
+  the app and call the fm1_stick and fat_ functions. Build and flash the firmware the way fm1-base describes. Nothing in this repository writes to the FM-1.
+brick_risk: false
+tags: [sdk, library, usb-host, fm1-base]
+versions:
+  - version: main @ 4b7a95b
+    date: 2026-12-11
+    url: https://github.com/mlcmgmt/fm1-usb-stick/commit/4b7a95b71637f42cf123645ae10ef39da9f95d19
+    notes: No tagged releases; this is the latest commit.

@@ -1,12 +1,12 @@
 device: m-vave-fm-1
 name: Blue Vocoder
 summary: >-
-  16-band vocoder for the FM-1: a voice streams in from a computer over USB audio and the unit's own two-oscillator
+  Vocoder for the FM-1, with eight algorithms, six filter banks and two FFT types: a voice streams in from a computer over USB audio and the unit's own two-oscillator
   synth is shaped by it, with freeze, stereo spread, arpeggiator, MIDI sync and screen-reader support.
 description: >-
   The FM-1 appears as a class-compliant 16-bit, 44.1 kHz stereo USB audio device, with the voice on channel 1 and the
-  output returned to the computer. The vocoder has 16 bands from 104.5 Hz to 4.6 kHz, ported from the author's Max
-  gen~ patch, with resonance, gain, noise and spread controls, and REC freezes the vowel being sung. The carrier is a
+  output returned to the computer. The vocoder has eight algorithms (from 1.2): the original 16 bands from 104.5 Hz to 4.6 kHz, ported from the
+  author's Max gen~ patch, plus Roland, Korg, PAIA, EMS and Bark filter banks and two FFT cross-synthesis types, with attack, release and a spectral shift, with resonance, gain, noise and spread controls, and REC freezes the vowel being sung. The carrier is a
   six-voice synth with two oscillators, a low-pass and high-pass filter on one knob, an ADSR and an LFO, or comes from
   USB channel 2. It adds an arpeggiator, a short reverb, MIDI in and out with a CC for every control, clock out and
   clock follow, and saved settings. It speaks every screen through the fm1-reader screen reader, with a device file for
@@ -29,7 +29,7 @@ based_on: m-vave-fm-1/felucca
 distribution: browser-installer
 install_notes: >-
   Use the web installer on the project's Pages site in Chrome or Edge over USB, or tools/fm1_install.py with
-  bluevocoder-1.0.fwsc (mido and python-rtmidi); SHA256SUMS is in the release. The README says there is one firmware
+  bluevocoder-1.2.fwsc (mido and python-rtmidi); SHA256SUMS is in the release. The README says there is one firmware
   bank and no recovery button, but the boot guard drops the unit into the chip's boot mode after two failed boots
   (OCT- and OCT+ held 5 s does it on purpose) and the update path stays open while the firmware runs. The way back is
   fm1_install.py --stock, the installer's Return to official V15, or M-VAVE's updater, and FM-1-transporter is
@@ -37,6 +37,10 @@ install_notes: >-
 brick_risk: false
 tags: [synth-engine, fx, voice, arpeggiator, midi, usb-audio, accessibility, emulator]
 versions:
+- version: v1.2
+  date: 2026-12-11
+  url: https://github.com/rev3rend/bluevocoder/releases/tag/v1.2
+  notes: Turns the vocoder into eight, picked on the ALGORITHM knob (Moog, Roland, Korg, PAIA, EMS, Bark and two FFT types), with attack and release, a spectral SHIFT and spreading. FREEZE moves to MIDI CC 64, so a sustain pedal freezes. Saved settings carry over.
 - version: v1.1
   date: 2026-12-04
   url: https://github.com/rev3rend/bluevocoder/releases/tag/v1.1

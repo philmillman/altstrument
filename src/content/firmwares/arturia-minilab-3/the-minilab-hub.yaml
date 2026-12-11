@@ -1,0 +1,31 @@
+device: arturia-minilab-3
+name: The MiniLab Hub
+kind: tool
+summary: >-
+  Site that lists community firmware for the MiniLab 3 (hardware revision A), runs each build unmodified in a browser emulator of its STM32G0B1 and board, and has an experimental WebUSB flasher.
+description: >-
+  The emulator is a Rust workspace with an ARMv6-M core, the chip, the MiniLab 3 board (key and pad matrices, OLED, LEDs, touch strips) and a page that plays the firmware's MIDI output; USB itself is not emulated.
+  Each catalog entry names its source commit and licence and is an unmodified build of the author's code. The catalog currently holds OpenLab 0.3.0. The flasher page installs a .mnl3 package over WebUSB using the unit's own
+  updater and checks the USB ID and image header first; the commit message says it has not been tried on hardware. The README says the repository contains no Arturia firmware, code or artwork.
+status: active
+authors:
+  - name: vmax
+    url: https://github.com/vmax
+source: https://github.com/vmax/theminilabhub
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The site and emulator are GPL-3.0-or-later (README, LICENSE). Firmware builds under site/catalog/ belong to their authors and keep their own licences; OpenLab is GPL-3.0-or-later.
+homepage: https://theminilabhub.com/
+distribution: browser-installer
+requires_stock: MiniLab 3 hardware revision A
+install_notes: >-
+  Use the emulator page without a device. The web flasher is experimental and, per its author, untried on hardware; the hub says each listed firmware replaces only the application area and leaves
+  Arturia's bootloader, so stock firmware can be installed again, and that holding two of Shift, Hold, Oct- and Oct+ while plugging in USB enters update mode. The written install steps are for Windows.
+brick_risk: false
+tags: [emulator, web, flasher, webusb, catalog]
+versions:
+  - version: main @ bc5bc0a
+    date: 2026-12-10
+    url: https://github.com/vmax/theminilabhub/commit/bc5bc0a2caaaed04ef340132b0ce51a4370e5ec4
+    notes: No tagged releases; this is the latest commit.

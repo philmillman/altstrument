@@ -1,0 +1,38 @@
+device: elektron-octatrack
+name: MASHUP for Octatrack
+summary: Octabam module for the Octatrack MKII on OS 1.40C that turns the trig keys into repeats, scrambles, half time, rolls, backspin and FLUX on the main outs while the sequencer keeps running underneath.
+description: >-
+  A port of the Digitakt MASHUP to the Octatrack. FUNC + UP or DOWN selects the
+  MASHUP trig mode, in the place of DELAY CONTROL (the delay effect itself is
+  untouched). While a key is held, the last seconds of the main mix play back in
+  time: the lower row repeats from a half bar down to 1/32 and an eighth-note
+  triplet, and the upper row has scramble variants, accel, decel, roll and
+  backspin, with half time and FLUX on the last keys. Combinations are
+  supported, such as accel plus decel for a bounce. It needs the MOCKTRON module
+  in the same build, because MOCKTRON's DSP code mixes the effect into the main
+  outs, and it uses octabam's USB, STEM REC and MEMORY modules. The bundled
+  remix drops the SPRING REVERB effect to make room. The CUE bus is unchanged.
+status: active
+authors:
+  - name: ClaidArremer
+    url: https://github.com/ClaidArremer
+source: https://github.com/ClaidArremer/octatrack-mashup
+source_status: open
+license: GPL-3.0-only
+license_notes: The LICENSE file is the GPL version 3 text and the README says GPL-3.0; the module's C source carries a GPL-2.0-or-later header. The GitHub licence field shows GPL-3.0.
+based_on: elektron-digitakt/mashup
+distribution: patch-your-own
+requires_stock: 1.40C
+install_notes: >-
+  Install octatrack-mocktron into your octabam checkout as well, then run
+  scripts/install-into-octabam.sh and make image REMIX=mashup-mocktron with your
+  own OS 1.40C. Copy the .bin to the CF card root and use OS UPGRADE, or send the
+  .syx over MIDI. To go back, flash Elektron's OS 1.40C; octabam leaves the
+  bootloader alone. The README says built images contain Elektron's OS and must
+  not be shared.
+tags: [octabam, performance, stutter, fx]
+versions:
+  - version: main @ 8b2f9be
+    date: 2026-12-10
+    url: https://github.com/ClaidArremer/octatrack-mashup/commit/8b2f9beca1404c2f4c510c9ca74f63056642d41b
+    notes: No tagged releases; this is the latest commit. The README names it build 38.

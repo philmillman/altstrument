@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: AFTERGLOW (ROLI Lightpad)
+summary: >-
+  Four-track MPE synth for the FM-1 played from a ROLI Lightpad Block M, with colour-lit tracks, 31 sounds, ROLI Studio-style
+  touch effects, Smart Chords and a three-layer arpeggiator.
+description: >-
+  Rebuilds the way ROLI's discontinued NOISE app played a Lightpad on the FM-1's own chip. Four tracks each have a sound and
+  two colours, with the pad lit in them, the root white and the scale shown, and every finger can glide, press and slide. The
+  synth engine has two oscillators, a filter, envelopes, an LFO and a touch matrix for each sound, three named macros per
+  sound, kits, echo and room. An FX page punches in fourteen touch effects from the top row of keys, SEQ turns the notes into
+  chords stacked from the scale, and ARP plays held notes on three Euclidean layers with ten presets. Sample banks of up to 16
+  of the user's own sounds can be written from a browser page. The pad links over Bluetooth MIDI or the USB port behind a
+  powered hub; AFTERGLOW sets it up and loads its own pad program into its memory, which is not saved on the pad. Any other MPE
+  controller or a MIDI keyboard also plays it. The README calls it a 0.3 in development and says no ROLI audio is in the
+  repository, and the player and pad setup come from the same author's FINGERPAINT.
+status: active
+authors:
+  - name: ewlusky
+    url: https://github.com/ewlusky
+source: https://github.com/ewlusky/afterglow
+based_on: m-vave-fm-1/fm1-base
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. It is built on fm1-base and felucca-bsp (MPL-2.0) with Henri David's Bluetooth stack, which keep
+  their own licences, and its pad protocol follows ROLI's roli_blocks_basics (ISC). The repository holds the compiled
+  pad program pad/afterglow-grid.bin, written by the author from the committed LittleFoot source. No stock firmware image is committed.
+distribution: source-only
+install_notes: >-
+  The README gives build.sh targets for a host simulator and for the FM-1 package, and a GitHub workflow builds the package,
+  but the repository has no release yet. It builds on fm1-base, whose package carries an update loader. The pad program is
+  loaded into the Lightpad's memory only and the pad's own firmware is not touched. A sample bank lives in flash that the
+  firmware leaves free, and another firmware may write over it.
+brick_risk: false
+tags: [mpe, synth-engine, controller, chords, arp, fx, sampler, bluetooth-midi, lightpad, open-source]
+versions:
+  - version: main @ 56e215b
+    date: 2026-12-11
+    url: https://github.com/ewlusky/afterglow/commit/56e215b7361885ec44a8edde8baed1acf9a9932c
+    notes: No tagged releases; this is the latest commit.

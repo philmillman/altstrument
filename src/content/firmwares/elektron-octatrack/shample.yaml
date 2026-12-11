@@ -1,0 +1,34 @@
+device: elektron-octatrack
+name: SHAMPLE for Octatrack
+summary: Octabam module for the Octatrack MKII on OS 1.40C that records the main outs to the CF card from bar to bar with FUNC + REC3, as a stereo 24-bit WAV with an .ot file, with no recorder trigs to set up.
+description: >-
+  FUNC + REC3 arms a take that starts on the next bar, or on PLAY when the
+  sequencer is stopped, and a second press stops it on a bar. The file is saved
+  under AUDIO/SHAMPLE in the set at 44.1 kHz, cut to the exact bar length so it
+  loops, and an .ot file beside it sets tempo and length so it plays in time on a
+  Flex or Static machine. It records the main mix as heard, without the cue
+  output, and cuts reverb and delay tails at the stop bar. It rides octabam's
+  STEM REC module, which is included in the build. It takes over stock's
+  FUNC + REC3 recordings menu shortcut.
+status: active
+authors:
+  - name: ClaidArremer
+    url: https://github.com/ClaidArremer
+source: https://github.com/ClaidArremer/octatrack-shample
+source_status: open
+license: GPL-3.0-only
+license_notes: The LICENSE file is the GPL version 3 text and the README says GPL-3.0; the module's C source carries a GPL-2.0-or-later header. The GitHub licence field shows GPL-3.0.
+distribution: patch-your-own
+requires_stock: 1.40C
+install_notes: >-
+  Run scripts/install-into-octabam.sh against your octabam checkout, then
+  make image REMIX=shample-alone with your own OS 1.40C. Copy the .bin to the CF
+  card root and use OS UPGRADE, or send the .syx over MIDI. To go back, flash
+  Elektron's OS 1.40C; octabam leaves the bootloader alone. The README says built
+  images contain Elektron's OS and must not be shared.
+tags: [octabam, recording, sampling, utility]
+versions:
+  - version: main @ 3b77a41
+    date: 2026-12-10
+    url: https://github.com/ClaidArremer/octatrack-shample/commit/3b77a418043220da471e524e1aa3113080b4cf8f
+    notes: No tagged releases; this is the latest commit. The README names it build 38.

@@ -1,0 +1,40 @@
+device: qu-bit-nebulae
+name: Nebulae Unbound
+summary: >-
+  Custom Nebulae V2 firmware for Raspberry Pi 4 units with a paged instrument selector, SuperCollider as a third engine, knob pickup and a live-value feed, plus about 46 instruments and an HDMI companion display.
+description: >-
+  The firmware is built from Qu-Bit's own Pi 4 firmware tree, v2.1.2. Speed picks one of four banks (Csound user, factory, Pure Data, SuperCollider) and Pitch a page of five, with no limit on instruments per bank.
+  Knobs keep their value after the alt layer until turned back to it, with the button LEDs showing which way to turn; V/oct glides less; an instrument that fails to load falls back to the granular looper and a boot guard stops boot loops.
+  SuperCollider 3.10.4 with sc3-plugins is installed once from the stick. The repository adds 14 Pure Data, 20 Csound and 12 SuperCollider instruments, several named after the module that inspired them, and a Python program that drives an HDMI screen showing
+  each knob's function, value, CV and alt function while playing. Experimental parts are a Bluetooth keyboard demo, a port of Beads and a custom SuperCollider spectral pitch-snapping plugin. A manual in PDF covers all of it. The Pure Data and Csound instruments also run on stock firmware.
+  The author has run it on one Pi 4 unit only and lists spectral clicks as a known issue.
+status: active
+authors:
+  - name: uglifruit
+    url: https://github.com/uglifruit
+source: https://github.com/uglifruit/nebulae-unbound
+source_status: open
+license: MIT
+license_notes: >-
+  The project is MIT. Qu-Bit's code in upstream/ and firmware/base/ is MIT (Copyright 2019 Qu-Bit Electronix; upstream/UPSTREAM_LICENSE). The release zip carries Qu-Bit's own v2.1.2 Pi 4 build under stock_pi4_revert/ for going back, which Qu-Bit publishes under that MIT licence,
+  and the SuperCollider 3.10.4 (GPL-3), sc3-plugins 3.10.0 (GPL-2) and avahi (LGPL-2.1) runtimes, whose source is attached to the release. The repository also commits firmware update zips under firmware/device/ and firmware/device_image/ and a backup archive, which are the author's unit builds and backups.
+  Pearls, PFFFT and the DejaVu fonts keep their own licences.
+homepage: https://github.com/uglifruit/nebulae-unbound#readme
+distribution: download
+requires_stock: Nebulae V2 with a Raspberry Pi 4 (USB-C power and two micro-HDMI sockets); units with a Pi 3 must not install it
+install_notes: >-
+  Run before_installing/999_fw_backup.instr once from the stick and keep the neb_fwbackup folder it writes. Copy everything in copy_to_stick/ from the release zip to the root of the USB stick, unplug every CV and gate cable, power on and wait for the update LEDs and the reboot.
+  To go back, put neb_fwbackup/neb_update.zip or stock_pi4_revert/neb_update.zip on the stick root and power on the same way. The Pure Data and Csound instruments need only the stick and work on stock firmware; SuperCollider, Pearls and the display's live values need the custom firmware.
+brick_risk: false
+tags: [instruments, pure-data, csound, supercollider, display, granular, open-source]
+image:
+  url: https://raw.githubusercontent.com/uglifruit/nebulae-unbound/main/docs/img/nebulae_display.jpg
+  alt: "A Nebulae in a Eurorack case with a small HDMI screen above it showing the companion display for the tangle instrument: knob labels with values and arcs, and five button labels"
+  credit: uglifruit
+  source_url: https://github.com/uglifruit/nebulae-unbound
+  first_party: true
+versions:
+  - version: uf2_8
+    date: 2026-12-10
+    url: https://github.com/uglifruit/nebulae-unbound/releases/tag/uf2_8
+    notes: Pi 4 units only; the display shows the value an alt knob holds while it waits for pickup.

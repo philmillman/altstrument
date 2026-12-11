@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: BOURDON
 summary: >-
-  Drone instrument firmware for the FM-1 (called DR1 until V0.33) with three voices of six styles and free frequencies, links between the voices, shared noise, chop and ring disruptors, a bank of twelve LFOs, a mixer, delay, reverb and compressor.
+  Drone instrument firmware for the FM-1 (called DR1 until V0.33) with five voices in ten styles and free frequencies, a feedback loop on each voice, shared noise, chop and ring disruptors, a bank of twelve LFOs, a mixer, delay, reverb and compressor.
 description: >-
-  Each voice has a style (FLOOR, REED, GLASS, GROWL, TIDE or PULSE), a frequency set on a knob instead of by notes, four knobs for tone, speed, grit and link, and a link to the voice before it in a ring. A link can make the other voice's loudness open this voice's filter, run the other voice's sound through this voice's filter, or bend this voice's pitch with FM. Three disruptors on the FX button, NOISE, CHOP and RING, are shared sources that each voice takes in its own amount into its sound, pitch, cutoff or level. A bank of twelve LFOs on the LFO button runs from one shared clock, each with one of 14 shapes, a Euclidean step pattern and a loop, and can be sent to the voices' knobs and frequency or to each other. A mixer gives each voice level, pan and two pre or post sends into a delay and a reverb, followed by a compressor. The project was renamed from DR1 to BOURDON with V0.34, and its USB MIDI port is now SINT_BOURDON. The README calls the six styles and knob ranges a first estimate, says SAVE keeps the values for the next power-on (from V0.38), and says it was tested on one FM-1 with a Puya P25Q80 flash, over DR1, back to M-VAVE's V15 and over V15. It is built on felucca-bsp. The author's site has a page for the project, and the Firmware Hub lists it.
+  Each voice has a style (FLOOR, REED, GLASS, GROWL, TIDE or PULSE), a frequency set on a knob instead of by notes, four knobs for tone, speed, grit and link, and a link to the voice before it in a ring. A link can make the other voice's loudness open this voice's filter, run the other voice's sound through this voice's filter, or bend this voice's pitch with FM. Three disruptors on the FX button, NOISE, CHOP and RING, are shared sources that each voice takes in its own amount into its sound, pitch, cutoff or level. A bank of twelve LFOs on the LFO button runs from one shared clock, each with one of 14 shapes, a Euclidean step pattern and a loop, and can be sent to the voices' knobs and frequency or to each other. A mixer gives each voice level, pan and two pre or post sends into a delay and a reverb, followed by a compressor. From V0.40 there are five voices in ten styles (FLOOR, REED, GLASS, GROWL, TIDE, PULSE, BOW, RUNG, METAL and FORM) and a kick drum, and from V0.41 the links between the voices are replaced by a feedback loop on each voice, a VCA with twelve envelopes and a sequencer for the kick. The project was renamed from DR1 to BOURDON with V0.34, and its USB MIDI port is now SINT_BOURDON. The README calls the six styles and knob ranges a first estimate, says SAVE keeps the values for the next power-on (from V0.38), and says it was tested on one FM-1 with a Puya P25Q80 flash, over DR1, back to M-VAVE's V15 and over V15. It is built on felucca-bsp. The author's site has a page for the project, and the Firmware Hub lists it.
 status: active
 authors:
 - name: Kevin Sint
@@ -21,6 +21,10 @@ install_notes: >-
 brick_risk: false
 tags: [drone, synth-engine, fx, performance]
 versions:
+- version: v0.41
+  date: 2026-12-11
+  url: https://github.com/kevinsint/bourdon/releases/tag/v0.41
+  notes: Gives each voice its own feedback loop and a VCA with twelve envelopes on the ENV key, adds a gain, band and VCA key to every voice, a sequencer for the kick, a PLAY/STOP button and a lookahead compressor that stops the end of the chain clipping. FLOOR becomes a designed voice, the BOW sits on OP5 with a SOURCE choice, and the link between voices is removed. The release notes say it was tried on one FM-1 only and that the SEQ key position is assumed, not measured.
 - version: V0.40
   date: 2026-12-02
   url: https://github.com/kevinsint/bourdon/releases/tag/v0.40

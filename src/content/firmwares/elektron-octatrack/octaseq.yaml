@@ -1,0 +1,37 @@
+device: elektron-octatrack
+name: OCTASEQ
+summary: Octabam module for the Octatrack MKII on OS 1.40C that writes sequencer types into a track's trigs as you turn the knobs, with EUCLID, TURING, GRIDS, SNAKE, 185, SHADE and MARBLES, an arp, a scale keyboard and trig probability.
+description: >-
+  Holding a track key and pressing SRC opens OCTASEQ on that audio or MIDI track.
+  The types are those of DIGISEQ for Digitakt, plus MARBLES from the author's
+  LIVESEQ. Each writes its result into the track's own trigs and locks, so the
+  Octatrack's sequencer plays it and the result saves with the project. Turning
+  the type back to OFF restores the earlier trigs, and PRINT keeps what was
+  written. It also adds an arp and a scale keyboard on FUNC + AMP, a PROB control
+  on the AMP page and a TEMP SAVE snapshot. Per-track settings save with the
+  project from build 33, while the arp page's settings are kept only until
+  power-off. It uses octabam's SCALES and STORE modules.
+status: active
+authors:
+  - name: ClaidArremer
+    url: https://github.com/ClaidArremer
+source: https://github.com/ClaidArremer/octatrack-octaseq
+source_status: open
+license: GPL-3.0-or-later
+license_notes: The LICENSE file is the GPL version 3 text and the README says GPL-3.0, as DIGISEQ, because the GRIDS type uses GPL-3 pattern data from Mutable Instruments Grids; the module's C sources carry a GPL-3.0-or-later header. The GitHub licence field shows GPL-3.0.
+based_on: elektron-digitakt/digiseq
+distribution: patch-your-own
+requires_stock: 1.40C
+install_notes: >-
+  Run scripts/install-into-octabam.sh against your octabam checkout, then
+  make image REMIX=octaseq-alone with your own OS 1.40C. Copy the .bin to the CF
+  card root and use OS UPGRADE, or send the .syx over MIDI. Raise BUILD on each
+  flash. To go back, flash Elektron's OS 1.40C; octabam leaves the bootloader
+  alone. The README says built images contain Elektron's OS and must not be
+  shared.
+tags: [octabam, sequencer, euclidean, generative, arpeggiator]
+versions:
+  - version: main @ 70ca985
+    date: 2026-12-10
+    url: https://github.com/ClaidArremer/octatrack-octaseq/commit/70ca98586ac90d1d939eea2115cdf4de8f7814f2
+    notes: No tagged releases; this is the latest commit. The README names it build 38.

@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: Deviant
+summary: >-
+  Four-voice synth with sixteen Plaits-style engines, a filter, two envelopes, a mod matrix, effects, 128 presets, an arpeggiator and a 64-step sequencer.
+description: >-
+  The voices are C ports of Mutable Instruments Plaits engines, with a filter or low pass gate, two envelopes, an LFO, a cycling envelope, a mod matrix, an insert effect (chorus, phaser, flanger, drive or crush), a delay and a reverb on each patch. It plays four-voice polyphonic, mono or legato from the keys with velocity and pressure, through an arpeggiator with hold, from a 64-step sequencer that records from the keys or generates a line in a key, or over MIDI with clock in. Presets and patterns are saved to flash and survive updating to a newer Deviant. The engine, delay, reverb and low pass gate code was adapted from FM-PLAITS, and the app runs on fm1-base and felucca-bsp. The author reports testing on a real FM-1, where the heaviest patch peaks in the high 60s percent of sound CPU.
+status: active
+authors:
+- name: Amin Astaneh
+  url: https://github.com/aastaneh
+source: https://github.com/aastaneh/deviant
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and LICENSING.md states GPL-3.0-only for the whole. The FM-PLAITS-derived files are GPL-3.0-only with FM-PLAITS's extra SDK-linking permission dropped. The Plaits ports keep their MIT notice, fm1-base and felucca-bsp stay MPL-2.0 per file, and three Apache-2.0 JieLi SDK files go into every package. No stock firmware image is in the repository.
+based_on: m-vave-fm-1/fm-plaits
+distribution: download
+requires_stock: Any FM-1 firmware
+install_notes: >-
+  Back up the FM-1 first, download deviant-0.5.fwsc from the release and install it with fm1-base's fm1_install.py (Python 3 and its MIDI tools, run with --classic); the release also carries the Firmware Hub files. A cut-off install leaves the FM-1 in update mode, where running the same command again finishes it. M-VAVE's V15 firmware erases Deviant's presets and patterns; another fm1-base firmware leaves them alone. To go back, install another firmware or M-VAVE's official one with its updater.
+brick_risk: false
+tags: [synth-engine, oscillator, filter, fx, reverb, delay, sequencer, arpeggiator, midi, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/aastaneh/deviant/main/app/docs/img/screen-home.png
+  alt: "Deviant HOME page: preset 001 SOFT SAW at 120 BPM, a yellow-green sawtooth waveform with a note bar at C4, and four values below for harmonics, timbre, morph and cutoff"
+  credit: aastaneh
+  source_url: https://github.com/aastaneh/deviant
+  first_party: true
+versions:
+- version: '0.5'
+  date: 2026-12-11
+  url: https://github.com/aastaneh/deviant/releases/tag/v0.5
+  notes: First release.

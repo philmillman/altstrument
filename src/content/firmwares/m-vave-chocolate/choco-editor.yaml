@@ -1,0 +1,33 @@
+device: m-vave-chocolate
+name: Choco Editor
+kind: tool
+summary: >-
+  Unofficial single-page web editor for the Chocolate footswitch over Web MIDI that reads the unit twice, edits modes and per-button MIDI messages, keeps named presets and backups, and checks each write by reading it back.
+description: >-
+  The page runs in the browser with no install, account or server. It offers twelve known modes, an Advanced custom mode of up to 16 CC or program-change messages per button with press, release, short or long
+  behaviour, a custom keyboard mode and a custom control mode with expression-pedal settings. An effect picker fills in MIDI numbers for Line 6 Helix and HX, Neural DSP Quad Cortex and HeadRush Prime. Presets
+  import and export as TOML files, backups are kept in the browser (the last 20) and a .bin backup file can be opened, and a live monitor shows what the pedal sends. Nothing is written until a change is
+  reviewed and approved, only changed values in understood memory areas are written, and the page reads the pedal again after two seconds to confirm.
+
+  The README says it was tested on a Chocolate with firmware 031 and that the Chocolate Plus is recognised by the code but untested on hardware. It does not update the pedal's firmware. It needs Chrome, Edge or
+  Firefox on a computer, because Safari and phones lack Web MIDI with SysEx. The README says it is based on the chocolate-cli project and was written with AI assistance.
+status: active
+authors:
+  - name: RavenEibu
+    url: https://github.com/RavenEibu
+source: https://github.com/RavenEibu/choco-editor
+source_status: open
+license: GPL-3.0-or-later
+license_notes: The README states GPL-3.0-or-later and the repository has a GPL-3.0 LICENSE file.
+homepage: https://raveneibu.github.io/choco-editor/
+distribution: browser-installer
+install_notes: >-
+  Nothing is flashed. Open the hosted page, or serve index.html over https or localhost, since Web MIDI needs a secure context. Connect the footswitch over USB, close the phone app (CubeSuite) if it is open, allow
+  MIDI access and SysEx in the browser, and press Read the pedal. A backup is stored before each write.
+brick_risk: false
+tags: [editor, midi, usb-midi, backup, web, presets]
+versions:
+  - version: main @ a801f78
+    date: 2026-12-12
+    url: https://github.com/RavenEibu/choco-editor/commit/a801f782b496307d9456a730e342a8cba13d16f1
+    notes: No tagged releases; this is the latest commit.

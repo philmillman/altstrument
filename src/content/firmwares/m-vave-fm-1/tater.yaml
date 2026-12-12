@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+name: TATER
+kind: tool
+summary: >-
+  Framework for adding interactive lessons to an FM-1 firmware: a C lesson player, Python tools that turn Markdown lessons
+  into packs, and guides for fitting the player to another firmware.
+description: >-
+  TATER (Tutorial Authoring Toolkit and Execution Runtime) is a kit for firmware authors. Its C player reads lesson data,
+  recognises key presses, knob turns and played notes, and sequences music, and its Python tools lay out cards and strips
+  for the FM-1 screen and build lesson packs and collections with credits. Lessons written in Markdown run on the FM-1
+  over a firmware that has the player built in, and are sent over USB without reflashing. The repository holds the shared
+  framework, a Teachie Beachie reference and guides for fitting it, including notes for AI coding assistants; each fitted
+  firmware lives in its own repository. The README says the SLOOP 2.8.5 build is private; the tater-sloop2 repository
+  holds lessons and guides marked unfinished, and the tater-coralflower repository builds an experimental CoralFlower fit
+  that the README says has not run on a physical FM-1.
+status: active
+authors:
+- name: davydegravy
+  url: https://github.com/davydegravy
+source: https://github.com/davydegravy/tater-fm1
+based_on: m-vave-fm-1/teachie-beachie
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text. The bundled Google Sans lesson font has its own licence (SIL OFL, tools/assets/fonts/OFL.txt).
+  No firmware image is in the repository.
+distribution: source-only
+install_notes: >-
+  Nothing here is installed on a unit directly. Fit the player to a firmware's source with the fitting guide, build that
+  firmware and send lesson packs over USB. The checks for the shared parts run on a computer with
+  python3 -B -m unittest discover -s tests.
+brick_risk: false
+tags: [education, sdk, ui, ai-assisted]
+versions:
+- version: main @ a7e3675
+  date: 2026-12-12
+  url: https://github.com/davydegravy/tater-fm1/commit/a7e367514b7455fef180e94e20225643fc854ffc
+  notes: No tagged releases; this is the latest commit.

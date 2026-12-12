@@ -1,0 +1,50 @@
+device: m-vave-fm-1
+name: MISSA
+summary: >-
+  Catholic prayerbook firmware for the FM-1: a liturgical calendar for 2026 to 2030, daily reading references, the Rosary
+  with a lit bead, and five chants and hymns played with organ, choir or bell timbres.
+description: >-
+  Four modes. Missa shows the selected day's observance and rank over a static altar scene, and Calendarium covers the U.S.
+  national calendar from 2026 through 2030 with optional memorials. Cantus plays Salve Regina, Alma Redemptoris Mater,
+  Ave Regina Caelorum, Regina Caeli and a four-part English hymn, with any voice of the hymn selectable and a staff
+  display that follows playback. Rosarium steps through the four sets of mysteries, lights the current bead and opens the
+  prayer text, with voice recordings made with a text-to-speech service. A later Lectio page adds daily reading
+  references, with Douay-Rheims text for Sunday and solemnity Gospels. The README calls it a development build: the
+  package runs in the fm1-emu browser emulator, but the USB update and audio on a physical FM-1 still
+  needed an owner test when it was written. The author describes it as meant for private prayer, listening and study.
+status: active
+authors:
+- name: Michael Perry
+  url: https://github.com/MichaelAPerry
+source: https://github.com/MichaelAPerry/MassInMyFM1
+source_status: open
+license: MIT
+license_notes: >-
+  The repository LICENSE is MIT, covering the application, artwork code and tools. LICENSING.md lists other terms: fm1-base
+  and felucca-bsp are MPL-2.0, the browser installer's vendored Web MIDI modules come from Felucca (GPL-3.0-only), the
+  emulator is fm1-emu (MIT), the Barlow font is SIL OFL 1.1 and the chant and hymn data is CC0 or public domain. The
+  Rosarium voice assets were generated with ElevenLabs on the author's account. The package carries JieLi AC79 SDK
+  files (Apache-2.0) that the build adds, and the repository holds the built package as site/missa.fwsc. The stock V15
+  image is not included.
+homepage: https://michaelaperry.github.io/MassInMyFM1/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+requires_stock: V15 or another custom firmware
+install_notes: >-
+  Use the browser installer on the project page in Chrome or Edge over USB, which checks the package's SHA-256 before
+  enabling the install button, or write a .fwsc you built with Dinghy's fm1_install.py. The guide says to leave any
+  bootloader update option off and back up what you want to keep. Returning to stock V15 needs M-VAVE's own FM-1.fwsc,
+  which the installer accepts after a hash check. Holding OCT- while switching on enters the USB rescue.
+brick_risk: false
+tags: [education, calendar, sequencer, synth-engine, emulator, voice]
+image:
+  url: https://raw.githubusercontent.com/MichaelAPerry/MassInMyFM1/main/docs/screens/missa.png
+  alt: "MISSA Missa screen: a dark stone arch with a violet rose window above the text 02 Nov 2026, Commemoration of All the Faithful Departed, and an altar with a cross and two candles"
+  credit: Michael Perry
+  source_url: https://github.com/MichaelAPerry/MassInMyFM1
+  first_party: true
+versions:
+- version: main @ d60a866
+  date: 2026-12-12
+  url: https://github.com/MichaelAPerry/MassInMyFM1/commit/d60a8669b274c75b3912132a8dc35ca8541383cb
+  notes: No tagged releases; this is the latest commit.

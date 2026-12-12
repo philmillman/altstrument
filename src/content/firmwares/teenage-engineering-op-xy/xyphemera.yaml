@@ -1,0 +1,51 @@
+device: teenage-engineering-op-xy
+name: Xyphemera
+summary: Pack of two send-effect machines for the OP-XY built on the Open-XY SDK, Earthshine (a shimmer reverb) and Earthgrain (a granular looper that holds the last phrase as a drone).
+description: >-
+  Each machine lives in its own folder with its own definition, tests and README. Earthshine is a reverb tank whose tail is pitch-shifted back into itself, with a sub layer under the notes and an up layer above
+  them, and a Light control that crossfades between the two. Earthgrain records what it hears and plays it back as grains in four modes (Weather, Satellite, Orbit and Plates), keeps reading the last phrase when
+  playing stops, and lets go when new notes come in. Both draw an Earth on the OP-XY's screen. The machines are built into a modified OS with the Open-XY SDK, one --machine argument for each, alongside at least
+  one synth machine.
+
+  Each machine is tagged on its own as <id>-v<version>. The repository has four Earthshine tags and none yet for Earthgrain. The README says no firmware is shared and that the build starts from the OS on the user's own device.
+status: active
+authors:
+  - name: codebrulee
+    url: https://github.com/codebrulee
+source: https://github.com/codebrulee/xyphemera
+source_status: open
+license: MIT
+license_notes: >-
+  The repository holds source, tests and rendered screens, with no OP-XY OS file. Builds link the machines into a modified copy of the user's own OP-XY OS through the Open-XY SDK.
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Clone the Open-XY SDK, this repository and Open-XY's core machines side by side, fetch the SDK's toolchain, copy os.ldr (OS 1.2.1) from your own OP-XY, and build with sdk.py using one --machine for each of
+  ../xyphemera/earthshine, ../xyphemera/earthgrain and a synth machine. Pass the package's layout.json to later builds with --layout so projects still open. Install the build's candidate files as the SDK's build
+  guide describes, which ends with writing the OS from the boot menu. The Open-XY authors say a faulty image may not be recoverable and that the stock OS update restores the original.
+brick_risk: true
+tags: [sdk, fx, reverb, granular, machines]
+image:
+  url: https://raw.githubusercontent.com/codebrulee/xyphemera/main/earthshine/screens/page1.png
+  alt: >-
+    Earthshine's OP-XY screen in greys on black: eight parameter values along the top and a globe inside a dial running from a moon marked -12 to a sun marked +12
+  credit: codebrulee
+  source_url: https://github.com/codebrulee/xyphemera/blob/main/earthshine/README.md
+  first_party: true
+versions:
+  - version: earthshine-v1.0.3
+    date: 2026-11-18
+    url: https://github.com/codebrulee/xyphemera/tree/earthshine-v1.0.3
+    notes: Git tag; no GitHub release page. Latest Earthshine tag.
+  - version: earthshine-v1.0.2
+    date: 2026-11-09
+    url: https://github.com/codebrulee/xyphemera/tree/earthshine-v1.0.2
+    notes: Git tag; no GitHub release page.
+  - version: earthshine-v1.0.1
+    date: 2026-11-09
+    url: https://github.com/codebrulee/xyphemera/tree/earthshine-v1.0.1
+    notes: Git tag; no GitHub release page.
+  - version: earthshine-v1.0.0
+    date: 2026-11-08
+    url: https://github.com/codebrulee/xyphemera/tree/earthshine-v1.0.0
+    notes: Git tag; no GitHub release page.

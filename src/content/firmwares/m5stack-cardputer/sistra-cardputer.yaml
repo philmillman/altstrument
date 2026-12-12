@@ -28,7 +28,7 @@ distribution: browser-installer
 requires_stock: Cardputer-ADV
 install_notes: >-
   Flash from cardputer.philmill.dev in Chrome or Edge, with the board in download mode (Fn+b on a running board, or hold G0
-  while plugging in USB). Each release also has a sistra-cardputer zip with the images and the esptool command. It uses its
+  while plugging in USB). Each release also has a sistra-cardputer zip with the images and the esptool command, and a single .bin written at 0x0 for M5Burner or Launcher (a smaller sample pool, about 97 seconds). It uses its
   own partition table, so it takes the whole board: flashing it replaces Bay Mud and Workshop Cardputer and Bay Mud's
   presets and projects, while the SD card and each firmware's NVS settings survive. The ESP32-S3 ROM download mode stays
   available for reflashing, and M5Burner lists the stock Cardputer-ADV image. Fill /samples from the site's SD card page.
@@ -41,6 +41,10 @@ image:
   source_url: https://cardputer.philmill.dev/manual/sistra/
   first_party: true
 versions:
+  - version: v0.3.1
+    date: 2026-12-11
+    url: https://github.com/philmillman/cardputer-suite/releases/tag/sistra-cardputer-v0.3.1
+    notes: Each release also carries the firmware as a single file written at 0x0, for M5Burner, Launcher and other one-file tools. That file has a smaller sample pool, about 97 seconds instead of 109, so it fits beside Launcher; the web flasher still gives the whole pool. Nothing else changes.
   - version: v0.3.0
     date: 2026-11-30
     url: https://github.com/philmillman/cardputer-suite/releases/tag/sistra-cardputer-v0.3.0

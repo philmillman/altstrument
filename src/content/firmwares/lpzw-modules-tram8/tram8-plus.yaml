@@ -9,7 +9,7 @@ description: >-
   per-gate channel, note and DAC mode settings (velocity, pitch, CC or off),
   a settings panel for the MIDI output and a choice between fixed-size and
   shorter SysEx updates. Since v1.2.0 the bridge is written in Rust with a
-  native editor. The firmware is AVR C built with
+  native editor, and since v1.3.0 an Automation mode lets a DAW automate each DAC directly. The firmware is AVR C built with
   avr-gcc.
 status: active
 authors:
@@ -30,12 +30,20 @@ install_notes: >-
 brick_risk: false
 tags: [midi, cv-converter, sysex, vst]
 image:
-  url: https://raw.githubusercontent.com/thorinf/tram8-plus/main/assets/tram8-gpui-editor.png
-  alt: tram8+ editor window with rows for gates 1 to 8, each setting MIDI channel, note, DAC mode (velocity, pitch or CC), DAC channel and value
+  url: https://raw.githubusercontent.com/thorinf/tram8-plus/main/assets/tram8-dac-levels.png
+  alt: tram8+ plugin window with rows for gates 1 to 8 setting gate channel, note, DAC mode (velocity, pitch, CC, automation or off), DAC channel and control, with a level meter per row
   credit: thorinf
   source_url: https://github.com/thorinf/tram8-plus#readme
   first_party: true
 versions:
+  - version: v1.3.1
+    date: 2026-12-12
+    url: https://github.com/thorinf/tram8-plus/releases/tag/v1.3.1
+    notes: "VST3-only update: lock-free audio processing, SysEx sent with CoreMIDI event lists and an editor on GPUI 0.3; firmware and SysEx are unchanged from 1.3.0."
+  - version: v1.3.0
+    date: 2026-12-12
+    url: https://github.com/thorinf/tram8-plus/releases/tag/v1.3.0
+    notes: Adds an Automation mode to the VST3 bridge for direct 12-bit control of each DAC, per-row MPE or mono pitch, live DAC meters and a saved MIDI output per project. The firmware now loads all eight DAC values together from a complete frame and needs the bridge's 19-byte full-state frames (bridge v1.1.0 or later). Older routing and SysEx automation lanes no longer control the plugin.
   - version: v1.2.1
     date: 2026-12-10
     url: https://github.com/thorinf/tram8-plus/releases/tag/v1.2.1

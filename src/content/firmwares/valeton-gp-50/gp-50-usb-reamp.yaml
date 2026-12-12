@@ -1,0 +1,31 @@
+device: valeton-gp-50
+kind: tool
+name: GP-50 USB reamp
+summary: macOS Python script that sends one SysEx message to switch on a hidden USB reamp setting in the GP-50's stock firmware, so audio played over USB passes through the pedal's effects and returns to the computer.
+description: >-
+  Without the setting, USB playback is mixed in after the effects for monitoring. The script reads the pedal's global settings, writes the single hidden flag (key 0x0406) on or off, and reads it back, with commands
+  to list MIDI endpoints, run offline packet self-tests and decode a saved reply. Each run writes a JSON log. The README walks through a first test in Ableton Live, including routing through an aggregate device, and
+  tells the user to set REC Mode to Wet on the pedal.
+
+  The README says it was tested on one GP-50 with V1.1.0 firmware, needs macOS and Python 3.9 or newer because it uses CoreMIDI, and does not support Windows or Linux. It adds that firmware analysis suggests the
+  flag is cleared at start-up, and that power-cycle behaviour has not been tested. It notes the protocol notes drew on the Peppercorn and GP-50 Custom Studio projects, and says no firmware binaries are distributed.
+status: active
+authors:
+  - name: einaralex
+    url: https://github.com/einaralex
+source: https://github.com/einaralex/GP-50-USB-ReAmp
+source_status: open
+license: MIT
+license_notes: The repository has an MIT LICENSE file and holds a script, with no Valeton firmware image.
+distribution: source-only
+requires_stock: V1.1.0
+install_notes: >-
+  Nothing is flashed. Clone the repository, close the Valeton editor and any editor browser tabs, connect the GP-50 over USB and run python3 reamp.py read, then enable, then read again to check. python3 reamp.py
+  disable turns the mode off again, and the README says no firmware restoration is involved.
+brick_risk: false
+tags: [reamp, usb-audio, sysex, macos, python, research]
+versions:
+  - version: main @ 7e3f942
+    date: 2026-12-12
+    url: https://github.com/einaralex/GP-50-USB-ReAmp/commit/7e3f942d8408424e01a21d45f5d25d51e088eb10
+    notes: No tagged releases; this is the latest commit.

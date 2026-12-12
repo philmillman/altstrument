@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: Schéma Sound-1
+summary: >-
+  Patchable synth for the FM-1 built as a tree of blocks (oscillators, FM6, LFO, MIDI, macros, filter, ADSR, combiners and effects) edited on the device, with 12 voices, macros, a master FX chain, a sequencer and a USB patch manager. Experimental.
+description: >-
+  A standalone C port of the author's Schéma Sound design. Each of the 128 patches is a graph of up to 16 blocks: oscillators, a six-operator FM block with 32 routings, LFO, MIDI and macro sources, gain, ADSR and filter processors, weighted add and multiply combiners, and routable effects (saturate, compressor, tremolo, phaser, chorus, flanger, delay, reverb). Pressing EDIT enters routing, where the keys insert, move, delete and map blocks. Properties can be mapped to macros or driver stacks, with live value, meter and scope feedback on the 240 by 240 screen. Play mode has eight macro lanes, an arpeggiator, a 16-sequence step recorder, a master FX chain of up to four stages, and audio stats with adaptive polyphony up to 12 voices. An offline browser simulator compiles the same C and installs the firmware over USB, and its patch manager reads, auditions and saves patches over SysEx. It uses its own storage layout and can overwrite stock settings and patches. The README says it was tested on one physical FM-1 for installing and returning to V15, while physical audio was not checked in that run.
+status: active
+authors:
+- name: Dominik Jančík
+  url: https://github.com/domjancik
+source: https://github.com/domjancik/schema-fm1
+source_status: open
+license: MIT
+license_notes: >-
+  The README and LICENSE state MIT, and THIRD-PARTY.md lists the third-party notices. The platform is fm1-base and felucca-bsp, which keep their own terms (MPL-2.0).
+homepage: https://schema-sound-1.vercel.app/
+distribution: browser-installer
+install_notes: >-
+  Download the .fwsc from the release, or use the Install on USB FM-1 link in the offline simulator in Chrome or Edge. The release notes say to back up patches first. The author's hardware test installed it from stock V15 and from CHIMERA Vocal 1.1.1 and put V15 back, with the restored bank matching all 128 backed-up slots. The README warns the new storage layout could overwrite stock settings and patches.
+brick_risk: false
+tags: [synth-engine, fm, oscillator, fx, sequencer, arpeggiator, emulator, web, sysex, experimental]
+image:
+  url: https://raw.githubusercontent.com/domjancik/schema-fm1/main/outputs/Grid-240.png
+  alt: "Schéma Sound-1 edit screen at 240 by 240 pixels: stacked blocks labelled FM6, Osc, Add and ADSR joined together, with a property readout for Level at 76 along the bottom"
+  credit: Dominik Jančík
+  source_url: https://github.com/domjancik/schema-fm1
+  first_party: true
+versions:
+- version: 0.11.1
+  date: 2026-12-12
+  url: https://github.com/domjancik/schema-fm1/releases/tag/v0.11.1
+  notes: Release tested on one physical FM-1 for installing from stock V15 and returning to it.

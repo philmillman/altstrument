@@ -1,0 +1,30 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+kind: tool
+name: Melodee module SDK
+summary: C SDK and builder for synth modules (.mmod) that Melodee on the FM-1 and SMK-37 loads, with a frozen ABI 3 contract, optional parameter pages, signing keys and an AArch64 build for the plug-in hosts.
+description: >-
+  A module is built from one C file outside Melodee's source tree, using mod_abi3.h (the contract), mod_sdk.h (sine, soft clip, SVF and level helpers) and mod_schema.h for optional parameters and pages. mod_build.py
+  compiles it with the JieLi toolchain, which get_toolchain.sh fetches, and a module built once keeps working across firmware updates. Each module has an ID made from the author's key and a slug, so only the key's
+  owner can update it, and unsigned modules install with a warning. A --native option adds an AArch64 chunk so the same file runs in the Melodee Modules plug-ins for the MPC Sample and Ableton Move. An example drone
+  module is included, and Melodee's firmware takes the SDK as a submodule.
+status: active
+authors:
+  - name: keremimo
+    url: https://github.com/keremimo
+source: https://github.com/keremimo/melodee-module-sdk
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The README says changes to the SDK's own files stay open and a module built with it may carry any licence. The SDK fetches the JieLi toolchain at build time and commits no firmware image.
+distribution: source-only
+install_notes: >-
+  Needs Python 3, a host C compiler and the JieLi pi32v2 toolchain, fetched once with sh get_toolchain.sh and run in Docker off Linux x86-64. Build with python3 mod_build.py example/drone.c -o drone.mmod and
+  install the file with Melodee's web installer under Settings, Synth modules. Nothing is flashed to the device by the SDK itself.
+brick_risk: false
+tags: [sdk, synth-engine, modules, c, signing]
+versions:
+  - version: main @ f69e43a
+    date: 2026-11-29
+    url: https://github.com/keremimo/melodee-module-sdk/commit/f69e43a46717681b9574831678e5923ef0f7d1c2
+    notes: No tagged releases; this is the latest commit.

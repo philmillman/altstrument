@@ -1,0 +1,47 @@
+device: m-vave-fm-1
+name: SENPAI PLAYER
+summary: >-
+  Music player and soundboard firmware for the FM-1 that plays your own audio: a browser manager converts files to a
+  compact bank of up to 128 tracks, builds a personal package and writes it over USB. The release itself holds no audio.
+description: >-
+  The Web Manager runs in desktop Chrome or Edge. It takes local audio files, lets you order them, pick a codec per track
+  (compact MDCT at three sizes, two adaptive and variable-rate MDCT modes, a 2-bit predictive codec, or IMA ADPCM at 16 and
+  22.05 kHz) and compare the decoded result, then assembles a package around a 480 KiB bank and writes it with Web MIDI.
+  All device audio is mono. In Music mode PLAY pauses and resumes, HOME stops and rewinds, KNOB 1 seeks and SEQ cycles
+  once, repeat track or repeat playlist; Soundboard mode maps 27 keys to the tracks of the current page, one voice at a
+  time. The screen shows a waveform overview, the scrolling title and elapsed and total time, and an empty bank shows a
+  QR code to the manager. The device keeps the last selected track for the same bank. The project says it is derived from
+  the codec and transport of its author's LOTUS 39, and the package identity is fixed at FM-1_114514. The author reports tests on a physical FM-1,
+  including from V15 and SLOOP 2.8.5, and an interrupted USB update that resumed.
+status: active
+authors:
+- name: kosshii01
+  url: https://github.com/kosshii01
+source: https://github.com/kosshii01/senpai-player
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only for the code. The user's audio is not covered, and no recordings are in the repository or
+  the release. The installer code is adapted from Foma and Felucca (GPL-3.0-only), and the Terminus font carries its own licence.
+homepage: https://kosshii01.github.io/senpai-player/
+based_on: m-vave-fm-1/foma
+distribution: browser-installer
+requires_stock: V15 or another custom firmware
+install_notes: >-
+  Use the Web Manager in Chrome or Edge: add your audio, then install over USB, or save the .fwsc and write it with another
+  installer. The release package holds an empty bank and shows the QR code. The README tells you to back up first and keep
+  USB connected during the update. Its hardware record covers an interrupted update that resumed in the same tab, and the
+  project documents the USB rescue.
+brick_risk: false
+tags: [sampler, player, soundboard, codec, web]
+image:
+  url: https://raw.githubusercontent.com/kosshii01/senpai-player/main/assets/hub-preview.png
+  alt: "README mockup of two SENPAI PLAYER screens, PLAYING and STOPPED, each with a green waveform, the title ISLANDERS.wav, MUSIC, 12 kHz and elapsed and total time"
+  credit: kosshii01
+  source_url: https://github.com/kosshii01/senpai-player
+  first_party: true
+versions:
+- version: 1.1.4
+  date: 2026-12-12
+  url: https://github.com/kosshii01/senpai-player/releases/tag/v1.1.4
+  notes: First public release, an empty-bank package with the QR start-up screen and fixed identity FM-1_114514.

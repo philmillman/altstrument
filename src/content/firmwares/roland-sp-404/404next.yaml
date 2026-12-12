@@ -1,0 +1,44 @@
+device: roland-sp-404
+name: 404Next
+summary: Custom firmware for the SP-404SX and SP-404A, built on EXTRAfirmware, with varispeed, chromatic and chop modes, mute groups, per-pad pan and an on-device sample browser, plus a Rust emulator of the whole machine.
+description: >-
+  The firmware is made from Roland's own SP-404SX System Update 1.07 file, which the SP-404A also uses, with a patcher that runs in the browser or as a Python script and checks its result by SHA-256. Features from EXTRAfirmware are
+  varispeed on CTRL 3 from half speed to seven semitones up, a chromatic mode that turns a bank into a keyboard for one sample, a chop mode that slices a loop across the pads, mute groups and a pan for every pad. 404Next
+  adds a sample browser: it lists folders and WAV or AIFF files from a LIBRARY folder on the card on the pads, previews a file, and loads it onto a pad with Roland's import conversion. The browser's code is a separate
+  file on the card.
+
+  The repository also holds a Rust emulator of the machine with a debugger, and every build is replayed against recorded sessions in it before release. The README says version 3.00 was tested on an SP-404A and
+  that the repository contains no Roland code and asks users not to share the patched update files.
+status: active
+authors:
+  - name: jeromeboivin
+    url: https://github.com/jeromeboivin
+  - name: good-scoop-labs
+    url: https://github.com/good-scoop-labs
+source: https://github.com/jeromeboivin/404next
+source_status: open
+license: MIT
+license_notes: >-
+  The root LICENSE is MIT and adds that it does not cover Roland's firmware; firmware/ keeps EXTRAfirmware's own MIT licence. The repository holds source, patch data of only the changed bytes and symbol files, with no
+  Roland update file, and the README says users supply Roland's file themselves.
+homepage: https://jeromeboivin.github.io/404next/
+based_on: roland-sp-404/extrafirmware
+distribution: patch-your-own
+requires_stock: SP-404SX System Update 1.07
+install_notes: >-
+  Download Roland's SP-404SX System Update 1.07 and drop its sp404sx_up.bin on the web patcher, or run python3 firmware/patch.py on it, then check the output's SHA-256. Copy the result to the root of an SD card the
+  sampler formatted, power on with the AC adaptor and wait for Fin, and never power off while the display shows UPd. Put BROWSER.BIN from the release in a 404NEXT folder for the sample browser. The README says
+  installing Roland's original update file the same way restores the stock firmware, after turning chop mode off.
+brick_risk: false
+tags: [sampler, varispeed, chromatic, chop, mute-groups, sample-browser, emulator, patch]
+image:
+  url: https://raw.githubusercontent.com/jeromeboivin/404next/main/firmware/docs/images/sample-browser.png
+  alt: Emulator render of a 404Next-branded SP-404 panel with its red display reading P.1 and seven of the twelve pads lit
+  credit: jeromeboivin
+  source_url: https://github.com/jeromeboivin/404next#readme
+  first_party: true
+versions:
+  - version: v3.00
+    date: 2026-12-11
+    url: https://github.com/jeromeboivin/404next/releases/tag/v3.00
+    notes: First release as 404Next, adding the sample browser to EXTRAfirmware v2.30.

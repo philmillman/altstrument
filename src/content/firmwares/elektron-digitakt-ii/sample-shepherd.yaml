@@ -2,13 +2,14 @@ device: elektron-digitakt-ii
 also_devices: [elektron-digitakt, elektron-analog-rytm, elektron-model-samples]
 name: sample-shepherd
 kind: tool
-summary: Command-line tool that organizes a sample library, renders it per device profile and syncs it to an Elektron sampler through elektroid-cli, after backing up the device's projects and refusing to delete any sample a project uses.
+summary: Command-line and desktop tool that organizes a sample library, renders it per device profile and syncs it to an Elektron sampler through elektroid-cli, after backing up the device's projects and refusing to delete any sample a project uses.
 description: >-
   Organizing and sorting is done by the separate Fourier Samples program. sample-shepherd adds device profiles, such as
   a Digitakt II layout with at most 50 files per folder, an export check, and a sync stage that backs up projects,
   reads which samples they reference, plans uploads and deletes, and carries the plan out in a resumable way. Every
   command that touches a device has a dry-run option, uploads never overwrite and deletes only run after all uploads
-  succeed and with an explicit confirmation flag.
+  succeed and with an explicit confirmation flag. A desktop app with Library, Device and Plan screens now sits beside
+  the command line.
 
   The README lists sample sync and project backup for the Digitakt II, Digitakt, Analog Rytm MKI and MKII and Model:Samples,
   and project backup for Syntakt and the Digitone models, and says only the Digitakt II has been used on real hardware.
@@ -29,7 +30,11 @@ install_notes: >-
 brick_risk: false
 tags: [samples, sync, backup, cli, librarian]
 versions:
+  - version: main @ b7592c2
+    date: 2026-12-11
+    url: https://github.com/julesyoungberg/sample-shepherd/commit/b7592c25fe29487d031fa6ffbbb53e36aa88245b
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous entry the commits add sample audition in the desktop window's Library inspector and a Device screen map marked from the last plan. pyproject.toml says version 0.1.0.
   - version: main @ 6c54d54
     date: 2026-12-08
     url: https://github.com/julesyoungberg/sample-shepherd/commit/6c54d54d216443e5ddeb979279e1d526560d9e8c
-    notes: No tagged releases; this is the latest commit. pyproject.toml says version 0.1.0.

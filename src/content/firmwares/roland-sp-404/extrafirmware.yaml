@@ -1,0 +1,47 @@
+device: roland-sp-404
+name: EXTRAfirmware
+summary: Custom system firmware for the SP-404SX and SP-404A that adds tape-style varispeed, a chromatic mode, chop mode, per-pad mute groups and per-pad pan, made from Roland's 1.07 update by a patcher.
+description: >-
+  EXTRAfirmware is made from Roland's own SP-404SX System Update 1.07 file, which the SP-404A also uses. A patcher, either a web page that runs in the browser or a Python script, turns that file into the
+  modified update and checks the result against a SHA-256 hash. Varispeed uses the unused CTRL 3 knob on the TIME/BPM page to set each pad's speed from half speed to seven semitones up, or to follow the
+  pattern tempo. Chromatic mode turns a bank into a keyboard for one of its samples, playable from the pads and over MIDI. Chop mode cuts a sample into 2 to 12 equal slices on a bank's pads, mute groups
+  choke other pads of the same group, and each pad has its own pan.
+
+  The settings are saved as files on the SD card and follow the sample when it is copied. The repository holds source, tests and patch data, and the README says it contains no Roland code and asks users
+  not to post stock or modified update files. The status document lists what has been confirmed on hardware.
+status: active
+authors:
+  - name: good-scoop-labs
+    url: https://github.com/good-scoop-labs
+source: https://github.com/good-scoop-labs/sp-404sx-extrafirmware
+source_status: open
+license: MIT
+license_notes: >-
+  The root LICENSE is MIT and adds that it covers the code and documentation in the repository only, not Roland's firmware, which the project does not include. No Roland update file is committed, and the
+  .gitignore excludes *.bin.
+homepage: https://good-scoop-labs.github.io/sp-404sx-extrafirmware/
+distribution: patch-your-own
+requires_stock: SP-404SX System Update 1.07
+install_notes: >-
+  Download Roland's SP-404SX System Update 1.07 and drop its sp404sx_up.bin on the web patcher, or run python3 patch.py on it, then check the output's SHA-256. Copy the result to the root of an SD card
+  the sampler formatted, power on with the AC adaptor and wait for Fin, and never power off while the display shows UPd. Delete the file from the card afterwards. The README says installing Roland's
+  original update file the same way returns to stock, after turning chop mode off on every chopped bank. Back up the card first.
+brick_risk: false
+tags: [sampler, varispeed, chromatic, chop, mute-groups, pan, patch]
+versions:
+  - version: v2.30
+    date: 2026-11-15
+    url: https://github.com/good-scoop-labs/sp-404sx-extrafirmware/tree/v2.30
+    notes: Adds chop mode and a smoother pan. Git tag; no GitHub release page.
+  - version: v2.20
+    url: https://github.com/good-scoop-labs/sp-404sx-extrafirmware/tree/v2.20
+    notes: Adds mute groups and pan. Git tag; no GitHub release page.
+  - version: v2.12
+    url: https://github.com/good-scoop-labs/sp-404sx-extrafirmware/tree/v2.12
+    notes: Git tag; no GitHub release page.
+  - version: v2.11
+    url: https://github.com/good-scoop-labs/sp-404sx-extrafirmware/tree/v2.11
+    notes: Git tag; no GitHub release page.
+  - version: v2.10
+    url: https://github.com/good-scoop-labs/sp-404sx-extrafirmware/tree/v2.10
+    notes: Git tag; no GitHub release page.

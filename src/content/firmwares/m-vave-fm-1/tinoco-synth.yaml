@@ -4,7 +4,7 @@ kind: firmware
 summary: >-
   Four-track performance synth for the FM-1 built on Felucca 1.8.2, with an FM6 bank, mixer, per-track mute, A to D project scenes, MIDI Learn for any CC and a web editor for FM6 voices.
 description: >-
-  The firmware has four tracks with Home screens for the track view, a mixer, a MIDI channel per track, octave, mute, and BPM, swing and click. Engines include FM6, drums, physical modelling, voice, grain, sample, slice, digital and ADPCM, with eight FM6 patches from the author's v1.0 bank and added GM PIANO and GM DRUM sounds that are not a full General MIDI set. MIDI Learn assigns any CC from 0 to 119 to a parameter or to actions such as tap tempo, track mutes and scenes, and the envelope, LFO, filter, arpeggiator and other parameters have CC numbers listed in the MIDI document. Scenes A to D recall a whole project from the keys, a CC or Program Change, and tap tempo takes two taps. A click can be panned to one channel. A web editor in the repository converts DX7 banks, edits FM6 voices and sends banks to the FM-1 over Web MIDI SysEx. The README, manuals and validation reports are in Portuguese. The notes say installation and downgrade were not tested on a physical FM-1, and that the return to the original firmware is unconfirmed. Source is published as zip archives in the repository, not as a browsable tree, and the project has no licence file.
+  The firmware has four tracks with Home screens for the track view, a mixer, a MIDI channel per track, octave, mute, and BPM, swing and click. Engines include FM6, drums, physical modelling, voice, grain, sample, slice, digital and ADPCM, with eight FM6 patches from the author's v1.0 bank and added GM PIANO and GM DRUM sounds that are not a full General MIDI set. MIDI Learn assigns any CC from 0 to 119 to a parameter or to actions such as tap tempo, track mutes and scenes, and the envelope, LFO, filter, arpeggiator and other parameters have CC numbers listed in the MIDI document. Scenes A to D recall a whole project from the keys, a CC or Program Change, and tap tempo takes two taps. A click can be panned to one channel. A web editor in the repository converts DX7 banks, edits FM6 voices and sends banks to the FM-1 over Web MIDI SysEx. The README, manuals and validation reports are in Portuguese. The README says installation worked on a physical FM-1 and needs the original V16 firmware first, while the USB host mode has not been tried with a physical controller. Newer experimental packages (1.2.2 and 1.2.3) add a USB MIDI host mode and a converted DX7 bank of 32 FM6 voices. Source is published as zip archives in the repository, not as a browsable tree, and the project has no licence file.
 status: active
 authors:
 - name: tinocosiqueira
@@ -18,14 +18,18 @@ homepage: https://github.com/tinocosiqueira/Tinoco-Synth-Fm1
 based_on: m-vave-fm-1/felucca
 distribution: download
 install_notes: >-
-  Download tinoco-synth-1.2.1.fwsc from the repository, the complete package with the app and loader, and install it like any FM-1 firmware; the README says not to install the separate .bin from the source archive. SHA-256 sums are published beside the files. Back up first: the notes state that installation and downgrade have not been tested on hardware and that a reported error 258 is not confirmed as fixed. The FM-1's ROM boot mode applies.
+  Download tinoco-synth-1.2.1.fwsc from the repository, the complete package with the app and loader, and install it like any FM-1 firmware; the README says not to install the separate .bin from the source archive. SHA-256 sums are published beside the files. Back up first: the README requires the original V16 firmware as the starting point and calls the firmware experimental. The repository also holds experimental packages tinoco-synth-1.2.2 and 1.2.3 (usb-host-device-fm6-bank-a.fwsc) that add a USB host mode and a DX7 bank; the README still points to 1.2.1. The FM-1's ROM boot mode applies.
 brick_risk: false
 tags: [synth-engine, fm, performance, midi, midi-learn, editor, sysex]
 versions:
+- version: main @ 0db6990
+  date: 2026-12-11
+  url: https://github.com/tinocosiqueira/Tinoco-Synth-Fm1/commit/0db6990eb1bb2115545fa3ee6a983b2a95b374d2
+  notes: No tagged releases; this is the latest commit. Since the previous row it adds the experimental packages tinoco-synth-1.2.2 and 1.2.3 (usb-host-device-fm6-bank-a.fwsc), which carry a converted DX7 bank A of 32 FM6 voices as a first-boot fallback, and corrects the guidance on the FM-1's missing VBUS in host mode.
 - version: main @ f82f00e
   date: 2026-12-09
   url: https://github.com/tinocosiqueira/Tinoco-Synth-Fm1/commit/f82f00eccd986c2d6748b913ec908b309bc939de
-  notes: No tagged releases; this is the latest commit. It makes the configurable USB mode refresh and restart when changed, and updates the same 1.2.1 USB host package files.
+  notes: No tagged releases. It makes the configurable USB mode refresh and restart when changed, and updates the same 1.2.1 USB host package files.
 - version: main @ 4603399
   date: 2026-12-09
   url: https://github.com/tinocosiqueira/Tinoco-Synth-Fm1/commit/4603399af67dc87f1afe3ab9d130b775114c32ee

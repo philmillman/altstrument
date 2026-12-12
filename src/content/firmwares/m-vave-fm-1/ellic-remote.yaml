@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: Ellic Remote
+summary: Firmware that turns the FM-1 into a Bluetooth MIDI or USB remote for the Ellic Studio iPhone and iPad app, running Melodee FM-1's pages and controls over a mirror of the app's project, with no engine or music of its own.
+description: >-
+  The FM-1 starts on Melodee FM-1's Stage with its tracks empty and answers ELLIC NOT HERE to any control that needs the app until Ellic Studio connects and says HELLO. After that the app's instruments, up to 32
+  tracks, sound pages, steps and patterns fill the pages. What the controls change goes to the app, and the keys play the selected track as MIDI, laid out as Melodee FM-1 lays them. The remote keeps no music, plays
+  none and records none; it stores only the panel calibration and the Bluetooth address and pairing. Protocol version 5 covers effect chains, a sampler's pad bank, loopers and preferences kept by the app.
+
+  It is built on the same platform as Saadet, with fm1-base and felucca-bsp at Saadet's pinned revisions and SysEx over Bluetooth MIDI in both directions. The README says it was installed on an FM-1 over USB and that
+  its pages, link and lights were tested in a host simulator, and that the app spoke protocol version 4 at the time, so it claimed nothing until it follows to 5. It lists no releases.
+status: active
+authors:
+  - name: keremimo
+    url: https://github.com/keremimo
+source: https://github.com/keremimo/ellic-remote
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENSING.md says each file's SPDX line is authoritative, and its own files are MPL-2.0. The Melodee FM-1 pages and controls forked into fm1/ are re-licensed from GPL-3.0-only under MPL-2.0 with the code's authors'
+  permission as it describes, and the font is SIL OFL 1.1. fm1-base, felucca-bsp and JieLi's SDK are fetched at build time and not committed, and m-bootloader (MIT) is offered by the release site. No M-VAVE firmware
+  image is committed.
+homepage: https://keremimo.github.io/ellic-remote/
+based_on: m-vave-fm-1/melodee
+distribution: browser-installer
+install_notes: >-
+  Use the web installer in Chrome or Edge over a USB cable, which can finish an interrupted install, put M-VAVE's Open firmware back, add m-bootloader and read a crash report, or install from a computer with
+  fm1-base's installer script. The README names m-bootloader's menu, opened by holding PLAY while switching on, as the recovery if it is installed.
+brick_risk: false
+tags: [remote, bluetooth-midi, ios, controller, fork]
+versions:
+  - version: main @ ae586f2
+    date: 2026-11-05
+    url: https://github.com/keremimo/ellic-remote/commit/ae586f25ee5893a1b28b7c705da69b7075e36cf7
+    notes: No tagged releases; this is the latest commit.

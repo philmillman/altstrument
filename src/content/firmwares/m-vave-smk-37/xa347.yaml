@@ -1,0 +1,41 @@
+device: m-vave-smk-37
+name: XA347
+summary: >-
+  SMK-37 Pro port of FM1-XA: 64 polyphonic digital patches and 64 monophonic analog-style patches in the manner of the
+  Roland JD-XA, with the pads selecting sequencer tracks and the faders shaping envelopes.
+description: >-
+  The SMK-37 Pro (also the Starrykey 37 Play) build of Luxman69's FM1-XA firmware, with the hardware layer adapted from the
+  fm1-to-smk37 kit. Programs 1 to 64 are a polyphonic digital section and 65 to 128 are monophonic analog parts with two
+  oscillators, sync, ring and cross modulation, a ladder filter and two envelopes. The 16 pads pick tracks, the four faders
+  set attack, decay, sustain and release, K5 to K8 set resonance, cutoff, LFO speed and drive, and an arpeggiator and
+  extra filter-envelope controllers are mapped. MIDI comes in over USB only. The repository's text is Italian and the
+  README still opens with FM1-XA's content. The port notes say it has never been run on a keyboard and that the repository
+  is partly mid-upload, with later sources in an archive not yet committed. GitHub Actions builds the packages.
+status: active
+authors:
+- name: Luxman69
+  url: https://github.com/Luxman69
+source: https://github.com/Luxman69/SMK37_XA
+based_on: m-vave-fm-1/fm1-xa
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and LICENSING.md, inherited from FM1-LA and FM1-GM, states version 3 only. The repository
+  also carries FM1-GM's reduced SoundFont (Fluid R3 GM, MIT, notice in assets/soundfont/LICENSE). No stock M-VAVE image
+  is in the repository.
+distribution: source-only
+requires_stock: SMK-37 Pro or Starrykey 37 Play
+install_notes: >-
+  No release package is published; a GitHub Actions workflow builds xa347.fwsc (Pro), an Elite and an MKE-P37 package as
+  workflow artifacts, which need a GitHub login to download. SMK37.md says to make a full flash backup first and to install
+  with tools/fm1_install.py or web/index.html, whose installers refuse a package for another model. The first boot clears
+  the stock firmware's data in XA's area while leaving key calibration, Bluetooth pairing and resources alone. M-VAVE's
+  M-UPGRADE with the unit's own stock package returns it to stock; XA347 only installs over an identical boot area. Holding
+  OCTAVE- and OCTAVE+ for five seconds enters update mode.
+brick_risk: false
+tags: [synth-engine, synth, virtual-analog, filter, oscillator, arpeggiator, midi, usb-midi, fork]
+versions:
+- version: main @ baadcd0
+  date: 2026-12-11
+  url: https://github.com/Luxman69/SMK37_XA/commit/baadcd05db1ef13cd4e91017256fe36f5e29663a
+  notes: No tagged releases; this is the latest commit.

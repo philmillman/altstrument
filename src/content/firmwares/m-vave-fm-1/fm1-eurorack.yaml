@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: FM1-Eurorack
+summary: >-
+  Silent MIDI tracker for the FM-1, derived from OPQuencer: 16 tracks of 128 rows with probability, ratchets, glide and odd
+  clock dividers, sent as USB MIDI to drive a Eurorack MIDI-to-CV module. Early beta, tested in a PC emulator.
+description: >-
+  The audio engines and USB audio are removed, so the FM-1 only sends MIDI. Sixteen tracks of up to 128 rows each are
+  typed on the keys and can be note, trigger or clock tracks, with per-track pattern length for polymeters, clock
+  divisions including /3, /5 and /7, probability, ratchets and glide sent as CC 65. An eleven-item tools menu covers
+  transpose, rotate, Euclidean fill, scale lock, swing, order, undo and more, and a file menu keeps 32 songs in the
+  unit's flash with 8.3 names, with copy and paste of a track and two RAM slots. Holding REC at start-up exposes the songs
+  as a USB drive. The README notes that the FM-1 is a USB MIDI device, so a CV module needs USB host mode or a host box
+  between them. It describes the status as an early beta with a hardware test pending, compiled and checked in a PC
+  emulator, and has English and Swedish READMEs.
+status: active
+authors:
+- name: rupokupo
+  url: https://github.com/Rupokupo
+- name: Andrea Baldo (andrixb)
+  url: https://github.com/andrixb
+source: https://github.com/Rupokupo/FM1-Eurorack
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README names GPL-3.0, and the repository's LICENSE and LICENSING.md are Felucca's (GPL-3.0-only) as inherited
+  through OPQuencer. The README says it is based on OPQuencer.
+based_on: m-vave-fm-1/opquencer
+distribution: source-only
+requires_stock: V15 or another custom firmware
+install_notes: >-
+  No release or package: build it with build.sh and the JieLi toolchain, then install with the project's fm1_install.py, the
+  loader it inherits from OPQuencer. The README says the loader keeps the unit's device key and works on newer FM-1 batches,
+  and tells you to back up the factory dump first. The README says the hardware test is still pending.
+brick_risk: false
+tags: [tracker, sequencer, midi, usb-midi, eurorack, fork]
+versions:
+- version: eurorack-tracker @ 05247be
+  date: 2026-12-12
+  url: https://github.com/Rupokupo/FM1-Eurorack/commit/05247be9db01438b5e60d1ffca4fcc70d473fbed
+  notes: No tagged releases; this is the latest commit.

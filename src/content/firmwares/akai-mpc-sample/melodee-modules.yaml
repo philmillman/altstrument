@@ -1,0 +1,35 @@
+device: akai-mpc-sample
+name: Melodee Modules
+summary: CLAP plug-in for Melodee on the MPC Sample that plays the FM-1's synth modules (.mmod files with AArch64 code), one synth per file with factory sounds and SysEx banks, and draws its own faceplate page.
+description: >-
+  Module files go in a Modules folder beside the plug-in, and each file is one synth whose factory sounds appear as presets, grouped by synth in Melodee's preset list. The plug-in runs a file's AArch64 chunk, built
+  with the --native option of the Melodee module SDK, and applies what the FM-1 does around a module: voice modes, ADSR, LFO, glide, pitch bend, mod wheel and sustain. It adds a velocity-to-level setting and a
+  pressure-to-filter setting. SysEx files in a SysEx folder become extra banks for the synths whose modules accept them, such as HYDRA and PPG Wave 2.2 or 2.3 banks. Its own page in Melodee shows a faceplate for
+  each synth, a rack of synths, a program window and the synth's pages four values at a time. The README lists what is left out, including the modulation matrix, arpeggiator, scales, chords and effects. It also builds
+  for Apple silicon Macs for testing, and the release holds no synth modules.
+status: active
+authors:
+  - name: keremimo
+    url: https://github.com/keremimo
+source: https://github.com/keremimo/melodee-modules
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says GPL-3.0-only. The SDK headers in sdk/ are MPL-2.0, FM6's tables are MSFA's (Apache-2.0) and Dexed's (GPL-3.0-or-later), and the page font is Michroma under the SIL OFL 1.1. Synth modules are not in
+  the repository.
+homepage: https://github.com/keremimo/melodee-modules
+distribution: download
+requires_stock: Melodee on the MPC Sample
+install_notes: >-
+  Needs Melodee. Drop Melodee.Modules.zip on the Device page at http://melodee.local, or copy the Melodee Modules folder to Melodee/Plugins on the card, then put module files in its Modules folder and SysEx files in
+  its SysEx folder. Load only module files you trust, since the AArch64 code runs inside the plug-in; for a signed module the plug-in runs the code only when its signature checks.
+brick_risk: false
+tags: [synth-engine, plug-in, clap, modules, sysex]
+versions:
+  - version: v0.2.0
+    date: 2026-11-28
+    url: https://github.com/keremimo/melodee-modules/releases/tag/v0.2.0
+    notes: Makes Melodee Modules one plug-in for every synth, adds its own Melodee page, velocity and aftertouch-to-filter settings and the firmware's SID, CZ-1, FM6 and Prophet synths, and reloads module and SysEx files added while it plays.
+  - version: v0.1.0
+    date: 2026-11-23
+    url: https://github.com/keremimo/melodee-modules/releases/tag/v0.1.0

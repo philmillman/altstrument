@@ -3,7 +3,7 @@ name: UNDERTOW
 summary: >-
   Reese bass synth firmware with two oscillators of up to eight unison voices that beat against each other, a sub, noise, a saturating ladder filter, glide and a built-in bassline, with a browser emulator.
 description: >-
-  Each page of the panel draws the thing it controls. The two oscillators use band-limited tables and the amount of detune between them, the beat, is set in cents or as a fixed frequency. After a SOFT shaper the signal runs through a 24 dB ladder low-pass or a switchable 12 dB low-pass, band-pass and high-pass filter at 88.2 kHz, with an amp envelope, mono and legato modes with glide, six factory patches and a saved session. The author lists a modulation matrix, drawn envelopes and LFOs, more shaping algorithms, effects, samples as oscillators and a print function as later phases. The README calls this version 0.1, with the device package built by the repository's GitHub Actions workflow and still under test on an FM-1; a browser emulator and a host simulator with 86 checks are in the repository, and a GitHub Pages site now holds the emulator, manual and a web installer for the release. It builds on fm1-base and felucca-bsp and accepts both flash chips found in FM-1 units.
+  Each page of the panel draws the thing it controls. The two oscillators use band-limited tables and the amount of detune between them, the beat, is set in cents or as a fixed frequency. After a SOFT shaper the signal runs through a 24 dB ladder low-pass or a switchable 12 dB low-pass, band-pass and high-pass filter at 88.2 kHz, with an amp envelope, mono and legato modes with glide, eight factory patches and a saved session. Since 0.2 two envelopes and two LFOs drawn point by point move the sound through a modulation matrix on the black keys, and the render runs on both of the FM-1's cores. The author lists more shaping algorithms, effects, samples as oscillators and a print function as later phases. The README calls this version 0.2, with the device package built by the repository's GitHub Actions workflow and still under test on an FM-1; a browser emulator and a host simulator with 86 checks are in the repository, and a GitHub Pages site now holds the emulator, manual and a web installer for the release. It builds on fm1-base and felucca-bsp and accepts both flash chips found in FM-1 units.
 status: active
 authors:
 - name: Andy (soundbydrp)
@@ -16,7 +16,7 @@ license_notes: >-
 homepage: https://soundbydrp-art.github.io/undertow/
 distribution: browser-installer
 install_notes: >-
-  Use the web installer on the project site, or download undertow-0.1-beta.fwsc from the 0.1-beta pre-release (its package identity is FM-1_74000100, and a RemoteFM1 .rfm1 package is attached too). Or build the package with the shared FM-1 builder through the repository's Build and attest firmware workflow on GitHub (run it, then download the packages artifact), which needs the JieLi toolchain and AC79 SDK that the builder supplies. A pushed vX.Y tag builds, tests and publishes a release. The README says the package is still being tested on an FM-1.
+  Use the web installer on the project site, or download the .fwsc from the newest pre-release (a RemoteFM1 .rfm1 package is attached too). Or build the package with the shared FM-1 builder through the repository's Build and attest firmware workflow on GitHub (run it, then download the packages artifact), which needs the JieLi toolchain and AC79 SDK that the builder supplies. A pushed vX.Y tag builds, tests and publishes a release. The README says the package is still being tested on an FM-1.
 brick_risk: false
 tags: [synth-engine, oscillator, filter, emulator, web, usb-audio, usb-midi]
 image:
@@ -26,6 +26,26 @@ image:
   source_url: https://github.com/soundbydrp-art/undertow
   first_party: true
 versions:
+- version: 0.2.3-beta
+  date: 2026-12-12
+  url: https://github.com/soundbydrp-art/undertow/releases/tag/v0.2.3-beta
+  notes: Pre-release with no release notes. The commits add a CORES setting on SETUP that stops the second processor core at once or starts it at the next start, saved with SAVE, after a reading of 18 percent CPU for one voice per oscillator with the second core idle.
+- version: 0.2.2-beta
+  date: 2026-12-12
+  url: https://github.com/soundbydrp-art/undertow/releases/tag/v0.2.2-beta
+  notes: Pre-release with no release notes. The commits balance the two-core split, so the first core keeps an odd voice and one voice per oscillator needs no second-core job, and SETUP shows the waits.
+- version: 0.2.1-beta
+  date: 2026-12-12
+  url: https://github.com/soundbydrp-art/undertow/releases/tag/v0.2.1-beta
+  notes: Pre-release with no release notes. The commits add a render that runs on both of the FM-1's cores, the second taking half of each oscillator's voices and the right channel; the author's readings drop for a heavy unison patch, but a one-voice patch cost more.
+- version: 0.2-beta
+  date: 2026-12-11
+  url: https://github.com/soundbydrp-art/undertow/releases/tag/v0.2-beta
+  notes: "Pre-release with no release notes. The commits add the movement: two envelopes and two LFOs drawn point by point, with SHAPE, TIMING and MOD pages, a mod matrix on the black keys with velocity, pressure, wheel and key sources, and new and reworked factory patches (eight in all, with 808 REESE and WOBBLE). A CPU guard now returns shed unison voices after a quiet spell."
+- version: 0.1.2-beta
+  date: 2026-12-11
+  url: https://github.com/soundbydrp-art/undertow/releases/tag/v0.1.2-beta
+  notes: "Pre-release. Fixes a click at note changes in MONO: a new note's velocity level used to jump in mid-waveform and now glides in over 3 ms."
 - version: 0.1.1-beta
   date: 2026-12-11
   url: https://github.com/soundbydrp-art/undertow/releases/tag/v0.1.1-beta

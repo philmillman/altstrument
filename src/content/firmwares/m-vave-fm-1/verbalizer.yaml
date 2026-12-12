@@ -16,7 +16,7 @@ description: >-
   FM-1 and plays four voices with no dropped blocks, and that testing so far is one device and one afternoon; storing more
   than one sound is not done. Later commits port the original's stereo spatializer and echo, and the two singing demos
   of Chip Gracey's (a four-part harmony and Seven) play on PLAY and REC; the README adds a battery indicator and reports
-  Bluetooth MIDI and audio working on the device, and one known issue where hundreds of USB MIDI notes a second can restart the FM-1.
+  Bluetooth MIDI and audio working on the device, and one known issue where hundreds of USB MIDI notes a second can restart the FM-1. Release 1.0.0 followed on 11 December 2026, and 1.1.0 adds an arranger on the SEQ button that re-voices, mutes and re-orders the hymn's four parts, keeps six arrangements and follows MIDI clock. A second SAVE press now replaces V15's stock data in the sectors the Verbalizer uses, and the mod wheel adds vibrato.
 status: active
 authors:
 - name: Dan Ray
@@ -35,13 +35,25 @@ install_notes: >-
   The README's install page (antfriend.github.io/verbalizer, Edge or Chrome on USB) is a copy of M-VAVE's update page with the
   Verbalizer inside; it installs over stock V15, M-VAVE's open firmware or an earlier Verbalizer, and its Restore original V15
   button puts V15 back, both directions tested on one FM-1. The firmware has its own update identity, FM-1_8410001, and the
-  README calls it not yet released. To build it yourself, firmware/install.py copies the engine into a checkout of m-vave/fm1_open at commit 4c7496d,
+  README now calls it released: the releases, each with the install page, the .fwsc package and checksums, are published in antfriend/fm1-verbalizer, a fork of m-vave/fm1_open that holds the complete firmware source. To build it yourself, firmware/install.py copies the engine into a checkout of m-vave/fm1_open at commit 4c7496d,
   removes the stock sources and applies the patch, then the SDK's Build.ps1 needs JieLi's Windows PI32v2 toolchain 2.5.3.
   The README says to
   have a recovery method and the official firmware file ready before flashing.
 brick_risk: false
 tags: [voice, synth-engine, speech, midi, emulator]
 versions:
+- version: 1.1.0
+  date: 2026-12-12
+  url: https://github.com/antfriend/fm1-verbalizer/releases/tag/v1.1.0
+  notes: Adds an arranger on the SEQ button, with Parts and Song pages to re-voice, mute and re-order the hymn's four parts, six saved arrangements and following of MIDI clock. Releases are published in antfriend/fm1-verbalizer, not in the repository this entry links as its source.
+- version: 1.0.1
+  date: 2026-12-11
+  url: https://github.com/antfriend/fm1-verbalizer/releases/tag/v1.0.1
+  notes: Lets SAVE work on an FM-1 that has had V15 on it, by asking for a second press to replace the stock data in the Verbalizer's sectors, and adds mod wheel vibrato of up to one semitone. A keyboard on the DIN input was also tested.
+- version: 1.0.0
+  date: 2026-12-11
+  url: https://github.com/antfriend/fm1-verbalizer/releases/tag/v1.0.0
+  notes: First release, as a browser install page, a .fwsc package with update identity FM-1_8410001 and checksums. The page installs over V15, M-VAVE's open firmware or an earlier Verbalizer and cannot install over Felucca or firmwares built on it.
 - version: main @ 60e5eac
   date: 2026-12-11
   url: https://github.com/antfriend/MVAVE-FM1-Verbalizer/commit/60e5eac6222c3a66648aa82e62bdfa0c80579a6c

@@ -7,12 +7,12 @@ description: >-
   DIRECT_JUMP_KYOTI, SIDECHAIN_COMPRESSOR, RELOAD_FROM_PROJECT, repitch
   (REPITCH_REPEAT98_KYOTI), VARISPEED, REC_TRIG_MUTE (TRACK + REC toggles the
   recorder-trig mute of each held track), live-record quantize toggle and trigless-lock
-  cleanup. KYOTI V1.7 is the current combined image. BLACKPYRAMIDS_303, a
-  TB-303 voice added as a track machine (BLKPYRAMD, built on Open303), is a
-  separate standalone build and is not in the V1.7 image. Unpromoted builds refuse to
+  cleanup. KYOTI V1.9 is the current combined image; V1.9C swaps RELOAD_FROM_PROJECT for CLYPS, and V1.9BC adds
+  BLACKPYRAMIDS_303, a TB-303 voice added as a track machine (BLKPYRAMD, built on Open303), at the cost of the
+  SPRING REVERB and PLATE REVERB effects. The plain V1.9 image does not contain the voice. Unpromoted builds refuse to
   run unless KYOTI_ALLOW_WIP=1 is set. KYOTI V1.0 was withdrawn on 2026-10-06 because it could crash; V1.2 broke
   PLATE REVERB, and V1.1 to V1.6 filter the stock DELAY darker than stock at most
-  BASE and WDTH settings, which V1.7 fixes. Hardware testing is on an MKI only.
+  BASE and WDTH settings, which V1.7 and later fix. Hardware testing is on an MKI only.
 status: active
 authors:
   - name: Zac Kyoti
@@ -28,9 +28,14 @@ distribution: patch-your-own
 requires_stock: 1.40C
 install_notes: >-
   Build with the repo's tools from your own OS 1.40C; see BUILD_KYOTI.md and
-  FLASHING.md in the repo. The unit's OS version reads KYOTI V1.7 when the combined image is flashed.
+  FLASHING.md in the repo. The unit's OS version reads KYOTI V1.9 when the combined image is flashed (V1.9C and V1.9BC have their own names).
 tags: [fx, sequencer, performance, ui, bugfixes]
 versions:
+  - version: KYOTI V1.9
+    date: 2026-12-12
+    url: https://github.com/Zac-Kyoti/octatrack-kyoti-fw/commit/ecd565ff54b33d00724dffd27c3b2dc025814ec8
+    notes: >-
+      The author renamed the unreleased V1.8 to V1.9 and promoted the Clyps and BLACKPYRAMIDS_303 forms to final: V1.9C swaps RELOAD_FROM_PROJECT for CLYPS, and V1.9BC adds a lighter BLACKPYRAMIDS_303 voice but drops SPRING REVERB and PLATE REVERB. The side-chain compressor is final in the images too. The README says the combined V1.9 image has not been flashed as such; its features were confirmed in the C and BC builds. Earlier V1.8 tags are kept as references.
   - version: KYOTI V1.7
     date: 2026-11-04
     url: https://github.com/Zac-Kyoti/octatrack-kyoti-fw/commit/27ab72519280315387b05a1463061e10763a9992

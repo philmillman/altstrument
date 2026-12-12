@@ -1,0 +1,34 @@
+device: alphatheta-cdj-3000
+name: cdj3k-atcfw-crypt
+kind: tool
+summary: Python tools that inspect, decrypt and repack the encrypted payload layer (ATCFW001) of CDJ-3000 .UPD firmware files from v3.64 on, and rewrite a .UPD with that layer removed so emulators can read it.
+description: >-
+  A CDJ-3000 update file is wrapped twice: an outer LUKS layer and, since firmware 3.64, an AES-256-GCM container around the payload tarballs. atcfw.py inspects, decrypts and packs that inner container, finding the
+  key by trial decryption against the update binary from the same image. strip_atcfw.py rewrites a whole .UPD or ISO with the inner layer removed and nothing else changed, which the README says is for emulators such as
+  cdj3k-emu. atcfw_doctor.py checks a new image against the tools' assumptions and reports the key by fingerprint, not by value. The outer layer is opened with the separate piopack project, and the user supplies the
+  firmware image and the outer key.
+
+  The README says it was run against CDJ-3000 v3.22 and v3.64 only and has not been tried on the CDJ-3000X or CDJ-1500X. A repacked container carries a zero signature unless the user supplies a valid one, because the vendor's
+  signing key is not available, so the README gives no route to flash its output to a deck.
+status: active
+authors:
+  - name: betatheta-dj
+    url: https://github.com/betatheta-dj
+source: https://github.com/betatheta-dj/cdj3k-atcfw-crypt
+source_status: open
+license: MIT
+license_notes: >-
+  The README says the repository contains no AlphaTheta or Pioneer DJ firmware, keys or extracted payloads, and that users supply their own image and keys. The tools work on the vendor's encrypted update files and derive
+  the payload key from the vendor's own binary, which the maintainer may want to weigh.
+distribution: source-only
+requires_stock: CDJ-3000 firmware v3.22 and v3.64 (tested)
+install_notes: >-
+  Needs Python 3.9 or newer and the cryptography package. Nothing is written to a deck. Supply your own .UPD and outer-layer key, open the outer layer with piofirm from piopack, then run atcfw.py or strip_atcfw.py on
+  the result.
+brick_risk: false
+tags: [research, firmware-format, decrypt, repack, python, emulator]
+versions:
+  - version: v1.0
+    date: 2026-12-11
+    url: https://github.com/betatheta-dj/cdj3k-atcfw-crypt/tree/v1.0
+    notes: Git tag; no GitHub release page.

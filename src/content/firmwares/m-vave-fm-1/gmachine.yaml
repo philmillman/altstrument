@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: GMACHINE
+summary: >-
+  Euclidean drum machine for the FM-1 with two synthesized drum engines (analogue and a 2-operator FM set), black-key voice select, independent tracks of up to 32 steps and no samples. Not yet run on hardware.
+description: >-
+  Built on fm1-base. SEQ switches between live play and a Euclidean view where K1 sets pulses, K2 the length from 1 to 32 steps, K3 the rotation and K4 the swing, and a hit polygon is drawn for the pattern. The ENV button selects the analogue engine, with voice recipes adapted from the author's zoomy-fm1, and the LFO button selects the FM engine. Black keys choose the drum voice and white keys audition it or toggle steps, and an EDIT page holds sound parameters with ADSR and filter shaping. A browser emulator is published. The README says the host tests pass and the firmware is not flashed yet, with a warning to back up with M-Flasher and never to erase the first 0x4000 bytes.
+status: active
+authors:
+- name: Gary Burton
+  url: https://github.com/garyburton
+source: https://github.com/garyburton/gmachine-fm1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The README states MPL-2.0 for the app, and the LICENSE.txt file only says MPL-2.0 with a pointer to base/LICENSE and the SPDX headers in the app sources. fm1-base and felucca-bsp are MPL-2.0.
+homepage: https://garyburton.github.io/gmachine-fm1/
+based_on: m-vave-fm-1/zoomy
+distribution: source-only
+install_notes: >-
+  Build with the steps in the README, which clones fm1-base as a submodule and needs JieLi's Linux toolchain, then install app/build/gmachine.fwsc with the build script over USB. The README says to back up with M-Flasher first and never to erase 0x0 to 0x3FFF, and that the firmware has not been flashed yet.
+brick_risk: false
+tags: [drums, sequencer, groovebox, emulator, web]
+image:
+  url: https://raw.githubusercontent.com/garyburton/gmachine-fm1/main/docs/img/screen-main.png
+  alt: "GMACHINE main screen at 120 BPM: the KICK track at E(4,16) rotation 0 swing 0, shown as two rows of eight steps with the hits in green, and a hint line reading PLAY SEL=bpm ALGO=voice"
+  credit: Gary Burton
+  source_url: https://github.com/garyburton/gmachine-fm1
+  first_party: true
+versions:
+- version: main @ ec674ba
+  date: 2026-12-12
+  url: https://github.com/garyburton/gmachine-fm1/commit/ec674bad5b0b7f38385470ea769a93da412abf7e
+  notes: No tagged releases; this is the latest commit.

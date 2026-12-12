@@ -9,7 +9,7 @@ description: >-
   buffer shared by all patterns and is lost at power-off. A second patch gives each instrument its own pattern length for
   polyrhythms, stored with the pattern; the LAST STEP button blinks in TR-REC while the selected instrument has its own
   length. A third patch, the bar chain written by Andrei Dabrakou, lets each pattern play up to eight bars, each with its
-  own A and B step set, and a fourth patch adds conditional trigs (an A:B condition or a probability on a step, saved in flash), and a fifth patch, kitlock, locks a pattern's kit and knob values and recalls them; the patches can be combined in any set. The README reports each patch and the combined
+  own A and B step set, and a fourth patch adds conditional trigs (an A:B condition or a probability on a step, saved in flash), a fifth patch, kitlock, locks a pattern's kit and knob values and recalls them, a sixth, kitlink, links patterns to kits and knob snapshots, and a seventh, efx, reaches hidden delay types; the patches can be combined in any set. The README reports each patch and the combined
   builds working on a real TR-8. A web page runs the same patcher in the browser on Roland's file, with output
   that the repository's tests check against the Python tool byte for byte. The repository also
   documents the update file format, the boot loader and updater, the sequencer and control handling, and a developer
@@ -39,6 +39,14 @@ install_notes: >-
 brick_risk: false
 tags: [patch, sequencer, motion-recording, reverse-engineering, drums]
 versions:
+  - version: v1.6
+    date: 2026-12-11
+    url: https://github.com/yo1frenchtoast/tr8-re/releases/tag/v1.6
+    notes: Adds the delay types the firmware has but the stock pads do not reach (step pads 9 to 16 in the DELAY type selection, with a per-pad choice when building), and MIDI CCs for the reverb, delay and side chain types and the effect sends. A kit saved with a hidden delay type plays type 1 after a flash without this patch.
+  - version: v1.5
+    date: 2026-12-11
+    url: https://github.com/yo1frenchtoast/tr8-re/releases/tag/v1.5
+    notes: Adds kitlink pattern memory. Hold PTN SELECT and press KIT to link a pattern to its kit and to a snapshot of the knobs and faders, which come back when the pattern is selected. The MIDI monitor now works over the TR-8's USB port.
   - version: v1.4
     date: 2026-12-04
     url: https://github.com/yo1frenchtoast/tr8-re/releases/tag/v1.4

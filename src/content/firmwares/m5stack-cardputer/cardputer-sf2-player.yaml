@@ -1,0 +1,34 @@
+device: m5stack-cardputer
+name: Cardputer SF2 MIDI Player
+summary: Firmware for the Cardputer-ADV that plays standard MIDI files from a microSD card through a 32-voice SoundFont synth, with the SF2 bank held in its own flash partition, a six-page screen and a serial console.
+description: >-
+  The release package holds a bootloader, partition table and app image, ten SoundFont banks and two Windows helper programs that write a chosen bank to a separate soundfile partition at 0x210000, so a bank can be
+  changed without reflashing the app. The player reads .mid files from the card root or a midi folder and does not start on its own. Its six pages are a player with 16 channel meters and a scope, a system page, a SysEx
+  log, GM, GS and XG reset cards, play effects (reverb, echo and a 50 to 200 percent speed control that keeps pitch) and a library page. The documentation lists its limits: no RPN or NRPN, SysEx messages up to 32
+  bytes, tempo changes inside a song are ignored, and a bank must fit a 6,225,920-byte partition. The README is in Chinese.
+
+  The repository holds only the release package, not the source, although its README says the full project is in the repository root. The package includes ten third-party SoundFont files, among them ones named for Roland
+  and Microsoft synths, with a note that copyright stays with their authors and that they are collected for local use only.
+status: active
+authors:
+  - name: sipjjeo
+    url: https://github.com/sipjjeo
+homepage: https://github.com/sipjjeo/cardputer-sf2-player
+source_status: binary-only
+license: MIT
+license_notes: >-
+  The repository's MIT LICENSE covers the author's own work; it holds only binaries and documentation, with no source. The bundled SoundFont banks are third-party files whose copyright the README says belongs to their
+  authors, and it asks users not to redistribute them.
+distribution: download
+requires_stock: Cardputer-ADV (ESP32-S3, 8 MB flash)
+install_notes: >-
+  Run flash_app.bat COM<n> with esptool installed, or write the three images with the Flash Download Tool at 0x0 (bootloader), 0x8000 (partition table) and 0x10000 (app). The step replaces the Cardputer's firmware, so
+  back up anything you need first. Then copy a .sf2 next to the bank tool, run it and pick the serial port to write the bank at 0x210000. Put .mid files on a FAT32 card. The ESP32-S3's ROM download mode can
+  reflash the board if a write fails.
+brick_risk: false
+tags: [midi-player, soundfont, sf2, gm, gs, xg, sd-card, esp32-s3]
+versions:
+  - version: v0.7
+    date: 2026-12-12
+    url: https://github.com/sipjjeo/cardputer-sf2-player/releases/tag/v0.7
+    notes: Release zip with firmware, ten SoundFont banks, Windows bank-flashing tools and documentation.

@@ -1,0 +1,42 @@
+device: m-vave-smk-37
+name: FMini Live Mode
+summary: >-
+  Packaging of an FMini-1 build for the SMK-37 Pro with an installer page, a Windows and a web patch editor and a
+  source archive, for playing the Minimoog-style synth with preset backup and per-preset saving.
+description: >-
+  A repackaged and modified FMini-1 for the SMK-37 Pro, with a firmware image the README calls IN.02.3 and publicly names
+  1.0, an HTML installer, a Python desktop editor and a single-file web editor. The editors read and name the 200
+  presets, save and export them, back up and restore all 200 and can start a firmware update. The README is in
+  Portuguese and credits FMini-1 by Guilherme Ruppert as the base. It says the desktop and web editors and the integrated
+  updater are not yet checked on hardware or on macOS and Linux, that the author's report is the only record of use on a
+  unit, and that the SMK-37 Pro is the only model supported. A second repository by the same author holds the same files.
+status: active
+authors:
+- name: Ivandernogueira
+  url: https://github.com/Ivandernogueira
+- name: Guilherme Ruppert (ruppert)
+  url: https://github.com/ruppert
+source: https://github.com/Ivandernogueira/FMini-Live-Mode---Ivander-Nogueira-V1.0
+based_on: m-vave-fm-1/fmini-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says the firmware and derived components are GPL-3.0-only according to their notices and that third-party
+  parts keep their own licences, and it advises a licence review of the SDK, graphics and redistribution terms before
+  public release. The repository has no top-level LICENSE file; the source archive carries FMini-1's LICENSE and
+  LICENSES folder and the desktop editor carries a GPL copy. The package ships FMini-1's own SMK-37 build as a recovery
+  reference, which the README says is not M-VAVE's factory firmware. No M-VAVE stock image is in the repository.
+distribution: browser-installer
+requires_stock: SMK-37 Pro
+install_notes: >-
+  Open the installer HTML in Chrome or Edge with WebMIDI and SysEx allowed and flash the .fwsc in 01-Firmware. The README
+  advises a backup first, no unplugging during the write and an independent recovery plan; 06-Recuperacao holds FMini-1's
+  own SMK-37 build as a fallback. It says the integrated updater and recovery from a serious failure have not been
+  validated on hardware. M-VAVE's updater returns the unit to stock.
+brick_risk: false
+tags: [synth-engine, editor, presets, backup, flasher, fork]
+versions:
+- version: main @ ce7b300
+  date: 2026-12-11
+  url: https://github.com/Ivandernogueira/FMini-Live-Mode---Ivander-Nogueira-V1.0/commit/ce7b3005b8c59206b837f619139a5583919672a8
+  notes: No tagged releases; this is the latest commit, which the author labels version 1.0.

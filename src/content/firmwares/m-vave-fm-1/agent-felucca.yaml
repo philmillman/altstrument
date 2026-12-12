@@ -2,9 +2,9 @@ device: m-vave-fm-1
 name: agent-felucca
 kind: tool
 summary: >-
-  Node-based toolkit that lets coding agents render patches and step patterns with the six Felucca synth engines compiled to WebAssembly, write custom JS/TS engines, and preview the WAV output over the LAN.
+  Node-based toolkit that lets coding agents render patches and step patterns with nine synth engines, six of them from Felucca, compiled to WebAssembly, write custom JS/TS engines, and preview the WAV output over the LAN.
 description: >-
-  Wraps the engines of Felucca-Engines (analog, phase, lofi, trio, wheel and noise) in a 48 kHz offline renderer with JSON patch and pattern formats, a command-line interface that prints JSON, and a check command that tests a render for silence, clipping and DC offset. An engine SDK scaffolds and verifies custom Float32 engines written in JavaScript or TypeScript. A small HTTP server streams rendered WAV files to a phone or laptop. A managed runtime and three agent skills install it for Codex and Claude Code, and a browser page plays the same WASM build. It makes audio files only and does not build or flash firmware for an FM-1; the README says drums, effects and loudness work go to a companion tool.
+  Wraps the engines of Felucca-Engines (analog, phase, lofi, trio, wheel and noise, plus FM6, physical-modelling and drum engines from v0.2.0) in a 48 kHz offline renderer with JSON patch and pattern formats, a command-line interface that prints JSON, and a check command that tests a render for silence, clipping and DC offset. An engine SDK scaffolds and verifies custom Float32 engines written in JavaScript or TypeScript. A small HTTP server streams rendered WAV files to a phone or laptop. A managed runtime and three agent skills install it for Codex and Claude Code, and a browser host plays the same WASM build in real time from v0.3.0, including arrangements composed in agent-beeps. It makes audio files only and does not build or flash firmware for an FM-1; the README says drums, effects and loudness work go to a companion tool.
 status: active
 authors:
   - name: ehartye
@@ -21,6 +21,18 @@ install_notes: >-
 brick_risk: false
 tags: [sdk, ai, synth-engine, sequencer, web]
 versions:
+  - version: v0.4.0
+    date: 2026-12-11
+    url: https://github.com/ehartye/agent-felucca/releases/tag/v0.4.0
+    notes: Adds arrangements, which play a song composed in agent-beeps on the four parts, applies the score's gain, pan, send and filter moves, and adds a live-score command and playScore() for the browser.
+  - version: v0.3.1
+    date: 2026-12-11
+    url: https://github.com/ehartye/agent-felucca/releases/tag/v0.3.1
+    notes: Makes the live browser host scale mix, LFO, sends and effects the same way as the command-line renderer; delay feedback had been one step off.
+  - version: v0.3.0
+    date: 2026-12-11
+    url: https://github.com/ehartye/agent-felucca/releases/tag/v0.3.0
+    notes: Adds a browser host that plays the WASM build in real time from an AudioWorklet, with sample-accurate commands and output identical to the command-line renderer.
   - version: v0.2.1
     date: 2026-12-07
     url: https://github.com/ehartye/agent-felucca/releases/tag/v0.2.1

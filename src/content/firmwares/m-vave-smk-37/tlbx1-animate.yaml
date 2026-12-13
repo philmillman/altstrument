@@ -21,8 +21,11 @@ license: GPL-3.0-only
 license_notes: >-
   LICENSE is the GPL v3 text and LICENSING.md names GPL-3.0-only for the firmware, which builds on Melodee (GPL-3.0-only). Melodee's own parts such as DaisySP and
   reSID keep their licences, and FunDSP code in an unbuilt reference file is MIT. The sound data listed in the rights warning is not covered.
+  The release .bin files are packaged from M-VAVE's SMK-37 Pro V016 image; its SHA-256 required by the
+  packager matches m-vave/smk37_open's SMK37-Pro-V16.fwsc, which that repo's THIRD_PARTY.md permits
+  redistributing for SMK-37 Pro and Elite devices.
 based_on: m-vave-smk-37/melodee-smk37
-distribution: source-only
+distribution: download
 requires_stock: M-VAVE SMK-37 Pro firmware V016, which the builder downloads from M-VAVE for packaging
 install_notes: >-
   Build with tools/build.py after fetching the JieLi pi32v2 toolchain (Linux x86-64 or WSL, Python, Node, Zig for the simulator). Packaging needs the
@@ -32,19 +35,7 @@ install_notes: >-
 brick_risk: false
 tags: [synth-engine, wavetable, sequencer, performance, emulator, fork]
 versions:
-- version: main @ a0bf4f4
-  date: 2026-12-09
-  url: https://github.com/MMI-Studios/tlbx1-animate-smk37/commit/a0bf4f4506f0a330c3115501729575a07e35e41b
-  notes: No tagged releases; this is the latest commit. Since the previous entry it adds MIDI sync with external clock and Start/Continue/Stop following, queued outgoing key, wheel and sustain MIDI, USB interface names that carry the build name, a device-updater default install route and an About page, and a consolidated changelog that records unresolved USB MIDI-output behavior.
-- version: main @ b7a825c
-  date: 2026-12-04
-  url: https://github.com/MMI-Studios/tlbx1-animate-smk37/commit/b7a825c2745e0ae006c0561ed3491a9aad447d74
-  notes: No tagged releases; this is the latest commit. Since the previous entry it adds an independent LFO for each Animate slot, a limiter toggle with gain-reduction display, a further 6 dB of output headroom and a finer release fader, extends patch and project files to keep the new settings, and limits the browser updater's discovery to recognized SMK ports.
-- version: main @ 43d4903
-  date: 2026-12-01
-  url: https://github.com/MMI-Studios/tlbx1-animate-smk37/commit/43d49039893e69f3c7e95fe35acad37d6d5d7651
-  notes: No tagged releases; this is the latest commit. Since the previous entry it lowers the master mix by 6 dB, limits polyphony to 1 to 8 voices with a default of 4, adds a global filter mode (slot or voice) and a version 3 patch and session format, and adds a script to serve the browser updater.
-- version: main @ fa4a90f
-  date: 2026-11-09
-  url: https://github.com/MMI-Studios/tlbx1-animate-smk37/commit/fa4a90f34f8a8ffb3c41846ccd90663aa7706907
-  notes: No tagged releases; this is the latest commit.
+- version: v0.1.2
+  date: 2026-12-13
+  url: https://github.com/MMI-Studios/tlbx1-animate-smk37/releases/tag/v0.1.2
+  notes: First tagged release. The release page carries the packaged update file and its SHA-256 and has no notes of its own.

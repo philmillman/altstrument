@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: RAGANA
+summary: >-
+  Four-timbre mono synth for the FM-1 with four engines, a delay and resonator per timbre, a shared reverb and a 64-step sequencer with parameter locks and live recording; it began as a fork of MONO2K.
+description: >-
+  Timbres A to D each run one engine (SPIGA, MODAL, SWARM or WSHP) through an amp envelope, filter, low-pass gate, delay and resonator, with an LFO, sample and hold and a function generator per timbre, an arpeggiator, and cross-modulation of pitch between timbres. They meet on a bus with reverb, a gritty compressor, a 4-bit ADPCM crunch, drive and a limiter. The sequencer has 64 steps per timbre with note length, probability, conditions, ratchets, slides and parameter locks that can be recorded live, and 96 named sound presets are stored. MIDI runs over USB and the TRS jack with one channel per timbre, and clock in and out. The README calls it a beta, tested on one FM-1, and credits MONO2K for its core structure and parts of the sequencer, and the Felucca, SLOOP, Dinghy, FM-106 and Velo FM-1 platform work.
+status: active
+authors:
+- name: abajeau
+  url: https://github.com/abajeau
+source: https://github.com/abajeau/ragana
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSE state GPL-3.0-only. The FM-1 platform under firmware/fm1 carries its own licensing notes (LICENSES/CS-1-LICENSING.md, Apache-2.0 and Terminus OFL texts), the pixel font is CC BY-SA 3.0 with the firmware's renderings CC BY-SA 4.0, and Orbitron and Inter Tight are SIL OFL 1.1.
+based_on: m-vave-fm-1/mono2k
+distribution: download
+install_notes: >-
+  The README recommends M-Flasher, which backs up the whole flash before writing, checks every write and can restore the backup or install another firmware. Download ragana-X.Y.Z.fwsc from the releases, enter download mode (REC at power-on with m-bootloader, the DOWNLOAD MODE button in M-Flasher on stock or Felucca firmware, or M-Flasher's MIDI port choice when RAGANA is already running) and install. RAGANA does not read other firmwares' saves, so the backup is the copy of the old ones. To go back, install another firmware or restore the backup.
+brick_risk: false
+tags: [synth-engine, sequencer, fx, reverb, delay, physical-modeling, granular, lfo, arpeggiator, midi, usb-midi, fork]
+image:
+  url: https://raw.githubusercontent.com/abajeau/ragana/main/images/audio-path.svg
+  alt: "Signal-flow diagram of RAGANA, where four timbres each run engine, amp, delay, resonator, filter and low-pass gate, then meet on a bus with reverb, glue, crunch, drive and limiter"
+  credit: abajeau
+  source_url: https://github.com/abajeau/ragana#readme
+  first_party: true
+versions:
+- version: 0.9.7
+  date: 2026-12-13
+  url: https://github.com/abajeau/ragana/releases/tag/v0.9.7
+  notes: First public release.

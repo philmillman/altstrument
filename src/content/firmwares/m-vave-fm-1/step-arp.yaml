@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: STEP ARP
+summary: >-
+  MIDI step arpeggiator firmware for the FM-1, built on M-VAVE's FM1 Open V14: held notes or incoming MIDI play through a 16-step pattern with per-step velocity, gate, chance, transpose, ratchet and CC lanes, sent out over USB and Bluetooth MIDI.
+description: >-
+  Replaces the FM1 Open panel with an arpeggiator that takes chords from the keys or from MIDI input and sends the result out as MIDI notes, with the FM-1's own FM sound optional on track 1. Six pages cover the step lanes, the arp (rate, direction, octaves, swing), the clock (internal, external or auto, with clock out and latch), MIDI channels and ports, a per-step CC lane and the keyboard's lowest note. The keys either play chords or toggle steps, and the REC and FX buttons randomise or reset the current lane. The rest of FM1 Open, including firmware update, workbench transfer and Bluetooth, is unchanged. The notes say patterns are not saved, there is no browser simulator page for it, and it is untested on hardware, with the arpeggiator engine and screen checked only in a desktop simulation.
+status: active
+authors:
+- name: niklascoyne-ops
+  url: https://github.com/niklascoyne-ops
+source: https://github.com/niklascoyne-ops/FM1_SEQ
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  README names the application code as GPLv3 with M-VAVE's FM1 SDK linking exception (LICENSE.md); the API reports it as unrecognised because of that exception. The repository carries M-VAVE's binary SDK libraries, including libfm1_engine.a, which THIRD_PARTY.md permits redistributing in binary form for FM1 devices only, and M-VAVE's licensed stock V15 recovery image sdk/firmware/FM-1_015.fwsc (Apache-2.0, the same file as in m-vave/fm1_open). Third-party parts keep their own licences.
+based_on: m-vave-fm-1/fm1-open
+distribution: source-only
+requires_stock: FM1 Open V14 or another FM-1 firmware
+install_notes: >-
+  No release is published. Build with the JieLi PI32v2 toolchain on Windows through sdk/Build.ps1, or use the repository's GitHub Actions workflow, which builds on Linux and attaches FM1_OFFICIAL_OPEN.fwsc to the run as an artifact. Flash the package with M-VAVE's workbench or another FM-1 flasher. The notes say to back up projects, voices and samples first and to return to the official firmware from the workbench if needed.
+brick_risk: false
+tags: [arpeggiator, sequencer, midi, usb-midi, ble-midi, generative]
+versions:
+- version: main @ 475f7b0
+  date: 2026-12-13
+  url: https://github.com/niklascoyne-ops/FM1_SEQ/commit/475f7b0
+  notes: No tagged releases; this is the latest commit.

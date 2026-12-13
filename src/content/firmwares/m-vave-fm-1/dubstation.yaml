@@ -1,0 +1,26 @@
+device: m-vave-fm-1
+name: DuB StatioN
+summary: >-
+  Two-deck MP3 player firmware for the FM-1 that reads a USB stick, crossfades tracks with a tempo-matched automix, and adds a dub siren with a feedback echo and sixteen sample pads.
+description: >-
+  A firmware built on fm1-base and felucca-bsp that turns the FM-1's USB port into a host for a FAT16 or FAT32 stick holding MP3 files and M3U playlists. Two decks play and overlap at the end of each track, and the automix lines up the incoming track's beat with the outgoing one by adjusting its speed. Each deck has a fader, bass and treble, a DJ filter and a fine tempo control, and a headphone pre-listen. A track can be queued by hand for deck A or B. The black key before the last runs a dub siren, an oscillator swept by an LFO, and the FX button opens a feedback echo whose time, feedback and tone knobs slide while it rings. The sixteen white keys trigger one-shot MP3 samples from a SAMPLES folder on the stick, up to four at once. The notice and README are in French. The notice says the firmware was tried once on a real FM-1 with a version before the latest DJ filter fix, that RAM is almost full, and that a stick that stalls longer than the 371 ms deck buffer can make a deck drop out.
+status: active
+authors:
+- name: altessproduction
+  url: https://github.com/altessproduction
+source: https://github.com/altessproduction/DuB-StatioN-FM1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENSE is the MPL-2.0 text and the README names MPL-2.0. The firmware builds on fm1-base and felucca-bsp (MPL-2.0), with USB stick code from fm1-usb-stick (MIT) and the minimp3 decoder (CC0) kept as vendored third-party code.
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  The repository holds a built package, firmware/dubstation.fwsc, with no release page. Write it with the fm1-base loader page in Chrome or Edge over USB, or build it from source with fm1-base's tools/build.py (JieLi toolchain needed). The notice says to keep a way back to the previous firmware: hold REC while switching on to enter update mode, a shortcut from fm1-base.
+brick_risk: false
+tags: [fx, delay, sampler, performance, emulator, usb-host, fork]
+versions:
+- version: main @ e565100
+  date: 2026-12-13
+  url: https://github.com/altessproduction/DuB-StatioN-FM1/commit/e565100ea701997745f5d9fde1ab3523a85915b8
+  notes: No tagged releases; this is the latest commit.

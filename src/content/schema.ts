@@ -98,6 +98,7 @@ export const LICENSES = [
   'CC-BY-NC-SA-4.0',
   'CC-BY-SA-3.0',
   'CC-BY-NC-SA-3.0',
+  'CERN-OHL-S-2.0',
   'PolyForm-Noncommercial-1.0.0',
   'Elastic-2.0',
   'proprietary', // sentinel: all rights reserved / custom non-open terms

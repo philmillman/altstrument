@@ -1,0 +1,59 @@
+device: analogue-pocket
+name: PocketVGM
+kind: firmware
+summary: >-
+  openFPGA chiptune player that plays VGM, VGZ, GYM, NSF and GBS files through sound-chip cores in the Pocket's
+  FPGA, as two cores: Console for home systems and Arcade for arcade boards and the X68000.
+description: >-
+  PocketVGM combines a RISC-V soft core, which handles files, decompression, playlists and the menus, with FPGA
+  hardware that models the sound chips. Register-log formats (VGM, VGZ, GYM) are fed to the chip models by a hardware
+  sequencer. NSF and GBS files run their own music code on a 6502 or SM83 core that drives the NES or Game Boy sound
+  hardware. The Console core covers chips from the Mega Drive, Master System, NES and Famicom (with several expansion
+  chips), Game Boy, PC Engine, WonderSwan, MSX, Neo Geo Pocket, AdLib and PC-88/98 systems. The Arcade core adds the
+  YM2151 boards, SegaPCM, OKIM6295 and part of the Konami K053260.
+
+  Music files go in Assets/pocketvgm/common on the SD card, and a bundled Python 3 updater script rebuilds the library
+  index and installs stable or development releases. The README lists chips that are approximated or missing, such as
+  YM2610, QSound and CD audio tracks. Commodore 64 SID support exists in the source but is left out of the release
+  bitstreams.
+status: active
+authors:
+  - name: M4chanic
+    url: https://github.com/M4chanic
+source: https://github.com/M4chanic/pocketvgm
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Project code is GPL-3.0. The vendored hardware modules under rtl/vendor keep their own licenses (GPL-3.0, LGPL-3.0,
+  GPL-2.0, MIT, BSD, OHDL 1.0 and others), listed in rtl/vendor/VENDOR.md. The repository holds no console firmware or
+  BIOS images. It includes a few game music logs as test files inside the vendored jt51 module.
+homepage: https://github.com/M4chanic/pocketvgm
+distribution: download
+install_notes: >-
+  Extract the release ZIP into the root of the Pocket's SD card, merging the Cores, Assets and Platforms folders. Put
+  music in Assets/pocketvgm/common and run the included updater once (python3 pocketvgm) so it writes the library
+  index, then open PocketVGM Console or PocketVGM Arcade from the openFPGA menu. The same script updates to later
+  releases and can switch between the stable and development channels.
+brick_risk: false
+tags: [player, chiptune, vgm, nsf, fpga, openfpga, chip-sound, handheld]
+versions:
+  - version: v0.2.60
+    date: 2026-12-12
+    url: https://github.com/M4chanic/pocketvgm/releases/tag/v0.2.60
+    notes: Development prerelease. Adds the numbered subsong browser to GBS, accepts text M3U playlists, reapplies the PC Engine filter after track resets and reorders the Core Settings menu.
+  - version: v0.2.48
+    date: 2026-12-09
+    url: https://github.com/M4chanic/pocketvgm/releases/tag/v0.2.48
+    notes: Development prerelease. Clears the APF status before every file command, so a late completion from one command is not taken for the next.
+  - version: v0.2.13
+    date: 2026-10-20
+    url: https://github.com/M4chanic/pocketvgm/releases/tag/v0.2.13
+    notes: Development prerelease. Fixes playlist and index file opening by retrying the path with the missing /Assets root, after every playlist track failed with an open error.
+  - version: v0.2.0
+    date: 2026-07-26
+    url: https://github.com/M4chanic/pocketvgm/releases/tag/v0.2.0
+    notes: The only release not flagged as a prerelease. Fixes the Arcade core failing to load by correcting its variants.json, shortname, description length and bitstream filename.
+  - version: v0.1.0
+    date: 2026-07-24
+    url: https://github.com/M4chanic/pocketvgm/releases/tag/v0.1.0
+    notes: Initial prerelease with VGM, VGZ, GYM, NSF, GBS, SID and MIDI playback through FPGA sound chips, and a demo folder of freely licensed music.

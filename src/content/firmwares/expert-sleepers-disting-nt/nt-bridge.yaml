@@ -1,0 +1,39 @@
+device: expert-sleepers-disting-nt
+name: NT Bridge
+kind: tool
+summary: Menu-bar and tray app, with a command-line build, that holds the disting NT's USB MIDI connection and shares it on the network. It offers an MCP server for AI-assisted patching and a WebSocket MIDI tunnel that nt_helper can use from another machine.
+description: >-
+  NT Bridge connects to the module once over USB MIDI and serves it to other programs. An MCP server on
+  /mcp lets an AI assistant inspect the current preset, trace bus routing, change parameters and mappings,
+  save presets, manage files on the MicroSD card, take screenshots and install plug-ins, with firmware 1.21
+  or later needed for these tools. A condensed operator manual is built into the server and can also be
+  installed as an Agent Skill. A REST endpoint lists connected modules, and a WebSocket tunnel at
+  /nts/{name}/midi passes MIDI and SysEx to remote clients, which works on older firmware too. Listening off
+  the local machine needs a bearer token, and the README warns that any client can change presets and SD files.
+  There is no TLS, so access outside a LAN is meant to go through a VPN.
+status: active
+authors:
+  - name: No-Such-Device (thorinside)
+    url: https://github.com/No-Such-Device
+source: https://github.com/No-Such-Device/nt-bridge
+source_status: open
+license: MIT
+license_notes: LICENSE file in the repository; the README states MIT.
+homepage: https://github.com/No-Such-Device/nt-bridge/releases
+distribution: download
+install_notes: >-
+  Download the installer for your system from the releases page (macOS universal dmg, Windows x64 setup,
+  Linux deb or AppImage), start NT Bridge and choose Connect from its menu-bar or tray icon. Command-line
+  archives are also published. The Windows build is unsigned and the Mac app is ad hoc signed without
+  notarization, so the system may warn on first launch. Release checksums are in SHA256SUMS.
+brick_risk: false
+tags: [mcp, editor, usb-midi, sysex, presets, cli]
+versions:
+  - version: v0.6.0
+    date: 2026-12-12
+    url: https://github.com/No-Such-Device/nt-bridge/releases/tag/v0.6.0
+    notes: Adds a desktop app for macOS, Windows and Linux with a menu-bar or tray control to connect and disconnect, optional open at login, and installers beside the command-line archives. The bridge now checks that its address is free before opening MIDI.
+  - version: v0.5.0
+    date: 2026-12-12
+    url: https://github.com/No-Such-Device/nt-bridge/releases/tag/v0.5.0
+    notes: First public release, as command-line archives for Windows, Linux and macOS. Shares a disting NT over USB MIDI with an AI assistant, scripts and remote MIDI clients.

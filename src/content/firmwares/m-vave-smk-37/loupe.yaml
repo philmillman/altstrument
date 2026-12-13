@@ -1,15 +1,13 @@
 device: m-vave-smk-37
 name: Loupe
 summary: >-
-  Early-development 8-track MIDI looper firmware for the SMK-37 Elite and Pro with per-track quantize and built-in drums, a virtual-analog synth and FM keys. Runs only in a browser emulator so far; no package to install yet.
+  8-track MIDI looper firmware for the SMK-37 with per-track quantize, scenes, effects and built-in drum, synth and string voices. In open beta; installs from a browser page, tested on the Elite only.
 description: >-
   Loupe is a looper for the SMK-37 that records loops from the keys, pads, knobs, pitch bend, mod wheel and pressure against one tempo. It has eight tracks, each from one beat to eight bars long, with
   a one-bar count-in, overdub or replace, mute and clear. Undo and redo walk one history across all tracks, the last 32 steps, with each loop cycle of an overdub that changed something as its own step.
   Quantize is chosen per track, with grid and strength, and keeps the played timing underneath. Knob moves, pitch bend, mod wheel and pressure are recorded like automation. Sound comes from
   Felucca-Engines' drum voices in nine kits of 16 sounds, a two-oscillator virtual-analog synth built on its oscillators and filter, and six-operator FM keys with a bank of 12 presets, with sound, loop, global and preset pages on the screen.
-  The README marks it as early development: steps 1 to 5 (the looper core, drums, the synth, the FM keys, quantize and knob recording) run in a browser emulator that compiles the same C code to WebAssembly (Chrome or Edge, with a MIDI keyboard connected). Builds named
-  loupe-pipeline-test only check that the toolchain works, and nothing is ready to install on a keyboard. The firmware is built by GitHub Actions with the community fm1-build workflow and is to build on
-  Skiff's SMK-37 hardware layer and update loader.
+  The first open beta (0.9) adds scenes, per-track pan, EQ, drive and compression with sidechain ducking, a shared chorus or flanger, an arpeggiator, external MIDI tracks, sessions saved on the keyboard, a Library that copies songs to the computer, and a Screen page. Sound now also covers organ, mallet, plucked-string, string-machine and wavetable voices alongside the drums, virtual-analog synth and FM keys. The release says it is tested on the SMK-37 Elite only and that the Pro and MKE-P37 packages are built but not tried. The firmware is built by GitHub Actions with the community fm1-build workflow on Skiff's SMK-37 hardware layer and update loader.
 status: active
 authors:
   - name: marius-tarceatu
@@ -20,66 +18,14 @@ license: GPL-3.0-only
 license_notes: >-
   LICENSE is the GPL-3.0 text and the README gives GPL-3.0-only. third_party/felucca-engines (MIT, from Felucca by Leo Kuroshita) and the Barlow Condensed font (SIL Open Font License) keep their own licences.
 homepage: https://marius-tarceatu.github.io/loupe/
-distribution: source-only
+distribution: download
 install_notes: >-
-  No installable firmware yet. Try the emulator at the homepage, or build the firmware through the repository's GitHub Actions workflow, whose packages appear under each run's Artifacts. Local tests run with
-  ./tools/test.sh and the emulator builds with ./tools/build_web.sh.
+  Use the install page (https://marius-tarceatu.github.io/loupe/install.html) in Chrome or Edge on a computer: connect, then Install Loupe. It works from M-VAVE's V016, and the same page puts V016 back. Release packages are also attached to the GitHub release. Save songs with the Library before updating. On Windows, Chrome may not see the keyboard switch to update mode; close Chrome completely halfway through, reopen the page, connect and press Finish the install. Only the Elite is tested, so back up the flash first on a Pro or MKE-P37.
 brick_risk: false
 tags: [looper, sequencer, midi, synth-engine, emulator, performance]
 versions:
-  - version: main @ e6051a4
-    date: 2026-12-12
-    url: https://github.com/marius-tarceatu/loupe/commit/e6051a432ba0178b163492d5d4f32f1a039f64ba
-    notes: No tagged releases; this is the latest commit. Since the previous row the commits let a quick double tap on a pad select and record (the bounce guard drops from 300 ms to 60 ms), and make a double tap on a bottom pad mute or unmute its track, with SHIFT plus a pad clearing the track.
-  - version: main @ 3dca82e
-    date: 2026-12-10
-    url: https://github.com/marius-tarceatu/loupe/commit/3dca82ea108cbfe541150c96b47317116364e7cc
-    notes: Since the previous row the commits tune the CPU cost of the string ensemble and wavetable voices, fix a knob choice that skipped the organ engine, and add a visit and install counter to the site.
-  - version: main @ 572f5ba
-    date: 2026-12-10
-    url: https://github.com/marius-tarceatu/loupe/commit/572f5ba1fbb5320827fa2ecbca1cf182e4069834
-    notes: No tagged releases; this is the latest commit. Since the previous row the commits add an organ, mallet, plucked-string and string-machine voices, distorted guitar, a wavetable synth, per-track pan, EQ, drive and compressor, sidechain ducking, a shared chorus or flanger with a send per track, and acoustic toms and crash for the drum kits.
-  - version: main @ 67a34d9
-    date: 2026-12-08
-    url: https://github.com/marius-tarceatu/loupe/commit/67a34d92c067d7e2f51962d4f41eb864e8f7fcdd
-    notes: Since the older row the commit adds a start screen.
-  - version: main @ fc91a6f
-    date: 2026-12-06
-    url: https://github.com/marius-tarceatu/loupe/commit/fc91a6fad809b93f72e116c31dd5951087f2ba0a
-    notes: No tagged releases; this is the latest commit. Since the previous entry the commits add eight scenes that can hold a track alone or the whole song, a choice of the CC each knob sends on external tracks, OCT- and OCT+ together to reset the octave, and an install page that puts Loupe on an SMK-37 from the browser, updates it and goes back.
-  - version: main @ 63b796e
-    date: 2026-12-05
-    url: https://github.com/marius-tarceatu/loupe/commit/63b796e2831d26e75b43a8b8b4e1e89f8b3fdcf5
+  - version: v0.9-beta
+    date: 2026-12-13
+    url: https://github.com/marius-tarceatu/loupe/releases/tag/v0.9-beta
     notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits add a PERC kit of hand percussion, the selected track as a piano roll over strips of all eight on the main screen, a LOOP page with loops up to 16 bars, a pitch LFO in cents, every kit sound on the keys, an octave per track, a library that copies songs and user patches to files on the computer and back, and a Screen page that shows the keyboard's screen on the computer.
-  - version: main @ 3d39137
-    date: 2026-12-05
-    url: https://github.com/marius-tarceatu/loupe/commit/3d3913753941012d2cce6f570c0937e4dc74dbbb
-    notes: No tagged releases; this is the latest commit. Since the previous entry the commits turn the GLOBE page into a settings list, split the tracks between the two cores by measured cost, keep crash details past a restart and show them on the CPU page, set the core supplies to M-VAVE's own levels, and add synth pages with pictures, INIT patches and a user patch bank.
-  - version: main @ b639fbc
-    date: 2026-12-04
-    url: https://github.com/marius-tarceatu/loupe/commit/b639fbc9f51479d08a40add61ec33d4cb14a089d
-    notes: "No tagged releases; this is the latest commit. Since the previous entry the commits remove the voice governor, add a CPU page on SHIFT with the fader bank, split track rendering across both cores, move the effect sends out of the per-sample loop, and make hat tone, decay and sizzle follow velocity."
-  - version: main @ b2464b8
-    date: 2026-12-02
-    url: https://github.com/marius-tarceatu/loupe/commit/b2464b8820b4309b9b032308d1bf9094b00be9d5
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits lower the master volume by about 6 dB and set the default to 100, start the VA and KEYS presets at half volume, fix the count-in's first beat so it clicks once, and add a voice governor that fades a voice out once the audio period is 88 percent used.
-  - version: main @ 2d9b296
-    date: 2026-12-02
-    url: https://github.com/marius-tarceatu/loupe/commit/2d9b2963d6d43ebabe73f3b41c4848cfb808329e
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits note that the Elite runs Loupe, with a guide to updating it in boot mode, add SHIFT with knob 1 or 2 as master and track volume, move the synth's render code into RAM, and write settings only while the loops are stopped.
-  - version: main @ ad5fa3a
-    date: 2026-12-01
-    url: https://github.com/marius-tarceatu/loupe/commit/ad5fa3a16cf6ce862bdb2bc9203dea04c0c1bb64
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits add a first hardware build for the SMK-37 with a guide and CPU readout, and fix a boot guard after the Elite's first start went to the bootloader.
-  - version: main @ 9a3b1ca
-    date: 2026-11-30
-    url: https://github.com/marius-tarceatu/loupe/commit/9a3b1ca013f35b1d8b50a9512ce00995583c304e
-    notes: No tagged releases; this is the latest commit. Since the previous entry the commits add the drums, the virtual-analog synth, the FM keys, knob recording as automation and loop length, swing and clear controls, and make undo one history across all tracks.
-  - version: main @ 48bcced
-    date: 2026-11-29
-    url: https://github.com/marius-tarceatu/loupe/commit/48bcced
-    notes: No tagged releases; this is the latest commit.
+      First open beta, marked as a pre-release. Packages for the SMK-37 Elite, Pro and MKE-P37 install from a browser page that can also put M-VAVE's V016 back. Only the Elite is tested; the Pro and MKE-P37 packages are built but not tried. The notes advise saving songs with the Library before updating and describe a Windows workaround for the update-mode switch.

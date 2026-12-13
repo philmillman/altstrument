@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: SiZhu
+summary: >-
+  Felucca-based firmware for the FM-1 with 45 Chinese-instrument sound models (guzheng, erhu, dizi, pipa and others), playing-technique knobs labelled in Simplified Chinese, a 148-project repertoire and a bilingual browser installer with emulator.
+description: >-
+  Instrument names and playing techniques are shown in Simplified Chinese while the device's own controls stay in English. A PLAY page gives each instrument four knobs for its techniques, such as tremolo plucking, vibrato and harmonics on the guzheng or bow pressure and slides on the erhu. The keys can be one instrument across the keyboard or split between up to four parts, with a small percussion set, and an ambience setting adds animated rain. The instrument table of 248 entries includes ancient and candidate instruments, and projects store a permanent instrument ID. The repertoire holds 148 projects, and the project site has an instrument index, an installer and a browser emulator with synthesized listening examples. The README says both releases passed emulator and simulated-MIDI tests but have not been verified on hardware. It is an independent Felucca fork.
+status: active
+authors:
+- name: du-song
+  url: https://github.com/du-song
+source: https://github.com/du-song/fm1-sizhu
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The repository root holds the AGPL v3 text, which the README calls AGPLv3; the exact variant is not stated, so this assumes version 3 only. The Felucca firmware and web components under src/ keep Felucca's GPL-3.0-only notices, with its MIT engines, MPL-2.0 felucca-bsp, CC0 sample pack and other bundled parts under their own licences. The README says rights in the tunes, arrangements, performances and reference material need separate checking. The tags point to a commit holding only the licence, so GitHub's source archives for the releases contain no firmware source; the source is on the main branch.
+homepage: https://fm1-sizhu.pages.dev/
+distribution: browser-installer
+install_notes: >-
+  The web installer, in Chinese or English, fetches the release from GitHub, checks its SHA-256 and flashes it over Web MIDI; the .fwsc can also be downloaded from the release. The release notes advise backing up the device first and keeping USB and power connected during the update. Both releases carry the package identity FM-1_918, so tell them apart by file name and hash. The project documents no recovery of its own beyond the FM-1's mask-ROM boot mode.
+brick_risk: false
+tags: [synth-engine, sampler, physical-modeling, emulator, web, usb-midi, midi, fork]
+image:
+  url: https://raw.githubusercontent.com/du-song/fm1-sizhu/main/doc/media/sizhu.gif
+  alt: Four emulated SiZhu screens showing guzheng, erhu and qudi play pages with Chinese technique labels and knob values, and a rain ambience screen
+  credit: du-song
+  source_url: https://github.com/du-song/fm1-sizhu#readme
+  first_party: true
+based_on: m-vave-fm-1/felucca
+versions:
+- version: 1.8.5-sz41
+  date: 2026-12-13
+  url: https://github.com/du-song/fm1-sizhu/releases/tag/v1.8.5-sz41
+  notes: Changes the spacing between plucks in the guzheng tremolo; both releases are untested on hardware.
+- version: 1.8.5-sz40
+  date: 2026-12-13
+  url: https://github.com/du-song/fm1-sizhu/releases/tag/v1.8.5-sz40
+  notes: Adjusts the erhu's upper partials at C6 and C#6.

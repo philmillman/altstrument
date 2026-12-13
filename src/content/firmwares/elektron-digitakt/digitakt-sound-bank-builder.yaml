@@ -1,0 +1,27 @@
+device: elektron-digitakt
+name: Digitakt sound bank builder
+kind: tool
+summary: >-
+  Python scripts that turn folders of drum-kit WAVs into named, tagged .dtsnd Sounds for the original Digitakt, with a printable kit map of the bank slots.
+description: >-
+  build_pack.py converts each kit's WAVs to 48 kHz, 16-bit mono, gives every sample a short name and an instrument tag, and writes a kit sheet. After the converted samples are uploaded with Elektron Transfer, make_sounds.py reads each sample's hash and ID back over USB and writes the .dtsnd Sound files, which Transfer then imports into a sound bank. kit_map.py reads the bank slots from the device and writes a printable HTML map of which sound sits in which slot. It was built for the Samples From Mars drum machine packs and works with any WAVs in the documented folder layout. No audio is included. The .dtsnd format was reverse-engineered, with notes in the repository, and every generated Sound uses the parameter settings of one template Sound. The USB client sends only read-only SysEx requests and refuses anything else. It was tested on the original Digitakt with OS 1.54 and the README says the Digitakt II is not supported.
+status: active
+authors:
+  - name: jenlun
+    url: https://github.com/jenlun
+source: https://github.com/jenlun/digitakt_sfm
+source_status: open
+license: MIT
+license_notes: >-
+  Stated in LICENSE. The repository holds no audio, only the author's kit lists for three commercial sample packs, and the SysEx protocol follows Elektroid.
+distribution: source-only
+requires_stock: Digitakt OS 1.54
+install_notes: >-
+  Needs macOS or Linux with Python 3 and sox, plus Elektron Transfer and a Digitakt on USB. Run build_pack.py on your own sample folders, upload the converted samples with Transfer, quit Transfer, run make_sounds.py, then import the .dtsnd files into an empty sound bank. Nothing is written to the device by the scripts and nothing is flashed. Back up the +Drive before importing.
+brick_risk: false
+tags: [sample-transfer, converter, sounds, librarian, drums, utility]
+versions:
+  - version: main @ 068454d
+    date: 2026-12-12
+    url: https://github.com/jenlun/digitakt_sfm/commit/068454d0300f067b3cff0034f353165a2d94426f
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,26 @@
+device: m-vave-fm-1
+name: ACRO
+summary: >-
+  Felucca variant for the FM-1 with a generative chord-progression player on the internal voices and an optional USB host mode that sends the notes to an OP-Z. The first release is experimental and untested on hardware.
+description: >-
+  An AUDIO menu row switches the generator off, to the FM-1's own voices, or in the USB-host build to both the voices and USB MIDI. Each of the four tracks builds an eight-chord diatonic cycle from its root and scale, chooses inversions that move as little as possible, adds passing notes and rests, and can change chords every 1, 2, 4 or 8 beats. REGEN rotates among four progression families. In the host build the FM-1 acts as a USB MIDI host and sends the four tracks on channels 5 to 8 for an OP-Z, which needs a powered hub because the FM-1 does not supply VBUS. The notes say the generated phrases leave saved patterns and projects alone. The repository is Felucca's tree and its README is still Felucca's text. The release notes say it passed build and host tests but was not run on a physical FM-1 with an OP-Z, and that USB host mode and behaviour on the newer flash chip are unverified.
+status: active
+authors:
+- name: geoligou-sys
+  url: https://github.com/geoligou-sys
+source: https://github.com/geoligou-sys/ACRO-FM1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is GPL-3.0-only, as in Felucca. The README repeats Felucca's breakdown: the engines are MIT, felucca-bsp is MPL-2.0, the sample pack is CC0 and bundled fonts and ported DSP keep their own licences (LICENSES/, LICENSING.md).
+based_on: m-vave-fm-1/felucca
+distribution: download
+install_notes: >-
+  The release attaches two packages, felucca-acro-standard.fwsc for the normal USB device mode and felucca-acro-usb-host.fwsc with the optional host mode. The release notes advise a full flash backup first and do not recommend installing it as a finished upgrade. The README's web installer link belongs to Felucca, not to this variant. The update loader is described as writing only the application area.
+brick_risk: false
+tags: [generative, chords, sequencer, midi, usb-midi, fork]
+versions:
+- version: 0.1.0
+  date: 2026-12-12
+  url: https://github.com/geoligou-sys/ACRO-FM1/releases/tag/v0.1.0
+  notes: Pre-release. First public experimental release with a standard package and a USB-host package; not validated on a physical FM-1 and OP-Z pair.

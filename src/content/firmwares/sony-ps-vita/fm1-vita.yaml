@@ -1,0 +1,32 @@
+device: sony-ps-vita
+name: FM-1 Vita
+summary: >-
+  PS Vita homebrew app that runs open-source FM-1 firmwares natively on the Vita's CPU, with the FM-1's panel drawn on the touch screen and the Vita's buttons and sticks mapped to it.
+description: >-
+  The app is a VPK that draws the FM-1's master, select, presets and algorithm knobs, four assignable knobs, 14 buttons, 27 keys and the 240 by 240 firmware screen. Firmwares are compiled as native ARM code, not emulated. Built in are Lunar Modulator (without its GPL modules), Quod, Haunted FM-1's five firmwares, a simple Tone synth that serves as a porting template and a Diagnostics page. Felucca, X0X, TRIBE, Skiff, MAKU and Lunar's GPL engines ship as separate .suprx plugins with their source. M-VAVE's own firmware is not run. The documentation is in Spanish with an English summary, and the limitations page lists no USB or Bluetooth MIDI, no audio input and fixed note velocity. The author says the app and plugins were tested on a computer and in qemu and that installation, boot, menus, plugin loading, sound and controls were checked on a real Vita, while CPU headroom of each firmware, the new volume stage and large plugin state are not yet confirmed there.
+status: active
+authors:
+  - name: jorgehontoriaj
+    url: https://github.com/jorgehontoriaj
+source: https://github.com/jorgehontoriaj/m-vave-fm1-psvita
+source_status: open
+license: MIT
+license_notes: >-
+  The app's own code is MIT. The built-in firmwares keep their own licences (Lunar Modulator, Quod and Haunted FM-1 are MIT, fm1-base files are MPL-2.0), and the plugins are GPL-3.0 builds of Felucca, X0X, TRIBE, Skiff, MAKU and Lunar's GPL engines, released with their corresponding source in a separate zip. GitHub reports the licence as unrecognised because of the multi-licence layout. No M-VAVE firmware is included.
+distribution: download
+requires_stock: PS Vita with HENkaku or Enso and VitaShell
+install_notes: >-
+  Download fm1vita-02.20.vpk from the release page and install it with VitaShell. For plugins, unzip fm1vita-plugins-02.20.zip and copy the .suprx files to ux0:data/fm1vita/plugins/, using plugins from the same release as the app. Needs a homebrew-enabled console. The app is a user-mode VPK and the repository describes no kernel plugin or system change.
+brick_risk: false
+tags: [fm-1, port, homebrew, groovebox, synth, touchscreen]
+image:
+  url: https://raw.githubusercontent.com/jorgehontoriaj/m-vave-fm1-psvita/main/docs/images/panel-lunar.png
+  alt: FM-1 Vita touch screen showing the FM-1 panel with Lunar Modulator on the firmware screen, four knobs on each side and a row of 27 keys below
+  credit: jorgehontoriaj
+  source_url: https://github.com/jorgehontoriaj/m-vave-fm1-psvita#readme
+  first_party: true
+versions:
+  - version: v02.20
+    date: 2026-12-13
+    url: https://github.com/jorgehontoriaj/m-vave-fm1-psvita/releases/tag/v02.20
+    notes: Pre-release; the first public version. MASTER goes up to +18 dB with a limiter, and each firmware remembers its volume.

@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+name: FM-1 Companion (Firmware Hub)
+kind: tool
+summary: >-
+  Android app that downloads FM-1 firmware packages from a marketplace and flashes them over USB-MIDI, composes engine-in-shell builds in a Workbench, and plays and edits the FM-1 live from a DX7 Studio and a groovebox.
+description: >-
+  The marketplace lists firmware packages that the project hosts: open-source ones are mirrored unchanged and install in one tap, closed ones are link cards to their makers, and the bundled catalogue works offline. Packages are parsed and verified before they can be flashed. The install path is ported from fm1-dock's fm1_install.py and follows its two-step update, checks the unit's identity afterwards, refuses an image for the wrong board and asks fm1-dock's add-ons before writing. The Device screen restores M-VAVE's official V15 or starts the rescue path. The Workbench binds engines to tracks inside a shell and saves a recipe package for the marketplace to compile, in the way Felucca and fm1-dock compose sound. The Studio sends DX7 parameter changes, plays an on-screen keyboard, runs a 16-step sequencer, chord pads, an arpeggiator and a patch bay of LFOs and generative sources to MIDI CCs, and the Groovebox tab adds pads, a euclidean sequencer and a mixer. Only debug builds exist so far, and the repository says the release APKs are built by CI from a commit.
+status: active
+authors:
+  - name: tessie1993
+    url: https://github.com/tessie1993
+source: https://github.com/tessie1993/bearfm-companion
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL v3 text and the README says GPL-3.0, with no later-version statement. NOTICE.md credits the DX7 codec and install protocol as ported from fm1-workbench-public and fm1-dock, both GPL-3.0. The marketplace catalogue links packages hosted at thefirmwarehub.com, including M-VAVE's licensed V15; no firmware image is committed to the repository.
+distribution: download
+requires_stock: A firmware with a compatible USB updater, such as M-VAVE's V15
+install_notes: >-
+  Install fm1-companion-debug.apk from the release page on an Android phone after allowing unknown apps, then plug the FM-1 in over USB-C. Building needs ./gradlew :app:assembleDebug. The README says the FM-1's bootloader is in ROM, that going back to the official V15 or the rescue path always recovers the unit, and that the app refuses images for another board. The repository describes no hardware test results.
+brick_risk: false
+tags: [flasher, marketplace, android, usb-midi, studio, groovebox]
+versions:
+  - version: debug-8
+    date: 2026-12-13
+    url: https://github.com/tessie1993/bearfm-companion/releases/tag/debug-8
+    notes: Pre-release debug APK built by the Android CLI from commit c1b3fa2.
+  - version: debug-6
+    date: 2026-12-13
+    url: https://github.com/tessie1993/bearfm-companion/releases/tag/debug-6
+    notes: Pre-release debug APK built from commit a8a8e9c.

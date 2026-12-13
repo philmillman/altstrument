@@ -1,0 +1,27 @@
+device: elektron-syntakt
+also_devices: [elektron-digitakt]
+name: digitakt-to-syntakt
+kind: tool
+summary: >-
+  Python converter that reads an original Digitakt pattern from a SysEx dump and writes its sequence into a Syntakt pattern, carrying trigs, locks, trig conditions, delay and reverb settings.
+description: >-
+  Elektron offers no conversion between the two machines, so the project reverse-engineered both pattern formats. A donor pattern dumped from the Syntakt keeps its machines, synth pages and kit, and the converter replaces only the sequencer data of tracks 1 to 8 with the Digitakt pattern's: all 64 steps, notes, velocity, microtiming, trig conditions translated through a measured table, parameter locks on the filter, amp and LFO pages, delay and reverb values, and the pattern name and tempo. Samples, the SRC page, retrig, pattern length and the Digitakt's MIDI tracks are not carried over, and every dropped item is listed in the output. Scripts extract a step grid and MIDI file, validate and diff dumps and send the result to the device, and a PowerShell script receives dumps on Windows. The repository holds the calibration dumps the mappings were measured from, format notes and tests that need no hardware. It was checked with Digitakt OS 1.52A and Syntakt OS 1.40A.
+status: active
+authors:
+  - name: karlinextra
+    url: https://github.com/karlinextra
+source: https://github.com/karlinextra/digitakt-to-syntakt
+source_status: open
+license: MIT
+license_notes: Stated in LICENSE. The calibration and example .syx files are pattern dumps made on the author's own devices.
+distribution: source-only
+requires_stock: Digitakt OS 1.52A and Syntakt OS 1.40A (other versions untested)
+install_notes: >-
+  Needs Python 3.9 or newer, plus mido and python-rtmidi to send to a device. Dump the Digitakt pattern and a donor Syntakt pattern as SysEx, run inject.py, check the result with validate.py and send it. Sending overwrites the target pattern slot on the Syntakt, so back up the project with Elektron Transfer first and use a slot you do not need. Nothing is flashed.
+brick_risk: false
+tags: [converter, sysex, patterns, sequencer, utility, reverse-engineering]
+versions:
+  - version: main @ 1aa5b85
+    date: 2026-12-12
+    url: https://github.com/karlinextra/digitakt-to-syntakt/commit/1aa5b85fa496f3313fb1304a8795b3b6ddd3d408
+    notes: No tagged releases; this is the latest commit.

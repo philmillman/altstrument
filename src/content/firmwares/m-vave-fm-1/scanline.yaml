@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: SCANLINE
+summary: >-
+  Wavetable synth for the FM-1 in the manner of early 1980s digital synths: eight tables of 64 waves scanned in audible steps, a table you draw by sweeping a knob, a 4-pole filter, reverb and echo, ARP and a 32-step SEQ.
+description: >-
+  A table is 64 short waves in a row, and each note starts on one wave and scans through the table in steps you can hear, or smoothly, or as raw 8-bit data. WAVE sets the starting wave, SCAN how far it travels up or down, SCAN TIME how long it takes, and KEY SCAN starts higher notes further on; a sub oscillator sits an octave down. Eight tables are computed (harmonics, resonant, pulse, voices, organ, sync, bells, digital) and a ninth is drawn on the DRAW page: turning PEN runs a line down the table, writing the wave PEN is on into each row it passes, and the table saves with the sound. Other parts are a 4-pole filter with resonance, its own envelope and key tracking, ADSR, a reverb, a tempo echo, an LFO, six voices, HOLD, an arpeggiator, a 32-step sequencer with four lanes of recorded knob moves, 8 sounds and 8 user slots. The look is black with thin lines and one colour, in one source file meant to be shared by later firmwares. From Dinghy it has MIDI clock sync, MIDI in and out, USB audio, FM-1 Mirror and a backup page. Each release also carries packages for the SMK-37 in three variants.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/Scanline
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. Dinghy's platform files keep their upstream notices and LICENSING.md lists the separately licensed assets, including the Inter screen font. The README says the wavetables are computed by a script in the repository and copy none of the early digital synths' tables.
+homepage: https://github.com/jaak-stjaaques/Scanline
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Each release has an FM-1 package and three SMK-37 packages (standard, MKE and Elite) with a SHA256SUMS file. The README gives no install steps beyond the build, which is sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README warns it was tested on a real FM-1 and to use it at your own risk. Dinghy keeps a USB rescue mode and an install that can be repeated if cut off.
+brick_risk: false
+tags: [synth-engine, wavetable, filter, arpeggiator, sequencer, scales, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/Scanline/main/docs/screenshots/home.png
+  alt: "SCANLINE HOME page: the HARMONICS table as 64 grey scan lines with one row in red, and settings TABLE HARMONICS, WAVE 00, SCAN +40 WAVES, CUTOFF 2.5 KHZ"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/Scanline
+  first_party: true
+versions:
+- version: 0.0.2
+  date: 2026-12-12
+  url: https://github.com/jaak-stjaaques/Scanline/releases/tag/v0.0.2
+  notes: Removes the series label from the boot page.
+- version: 0.0.1
+  date: 2026-12-12
+  url: https://github.com/jaak-stjaaques/Scanline/releases/tag/v0.0.1
+  notes: First release, taken from Orrery 0.0.1's platform and pages.

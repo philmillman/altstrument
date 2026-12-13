@@ -1,0 +1,42 @@
+device: sonicware-lofi-12-xt
+name: Lofi-12 XT machines
+summary: >-
+  Patch for the official 1.5.205 firmware that adds eight synth machines, a sine, noise, saw, pulse, ensemble, formant voice, three-sine
+  and chord engine, which take the place of a track's sample and keep the stock filter, effects and p-locks.
+description: >-
+  A machine replaces the sample on a track, and the stock filter, envelopes, LFOs, effects, sends and saving with the project keep
+  working. The machines are SIN, NOISE (white, sample-and-hold, darker or pitched), SAW (up to three detuned unison saws and two
+  sub-oscillators), PULSE with PWM, ENS (four oscillators at set intervals with chorus), VO (a formant voice gliding between two
+  vowels with a consonant at the start), POLY SIN (three sines as a chord with a pitch envelope) and CHORDS (24 chord types with
+  inversions and voicings). Each has its own parameter pages, which accept p-locks and appear as LFO destinations, and they work
+  in MONO and POLY voice modes. The machines take sample slots 249 to 256 of every project, so samples in those slots are hidden until the stock
+  firmware is back. The machines are Digi Mono by gdeo607, first written as a Digitakt mod, moved onto the XT's voice engine. The
+  README calls v0.9 tested on the hardware and says it was built for the author's own use.
+status: active
+authors:
+  - name: abajeau
+    url: https://github.com/abajeau
+source: https://github.com/abajeau/lofi12xt-machines
+source_status: open
+license: MIT
+license_notes: >-
+  Stated in LICENSE for the project's own code. The bundled Digi Mono code is MIT by gdeo607, and FatFs in tools/cardtool has its own
+  licence in its file headers. The patched firmware contains Sonicware's code and is not shared: the browser patcher or apply_recipe.py
+  makes it from your own copy of the official file, and no stock image is in the repository.
+homepage: https://abajeau.github.io/lofi12xt-machines/
+based_on: elektron-digitakt/digi1-mods
+distribution: patch-your-own
+requires_stock: Official Lofi-12 XT firmware 1.5.205
+install_notes: >-
+  Download the official 1.5.205 file from Sonicware, drop it on the patcher page (it runs in the browser and uploads nothing) and
+  save the patched file, or run tools/apply_recipe.py offline. Copy the eight machine WAVs to Lofi-12XT/System/Pool/Audio/MACHINES/
+  on the card, put the patched Lofi-12 XT.bin on the card root, hold PAD while powering on and run SYSTEM UPDATE. Move any samples
+  out of slots 249 to 256 first. The way back is flashing the official 1.5.205 file the same way. The install uses the stock update
+  path and the README says nothing of a recovery problem. Flashing is at your own risk.
+brick_risk: false
+tags: [machines, synth-engine, chords, patch, lfo, polyphony]
+versions:
+  - version: v0.9
+    date: 2026-12-13
+    url: https://github.com/abajeau/lofi12xt-machines/releases/tag/v0.9
+    notes: First release, with the machine WAVs, a patch recipe and the patcher page. Patched file SHA-256 454806f9f9f84b2e9cd1abd720b580920e4bb330aeb516796cce81b7936a4217.

@@ -1,0 +1,48 @@
+device: valeton-gp-200
+also_devices: [valeton-gp-50]
+kind: tool
+name: GP-200 & GP-50 Patch Manager
+summary: >-
+  Browser tool for bulk backup and restore of patches on the Valeton GP-200 and GP-50 over Web MIDI, which can also copy patches from one pedal to the other, converted, with a report of what changed. It also writes one template patch across a range of slots.
+description: >-
+  It is not a patch editor. The list shows every slot on the connected pedal (256 on the GP-200, 100 on the GP-50), and a
+  range is picked by dragging, clicking or typing. Backup saves one .prst or a ZIP of named files, and Restore writes
+  files back from a starting slot to the same pedal or the other one. A file from the other pedal is converted: an effect
+  both pedals have keeps its settings, one without an exact match becomes the closest effect available, and the app shows
+  what changed in each patch before anything is written. Every write asks for confirmation and is checked by reading the
+  patch back, and Save notes keeps a text record of a restore. The GP-200 protocol came from GP200 Studio by way of the
+  author's command-line GP-200 Patch Manager, and the GP-50 side from facts recorded by valeton-gp50 and VLTN Tone Studio,
+  confirmed on a real GP-50. Tested only on a GP-200 with firmware 1.8.0 and a GP-50 with firmware 1.1.0. The GP-200LT and
+  GP-200JR connect as a GP-200 but were never tested. ADDING_A_PEDAL.md explains how to add another Valeton pedal. A
+  backup holds only the number of the IR or NAM slot a patch uses, not the capture itself. The page counts anonymous
+  screen opens and actions through GoatCounter. It supersedes the author's earlier GP-200 Patch Manager Web and the
+  command-line GP-200 Patch Manager.
+status: active
+authors:
+  - name: donpark2000
+    url: https://github.com/donpark2000
+source: https://github.com/donpark2000/GP-200-GP-50-Patch-Manager
+source_status: open
+license: GPL-3.0-only
+license_notes: The LICENSE file is the GPL v3 text and the README says GPL-3.0 with no later-version statement; the sibling projects are catalogued as GPL-3.0-only.
+homepage: https://donpark2000.github.io/GP-200-GP-50-Patch-Manager/
+distribution: browser-installer
+requires_stock: GP-200 firmware 1.8.0 and GP-50 firmware 1.1.0 (the tested versions)
+install_notes: >-
+  Open the hosted page in Chrome or Edge on a computer, connect one or both pedals by USB, press each pedal's Connect
+  button and allow MIDI access. Back up before any restore or template write.
+brick_risk: false
+tags: [librarian, web-midi, sysex, usb-midi, midi, presets, backup, converter, web]
+versions:
+  - version: v1.1.4
+    date: 2026-12-12
+    url: https://github.com/donpark2000/GP-200-GP-50-Patch-Manager/releases/tag/v1.1.4
+    notes: A write stops at once when its pedal is unplugged, and unplugging one pedal during a confirmation can no longer send its patches to the other. Restore and Template say when a file will be converted.
+  - version: v1.1.0
+    date: 2026-12-09
+    url: https://github.com/donpark2000/GP-200-GP-50-Patch-Manager/releases/tag/v1.1.0
+    notes: GP-200LT and GP-200JR connect as a GP-200 for reads and writes, untested on those pedals, with warnings in the app.
+  - version: v1.0.0
+    date: 2026-12-08
+    url: https://github.com/donpark2000/GP-200-GP-50-Patch-Manager/releases/tag/v1.0.0
+    notes: First version, with backup, restore, conversion between the two pedals and template writes.

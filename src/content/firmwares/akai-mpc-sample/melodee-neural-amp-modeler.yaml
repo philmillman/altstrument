@@ -1,0 +1,25 @@
+device: akai-mpc-sample
+name: Neural Amp Modeler for Melodee
+summary: >-
+  Port of Steven Atkinson's Neural Amp Modeler plug-in to Melodee on the MPC Sample, built as a headless aarch64 VST3 that loads .nam captures and cab impulse responses from the card.
+description: >-
+  A fork of the Neural Amp Modeler plug-in built for Melodee as an aarch64 Linux VST3 without its editor, so Melodee shows the parameters on its plug-in page. Model and Cab parameters list the files in two folders under Melodee/Plugin Data/Neural Amp Modeler, sorted by name with None first, and a chosen file loads on the plug-in's own thread rather than the audio thread. Projects keep the file's path. Captures go in Models, cab impulse responses (.wav, cut at 8192 taps) in IRs. A Slim parameter sets the size an A2 capture plays at. The release notes give CPU use per instance at 48 kHz with a block of 128: about 17% of a block for a lite A2 capture, 70% for a full A2 capture, and 96% for a standard A1 capture, so only one or two instances fit. The author ran it in Melodee on the MPC Sample on a track chain, printing beside a live copy with no dropouts. Bundled captures are not included; models come from the user.
+status: active
+authors:
+  - name: keremimo
+    url: https://github.com/keremimo
+source: https://github.com/keremimo/mpc-vst-neural-amp-modeler
+source_status: open
+license: MIT
+license_notes: >-
+  The fork's LICENSE is the upstream MIT licence (Steven Atkinson, 2022). The release notes name NeuralAmpModelerCore as MIT and iPlug2 as a zlib-style licence.
+homepage: https://github.com/keremimo/mpc-vst-neural-amp-modeler
+distribution: download
+install_notes: >-
+  Copy NeuralAmpModeler-0.8.0-mpc-sample.zip into Melodee/Plugins on the SD card; the next time the plug-in picker opens, Melodee unzips it into a Neural Amp Modeler folder. Put .nam captures in Melodee/Plugin Data/Neural Amp Modeler/Models and cab impulse responses in the IRs folder there. Files added later show up the next time the plug-in opens. Building needs Docker (build.sh).
+brick_risk: false
+tags: [fx, emulator, platform]
+versions:
+  - version: v0.8.0-mpc-sample
+    date: 2026-11-15
+    url: https://github.com/keremimo/mpc-vst-neural-amp-modeler/releases/tag/v0.8.0-mpc-sample

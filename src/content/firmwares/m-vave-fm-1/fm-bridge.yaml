@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: FM Bridge
+kind: tool
+summary: >-
+  Small macOS app that finds an FM-1 and a USB MIDI keyboard and forwards the keyboard's MIDI to the FM-1, so the unit can be played as a sound module.
+description: >-
+  The app picks the FM-1 as output by name and the keyboard as input, remembers both, reconnects when a cable is replugged and shows the last message it received. Channel and system messages are passed through unchanged, including SysEx from the keyboard. It is a single Objective-C file built with a shell script, and it does not read or write FM-1 projects or firmware. The README says it was tested on one Intel Mac with a Roland A-500S and not yet on Apple Silicon, and that the app is not notarized, so macOS needs Open Anyway in Privacy and Security on first launch.
+status: active
+authors:
+  - name: sdxl3
+    url: https://github.com/sdxl3
+source: https://github.com/sdxl3/fm-bridge
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. The built app is a zip committed to the repository.
+distribution: download
+requires_stock: Any firmware that plays notes from USB MIDI
+install_notes: >-
+  Needs macOS 13 or later. Download FM-Bridge-1.1.zip from the repository, drag the app to Applications and allow it under Privacy and Security on first launch. To build it, run zsh build.sh in the 1 Source files folder with the Xcode command line tools. It sends MIDI only and writes nothing to the FM-1's flash.
+brick_risk: false
+tags: [midi, macos, performance]
+image:
+  url: https://raw.githubusercontent.com/sdxl3/fm-bridge/main/1%20Source%20files/screenshot.png
+  alt: FM Bridge window with a MIDI keyboard input set to A-500S, the FM-1 as output, a Ready to play status line and a Stop button
+  credit: sdxl3
+  source_url: https://github.com/sdxl3/fm-bridge#readme
+  first_party: true
+versions:
+  - version: v1.1
+    date: 2026-12-12
+    url: https://github.com/sdxl3/fm-bridge/releases/tag/v1.1
+    notes: Release page has no attached files; the app zip is in the repository.

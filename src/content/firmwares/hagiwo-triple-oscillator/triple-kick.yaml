@@ -1,0 +1,32 @@
+device: hagiwo-triple-oscillator
+name: Triple Kick
+summary: 808-style kick drum firmware that replaces the oscillator sketch, with pitch, decay and sweep controls, an accent input and a three-position drive switch.
+description: >-
+  Turns the triple oscillator board into a single bass drum voice. A sine body with a pitch sweep covers 35 to 100 Hz,
+  and the pitch CV is read at each trigger so the kick follows a sequence. Decay runs from 20 ms to 1.2 s, the sweep
+  depth knob goes from a plain sine to a hard attack, and the gain jack becomes an accent input that is normalled high.
+  The mode CV jack takes the trigger, and the switch selects soft, medium or hard-clipped drive. Pin defines at the top
+  of the sketch cover boards whose pots or LED are wired differently.
+status: active
+authors:
+  - name: dtk1985
+    url: https://github.com/dtk1985
+source: https://github.com/dtk1985/triple-kick
+source_status: open
+license: MIT
+license_notes: The licence file also credits HAGIWO for the hardware design and the original oscillator firmware and Testbild-synth for the board, and notes that Mozzi has its own licence.
+based_on: hagiwo-triple-oscillator/testbild-triple-oscillator
+distribution: source-only
+requires_stock: Triple oscillator board v1.0 or v1.1
+install_notes: >-
+  Install the arduino:avr core and the Mozzi library (2.0.4 or newer) with arduino-cli, then run flash.sh, which finds
+  the port and tries both Nano bootloaders, or compile and upload hagiwo_triple_kick for arduino:avr:nano:cpu=atmega328old.
+  A "not in sync" error usually means the other bootloader option is needed. Uploading replaces the oscillator sketch;
+  the original can be flashed back the same way.
+brick_risk: false
+tags: [drums, kick, drum-synth, synth-engine, eurorack, arduino]
+versions:
+  - version: main @ 7f5a8da
+    date: 2026-12-12
+    url: https://github.com/dtk1985/triple-kick/commit/7f5a8dae3cb9a6e6f56f07bfbb8c6788b945350e
+    notes: No tagged releases; this is the latest commit.

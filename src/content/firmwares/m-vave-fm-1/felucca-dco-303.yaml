@@ -1,8 +1,8 @@
 device: m-vave-fm-1
 name: Felucca DCO and 303
 summary: >-
-  Felucca 1.8.3 fork that adds a Juno-106-style DCO engine with a BBD chorus, a TB-303 engine with the TB-3PO
-  pattern generator, and a drum pattern generator. Source only; the version string still reads 1.8.3.
+  Felucca 1.8.5 fork that adds a Juno-106-style DCO engine with a BBD chorus, a TB-303 engine with the TB-3PO
+  pattern generator, an S1Vave-style engine, and a drum pattern generator. Source only; the version string is upstream's, 1.8.5.
 description: >-
   The DCO engine (14) plays up to four voices a track with wave, pulse width, sub, noise, filter and range
   controls, a high-pass filter, a choice of VCA behaviour and 70 presets taken from the Juno-106 factory patches, after the KR-106 emulation
@@ -13,7 +13,8 @@ description: >-
   n-gram model of acid patterns instead of TB-3PO's rules. On drum tracks the ARP key opens two BRAIN pages that
   write a new pattern from a model of 808 and 909 patterns, in house, breaks or mixed styles. The repository also holds the 303 generator as a standalone C
   library under packages/acidgen. Engine numbers are appended after Felucca's, so existing
-  projects load unchanged, but firmware up to 1.6.1 shows projects that use the DCO engine as empty. Upstream's ADPCM
+  projects load unchanged, but firmware up to 1.6.1 shows projects that use the DCO engine as empty. The S1VAV engine (16) plays
+  the voice of Andrew GG's S1Vave, with drawn and chopped waves and 20 presets; the repository says it has only run in host tests. Upstream's ADPCM
   engine is not available in this fork. The README says to build it from the branch; there are no releases.
 status: active
 authors:
@@ -35,6 +36,10 @@ install_notes: >-
 brick_risk: false
 tags: [synth-engine, oscillator, fx, sequencer, generative, fork]
 versions:
+- version: main @ b30438a
+  date: 2026-12-13
+  url: https://github.com/mediaworkbench/Felucca/commit/b30438abecb58d511941da6773a37453ffd5cf73
+  notes: No tagged releases; this is the latest commit. Since the previous row the commits merge upstream Felucca 1.8.5, add the S1VAV engine (16) with the voice of S1Vave (host tests only so far), add two ATEK303-style 303 waves (A.SAW and A.SQR), switch KNOB ACCEL on by default, and rework the 303 generators so the key follows SCL, with a MUTATE page, an amount setting and rhythms for ACID.
 - version: main @ 5cb971e
   date: 2026-11-29
   url: https://github.com/mediaworkbench/Felucca/commit/5cb971e5d31ada42055fe8398289d865f9186842

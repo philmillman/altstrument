@@ -1,0 +1,32 @@
+device: m5stack-cardputer
+name: Pocket Radio OS
+summary: >-
+  ESP-IDF firmware for the Cardputer ADV that combines an MP3 internet radio, offline ambient soundscapes, a voice recorder and a three-track real-time synthesizer and mixer, with a Chinese bitmap interface.
+description: >-
+  Pocket Radio OS replaces the Cardputer ADV's firmware with a small audio appliance. The radio plays HTTP and HTTPS MP3 streams from a station list of up to 32 entries on the SD card, shows song titles from the stream and keeps ten preset slots. The ambient player loops WAV files from the card with short crossfades and has built-in white, pink and brown noise generators that work without a card. The synthesizer mixes up to three layers, a WAV base, noise and a modulated wind, with gain smoothing and a soft limiter, and stores up to 16 presets. The recorder captures 16 kHz mono from the built-in microphone to WAV files and recovers an interrupted take at the next boot. A sleep timer, tilt-to-wake from the IMU and battery readout are included. The README labels this release 0.6.0-rc2 and says the hardware behaviour was checked on a Cardputer ADV; a known-issues file lists items still to test. It is written in English and Chinese.
+status: active
+authors:
+  - name: zhangxuyang0714-create
+    url: https://github.com/zhangxuyang0714-create
+source: https://github.com/zhangxuyang0714-create/pocket-radio-os
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file for the project's own code and the README states no licence. Only the Noto Sans CJK font licence (SIL OFL 1.1) is included, and the ambient sound credits list the CC0 sources the fetch script downloads.
+distribution: source-only
+requires_stock: M5Stack Cardputer ADV (ESP32-S3, 8 MB flash)
+install_notes: >-
+  Build with ESP-IDF 5.5 using idf.py build, then write the app partition only with esptool at 0x10000, which the README says keeps the Wi-Fi credentials and the SD card. The repository has a script that backs up the 8 MB flash and checks the partition table before flashing, and it refuses to erase the whole flash. Station lists, ambient WAVs and presets go on the SD card under pocketradio/. A prebuilt binary is not published.
+brick_risk: false
+tags: [radio, soundscape, recorder, synth, mixer, sd-card, wifi, chinese]
+image:
+  url: https://raw.githubusercontent.com/zhangxuyang0714-create/pocket-radio-os/main/docs/photos/demo_synth_mixer.jpg
+  alt: A white Cardputer ADV on a dark surface, its small screen showing the Chinese-language synth mixer page with a preset name and level bars for rain, brown noise and wind
+  credit: zhangxuyang0714-create
+  source_url: https://github.com/zhangxuyang0714-create/pocket-radio-os
+  first_party: true
+versions:
+  - version: main @ 8db421f
+    date: 2026-12-13
+    url: https://github.com/zhangxuyang0714-create/pocket-radio-os/commit/8db421f7453ea684f9626b0d6afe189485c2c913
+    notes: No tagged releases; this is the latest commit. The README labels it 0.6.0-rc2.

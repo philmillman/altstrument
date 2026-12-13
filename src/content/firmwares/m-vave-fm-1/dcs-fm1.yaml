@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: DCS-FM1
+summary: >-
+  Turns the FM-1 into a button and knob panel for the DCS World F/A-18C: a fm1-base firmware app that talks to a Windows
+  mapper over USB MIDI SysEx and shows control names and values on the screen.
+description: >-
+  This is not a music firmware. The firmware app reports all 49 inputs (14 buttons, 7 encoders, MASTER and 27 keys) to a Windows
+  mapper, which assigns them to DCS-BIOS controls and sends back function names and state values for the display. The
+  mapper also has a macro mode for per-app key and mouse macros, and a firmware window for backup, restore and switching
+  between the DCS firmware and the previous one. The firmware itself never writes flash. The documentation is in Korean. At
+  the first release the author had installed the firmware on a real FM-1 and confirmed the USB MIDI handshake and all inputs,
+  but screen layout, encoder direction and DCS-BIOS end to end were not yet checked.
+status: active
+authors:
+- name: designloves2
+  url: https://github.com/designloves2
+source: https://github.com/designloves2/DCS-FM1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository carries a GPL-3.0 LICENSE. The firmware builds on fm1-base and felucca-bsp (MPL-2.0), whose licence text is
+  vendored beside the flash tool. The built .fwsc contains JieLi SDK blobs and is not distributed; the release holds only
+  the Windows mapper.
+distribution: source-only
+install_notes: >-
+  Build firmware/dcs_fm1 inside an fm1-base checkout (JieLi toolchain in Docker plus the AC79 SDK files), then install the
+  package with M-Flasher; the release's Windows mapper (setup.exe or portable zip) also has a firmware window with backup
+  and restore buttons. DCS-BIOS is needed for DCS mode. The author reports installing on an FM-1 with m-bootloader after
+  two identical full backups; back up the same way.
+brick_risk: false
+tags: [utility, usb-midi, midi, performance, ui]
+versions:
+- version: v0.1.0
+  date: 2026-12-13
+  url: https://github.com/designloves2/DCS-FM1/releases/tag/v0.1.0
+  notes: "First pre-release; the assets are the Windows mapper only, the firmware package is built from source."

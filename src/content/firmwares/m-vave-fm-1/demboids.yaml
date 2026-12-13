@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: DemBoids
+summary: >-
+  Bird-call synth for the FM-1: 128 real recordings from 22 species compressed to 4-bit ADPCM and played from the keys, with a built-in 16-bar bird beat, echo and reverb. Built on Dinghy; no tagged release.
+description: >-
+  The keys play the chosen recording, and a held key sustains it until release. PRESETS picks the recording, KNOB 1 the call within it, KNOB 2 how it is played (automatic, time-stretched or speed-changed), KNOB 3 the tuning and KNOB 4 the tempo of the beat from 60 to 200 BPM. PLAY runs a 16-bar beat made from the bird calls themselves, and an effects page has echo time, feedback and level plus reverb level and decay. MIDI notes play the bird and start and stop commands run the beat. The recordings come from Wikimedia Commons and are credited one by one in the repository with their links and licences, mostly CC BY-SA. The notes say the first flash on a real FM-1 was on 2026-11-06, that its other behaviour was tested in an emulator, and that twelve keys with every effect at maximum clip hard. There is no sequencer editing or MIDI clock sync. The scat synth that started in this repository is now PhonemeTaylor.
+status: active
+authors:
+- name: Combust (ErnestG4)
+  url: https://github.com/ErnestG4
+source: https://github.com/ErnestG4/DemBoids
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The root LICENSE file is the GPL-3.0 text and covers Dinghy's platform files. DemBoids' own code (firmware/src/demboids.c and firmware/voice/) is AGPL-3.0-or-later (LICENSE.AGPL), and the two are combined under section 13 of each licence. The bird sounds in firmware/src/demboids_kit.h are adapted from Wikimedia Commons recordings and keep their own licences, mostly CC BY-SA with some CC BY 4.0 and one public domain, listed in firmware/src/KIT_CREDITS.md. The README says it is free, made to share and not for sale.
+homepage: https://github.com/ErnestG4/DemBoids
+based_on: m-vave-fm-1/dinghy
+distribution: source-only
+install_notes: >-
+  No package is published; build with build.sh (the JieLi toolchain, the AC79 SDK and a Python with Pillow and fontTools) and install the .fwsc with the tools/fm1_install.py script in the repository. DEMBOIDS.md says to take a full flash backup first, with MvaveFM1Unbricker, and to keep M-VAVE's FM-1 V15 image as the way back to stock. Holding OCT- while switching on starts a USB rescue mode, a cut-off install is repeated, and the chip's mask-ROM boot mode is the floor underneath.
+brick_risk: false
+tags: [sampler, birds, nature, field-recording, drum-machine, fx, echo, reverb, midi, experimental]
+versions:
+- version: main @ 5923ccd
+  date: 2026-12-12
+  url: https://github.com/ErnestG4/DemBoids/commit/5923ccd
+  notes: No tagged releases; this is the latest commit.

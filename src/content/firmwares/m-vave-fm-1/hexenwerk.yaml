@@ -1,0 +1,29 @@
+device: m-vave-fm-1
+name: HEXENWERK
+kind: tool
+summary: >-
+  Android emulator app for the FM-1 forked from FM1 Droid, adding a gamepad play mode, a main menu, performance profiles and a browser for firmware from The Firmware Hub catalogue, aimed at a handheld Android device.
+description: >-
+  A fork of criapix's FM1 Droid, which wraps the fm1-emu core in a native Android app, kept under its own app ID so both can be installed side by side. The additions are a game controller mode in which the sticks, d-pad and buttons play notes or turn the encoders and press the panel buttons, with saved mappings, a main menu, portrait and landscape layouts with a new panel, the original panel or an LCD view, Eco, Balance and Turbo performance profiles that set the emulated clock and frame rate, and a firmware browser that reads The Firmware Hub's catalogue.json and downloads a package from its author's GitHub release after checking its SHA-256. No firmware is bundled. The text files in the repository are mostly in German and say the author targets an M300 handheld; the README is still FM1 Droid's own Portuguese text. The update notes say the Android build and the gamepad were not tested at the time of writing.
+status: active
+authors:
+- name: ghatmaAndi666
+  url: https://github.com/ghatmaAndi666
+- name: Patrick Coelho (criapix)
+  url: https://github.com/criapix
+source: https://github.com/ghatmaAndi666/HEXENWERK
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is the MIT text with Copyright (c) 2026 criapix, carried over from FM1 Droid, plus a line that the emulation core in vendor/fm1-emu is a separate project by Joakim Eriksson and contributors under its own MIT licence. The API reports it as unrecognised because of that extra line.
+based_on: m-vave-fm-1/fm1droid
+distribution: source-only
+install_notes: >-
+  No release or APK is published. The repository's GitHub Actions workflow builds a debug APK as a run artifact, or build it locally with Android Studio, NDK 30, Rust and cargo-ndk (START_HIER.md). The update notes warn that debug builds may be signed differently from run to run, so back up firmware and presets before replacing an installed copy. Emulation touches no hardware.
+brick_risk: false
+tags: [emulator, controller, mobile, midi, fork]
+versions:
+- version: main @ 562453e
+  date: 2026-12-12
+  url: https://github.com/ghatmaAndi666/HEXENWERK/commit/562453e
+  notes: No tagged releases; this is the latest commit. The app's versionName is 0.4.1.

@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: MicroDubTechno Machine
+summary: >-
+  Four-track dub techno and roots dub groovebox for the FM-1, with drums, bass, chord stabs and a pad through dub delay,
+  reverb and punch-in glitch pads, written in Rust.
+description: >-
+  Rights warning: the repository bundles DX7 voice banks gathered from a web collection, including Yamaha's DX7 factory
+  ROM banks, which the repository's MIT licence does not cover. The four tracks are TR-909 style drums, a dual-voice analog and sub bass, rootless ninth chord stabs and a CS-80 style
+  pad, sent through a tempo-synced dub delay, reverb and a stutter engine. It has 20 presets (three user slots are saved to
+  flash), six timbres per track, a global scale lock across 12 roots and 8 scales, an arpeggiator with hold, a 64-step
+  pattern editor and live overdub recording. Holding GLO while turning PRESETS plays a one-bar build into the next
+  preset, and 16 momentary pads give frozen-tempo stutters, reverse repeats, tape stops and echo throws. The firmware is
+  bare-metal Rust for JieLi's pi32v2 target, with its own packer that writes the .fwsc.
+status: active
+authors:
+- name: pmaojo
+  url: https://github.com/pmaojo
+source: https://github.com/pmaojo/microdubtechno-fm1
+source_status: open
+license: MIT
+license_notes: >-
+  MIT (LICENSE). crates/rackai-fm-synth/assets/banks holds DX7 SysEx banks taken from the DX7_AllTheWeb collection, each
+  credited to its original author; NOTICE.md says the owner calls them MIT without independent checking. The same notice
+  says Yamaha's DX7 factory ROM banks (ROM1B to ROM4B, with ROM1A embedded as the default) were added from the Yamaha
+  Blackboxes collection and are not covered by the MIT licence.
+distribution: source-only
+install_notes: >-
+  Build it yourself with firmware/fm1-forge-fw/build.sh, which needs a pi32v2 Rust and LLVM cross toolchain pointed to by
+  PI32V2_TOOLCHAIN, then install the resulting forge.fwsc with your usual FM-1 flasher. The repository has no prebuilt
+  package and no install guide. Back up the unit first.
+brick_risk: false
+tags: [groovebox, sequencer, drums, arpeggiator, delay, reverb, fx, performance]
+image:
+  url: https://raw.githubusercontent.com/pmaojo/microdubtechno-fm1/main/docs/card.png
+  alt: "Two screenshots of the firmware's screen: the home view with a four-track step grid and four knob values, and the glitch view with sixteen stutter pads"
+  credit: pmaojo
+  source_url: https://github.com/pmaojo/microdubtechno-fm1
+  first_party: true
+versions:
+- version: v0.1.0
+  date: 2026-12-13
+  url: https://github.com/pmaojo/microdubtechno-fm1/tree/v0.1.0
+  notes: "Git tag; no GitHub release page."

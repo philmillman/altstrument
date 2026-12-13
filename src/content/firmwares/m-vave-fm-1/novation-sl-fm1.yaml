@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+name: FM-1 + SAW·CHIP for Novation SL MkIII
+kind: tool
+summary: >-
+  Browser page that runs the FM-1's engine from M-VAVE's open firmware and five community firmwares in WebAssembly, adds a supersaw and 8-bit synth called SAW·CHIP, and plays them from a Novation SL MkIII over Web MIDI. The page text is in German.
+description: >-
+  The page compiles FM1 Open V14, Felucca, Melodee, X0X, Jangada and LCD-4 to WebAssembly and shows a virtual SL MkIII whose displays and lights mirror the real keyboard in InControl mode. The knobs, faders, pads and buttons map onto the FM-1 panel, the keyboard plays the selected track, and the SL's displays show the name and value of the parameters under knobs 1 to 4. The community builds carry a small added export that supplies those labels. SAW·CHIP is a separate synth with a seven-voice supersaw, an NES-style pulse with a bitcrusher, an arpeggiator and chord pads that follow the FM-1's tempo. The page keeps 16 song slots, the FM-1 projects, samples and DX7 library in browser storage, records WAV files and can send MIDI clock to other outputs. It needs Chrome and nothing on the FM-1, and the repository holds only the browser builds and does not flash a device.
+status: active
+authors:
+- name: mvennen
+  url: https://github.com/mvennen
+source: https://github.com/mvennen/novation-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The FM-1 parts (vendor/fm1_open, the worklet, the bridge source and the .wasm engine) are GPL-3.0 with M-VAVE's linking exception for its binary SDK, which the repository does not include; COPYING-GPL-3.txt is the GPL text. The Felucca, Melodee, X0X, Jangada and LCD-4 builds in firmwares/ keep their own licences, listed in firmwares/README.md with their source commits.
+based_on: m-vave-fm-1/fm1-open
+homepage: https://mvennen.github.io/novation-fm1/
+distribution: browser-installer
+install_notes: >-
+  Open the project page in Chrome, press Start, allow MIDI access and switch the SL MkIII into InControl mode; the mouse works on the virtual keyboard if no SL is connected. Nothing is written to an FM-1. To rebuild the browser engine, run build.sh with WASI SDK 27.
+brick_risk: false
+tags: [emulator, web, controller, web-midi, midi, synth-engine]
+versions:
+- version: main @ 9f9e29a
+  date: 2026-12-13
+  url: https://github.com/mvennen/novation-fm1/commit/9f9e29a
+  notes: No tagged releases; this is the latest commit.

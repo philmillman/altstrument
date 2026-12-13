@@ -18,6 +18,10 @@
  *      from REQUEST_EMAIL_FROM to PRIVATE_REQUEST_TO, with the requester's
  *      address, if given, as Reply-To. The recipient only ever comes from that
  *      secret, never from the request, so the form can't be used as a relay.
+ *   6. issue only: email PRIVATE_REQUEST_TO a notice with the new issue's link,
+ *      in the background. GitHub doesn't notify the maintainer of issues their
+ *      own token opens, so this is how they hear about them. A failed notice
+ *      is logged and never fails the request: the issue already exists.
  * REQUEST_DRY_RUN=1 stops before step 5 and returns what it would create or send.
  *
  * Secrets: GITHUB_ISSUES_TOKEN (fine-grained PAT, this repository only, Issues:
@@ -281,10 +285,13 @@ async function createIssue(env: Env, issue: ReturnType<typeof buildIssue>): Prom
 
 // ---- private email -----------------------------------------------------------------------
 
-/** Plain-text version of the request. No markdown or HTML, so nothing to neutralize but line breaks in the subject. */
-function buildEmail(f: RequestFields): { subject: string; text: string; replyTo?: string } {
-  const flat = (s: string) => s.replace(/[\r\n\t]+/g, ' ').trim();
-  const subject = `[Private ${TYPE_INFO[f.type].title.toLowerCase()}]: ${flat(entryName(f)).slice(0, 100)}`;
+type Mail = { subject: string; text: string; replyTo?: string };
+
+/** Email subjects are one line. */
+const flat = (s: string) => s.replace(/[\r\n\t]+/g, ' ').trim();
+
+/** Plain-text sections of the request. No markdown or HTML, so nothing to neutralize. */
+function requestText(f: RequestFields): string[] {
   const parts: string[] = [];
   const add = (heading: string, text: string | undefined) => {
     if (text) parts.push(`${heading}:\n${text}`);
@@ -298,12 +305,26 @@ function buildEmail(f: RequestFields): { subject: string; text: string; replyTo?
   if (f.type === 'remove') add('Exclude permanently', f.exclude ? 'Yes: add it to src/data/exclusions.yaml.' : 'No: remove the entry only.');
   add('Author', f.author ? 'Says they are one of the authors.' : 'Not an author.');
   add('Contact', f.contact);
-  add('Reply to', f.email ?? 'No email given; reply is not possible.');
+  return parts;
+}
+
+function buildEmail(f: RequestFields): Mail {
+  const subject = `[Private ${TYPE_INFO[f.type].title.toLowerCase()}]: ${flat(entryName(f)).slice(0, 100)}`;
+  const parts = requestText(f);
+  parts.push(`Reply to:\n${f.email ?? 'No email given; reply is not possible.'}`);
   parts.push('--\nSent privately through the request form on altstrument.org. Nothing was posted to GitHub.');
   return { subject, text: parts.join('\n\n'), replyTo: f.email };
 }
 
-async function sendEmail(env: Env, mail: ReturnType<typeof buildEmail>): Promise<void> {
+/** Notice to the maintainer that the form opened a public issue. */
+function buildIssueNotice(f: RequestFields, created: { number: number; url: string }): Mail {
+  const subject = `[Issue #${created.number}] ${TYPE_INFO[f.type].title}: ${flat(entryName(f)).slice(0, 100)}`;
+  const parts = [`Issue:\n${created.url}`, ...requestText(f)];
+  parts.push('--\nOpened as a public GitHub issue through the request form on altstrument.org. Reply on the issue, not to this email.');
+  return { subject, text: parts.join('\n\n') };
+}
+
+async function sendEmail(env: Env, mail: Mail): Promise<void> {
   if (!env.REQUEST_EMAIL || !env.PRIVATE_REQUEST_TO || !env.REQUEST_EMAIL_FROM) {
     throw new HttpError(503, 'private requests are not configured yet; please email hello@altstrument.org');
   }
@@ -327,7 +348,7 @@ async function sendEmail(env: Env, mail: ReturnType<typeof buildEmail>): Promise
 
 // ---- handler --------------------------------------------------------------------------
 
-async function handleRequest(request: Request, env: Env): Promise<Response> {
+async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') return json(405, { error: 'use POST' }, { Allow: 'POST' });
   const origin = request.headers.get('Origin');
   if (!origin || origin !== new URL(request.url).origin) throw new HttpError(403, 'cross-site requests are not accepted');
@@ -362,15 +383,20 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
   const issue = buildIssue(fields);
   if (env.REQUEST_DRY_RUN === '1') return json(200, { ok: true, dryRun: true, issue });
   const created = await createIssue(env, issue);
+  ctx.waitUntil(
+    sendEmail(env, buildIssueNotice(fields, created)).catch((e) =>
+      console.error(`Notice for issue #${created.number} not sent: ${(e as Error).message}`),
+    ),
+  );
   return json(201, { ok: true, ...created });
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname !== ROUTE) return env.ASSETS.fetch(request);
     try {
-      return await handleRequest(request, env);
+      return await handleRequest(request, env, ctx);
     } catch (e) {
       if (e instanceof HttpError) return json(e.status, { error: e.message });
       console.error(e);

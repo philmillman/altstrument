@@ -153,9 +153,11 @@ const field = 'mt-1 w-full rounded border border-line-strong bg-surface px-3 py-
         fallback.href = REPO_URL + '/issues/new?' + p.toString();
       }
 
-      // ?type=update&entry=https://altstrument.org/... from the links on entry pages.
+      // #type=update&entry=https://altstrument.org/... from the links on entry pages
+      // (see requestHref in Base.astro). Older ?type=…&entry=… links still work.
       try {
-        var q = new URLSearchParams(location.search);
+        var hq = new URLSearchParams(location.hash.slice(1));
+        var q = hq.has('type') || hq.has('entry') ? hq : new URLSearchParams(location.search);
         var qt = q.get('type');
         if (qt === 'add' || qt === 'update' || qt === 'remove') form.querySelector('input[name=type][value=' + qt + ']').checked = true;
         var qe = q.get('entry');

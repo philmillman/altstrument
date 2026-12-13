@@ -38,9 +38,12 @@ const fullTitle = home ? title : `${title} · ${SITE}`;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
 // Device and firmware pages link to the request form, prefilled with the page.
+// The prefill goes in the fragment, not the query: crawlers drop fragments, so
+// thousands of entry pages link to one /request URL instead of two each
+// (a scraper fetched ~18K query variants of /request in December 2026).
 const isEntry = path.startsWith('/devices/') || path.startsWith('/firmware/');
 const requestHref = (type: 'update' | 'remove') =>
-  `${REQUEST_PATH}?${new URLSearchParams({ type, entry: canonical ?? path })}`;
+  `${REQUEST_PATH}#${new URLSearchParams({ type, entry: canonical ?? path })}`;
 
 const social = image ?? { src: `/og${path === '/' ? '/index' : path}.png`, alt: fullTitle };
 const imageUrl = social ? (Astro.site ? new URL(social.src, Astro.site).href : social.src) : undefined;

@@ -1,0 +1,33 @@
+device: hagiwo-4ch-sampler
+name: Quadrum
+summary: Four-voice synthesised drum firmware that replaces the sample player, with eight algorithms, per-voice tune, decay, tone and level, and eight saved kits.
+description: >-
+  Replaces the sample playback sketch with drum voices that are generated in a 24 kHz timer interrupt, so the buttons
+  and display keep working while the drums play. Each of the four trigger inputs drives a voice that can run one of
+  eight algorithms: BD, SUB, SD, TOM, CLAP, HAT, FM and RIM. Every voice has tune, decay, tone and level parameters,
+  and choosing a new algorithm loads that algorithm's starting values. Eight kits are stored in emulated EEPROM, and
+  holding the select button saves the current kit. The display is switched off in play mode to keep the OLED's noise
+  out of the audio, and no sample files are needed.
+status: active
+authors:
+  - name: dtk1985
+    url: https://github.com/dtk1985
+source: https://github.com/dtk1985/quadrum
+source_status: open
+license: MIT
+license_notes: The licence file also credits HAGIWO for the original hardware design and CATs Eurosynth (mzuelch) for the PCB layout and the sample firmware this replaces.
+distribution: source-only
+requires_stock: HAGIWO 4ch sampler hardware with the Seeeduino XIAO SAMD21, as laid out by CATs Eurosynth
+install_notes: >-
+  Add the Seeed board index URL to arduino-cli and install the Seeeduino:samd core and the Adafruit SSD1306, Adafruit
+  GFX Library and FlashStorage_SAMD libraries. Then run flash.sh, which finds the port, or compile and upload the
+  quadrum sketch for Seeeduino:samd:seeed_XIAO_m0. If the upload cannot find the device, double-tap the XIAO reset
+  button to hold it in its bootloader and try again. Uploading replaces the stock sample sketch, which can be flashed
+  back the same way.
+brick_risk: false
+tags: [drums, drum-synth, synth-engine, kick, eurorack, arduino]
+versions:
+  - version: main @ 8628c83
+    date: 2026-12-13
+    url: https://github.com/dtk1985/quadrum/commit/8628c83411d4f36e456abf298c4cc5776fe13845
+    notes: No tagged releases; this is the latest commit.

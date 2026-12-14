@@ -1,0 +1,27 @@
+device: m-vave-smk-37
+name: ARBI MIDI (SMK CTRL Deck)
+summary: >-
+  MIDI controller firmware with no synth engine: knob and fader banks with per-control CC settings and learn, chord display, three USB MIDI ports, Mackie Control and HUI modes for a DAW, an FM-1 remote mode and a mouse mode, with a Windows helper app.
+description: >-
+  Starts from the SMK-37 tree of ARBI MPE 1, a Felucca fork, and replaces the sound engine with controller pages. Eight endless knobs in four banks and four faders in four banks send CCs, each with its own mode (absolute, relative in three formats, or clockwise and counter-clockwise messages), step size, CC numbers and a short title typed on the keys; holding SEQ REC learns a control. Keys, wheels and pedal play notes on channel 1 and the pads play GM drum notes on channel 10. A DAW mode acts as a Mackie Control or HUI surface in three pages with a pedal, and an FM-1 remote mode drives an FM-1 panel from the SMK. A mouse mode turns the knobs into pointer moves, drags and scrolling, and the SMKCtrlDeck.exe helper for Windows adds pinned screen positions, macros and system volume. The release has packages for the Elite, Pro and MKE; the README describes the Elite build as stage 3 and not yet tested on hardware.
+status: active
+authors:
+  - name: theprinterlightstudio-lab
+    url: https://github.com/theprinterlightstudio-lab
+source: https://github.com/theprinterlightstudio-lab/SMK-CTRL-Deck
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text. The README says firmware/hal/fm1_adc.h and fm1_input.h are MPL-2.0 and the Inter Tight font is SIL OFL 1.1. The repository's .fwsc files are the project's own ARBI MIDI builds, not M-VAVE images, and it also holds a 26 MB toolchain.tar.xz and a prebuilt SMKCtrlDeck.exe.
+based_on: m-vave-fm-1/felucca
+distribution: download
+requires_stock: SMK-37 Elite
+install_notes: >-
+  Download the package for your model (arbi-midi-smk37-elite.fwsc, -pro.fwsc or -mke.fwsc) and install it with tools/fm1_install.py, which needs Python with mido and python-rtmidi; run it with --info first to see the keyboard's port and identity. The README gives the way back to stock as holding OCTAVE- and OCTAVE+ for 5 seconds to enter the boot mode and using the manufacturer's updater. Only the Elite build is described in the README; the Pro and MKE packages are listed in the release without notes.
+brick_risk: false
+tags: [controller, midi, daw, mackie, editor]
+versions:
+  - version: V1
+    date: 2026-12-14
+    url: https://github.com/theprinterlightstudio-lab/SMK-CTRL-Deck/releases/tag/V1
+    notes: First release; packages for the SMK-37 Elite, Pro and MKE, the Windows helper and user guides.

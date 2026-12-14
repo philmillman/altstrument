@@ -8,8 +8,9 @@ description: >-
   the step sequencer with its Euclidean generator, MIDI over DIN and USB, preset
   storage on the SD card and the display and button interface for the
   STM32F765. The build turns it into an LXR_V2_V<version>.img update file; the
-  source sets version 1.7, while the newest download on the product page is
-  1.71. Erica Synths gives no support for self-built or modified firmware, and
+  source sets version 1.8, which the repository also publishes as a built .img
+  and .hex, while the newest download on the product page was 1.71 when last
+  checked. Erica Synths gives no support for self-built or modified firmware, and
   the Erica Synths and LXR names may not be used on modified versions.
 status: active
 authors:
@@ -24,9 +25,9 @@ license_notes: >-
   Erica Synths, LXR and LXR-02 names or logos. Third-party components keep their
   own licences.
 homepage: https://www.ericasynths.lv/news/post/lxropen/
-distribution: source-only
+distribution: download
 install_notes: >-
-  Build with CMake, Ninja, Python 3 and the Arm GNU Toolchain, copy the .img to
+  Download LXR_V2_V1.8.img from the GitHub release, or build with CMake, Ninja, Python 3 and the Arm GNU Toolchain. Copy the .img to
   the top folder of a FAT32 SD card (removing older LXR*.img files), then hold
   the encoder button while switching on until LXR Updater appears. The
   bootloader is left alone, so an interrupted update can be repeated. Only the
@@ -35,10 +36,15 @@ install_notes: >-
 brick_risk: false
 tags: [official, drums, sequencer, open-source]
 versions:
+  - version: v1.8
+    date: 2026-12-14
+    url: https://github.com/erica-synths/lxr-desktop-app/releases/tag/v1.8
+    notes: >-
+      Called the first community-driven firmware update, with built .img and .hex files attached. It fixes MIDI notes sent twice per step, kit changes by MIDI CC 0 above 63, 16-step tracks, saving a project into the wrong kit slot, voice 1 glitches after a Morph sweep, the pitch envelope at extreme EG slope, the ping-pong delay writing outside its buffer and ghost jumps on the rotary pots.
   - version: main @ 243cbc4
     date: 2026-12-08
     url: https://github.com/erica-synths/lxr-desktop-app/commit/243cbc43ee473fe90678a99bc0ec6b643189f5e2
-    notes: No tagged releases; this is the latest commit. Since the previous entry the commits fix an out-of-bounds access in the RAT diode, a new project playing at the previous project's tempo and settings, a pattern returning with another pattern's kit after a reboot, and the Euclid generator putting all hits in a row when built with GCC 15.
+    notes: Since the previous entry the commits fix an out-of-bounds access in the RAT diode, a new project playing at the previous project's tempo and settings, a pattern returning with another pattern's kit after a reboot, and the Euclid generator putting all hits in a row when built with GCC 15.
   - version: main @ d45b3d5
     date: 2026-12-07
     url: https://github.com/erica-synths/lxr-desktop-app/commit/d45b3d56c1744ff346619af2f7b4a50c3c954688

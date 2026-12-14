@@ -3,7 +3,7 @@ name: Tumblefly
 summary: >-
   Eight-track synthesizer and tracker for the TrimUI Brick Pro in C and SDL2, where each track plays phrases or a generator such as a Lorenz attractor, a rotating polygon, orbiting planets or Euclidean rings.
 description: >-
-  Each of the eight tracks has six lanes and plays either a tracker phrase or a generator: Butterfly (a Lorenz attractor), Double Pendulum, Tumbler (a rotating polygon), Pendulums, Orrery (orbiting planets), Rings (Euclidean rhythms), Fireflies (coupled oscillators), Rain, Swarm and Life (a cellular sequencer). The engine shares 32 sounding voices across the tracks, with 52 built-in presets and delay and room effects, and a Simple mode and an Advanced mode share the same song. PLAY has performance gestures such as repeat, filter sweep, tape stop and delay throw. Songs, a sample bank, live recording of a performance to WAV, offline WAV export and keyboard or raw MIDI input are included, and the Brick Pro's built-in mic is a recording source. The same code builds for desktop Linux. It is built from source with Docker, and four demo songs and two samples are bundled.
+  Each of the eight tracks has six lanes and plays either a tracker phrase or a generator: Butterfly (a Lorenz attractor), Double Pendulum, Tumbler (a rotating polygon), Pendulums, Orrery (orbiting planets), Rings (Euclidean rhythms), Fireflies (coupled oscillators), Rain, Swarm and Life (a cellular sequencer). The engine shares 32 sounding voices across the tracks, with 120 built-in presets, six instrument engines, five filter types, an arpeggiator and delay and room effects, and a Simple mode and an Advanced mode share the same song. PLAY has performance gestures such as repeat, filter sweep, tape stop and delay throw. Songs, a sample bank, live recording of a performance to WAV, offline WAV export and keyboard or raw MIDI input are included, and the Brick Pro's built-in mic is a recording source. The same code builds for desktop Linux. Releases carry prebuilt packages for stock TrimUI, NextUI and PortMaster, an optional CC0 sound pack adds 24 sampled instruments, and four demo songs and two samples are bundled. It can also be built from source with Docker.
 status: active
 authors:
   - name: dominusbelial
@@ -13,10 +13,10 @@ source_status: open
 license: GPL-3.0-or-later
 license_notes: >-
   Stated in the README and in the LICENSE file. The original 5x7 glyphs are also dedicated to the public domain under CC0 1.0, and the demo song and samples ship under the project licence.
-distribution: source-only
+distribution: download
 requires_stock: The stock TrimUI system on a Brick Pro (the launcher script uses the stock library path); the README does not say which other firmwares it has been tried on
 install_notes: >-
-  Run ./build.sh with Docker to cross-build the app folder build/Tumblefly/, which holds the executable, a launcher, a config.json and the songs and samples, in the layout of a stock TrimUI app. The README does not describe copying it to the card, so place it where your TrimUI system finds apps. The app runs from the SD card and writes nothing to the console's firmware. The launcher raises the CPU frequency floor and the mic gain while it runs and puts them back on exit.
+  Download the package for your firmware from the release page: Tumblefly-TrimUI.zip for stock TrimUI (extract at the card root, then open Apps, Tumblefly), Tumblefly-NextUI.zip for NextUI (extract at the card root, then open Tools, Tumblefly) or tumblefly.zip for PortMaster on a 64-bit system such as muOS or Knulli. The README calls support outside stock TrimUI experimental and says to back up the data folder before upgrading. The optional Tumblefly-SoundPack-CC0.zip is unzipped beside the app. Building with ./build.sh and Docker is still possible. The app runs from the SD card and writes nothing to the console's firmware. The stock launcher raises the CPU frequency floor and the mic gain while it runs and puts them back on exit.
 brick_risk: false
 tags: [synthesizer, tracker, generative, sequencer, euclidean, handheld, recorder, wav-export, midi]
 image:
@@ -26,7 +26,15 @@ image:
   source_url: https://github.com/dominusbelial/Tumblefly
   first_party: true
 versions:
-  - version: main @ 1c6f17d
+  - version: v0.4.0
+    date: 2026-12-14
+    url: https://github.com/dominusbelial/Tumblefly/releases/tag/v0.4.0
+    notes: Adds six instrument engines, five filter types, 120 presets and four drum kits, an optional CC0 sound pack of 24 sampled instruments, and a per-track arpeggiator with seven modes. The release attaches packages for stock TrimUI, NextUI and PortMaster. The v0.3.1 to v0.3.3 releases from the previous day have no notes and are not listed separately.
+  - version: v0.2.0
     date: 2026-12-13
-    url: https://github.com/dominusbelial/Tumblefly/commit/1c6f17d8a30e47a8abd23365e42400802fc8c027
-    notes: No tagged releases; this is the latest commit.
+    url: https://github.com/dominusbelial/Tumblefly/releases/tag/v0.2.0
+    notes: Adds MIDI out to USB instruments, scene arrangement with transitions, swing and meters, master effects and alternative tunings.
+  - version: v0.1.0
+    date: 2026-12-13
+    url: https://github.com/dominusbelial/Tumblefly/releases/tag/v0.1.0
+    notes: First release, with 12 generative track sources and 14 synth engines.

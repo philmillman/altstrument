@@ -1,0 +1,29 @@
+device: m-vave-fm-1
+name: FM1 Loader for T-Embed CC1101
+kind: tool
+summary: >-
+  Firmware for the LilyGO T-Embed CC1101 that installs .fwsc packages from a microSD card onto an FM-1 over USB, with verified full backups and restores, driven by the encoder and one button. Port of FM-1 Flip, offline only.
+description: >-
+  Plug the FM-1 into the T-Embed's USB-C port, pick a package from /fm1 on the card and install it after the package is checked in full. A backup of the whole 1 MiB flash goes to /backups with a JSON sidecar holding a CRC32, flash ID, chip key, unique ID and the detected firmware. Restore has two modes: one saves a fresh verified backup first, the other writes directly and leaves nothing to undo with. Both check identity, CRC and protected regions, write only changed sectors and read them back. Writes never touch the first 16 KB or the last 4 KB sector. Backup names are typed a letter at a time with the encoder, files can be deleted from the lists, and the device status page shows mode, flash ID and firmware. Unlike FM-1 Flip, it has no Wi-Fi, web page or online catalogue. The README is in Spanish and English.
+status: active
+authors:
+  - name: antoniojlara
+    url: https://github.com/antoniojlara
+  - name: chrisdiana
+    url: https://github.com/chrisdiana
+source: https://github.com/antoniojlara/FM1-Loader-T-Embed
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  LICENSE.txt is the GPL v3 text and the README says GPL-3.0; the NOTICE file's header grants the terms of version 3 or any later version. The validation, writing and USB transport code comes from FM-1 Flip (GPL-3.0). The repository holds the project's own v1.7 builds of the loader in releases/ and no M-VAVE firmware.
+based_on: m-vave-fm-1/fm1-flip
+distribution: download
+install_notes: >-
+  Flash fm1-loader-tembed-v1.7-full.bin at 0x0 with esptool for a first install or recovery of the T-Embed, or fm1-loader-tembed-v1.7-app.bin at 0x10000 to update, or copy the app image to the card and load it with Launcher. Put .fwsc files in /fm1 on a FAT32 card. The README advises a backup first, and recovery of an FM-1 that fails to boot goes through the chip's USB download mode, for example with M-Flasher.
+brick_risk: false
+tags: [flasher, backup, loader, handheld, usb-host]
+versions:
+  - version: v1.7
+    date: 2026-12-14
+    url: https://github.com/antoniojlara/FM1-Loader-T-Embed/releases/tag/v1.7
+    notes: First public release; installs from /fm1, verified backups, restore with or without a prior copy, deletion from the lists, no Wi-Fi.

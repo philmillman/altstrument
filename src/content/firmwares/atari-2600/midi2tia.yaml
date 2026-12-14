@@ -1,0 +1,38 @@
+device: atari-2600
+name: midi2tia
+kind: tool
+summary: Python tool that fits a MIDI file to the TIA's pitches and writes the song as data for a small 6502 player, with a WAV preview and an optional 4K demo ROM.
+description: >-
+  Reads a MIDI file, picks a melody, a bass and a drum part, and maps the notes to the pitch values the 2600's sound chip
+  can make. It writes a WAV that models how Stella plays the result, a report of how far each note lands from true pitch
+  and what the song costs in bytes, and the song as DASM assembly data. One fixed 6502 player, called once per frame,
+  plays any song the tool makes, with the melody on one TIA channel, the bass on the other and drum hits borrowing the
+  bass channel for a few frames.
+
+  The tool needs only Python 3.8 and runs on Windows, Mac and Linux. DASM is needed to build a ROM and Stella to hear it.
+  The repository also holds five example songs, a how-to for getting a song into a game, and tests for the MIDI reader,
+  drums and volume steps.
+status: active
+authors:
+  - name: Newbroo Games LLC
+    url: https://github.com/Newbroo-Games
+source: https://github.com/Newbroo-Games/midi2tia
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The tool (midi2tia.py and m2t/) is GPL version 2 or any later version; its TIA sound model is translated from Stella's
+  source. The 6502 player in player/ is MIT. Of the example songs, three are GPL-2.0 and two are public domain.
+homepage: https://github.com/Newbroo-Games/midi2tia
+distribution: source-only
+requires_stock: Python 3.8 or later; DASM and Stella to build and test a ROM
+install_notes: >-
+  Clone the repository and run midi2tia.py with a MIDI file; --list shows the file's parts and suggests a command. Add
+  --rom with the path to DASM to write a 4K demo ROM, or use --asm or --songs to get data for the player in player/ and
+  include it in your own game. Nothing is written to a console or cartridge by the tool itself.
+brick_risk: false
+tags: [midi, converter, music-tool, chiptune]
+versions:
+  - version: main @ d99a946
+    date: 2026-12-14
+    url: https://github.com/Newbroo-Games/midi2tia/commit/d99a946
+    notes: No tagged releases; this is the latest commit.

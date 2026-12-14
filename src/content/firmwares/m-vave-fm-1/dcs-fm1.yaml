@@ -19,17 +19,35 @@ source_status: open
 license: GPL-3.0-only
 license_notes: >-
   The repository carries a GPL-3.0 LICENSE. The firmware builds on fm1-base and felucca-bsp (MPL-2.0), whose licence text is
-  vendored beside the flash tool. The built .fwsc contains JieLi SDK blobs and is not distributed; the release holds only
-  the Windows mapper.
-distribution: source-only
+  vendored beside the flash tool. The built .fwsc contains JieLi SDK blobs. The first release holds only the Windows
+  mapper; from v0.2.1 the mapper's installer and zip bundle the built package and M-Flasher (MIT), and the release notes
+  list the licences (fm1-base and felucca-bsp MPL-2.0, JieLi SDK files Apache-2.0), whose texts are in the licenses folder.
+distribution: download
 install_notes: >-
-  Build firmware/dcs_fm1 inside an fm1-base checkout (JieLi toolchain in Docker plus the AC79 SDK files), then install the
-  package with M-Flasher; the release's Windows mapper (setup.exe or portable zip) also has a firmware window with backup
-  and restore buttons. DCS-BIOS is needed for DCS mode. The author reports installing on an FM-1 with m-bootloader after
+  Install the release's Windows mapper (setup.exe or portable zip). Its firmware window backs up the current firmware, then
+  installs the bundled DCS firmware with the bundled M-Flasher; keep the backups folder, since going back from another PC
+  needs it. You can also build firmware/dcs_fm1 inside an fm1-base checkout (JieLi toolchain in Docker plus the AC79 SDK
+  files) and install the package with M-Flasher. DCS-BIOS is needed for DCS mode and is not bundled. The author reports installing on an FM-1 with m-bootloader after
   two identical full backups; back up the same way.
 brick_risk: false
 tags: [utility, usb-midi, midi, performance, ui]
 versions:
+- version: v0.2.3
+  date: 2026-12-13
+  url: https://github.com/designloves2/DCS-FM1/releases/tag/v0.2.3
+  notes: Pre-release. Shows a volume bar and number at the bottom centre of the screen when the MASTER knob is turned in macro mode.
+- version: v0.2.2
+  date: 2026-12-13
+  url: https://github.com/designloves2/DCS-FM1/releases/tag/v0.2.2
+  notes: Pre-release. Locks DCS mode when DCS-BIOS is missing and shows install guidance from the DCS World menu entry. The notes list a real DCS connection and a firmware switch on another PC as not yet checked.
+- version: v0.2.1
+  date: 2026-12-13
+  url: https://github.com/designloves2/DCS-FM1/releases/tag/v0.2.1
+  notes: Pre-release. From this version the mapper bundles M-Flasher and the DCS firmware package, so the firmware switch can work on another PC, and the notes list the licences. The firmware switch backs up the current firmware under Documents\DCS-FM1\backups first.
+- version: v0.2.0
+  date: 2026-12-13
+  url: https://github.com/designloves2/DCS-FM1/releases/tag/v0.2.0
+  notes: Pre-release. Redraws the mapper with a side menu, a macro card list with an edit panel and a two-column DCS editor, adds screen brightness and media-key macros, knob speed, MASTER as system volume and PRESETS paging the FM-1 list, saves and loads settings, and fixes the firmware switch not recognising the DCS firmware. Neither the firmware package nor M-Flasher is included.
 - version: v0.1.0
   date: 2026-12-13
   url: https://github.com/designloves2/DCS-FM1/releases/tag/v0.1.0

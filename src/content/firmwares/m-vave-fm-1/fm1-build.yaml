@@ -11,7 +11,7 @@ description: >-
   with GitHub's build-provenance action and creates the release. Anyone can then check a downloaded package against
   its commit with the GitHub CLI's attestation verify command. The README says the attestation shows which commit
   and build produced a file and does not mean the firmware is safe. Changes ship as new tags rather than moved ones,
-  and v1 is the only tag so far. It was first tested with Shine On.
+  and v1 and v2 are the tags so far. It was first tested with Shine On.
 status: active
 authors:
 - name: Sven Trogus (zvenson)
@@ -22,12 +22,16 @@ license: MIT
 homepage: https://github.com/zvenson/fm1-build
 distribution: source-only
 install_notes: >-
-  Add a workflow file to a firmware repository that calls zvenson/fm1-build/.github/workflows/build.yml@v1 with
+  Add a workflow file to a firmware repository that calls zvenson/fm1-build/.github/workflows/build.yml@v2 with
   the build command and package glob, and push a version tag; the README gives the full example and the inputs.
   It flashes nothing and needs no device.
 brick_risk: false
 tags: [sdk, utility, platform, open-source]
 versions:
+- version: v2
+  date: 2026-12-14
+  url: https://github.com/zvenson/fm1-build/tree/v2
+  notes: Git tag; no GitHub release page. Per the commits since v1, the workflow runs with least privilege, pinned downloads and Node 24, is audited by zizmor on every push and weekly, and installs Pillow 13.0.0.
 - version: v1
   date: 2026-10-18
   url: https://github.com/zvenson/fm1-build/tree/v1

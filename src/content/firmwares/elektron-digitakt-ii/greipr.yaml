@@ -2,13 +2,14 @@ device: elektron-digitakt-ii
 runs_on: [monome-norns]
 name: Greipr
 kind: tool
-summary: monome norns script that sits between external MIDI controllers and a Digitakt II, adding jump-free pickup, multi-destination macros, scene snapshots with morphing, LED feedback and read-only SysEx state sync.
+summary: monome norns script, also ported to a Web MIDI app, that sits between external MIDI controllers and a Digitakt II, adding jump-free pickup, multi-destination macros, scene snapshots with morphing, LED feedback and read-only SysEx state sync.
 description: >-
   Controllers are bound by twisting a knob and then a Digitakt II encoder, including relative encoder formats and
   touchstrips. A mapping can drive several Digitakt II parameters across tracks and FX, with per-target modes (pickup,
   absolute, scale, glide, toggle, set, nudge), curves and ranges. Up to four scene snapshots can be captured and morphed
   between. Outgoing feedback rules light controller LEDs and rings from the Digitakt II's state. Profiles are saved as
-  YAML files.
+  YAML files. The repository also holds a web port, built as an installable web app with the same Lua engine running in the
+  browser, that talks to the controllers and the Digitakt II through Web MIDI.
 
   Greipr reads the unit's parameters, kit and project settings by SysEx and never sends SysEx write messages.
 status: active
@@ -26,11 +27,16 @@ install_notes: >-
 brick_risk: false
 tags: [midi, controller, mapping, macros, norns]
 versions:
+  - version: main @ db12473
+    date: 2026-12-14
+    url: https://github.com/sasha-ilatovskii/greipr/commit/db12473963152efe6b90249af4cbf41d7cc12746
+    notes: >-
+      No tagged releases; this is the latest commit, a merge. Since the previous row the commits list releases v0.3.1 and v0.3.2 (landscape navigation and list row fixes) and v0.4.0 (batched snapshots and a scope inspector, bulk watch, the OFL Departure Mono font, overlay scrollbars and desktop and live-view changes).
   - version: main @ e56c471
     date: 2026-12-13
     url: https://github.com/sasha-ilatovskii/greipr/commit/e56c471e2184f379d0d18cad34c0bfb61cc1891c
     notes: >-
-      No tagged releases; this is the latest commit, a merge. Since the previous row it adds a Web/PWA port, YAML profiles, a touch hardware UI and three-colour dithered Live visuals, listed in the commit as release v0.3.0.
+      Since the previous row it adds a Web/PWA port, YAML profiles, a touch hardware UI and three-colour dithered Live visuals, listed in the commit as release v0.3.0.
   - version: main @ e9088f0
     date: 2026-12-10
     url: https://github.com/sasha-ilatovskii/greipr/commit/e9088f012fe291ba0e18501906ba61609b446e2b

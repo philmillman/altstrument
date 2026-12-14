@@ -1,0 +1,29 @@
+device: m-vave-fm-1
+name: FM-1 Emulator for macOS (lemvpt)
+kind: tool
+summary: >-
+  Native macOS app for Apple silicon that wraps the fm1-live engine of fm1-emu in a window with a firmware picker, computer-keyboard mapping, MIDI input and output with MIDI learn, and WAV recording.
+description: >-
+  The Swift app starts fm1-live as a helper process in an embedded mode, which a small patch to the engine adds, and draws the panel itself. A toolbar search field lists the .fwsc packages placed next to the app or in a firmware folder and restarts the engine on the chosen one, keeping a separate saved flash for each. Settings cover a key mapping for every note, button and encoder, MIDI input devices with a channel filter, MIDI output, MIDI learn for knobs and buttons, panel theme, emulated clock and audio buffer. No firmware is included. The README says the app and the engine patch were written by an AI assistant, had limited testing on one Apple-silicon Mac, and that MIDI has not been tried with real hardware.
+status: active
+authors:
+  - name: lemvpt
+    url: https://github.com/lemvpt
+  - name: Joakim Eriksson (joakimeriksson)
+    url: https://github.com/joakimeriksson
+source: https://github.com/lemvpt/FM1-EMU
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. The README says the emulation engine is Joakim Eriksson's fm1-emu (MIT) and that the app front end and the engine patch are released under the same licence. The repository holds a prebuilt fm1-live binary and an unsigned, not notarised app bundle and disk image of its own build; it contains no firmware package.
+based_on: m-vave-fm-1/fm1-emu
+distribution: download
+install_notes: >-
+  Download FM1-EMU.dmg from the release (Apple silicon, macOS 12 or later; Intel is not supported). The app is ad-hoc signed and not notarised, so macOS may ask you to right-click and choose Open or to run xattr -cr on it. Supply your own .fwsc packages. Nothing is written to an FM-1.
+brick_risk: false
+tags: [emulator, desktop, macos, midi]
+versions:
+  - version: v1.0
+    date: 2026-12-14
+    url: https://github.com/lemvpt/FM1-EMU/releases/tag/v1.0
+    notes: First release; the disk image of the macOS app.

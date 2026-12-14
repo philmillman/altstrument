@@ -1,0 +1,27 @@
+device: m-vave-smc-mixer
+name: FLOW STATE
+kind: tool
+summary: >-
+  Electron desktop app for macOS that turns the SMC-Mixer's eight faders and eight encoders into controls for a generative sound engine of four layers and a live visual field, with MIDI learn. A V1 prototype.
+description: >-
+  Reads the mixer over USB MIDI with a native Node addon and uses MIDI learn instead of fixed CC numbers, covering CC and 14-bit pitch bend messages and the relative encoder range of the mixer's DAW mode. The faders set Energy, Groove, Style, Tempo, Density, Percussion, Texture and Transition, and the encoders set Space, Filter, Grain, Drive, Form, Motion, Visual Density and Color. The sound is procedural synthesis in four layers (Atmos, Synth, Bass, Rhythm) in the browser's Web Audio, drawn alongside a canvas visual engine, and mappings are kept in local storage. The README lists what is missing in this version: scene saving, audio import, recording and LED feedback to the controller. The mixer keeps its stock firmware, in User mode for the simplest setup.
+status: active
+authors:
+  - name: zsk020508-hub
+    url: https://github.com/zsk020508-hub
+source: https://github.com/zsk020508-hub/K-flow_V1
+source_status: open
+license: MIT
+license_notes: >-
+  There is no LICENSE file. package.json declares the licence as MIT, and that is the only statement.
+distribution: source-only
+requires_stock: Stock SMC-Mixer firmware, in User mode (DAW mode also recognised)
+install_notes: >-
+  Needs macOS 12 or later and Node.js 20. Run npm install, npm run rebuild and npm start, or npm run dist:mac to build a DMG. Connect the mixer by USB-C, choose its input in the app, and use MIDI learn on each control. Nothing is written to the device.
+brick_risk: false
+tags: [generative, visuals, midi, electron, macos, web-audio]
+versions:
+  - version: main @ 012537e
+    url: https://github.com/zsk020508-hub/K-flow_V1/commit/012537eebbd572b183b0a146838281d96e259b00
+    date: 2026-12-14
+    notes: No tagged releases; this is the latest commit.

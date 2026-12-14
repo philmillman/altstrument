@@ -1,0 +1,52 @@
+device: boss-katana-mkii
+name: Kaze-Katana
+kind: tool
+summary: ESP32-S3 firmware that plugs into the Katana MkII's USB port as a host and gives it a Wi-Fi patch editor in a phone or desktop browser, plus a Bluetooth MIDI link for wireless foot controllers.
+description: >-
+  Runs on an ESP32-S3 DevKitC board connected to the amp's USB-B jack, where it acts as a USB host and exchanges Roland SysEx
+  messages with the amp. The board serves a patch editor, called Wireless Katana Studio, from its own flash at kaze-katana.local.
+  The editor works as an installable web app and covers channels, amp types including the hidden ones, effect knobs, a
+  drag-and-drop signal chain, global settings, saving to a channel and import and export of Boss Tone Studio .tsl sets. A Bluetooth MIDI
+  central in the firmware pairs with pedals such as the M-VAVE Chocolate and the Sonicake Pocket Control and maps their program
+  and control changes to channels, effect switches, tap tempo and volume. Updates go in over USB from a browser or over Wi-Fi from
+  GitHub releases. The repository also holds a 3D-printable battery enclosure for the board and a six-button DIY footswitch wiring.
+  The amp's own firmware is not changed.
+status: active
+authors:
+  - name: narioinc
+    url: https://github.com/narioinc
+source: https://github.com/narioinc/kaze-katana
+source_status: open
+license: Apache-2.0
+distribution: download
+homepage: https://narioinc.github.io/kaze-katana/
+install_notes: >-
+  Flash the ESP32-S3 board with the merged binary from a release using esptool, or from the editor's flash button in Chrome or
+  Edge. Join the Kaze-Katana-Setup Wi-Fi network once to enter home Wi-Fi details, then plug the board's OTG port into the amp.
+  Moving from v0.1.0 to v0.2.0 or later needs one USB flash because the partition table changed. The committed firmware binaries
+  are the project's own builds.
+brick_risk: false
+tags: [editor, controller, esp32, usb-host, ble-midi, sysex, pwa, ota, foot-controller, 3d-printable, open-source]
+image:
+  url: https://raw.githubusercontent.com/narioinc/kaze-katana/main/assets/kaze-katana-banner.svg
+  alt: "Dark banner with a drawn katana sword inside an orange ring and the text KAZE-KATANA, ESP32-S3 USB-host bridge and wireless patch studio for the Boss Katana MkII"
+  credit: narioinc
+  source_url: https://github.com/narioinc/kaze-katana
+  first_party: true
+versions:
+  - version: v0.4.0
+    date: 2026-12-14
+    url: https://github.com/narioinc/kaze-katana/releases/tag/v0.4.0
+    notes: Adds battery power management with a five-minute deep sleep when the amp is unplugged, duty-cycled Bluetooth scanning, and a way to disconnect and reconnect a paired pedal from the editor.
+  - version: v0.3.0
+    date: 2026-12-14
+    url: https://github.com/narioinc/kaze-katana/releases/tag/v0.3.0
+    notes: Adds the Bluetooth MIDI central for foot controllers, an RGB status LED, an update check against GitHub releases from the board's own page, and the slim 3D-printable enclosure.
+  - version: v0.2.0
+    date: 2026-12-13
+    url: https://github.com/narioinc/kaze-katana/releases/tag/v0.2.0
+    notes: Adds the editor served from the board as an installable web app, Wi-Fi updates with a dual-partition layout, save to channel, .tsl import and export, deeper effect knobs and a six-button footswitch input.
+  - version: v0.1.0
+    date: 2026-12-13
+    url: https://github.com/narioinc/kaze-katana/releases/tag/v0.1.0
+    notes: First release with the USB host MIDI driver, Wi-Fi setup, a binary WebSocket server and the first version of the editor.

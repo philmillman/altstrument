@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: GMACHINE
 summary: >-
-  Euclidean drum machine for the FM-1 with two synthesized drum engines (analogue and a 2-operator FM set), black-key voice select, independent tracks of up to 32 steps and no samples. Not yet run on hardware.
+  Euclidean drum machine for the FM-1 with two synthesized drum engines (analogue and a 2-operator FM set), a track per black key, independent tracks of up to 32 steps and no samples. Not yet run on hardware.
 description: >-
-  Built on fm1-base. SEQ switches between live play and a Euclidean view where K1 sets pulses, K2 the length from 1 to 32 steps, K3 the rotation and K4 the swing, and a hit polygon is drawn for the pattern. The ENV button selects the analogue engine, with voice recipes adapted from the author's zoomy-fm1, and the LFO button selects the FM engine. Black keys choose the drum voice and white keys audition it or toggle steps, and an EDIT page holds sound parameters with ADSR and filter shaping. A browser emulator is published. The README says the host tests pass and the firmware is not flashed yet, with a warning to back up with M-Flasher and never to erase the first 0x4000 bytes.
+  Built on fm1-base. SEQ switches between live play and a Euclidean view where K1 sets pulses, K2 the length from 1 to 32 steps, K3 the rotation and K4 the swing, and a hit polygon is drawn for the pattern. The ENV button selects the analogue engine, with voice recipes adapted from the author's zoomy-fm1, and the LFO button selects the FM engine. As of the latest commits the first eight black keys select tracks and the ALGO knob picks the drum voice, white keys audition it or toggle steps, and holding a step while turning a knob sets a per-step parameter lock. An EDIT page holds sound parameters with ADSR and filter shaping. A browser emulator is published. The README says the host tests pass and the firmware is not flashed yet, with a warning to back up with M-Flasher and never to erase the first 0x4000 bytes.
 status: active
 authors:
 - name: Gary Burton
@@ -27,6 +27,10 @@ image:
   source_url: https://github.com/garyburton/gmachine-fm1
   first_party: true
 versions:
+- version: main @ 7793ee5
+  date: 2026-12-13
+  url: https://github.com/garyburton/gmachine-fm1/commit/7793ee57e1ead7e476fe68c2eb6e6cf7e6167c9b
+  notes: No tagged releases; this is the latest commit. Since the previous row the firmware adds Elektron-style parameter locks (three per step, set by holding a step and turning a knob), makes the first eight black keys select tracks 1 to 8, and boots with four tracks.
 - version: main @ ec674ba
   date: 2026-12-12
   url: https://github.com/garyburton/gmachine-fm1/commit/ec674bad5b0b7f38385470ea769a93da412abf7e

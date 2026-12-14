@@ -1,0 +1,46 @@
+device: m-vave-fm-1
+kind: tool
+name: FM1 Skiff for iPad
+summary: >-
+  iPad and iPhone app, also a Home Screen web page, that runs Skiff 2.8 offline on a touch panel laid out like the FM-1 and can load other FM-1 firmwares from The Firmware Hub into an emulator.
+description: >-
+  A SwiftUI shell around a web front end. Skiff 2.8 runs from the browser build of its own source compiled to WebAssembly,
+  with Skiff's high-resolution screen renderer, through an AudioWorklet. The panel has a landscape layout like the FM-1's
+  and a portrait layout, multi-touch so HOME can be held while a key is pressed, draggable knobs, an adjustable keyboard
+  and an optional set of 16 drum pads. A Firmware button lists the Hub's firmwares, downloads a package and runs it in
+  Joakim Eriksson's fm1-emu, which is fetched from its site on first use, with saves kept per firmware on the device.
+  A USB or Bluetooth MIDI keyboard plays into the emulated MIDI input. USB, the editor and the TRS jack are not
+  available, and nothing is written to a real FM-1. The repository's only branch is named like a Claude Code session
+  branch, and the commit messages credit Claude as co-author.
+status: active
+authors:
+  - name: zabglz
+    url: https://github.com/zabglz
+source: https://github.com/zabglz/FM1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSE give GPL-3.0-only because it bundles Skiff (GPL-3.0-only, illuminus5). Other parts keep their own
+  terms: fm1-emu (MIT, Joakim Eriksson), the xBR-lv2 shader (MIT, Hyllian) and the DotGothic16 font (SIL OFL 1.1). Firmwares
+  in the library are downloaded from their authors and are not in the repository.
+homepage: https://zabglz.github.io/FM1/
+based_on: m-vave-fm-1/skiff
+distribution: download
+install_notes: >-
+  Three routes in the README. Download the repository ZIP, open FM1Skiff.swiftpm in Swift Playgrounds on an iPad and run
+  it. Or open it in Xcode 15 or later on a Mac and run it on the iPad (a free Apple ID needs a re-run every 7 days). Or
+  use the GitHub Pages web version in Safari and add it to the Home Screen; Safari has no Web MIDI, so MIDI input needs the
+  app. It writes nothing to an FM-1.
+brick_risk: false
+tags: [emulator, ios, web, touch, drum-pads, skiff]
+image:
+  url: https://raw.githubusercontent.com/zabglz/FM1/claude/optimistic-knuth-k2gq6y/docs/landscape.png
+  alt: FM1 Skiff in landscape on an iPad, an FM-1 style panel in black with Skiff's six-track screen showing ACID, PAD, PULSE LD, DRUM KIT and PIANO tracks, four knobs, twelve buttons and two rows of keys
+  credit: zabglz
+  source_url: https://github.com/zabglz/FM1
+  first_party: true
+versions:
+  - version: claude/optimistic-knuth-k2gq6y @ 93c6b78
+    date: 2026-12-14
+    url: https://github.com/zabglz/FM1/commit/93c6b78107ec667e31791843dd85bc65a3f985da
+    notes: No tagged releases; this is the latest commit.

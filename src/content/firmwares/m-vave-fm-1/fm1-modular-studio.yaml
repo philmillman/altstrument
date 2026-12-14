@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: FM-1 Modular Studio
+summary: >-
+  Modular synth firmware for the FM-1 with four voices, a 4x4 path sequencer, a Euclidean rhythm generator and MIDI and Wi-Fi pages, plus a browser patch editor that builds the package; checked only in an emulator so far.
+description: >-
+  The repository holds a C firmware (FM1_MODULAR_RACK, version 0.2) on the dinghy platform with fixed-point DSP for the
+  FM-1's chip. It has four voices with an oscillator and wavetable stage, a state-variable filter, envelope, LFO, drive,
+  bit crusher and a stereo delay, a path sequencer that walks a 4x4 grid in eight patterns with six scales, and a
+  Euclidean trigger generator. Further pages cover USB and TRS MIDI in and out, clock sync, Wi-Fi state and modes for
+  linking an Ableton Move. A Python build script also packages M-VAVE's open V14 SDK, and a local web editor lets
+  modules be patched together, mapped to the K1 to K4 knobs and buttons and built into a .fwsc. The README says the
+  firmware has been run in the fm1-emu emulator and does not mention a test on a real FM-1. The repository also carries
+  AI-agent configuration (MCP server settings, skills), a Colab notebook and a feature table of other FM-1 firmwares,
+  none of which is part of the firmware.
+status: active
+authors:
+  - name: tessie1993
+    url: https://github.com/tessie1993
+source: https://github.com/tessie1993/fm1-modular-studio
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository has no LICENSE file. The firmware source, firmware/rack_src/fm1_modular_rack.c, carries an
+  SPDX-License-Identifier of GPL-3.0-only in its header, and the platform it is built on (zvenson/dinghy) is GPL-3.0-only.
+  The editor, scripts and other files state no licence.
+distribution: source-only
+install_notes: >-
+  No release is published. The README's quick start runs scripts/setup-env.sh to fetch the JieLi toolchain, the AC79 SDK
+  and the other vendor repositories, then python3 firmware/build_fm1_modular_rack.py to make build/FM1_MODULAR_RACK.fwsc,
+  or the editor's build button. The README shows it only in fm1-emu. As with other FM-1 firmware, installing is
+  recoverable through the FM-1's USB rescue mode.
+brick_risk: false
+based_on: m-vave-fm-1/dinghy
+tags: [synth-engine, modular, sequencer, euclidean, midi, wifi, editor, web, emulator]
+versions:
+  - version: main @ 211ffba
+    date: 2026-12-14
+    url: https://github.com/tessie1993/fm1-modular-studio/commit/211ffba8a80e66b9e2c4a021d0e82acf3b44d280
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,51 @@
+device: m5stack-cardputer-zero
+name: FM-Zero
+summary: >-
+  Runs ten of the FM-1's fm1-dock synths natively on the Cardputer Zero, each shown as a card with its own screen, a stub
+  of page and knob names, and the typewriter keyboard mapped to notes, knobs and pages.
+description: >-
+  Each synth is the C source of an fm1-dock module, built as a shared library and loaded by a small host that supplies
+  the screen, the clock, saved settings and a sound thread, so the synth code itself is unchanged and, by the README's
+  measurements, takes 6 to 16 percent of one of the four cores. The ten are Carpenterian, Cosmique, Effin Guitars,
+  Harder Better Farter Stronger, Holly Jolly Xmas, Kilt, La Disco Gigique, Nastro, Robotique and Tokyo Twilight, all by
+  the same author as Emuwave. A deck of cards chooses the synth. Inside one, the synth's own screen sits on the left, the
+  right shows its pages on the Z to M keys and its four knobs on the number keys, and FN and H draws the whole keymap.
+  Settings and presets are saved between runs. It installs from a Debian package, has a simulator for macOS and Linux,
+  and is submitted to the CardputerZero Store. It is not firmware for an FM-1; MIDI input from a keyboard is not
+  handled yet.
+status: active
+authors:
+  - name: Santein
+    url: https://github.com/Santein
+source: https://github.com/Santein/fm-zero
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0-only (LICENSE and README). It builds on Joakim Eriksson's fm1-dock (GPL-3.0-only), whose module interface and
+  drawing code it reimplements as the host, and each synth submodule keeps its own licence and author.
+homepage: https://github.com/Santein/fm-zero
+distribution: download
+requires_stock: CardputerZero Debian image
+install_notes: >-
+  On the Cardputer Zero's CLI app, download fm-zero_arm64.deb from the latest release and run sudo apt install on it,
+  and FM-Zero appears in the launcher; repeat the two commands to update, or remove it with sudo apt remove fm-zero.
+  Presets stay in ~/.local/share/fm-zero until deleted. Nothing on the device's system image is replaced. The README says
+  it has been played on a Cardputer Zero running Debian 13.
+brick_risk: false
+based_on: m-vave-fm-1/fm1-dock
+tags: [synth, synth-engine, fm-synthesis, guitar, drum-machine, handheld]
+image:
+  url: https://raw.githubusercontent.com/Santein/fm-zero/main/docs/media/effin.png
+  alt: FM-Zero running Effin Guitars, with a guitar picture, pedal icons and knob values on the left and a stub naming the AMP page and its knobs on the right
+  credit: Santein
+  source_url: https://github.com/Santein/fm-zero
+  first_party: true
+versions:
+  - version: v0.3.0
+    date: 2026-12-14
+    url: https://github.com/Santein/fm-zero/releases/tag/v0.3.0
+    notes: Renames the project FM-Zero and adds its CardputerZero Store listing.
+  - version: v0.2.0
+    date: 2026-12-14
+    url: https://github.com/Santein/fm-zero/releases/tag/v0.2.0
+    notes: Ten synths on the deck, with a film of the deck and an install guide.

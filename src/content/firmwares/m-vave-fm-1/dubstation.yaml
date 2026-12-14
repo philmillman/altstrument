@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: DuB StatioN
 summary: >-
-  Two-deck MP3 player firmware for the FM-1 that reads a USB stick, crossfades tracks with a tempo-matched automix, and adds a dub siren with a feedback echo and sixteen sample pads.
+  Two-deck MP3 player firmware for the FM-1 that reads a USB stick, crossfades tracks with a tempo-matched automix, and adds a four-band ISO filter with kill switches, a dub siren with a ping-pong tape echo and a reverb.
 description: >-
-  A firmware built on fm1-base and felucca-bsp that turns the FM-1's USB port into a host for a FAT16 or FAT32 stick holding MP3 files and M3U playlists. Two decks play and overlap at the end of each track, and the automix lines up the incoming track's beat with the outgoing one by adjusting its speed. Each deck has a fader, bass and treble, a DJ filter and a fine tempo control, and a headphone pre-listen. A track can be queued by hand for deck A or B. The black key before the last runs a dub siren, an oscillator swept by an LFO, and the FX button opens a feedback echo whose time, feedback and tone knobs slide while it rings. The sixteen white keys trigger one-shot MP3 samples from a SAMPLES folder on the stick, up to four at once. The notice and README are in French. The notice says the firmware was tried once on a real FM-1 with a version before the latest DJ filter fix, that RAM is almost full, and that a stick that stalls longer than the 371 ms deck buffer can make a deck drop out.
+  A firmware built on fm1-base and felucca-bsp that turns the FM-1's USB port into a host for a FAT16 or FAT32 stick holding MP3 files and M3U playlists. Two decks play and overlap at the end of each track, and the automix lines up the incoming track's beat with the outgoing one by adjusting its speed. Each deck has a fader, bass and treble, a DJ filter and a fine tempo control, and a headphone pre-listen. A track can be queued by hand for deck A or B. The first four white keys are kill switches for a four-band ISO filter whose curve is drawn on screen, and the reverb has its own page on the ENV button. The black key before the last runs a dub siren, an oscillator swept by an LFO, and the FX button opens a ping-pong tape echo with drive and wow. The sample pads of the first version were removed because they did not work reliably. The screens, notice and README are in English since 1.1.0, and the README has a screenshot of every page. The notice says the firmware was tried once on a real FM-1 with a version before the DJ filter fix, that RAM is almost full, and that a stick that stalls longer than the 371 ms deck buffer can make a deck drop out.
 status: active
 authors:
 - name: altessproduction
@@ -16,11 +16,19 @@ license_notes: >-
 based_on: m-vave-fm-1/fm1-base
 distribution: download
 install_notes: >-
-  The repository holds a built package, firmware/dubstation.fwsc, with no release page. Write it with the fm1-base loader page in Chrome or Edge over USB, or build it from source with fm1-base's tools/build.py (JieLi toolchain needed). The notice says to keep a way back to the previous firmware: hold REC while switching on to enter update mode, a shortcut from fm1-base.
+  Download dubstation.fwsc from the release page, or take it from the firmware folder, and write it with the fm1-base loader page in Chrome or Edge over USB. The release notes say it includes the update loader and installs from V15 or another firmware and uninstalls back. It can also be built from source with fm1-base's tools/build.py (JieLi toolchain needed). The notice says to keep a way back to the previous firmware: hold REC while switching on to enter update mode, a shortcut from fm1-base.
 brick_risk: false
-tags: [fx, delay, sampler, performance, emulator, usb-host, fork]
+tags: [fx, delay, filter, reverb, dj, performance, emulator, usb-host, fork]
 versions:
-- version: main @ e565100
-  date: 2026-12-13
-  url: https://github.com/altessproduction/DuB-StatioN-FM1/commit/e565100ea701997745f5d9fde1ab3523a85915b8
-  notes: No tagged releases; this is the latest commit.
+- version: 1.1.0
+  date: 2026-12-14
+  url: https://github.com/altessproduction/DuB-StatioN-FM1/releases/tag/v1.1.0
+  notes: Translates every screen string, the notice and the checklist to English, renames siren page 1 to PRESET, WAVE, PITCH, ECHO and REVERB, and adds a README guide with a screenshot of every page and a control map on a photo of the panel. Identity FM-1_23456010100.
+- version: 1.0.1
+  date: 2026-12-14
+  url: https://github.com/altessproduction/DuB-StatioN-FM1/releases/tag/v1.0.1
+  notes: Fixes the reverb's ROOM setting saturating the mix and burying the siren's echo; the return is now staged against the comb bank's build-up with its own soft knee. Identity FM-1_23456010001.
+- version: 1.0.0
+  date: 2026-12-14
+  url: https://github.com/altessproduction/DuB-StatioN-FM1/releases/tag/v1.0.0
+  notes: First release, with two MP3 decks, tempo automix, M3U playlists, a four-band ISO filter with kill switches, the dub siren with a ping-pong tape echo, a master reverb and a logo on the boot screen. Identity FM-1_23456010000, update loader included.

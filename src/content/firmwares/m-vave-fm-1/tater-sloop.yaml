@@ -1,0 +1,48 @@
+device: m-vave-fm-1
+name: TATER for SLOOP 2.8.5
+summary: >-
+  SLOOP 2.8.5 with the TATER lesson player built in: a 30-lesson course from a first drum beat to an arranged song, in
+  English or French, with instructions on the FM-1 screen and each step checked before the lesson moves on.
+description: >-
+  The title screen offers Just play (OCT-), which opens SLOOP 2.8.5, and Start lesson (OCT+), which opens a lesson
+  overview and list. During a lesson a strip over SLOOP's own page says what to do, the button to press flashes, and the
+  player waits until the step is done; holding OCT- and OCT+ together returns to the lesson's opening card. Lessons
+  arrive as a pack sent over USB, without reflashing, and the FM-1 holds one pack at a time. The installer offers three:
+  Learn How to Make a Song, the 30-lesson Teachie Beachie course fitted to SLOOP 2.8.5 (beats, bass lines, chords,
+  effects and arranging), the same course in French (Crée ton premier morceau; the FM-1's own menus stay in English),
+  and One Step Early, a single lesson made from a narrated video, in which the player builds a 96 BPM hip-hop beat or
+  plays flute over the finished loop. Some lessons replace the working loop and sections A to D. Lessons are written
+  in Markdown and packed with the repository's tools, and a separate branch holds tools for turning a narrated video
+  and an exported song into a lesson with an AI coding assistant. The repository's test report says the full course
+  was played through on an emulator, and that the firmware install and some lessons were tried on a physical FM-1.
+  TATER for CoralFlower 8.0.1 is the same player fitted to CoralFlower.
+status: active
+authors:
+- name: Davy DeGravy
+  url: https://github.com/davydegravy
+source: https://github.com/davydegravy/tater-sloop2
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text, and the README says SLOOP's firmware code is GPL-3.0-only. SLOOP's fonts,
+  sounds, artwork and SDK components keep their own notices, collected in the licence archive attached to the release.
+  The bundled Google Sans lesson font is under the SIL OFL.
+homepage: https://davydegravy.github.io/tater-sloop2/webapp/installer/
+based_on: m-vave-fm-1/sloop
+distribution: browser-installer
+requires_stock: m-bootloader on the unit (the installer page links its setup instructions)
+install_notes: >-
+  Installs from the project page in desktop Chrome or Edge over USB MIDI, in two steps. Step 1 installs the firmware
+  through m-bootloader: hold PLAY at power-on, choose MIDI MODE, then install; the page checks the device, board and
+  flash chip first. Step 2 sends a lesson pack with the FM-1 running normally, and replaces any pack already there.
+  Before changing firmware the author asks for a song export from the SLOOP editor (Song & sections → Export this
+  song), a full flash backup and a known recovery route. The page lists them: hold OCT- alone at power-on for USB
+  rescue, the FM-1 Transporter for hardware recovery, and M-VAVE's M-UPGRADE with the official firmware to go back to
+  stock. A .fwsc file for manual installation is attached to the release.
+brick_risk: false
+tags: [education, sequencer, groovebox, ui, ai-assisted]
+versions:
+- version: tater-sloop-2.8.5
+  date: 2026-12-15
+  url: https://github.com/davydegravy/tater-sloop2/releases/tag/tater-sloop-2.8.5
+  notes: First release, with the English and French courses and One Step Early.

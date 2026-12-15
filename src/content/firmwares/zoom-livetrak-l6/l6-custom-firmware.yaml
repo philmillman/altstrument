@@ -1,0 +1,28 @@
+device: zoom-livetrak-l6
+name: L6 Custom Firmware
+based_on: zoom-livetrak-l6/overdub-stereo-aux
+summary: >-
+  Patched OS for the original LiveTrak L6, made in the browser from the user's own copy of Zoom's v1.20 firmware, with custom sound-pad controls, a switchable stereo AUX send, nine MIDI controller pages, extended scenes and extra Editor-port SysEx messages.
+description: >-
+  The four sound pads become a settings page, an AUX send point selector, a controller-to-mixer switch and an AUX mute, and holding all four for two seconds returns them to Zoom's pad behaviour. Holding AUX 1 and AUX 2 switches between two mono sends and one stereo send placed by channel pan. Any encoder page can be held to turn it into six MIDI controller knobs, up to 54 in all, each with its own channel and CC, with adjustable sensitivity and a ramp for fast turns. Scenes A to C also store the stereo AUX, MIDI settings and controller pages, and a recall takes two presses. New SysEx messages on the Editor port let software read the mixer state and receive scene and mute notifications. The project builds on Thade O'Connor's zoom-l6-firmware toolchain and browser patcher and leaves out its overdub chain and take history. The author tested it on one mixer, and the repository has emulator-based tests. The L6max is not supported.
+status: active
+authors:
+  - name: Josh Francis
+    url: https://github.com/Bubasis
+source: https://github.com/Bubasis/zoom-livetrak-l6
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file covers the repository's own code and documentation, with copyright lines for Josh Francis and for Thade O'Connor's upstream portions. It does not cover Zoom's firmware, which is not included, and built images are subject to Zoom's terms for v1.20. The README notes that Zoom's license forbids altering its firmware without permission.
+homepage: https://bubasis.github.io/zoom-livetrak-l6/
+distribution: patch-your-own
+requires_stock: "1.20"
+install_notes: >-
+  Download Zoom's v1.20 firmware zip from Zoom, drop it on the patcher page, which builds L6.BIN on the user's computer and accepts only Zoom's exact file, then copy L6.BIN to the card's top folder, or send it from Chrome or Edge. Power on while holding PLAY/STOP to update. The bootloader is never changed, so copying Zoom's own L6.BIN to the card and updating the same way restores stock, after a full power-off with both USB cables and the batteries removed.
+brick_risk: false
+tags: [midi, controller-mode, patch, web]
+versions:
+  - version: v2.0.0
+    date: 2026-12-15
+    url: https://github.com/Bubasis/zoom-livetrak-l6/releases/tag/v2.0.0
+    notes: Ports the firmware to Zoom v1.20 and adds controller knob sensitivity and ramp, with a new SysEx command to read and set them.

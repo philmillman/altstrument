@@ -1,0 +1,26 @@
+device: ableton-move
+name: schwung-pianoteq
+summary: >-
+  Schwung sound generator that runs the user's own copy of Modartt's Pianoteq Linux ARM plugin on the Move, with preset selection, sound and effect controls, a velocity curve and a gain and buffer setup page.
+description: >-
+  Pianoteq is not included. The user downloads the Linux version of Pianoteq from Modartt, either the trial or a licensed copy, and a script copies its ARM LV2 plugin to the Move over SSH. A second script exports the preset table once on a computer by running the x86-64 standalone from the same download, and that table is installed on the Move as well. The module's pages cover instrument and preset choice, dynamics, condition, reverb and delay amounts, three effect-slot switches, the combo amp, velocity curves taken from the user's own keyboard calibration, output gain and render buffer. Pianoteq renders at a reduced internal rate with up to 48 voices on its own worker thread, and very dense playing with the sustain pedal held can crackle. A licensed copy is activated on the Move by a script that asks for the serial number over SSH. The README states the project is not affiliated with Modartt.
+status: active
+authors:
+  - name: Pascal Dubucq
+    url: https://github.com/pdubucq
+source: https://github.com/pdubucq/schwung-pianoteq
+source_status: open
+license: MIT
+license_notes: >-
+  The MIT license covers the module and its tools only. Pianoteq is commercial software by Modartt and is not in the repository; using it requires accepting Modartt's own license, and the trial plays in demo mode with some notes silent. Third-party components are listed in THIRD_PARTY_LICENSES.md.
+homepage: https://github.com/pdubucq/schwung-pianoteq#readme
+distribution: download
+requires_stock: Schwung installed on the Move, SSH access, and a Pianoteq for Linux download from Modartt
+install_notes: >-
+  Needs Schwung and a Pianoteq for Linux download from Modartt (trial or licensed), which the user supplies. Unpack pianoteq-module.tar.gz from a release into the Move's schwung/modules/sound_generators folder, or build it with Docker. Then run the repository's install script to copy the Pianoteq ARM plugin to the Move, build and install the preset table, and load the module into a Schwung slot. The first load takes about ten seconds.
+brick_risk: false
+tags: [synth-engine, physical-modeling]
+versions:
+  - version: v0.5.0
+    date: 2026-12-13
+    url: https://github.com/pdubucq/schwung-pianoteq/releases/tag/v0.5.0

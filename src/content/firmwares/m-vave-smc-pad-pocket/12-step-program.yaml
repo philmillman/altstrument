@@ -1,0 +1,43 @@
+device: m-vave-smc-pad-pocket
+name: 12-Step Program
+summary: >-
+  Replacement firmware that turns the SMC-PAD Pocket into a six-track synthesized drum machine with 12 steps per track, performance pads, spring reverb, Bluetooth audio and 8-channel USB audio.
+description: >-
+  The firmware replaces M-VAVE's on the Pocket and generates its own drum sounds on the device: kick, snare, hi-hat, struck metal,
+  industrial noise and mechanical impacts. Each track has its own loop length from 1 to 12 steps and its own clock division, so
+  loops of different lengths drift against each other. Pads held during play reshuffle the beat with fills, gate the tracks
+  rhythmically, or swap in a temporary mix or kit, and the beat returns when they are released. It has a spring reverb per track, a
+  master limiter stage, and eight kit, pattern and session slots kept on the device. Audio goes to a Bluetooth speaker or
+  headphones that the Pocket pairs with by itself, or over USB as an eight-channel interface (the stereo mix plus each track),
+  together with USB MIDI. It is a sketch built on the open-smc-pad-pocket platform for the Pocket's JieLi chip, plus a patch for
+  that platform. The repository also holds a browser installer and website, an FM drum engine taken from the author's earlier
+  Bigorna and Tonitor firmwares, and the project's own prebuilt firmware images.
+status: active
+authors:
+  - name: Nuno Zimas
+    url: https://github.com/nzimas
+source: https://github.com/nzimas/12-step-program
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL v3 text and the README says version 3 only for the firmware. The browser installer code and the
+  platform patch are MIT, after open-smc-pad-pocket, and the website and docs are MIT (LICENSING.md). The JieLi SDK libraries
+  that the platform build links keep their own terms and are not in the repository. The prebuilt images under docs/firmware are
+  the project's own build and the open-smc-pad-pocket installer and bootloader, not M-VAVE firmware.
+homepage: https://nzimas.github.io/12-step-program/
+distribution: browser-installer
+requires_stock: M-VAVE stock firmware, or a Pocket that already runs 12-Step Program
+install_notes: >-
+  Open the installer page in desktop Chrome, Edge or Opera, connect the Pocket over a USB data cable and follow the steps;
+  from the stock firmware it takes about a minute and one power cycle, and the same page updates a Pocket that already runs
+  the firmware. The install writes a bootloader and replaces M-VAVE's firmware, which the README says is not kept on the Pocket,
+  and no way back to the stock image is documented. Before the final step the stock firmware still starts; afterwards an
+  interrupted install leaves the pads dark until the installer is run again. The README warns that it may void the warranty.
+brick_risk: true
+based_on: m-vave-smc-pad-pocket/open-smc-pad-pocket
+tags: [drum-machine, sequencer, synth-engine, drums, reverb, usb-audio, bluetooth, usb-midi, controller-mode]
+versions:
+  - version: main @ ce46875
+    date: 2026-12-15
+    url: https://github.com/nzimas/12-step-program/commit/ce46875470a792b2c5c1a9e002ece3bb3efdb49e
+    notes: No tagged releases; this is the latest commit. The changelog lists 0.1, the first public release, dated 2026-12-15.

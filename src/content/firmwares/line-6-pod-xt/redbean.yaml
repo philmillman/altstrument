@@ -1,0 +1,42 @@
+device: line-6-pod-xt
+kind: tool
+name: Redbean
+summary: >-
+  VST3, Audio Unit and standalone plugin that runs the PODxt's own 3.01 firmware on an emulated 8051 host processor and SHARC DSP, so the sound is the unit's, with the front panel drawn in a web view. The user supplies the firmware file.
+description: >-
+  Redbean does not model the amp sounds. It emulates the unit's two processors in real time, using a SHARC core derived from MAME, and runs the firmware from Line 6's PODxt_3_01.xtf update file, which the user downloads from Line 6 after accepting its license agreement. The plugin unpacks the flash image into its app data folder once, so saved presets persist across projects. Until a firmware is installed a simple stand-in amp plays. The eight amp knobs, pedals and effect switches are host parameters that can be automated, MIDI from the host reaches the unit, and the display, buttons and encoders behave as on the hardware. One instance takes a large share of a CPU core, the unit's 39062.5 Hz rate is resampled to the host's, only firmware 3.01 is known to run, and model packs, USB audio and the FBV controller are not emulated. Installers are provided for Windows, macOS and Debian-based Linux.
+status: active
+authors:
+  - name: 60cycle
+    url: https://github.com/60cycle
+source: https://github.com/60cycle/redbean
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The LICENSE file is the AGPL version 3 text, and the README and THIRD-PARTY-NOTICES.md state version 3 without a later-version option. The SHARC interpreter in sim/sharc is adapted from MAME (BSD-3-Clause). The repository and releases contain no Line 6 firmware; the firmware stays under Line 6's license terms and the user downloads it from Line 6.
+homepage: https://github.com/60cycle/redbean#readme
+distribution: download
+requires_stock: PODxt firmware 3.01 (PODxt_3_01.xtf), supplied by the user from Line 6
+install_notes: >-
+  Install Redbean from a release installer or zip, then click the display or drop PODxt_3_01.xtf on the window once to add the firmware. The installers are not signed, so Windows and macOS ask for confirmation. Nothing is written to a PODxt, and a project never contains the firmware. The plugin checks GitHub once a day for a newer version while its window is open, and the README explains how to turn that off.
+brick_risk: false
+tags: [emulator, fx, vst3, au]
+image:
+  url: https://raw.githubusercontent.com/60cycle/redbean/main/ui/preview.png
+  alt: Redbean's drawn PODxt front panel with a red body, eight amp knobs, a display reading LOAD FIRMWARE, and buttons, on a desk with a tab sheet and a phone
+  credit: 60cycle
+  source_url: https://github.com/60cycle/redbean#readme
+  first_party: true
+versions:
+  - version: v0.1.1
+    date: 2026-12-12
+    url: https://github.com/60cycle/redbean/releases/tag/v0.1.1
+    notes: Stores the unit's current sound when the plugin or app closes, so late knob changes are kept.
+  - version: v0.1.0
+    date: 2026-12-12
+    url: https://github.com/60cycle/redbean/releases/tag/v0.1.0
+    notes: Adds ASIO on Windows and JACK on Linux for the standalone app.
+  - version: v0.0.1
+    date: 2026-12-11
+    url: https://github.com/60cycle/redbean/releases/tag/v0.0.1
+    notes: First release, a proof of concept.

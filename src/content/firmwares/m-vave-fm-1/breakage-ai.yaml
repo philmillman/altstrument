@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+name: Breakage AI
+kind: tool
+summary: >-
+  Eight agent skills and a Claude Code plugin that let Claude Code or Codex install Breakage on an FM-1, build break
+  banks and presets, and compose, play and record tracks through the unit.
+description: >-
+  Rights warning: the install skill can download sixteen classic breaks, with a Skull Snaps break in slot 13, from a
+  third-party site for personal use, after the user agrees; the repository carries no audio.
+
+
+  The skills are install, breaks, presets, track, mix, signal-graph, DnB arrangement and tempo-map. They drive the Python
+  tools in a checkout of the Breakage firmware repository over USB MIDI: flashing the firmware, building and uploading
+  a 16-break bank, reading and pushing presets, playing and recording tracks through an audio interface on the line
+  out, regridding takes and auditing the firmware's signal graph. Three skills ship their own scripts, among them a track
+  composer and tempo-map helpers. The README says the agent asks before it flashes firmware, writes to the unit's flash,
+  downloads breaks or plays sound. It installs as a Claude Code plugin, with a script for Codex or for one project, or
+  from a landing page whose line is pasted into an agent. Needs Breakage, uv and an FM-1 on a data cable.
+status: active
+authors:
+- name: tnn1t1s
+  url: https://github.com/tnn1t1s
+source: https://github.com/tnn1t1s/breakage-ai
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text and the README says it follows Breakage. The Barlow Semi Condensed fonts in
+  docs/ are under the SIL Open Font Licence.
+homepage: https://tnn1t1s.github.io/breakage-ai/
+distribution: source-only
+install_notes: >-
+  In Claude Code run /plugin install breakage --marketplace tnn1t1s/breakage-ai, or clone the repository and run
+  ./install.sh to copy the skills into the Claude Code and Codex skill folders or into one project. The skills call
+  tools in a git clone of tnn1t1s/breakage. It runs on a computer; flashing happens only through the Breakage install
+  steps and the agent asks first.
+brick_risk: false
+tags: [ai, utility, drums, jungle]
+versions:
+- version: main @ be5b80e
+  date: 2026-12-14
+  url: https://github.com/tnn1t1s/breakage-ai/commit/be5b80eec7ccb5f3e3af03286620370ad02c288f
+  notes: No tagged releases; this is the latest commit, which adds the landing page and the Claude Code plugin; the plugin file says version 0.1.0.

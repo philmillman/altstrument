@@ -1,0 +1,28 @@
+device: pedalpcb-terrarium
+name: tone3000_terrarium
+based_on: electrosmith-daisy-seed/t3k-diy-pedal
+summary: >-
+  Adaptation of the TONE3000 DIY pedal firmware for the PedalPCB Terrarium with a Daisy Seed3, running one Neural Amp Modeler A2-Lite capture per preset with 16 presets chosen on the four toggle switches, an optional cabinet IR, a noise gate and a three-band EQ.
+description: >-
+  The Terrarium's six pots are input, output and gate on the top row and bass, mid and treble on the bottom. The four toggles select a preset as a binary number from 1 to 16, footswitch 1 bypasses the effect and footswitch 2 toggles the preset's cabinet impulse response. Inference uses the A2-Lite engine from tone-3000/embedded and cab IRs use the daisyConvol convolver, both as submodules. The repository adds a local-file web app that edits 16-slot banks and flashes them over WebUSB, and Python scripts that swap one slot or build a whole bank. A table lists the 16 captures the author used, which are downloaded from TONE3000 and are not in the repository. The README says the Terrarium's analog input level has not been measured against the upstream calibration, and the hardware files and kit links are inherited from the upstream pedal.
+status: active
+authors:
+  - name: tcpoint
+    url: https://github.com/tcpoint
+source: https://github.com/tcpoint/tone3000_terrarium
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, copyright 2026 TONE3000, inherited from the upstream pedal. The libDaisy, embedded and daisyConvol submodules carry their own licenses, and the NAM captures are not included.
+homepage: https://github.com/tcpoint/tone3000_terrarium#readme
+distribution: source-only
+requires_stock: Daisy Seed3 with the Daisy bootloader installed
+install_notes: >-
+  Needs a Terrarium built around a Daisy Seed3. Clone with submodules, build with the Arm GNU or Daisy toolchain, put the Seed in DFU mode, then run make program-boot for the bootloader and make program-dfu for the firmware. Presets are written to a separate flash region by the web app or the Python scripts. The upstream release binaries and companion app target the upstream pedal and should not be used on the Terrarium. The Seed's built-in DFU mode stays available for recovery.
+brick_risk: false
+tags: [fx, pedal, amp-sim, nam, ir-loader, webusb]
+versions:
+  - version: main @ 2e27bff
+    date: 2026-12-15
+    url: https://github.com/tcpoint/tone3000_terrarium/commit/2e27bff
+    notes: No tagged releases; this is the latest commit.

@@ -1,13 +1,12 @@
 device: m5stack-cardputer
 name: Cardputer SF2 MIDI Player
-summary: Firmware for the Cardputer-ADV that plays standard MIDI files from a microSD card through a 32-voice SoundFont synth, with the SF2 bank held in its own flash partition, a six-page screen and a serial console.
+summary: Firmware for the Cardputer-ADV that plays standard MIDI files from a microSD card through a 32-voice SoundFont synth, with the SF2 bank held in its own flash partition, a four-page screen and a serial console.
 description: >-
-  The release package holds a bootloader, partition table and app image, ten SoundFont banks and two Windows helper programs that write a chosen bank to a separate soundfile partition at 0x210000, so a bank can be
-  changed without reflashing the app. The player reads .mid files from the card root or a midi folder and does not start on its own. Its six pages are a player with 16 channel meters and a scope, a system page, a SysEx
-  log, GM, GS and XG reset cards, play effects (reverb, echo and a 50 to 200 percent speed control that keeps pitch) and a library page. The documentation lists its limits: no RPN or NRPN, SysEx messages up to 32
+  The release package holds a bootloader, partition table and app image, twenty SoundFont banks and two Windows helper programs that write a chosen bank to a separate soundfile partition at 0x210000, so a bank can be
+  changed without reflashing the app. The player reads .mid files from the card root or a midi folder and does not start on its own. Its four pages are a player with 16 channel meters and a scope, GM, GS and XG reset cards, play effects (reverb, echo and a 50 to 200 percent speed control that keeps pitch) and a library page. The documentation lists its limits: no RPN or NRPN, SysEx messages up to 32
   bytes, tempo changes inside a song are ignored, and a bank must fit a 6,225,920-byte partition. The README is in Chinese.
 
-  The repository holds only the release package, not the source, although its README says the full project is in the repository root. The package includes ten third-party SoundFont files, among them ones named for Roland
+  The repository holds only the release package, not the source, although its README says the full project is in the repository root. The package includes twenty third-party SoundFont files, among them ones named for Roland
   and Microsoft synths, with a note that copyright stays with their authors and that they are collected for local use only.
 status: active
 authors:
@@ -28,6 +27,10 @@ install_notes: >-
 brick_risk: false
 tags: [midi-player, soundfont, sf2, gm, gs, xg, sd-card, esp32-s3]
 versions:
+  - version: v0.9
+    date: 2026-12-14
+    url: https://github.com/sipjjeo/cardputer-sf2-player/releases/tag/v0.9
+    notes: Drops the SoundFont-on-SD-card option and returns to the bank in the flash partition, cuts the screen to four pages and deepens the I2S DMA queue to avoid dropouts when changing songs. The release zip still carries the v0.7 name.
   - version: v0.7
     date: 2026-12-12
     url: https://github.com/sipjjeo/cardputer-sf2-player/releases/tag/v0.7

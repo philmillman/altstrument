@@ -1,0 +1,40 @@
+device: sonicware-smpltrek
+name: enaga-fm1
+summary: >-
+  Porting tools and a virtual FM-1 runtime that build FM-1 firmwares, such as Dinghy and fm-106, into Enaga apps for
+  the SmplTrek. A prototype that has run only on Enaga's emulator.
+description: >-
+  Most FM-1 firmwares share Felucca's hardware layer, so this repository runs their C code natively on the SmplTrek
+  and models the FM-1's hardware around it. A rewrite script turns each hardware access in the preprocessed source
+  into a call to the virtual FM-1, which models the key matrix, encoders, analog key rows, timers, audio DMA, the
+  240 x 240 screen controller, flash and ADC. An Enaga app maps the SmplTrek's pads, step keys, knobs, encoders and
+  function keys onto the FM-1's panel and shows the colour screen on the 128 x 128 grey display. Recipe files say how
+  each firmware builds, a discovery script writes recipes for firmwares built the Felucca way, and a batch script ports
+  and tries a list of them. The README reports that Dinghy, fm-106 and fm1-base's template run with screens, keys and
+  sound on Enaga's emulator. USB, Bluetooth, MIDI, the LEDs, saving flash to the card, the second core and a unit are
+  not done. The FM-1 firmware sources are fetched by the user and are not in the repository.
+status: active
+authors:
+- name: seawaffle
+  url: https://github.com/seawaffle
+source: https://github.com/seawaffle/enaga-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says GPL-3.0-only, as the firmwares and Felucca's hardware layer it follows, and LICENSE is the GPL-3.0
+  text. Each ported firmware keeps its own licence.
+homepage: https://github.com/seawaffle/enaga-fm1
+distribution: source-only
+requires_stock: Enaga on the SmplTrek, and the source of the FM-1 firmware to port.
+install_notes: >-
+  Run tools/port.py with a recipe and a firmware checkout to build an app, then put the app on the SD card as Enaga
+  expects. The README reports no run on a unit yet, only on Enaga's emulator, and says tools/discover.py runs a
+  firmware's own generator scripts, so only run it on firmwares you would build anyway. Apps run from the SD card under
+  Enaga, whose own install notes say official firmware can be reinstalled from BOOT MODE.
+brick_risk: false
+tags: [port, emulator, app-platform, converter, research]
+versions:
+- version: main @ cd6025f
+  date: 2026-12-14
+  url: https://github.com/seawaffle/enaga-fm1/commit/cd6025f789d395dacf4e131c608fe4c98b8f1214
+  notes: No tagged releases; this is the latest commit, which widens the porting to more units, assembly symbols and integer types.

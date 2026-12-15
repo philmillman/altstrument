@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+name: FM-1 Transporter ESP32-S3
+kind: tool
+summary: >-
+  Port of FM-1 Transporter to an ESP32-S3 dev board with two USB ports, wired to the FM-1's USB data lines, that forces the chip's ROM boot mode so a computer can back up and restore the flash of a unit that shows no USB device.
+description: >-
+  The board sends the JieLi USB_KEY at power-on, feeds the ROM's calibration pulses, then acts as a USB host to the FM-1 in its WL82 UBOOT mode and serves the Transporter's line protocol to a computer over the board's USB-to-serial port. The restore itself is done by MvaveFM1Unbricker's recovery script through a wrapper in the repository, which dumps the flash twice, refuses to continue if the reads differ, and writes only the application sectors. The firmware refuses writes outside 0x4000 to 0x93000 and uses no block or chip erase. Three wires go to the FM-1 (D+, D- and ground) and VBUS stays unconnected. Boards with only the native USB port will not work. The README reports one recovery on 2026-12-14 of a unit with the newer B36014 flash that went dark after a third-party install; it was restored to V15 and booted. It credits kurogedelic's FM-1 Transporter for the key timing and protocol and MvaveFM1Unbricker for the restore.
+status: active
+authors:
+- name: Calvin-Zikakis
+  url: https://github.com/Calvin-Zikakis
+source: https://github.com/Calvin-Zikakis/fm1-transporter-esp32s3
+source_status: open
+license: MIT
+license_notes: >-
+  The project is MIT (LICENSE). tools/fetch_v15.py downloads M-VAVE's V15 image from a third-party repository at a pinned commit and refuses it unless it matches 699,956 bytes and sha256 db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a; that is the same file as M-VAVE's Apache-2.0 FM-1_015.fwsc in m-vave/fm1_open. The repository commits no firmware image. The JieLi loader wl82loader.bin is fetched by tools/fetch_loader.py from kagaimiq/jl-uboot-tool at a pinned commit, checked by hash and not included.
+based_on: m-vave-fm-1/fm1-transporter
+distribution: source-only
+requires_stock: V15
+install_notes: >-
+  Build with PlatformIO and flash the ESP32-S3, wire D+, D- and ground with the FM-1 switched off, then run the Python tools to read info, take a double-read backup and restore V15. The restore writes only the application sectors 0x4000 to 0x92FFF, never the boot head or the device data, and the tools refuse to write without a saved, matching dump. V16 is not written by this route; restore V15 and update with M-UPGRADE afterwards. The README says to leave the FM-1 switched on and retry if a write errors. It was tried on one unit.
+brick_risk: false
+tags: [flasher, loader, utility, backup]
+versions:
+- version: main @ 181fa3d
+  date: 2026-12-14
+  url: https://github.com/Calvin-Zikakis/fm1-transporter-esp32s3/commit/181fa3d069c758cb361877a390507beaf7f1b942
+  notes: No tagged releases; this is the latest commit.

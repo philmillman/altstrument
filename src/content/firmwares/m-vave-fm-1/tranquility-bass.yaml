@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: Tranquility Bass
+summary: >-
+  Drum machine and generative space ambient for the FM-1: synthesized 808, DMX and SP12-style kits with swing, organ
+  drone, pads, an FM pulse, NASA mission sound bites on the upper keys, and scale-locked keys.
+description: >-
+  Plays 80s boom-bap drums, a bass and a generative ambient layer together. The ambient layer has an organ drone, slow
+  pads, an FM pulse and radio comms with quindar tones. The eleven upper keys fire mission clips, and the CAPCOM VOX
+  key sound plays the last clip pitched across the lower keys. The lower sixteen keys are notes or the steps of the
+  beat page, and a SAVE lock keeps them in the song's scale. IGNITE fires a swell and LIFTOFF starts an endless riser.
+  Pages are MISSION, BEAT, ORBIT, KEYS and MIX. The repository also builds a browser preview from the same C code and
+  a host simulator. It is built on fm1-base. The README calls it an early beta and describes the FM-1 build as
+  running, but does not say how much it has been played on a unit.
+status: active
+authors:
+- name: smogdog
+  url: https://github.com/smogdog
+source: https://github.com/smogdog/tranquilitybass
+source_status: open
+license: CC0-1.0
+license_notes: >-
+  The LICENSE file is CC0 1.0, and the README says felucca-bsp keeps its MPL-2.0. The sound bites in clips/ are NASA mission
+  audio, which the README calls public domain, plus a Sputnik 1 beacon recording, a Morse clip and a Van Allen Probes
+  plasma-wave recording credited to the University of Iowa EMFISIS instrument; the README gives no licence for those
+  last ones. The compiled audio data is committed as app/fw/clips_data.c.
+homepage: https://smogdog.github.io/tranquilitybass/
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+install_notes: >-
+  No release yet. GitHub Actions builds tqbass.fwsc on every push as an artifact, and a v-tag would make a signed
+  release; the author's site offers a browser installer. The README says to back up first, keep the USB cable connected
+  until it finishes, and that the installers offer a way back to M-VAVE's V15 or V16. It also documents the FM-1's ROM
+  recovery mode (hold OCT- and OCT+ while powering on, or after three failed boots) and names unbrick tools.
+brick_risk: false
+tags: [drum-machine, ambient, generative, synth-engine]
+versions:
+- version: main @ b1869e8
+  date: 2026-12-15
+  url: https://github.com/smogdog/tranquilitybass/commit/b1869e88c232c943e238a48d27b8e01338771ce6
+  notes: No tagged releases; this is the latest commit, version 0.5 in app/VERSION, which swaps in the real mission clips on the upper keys and adds a looping Van Allen chorus key sound.

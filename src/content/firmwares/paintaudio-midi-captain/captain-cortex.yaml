@@ -1,0 +1,37 @@
+device: paintaudio-midi-captain
+also_devices: [neural-dsp-nano-cortex]
+name: captain-cortex
+based_on: paintaudio-midi-captain/pyswitch
+summary: >-
+  PySwitch-based CircuitPython firmware for the MIDI Captain 10 that controls a Neural DSP Nano Cortex over TRS MIDI, with 64 presets in eight pages, per-preset effect states, tap tempo and a browser editor for the preset file.
+description: >-
+  The Nano Cortex only reports state over USB, so the controller works one way and tracks the active preset and effect states itself. It drops PySwitch's Kemper protocol and replaces its pager with a preset manager that drives the NeoPixel LEDs directly. Eight switches pick a preset on the current page, UP and DOWN change page, and long presses toggle the input gate and five effect slots through their documented control change numbers. Holding UP enters a tap tempo mode that shows the BPM and sends it as a control change. Presets are defined in presets.py, either by hand or in a browser editor that imports and exports that file, and empty slots are disabled. A bridge script for USB MIDI is included for two-way use. Only the MIDI Captain 10 was tested, and the expression pedal handling was added after the last release.
+status: active
+authors:
+  - name: feehpadula
+    url: https://github.com/feehpadula
+source: https://github.com/feehpadula/captain-cortex
+source_status: open
+license: MIT
+license_notes: >-
+  The repository has no LICENSE file. The README says the project builds on PySwitch, which it calls MIT, and that the additions use the same license. The bundled lib/pyswitch carries Thomas Weber's GPL-3.0-or-later notice, which is the license the PySwitch catalog entry records, and the bundled Adafruit libraries and fonts keep their own licenses.
+homepage: https://captain-cortex.feehpadula.com/
+distribution: download
+requires_stock: MIDI Captain 10 running CircuitPython 7.3.1
+install_notes: >-
+  Hold switch 1 while connecting the MIDI Captain to a computer to mount its drive, back up the existing contents, then copy the project files and the lib folder to the drive root and reconnect normally. The drive is hidden in normal use and mounts again the same way. Nothing is written to the Nano Cortex, and a TRS MIDI cable connects the two units.
+brick_risk: false
+tags: [controller-mode, midi, ui, editor]
+versions:
+  - version: v1.3.0
+    date: 2026-06-04
+    url: https://github.com/feehpadula/captain-cortex/releases/tag/v1.3.0
+  - version: v1.2.0
+    date: 2026-06-04
+    url: https://github.com/feehpadula/captain-cortex/releases/tag/v1.2.0
+  - version: v1.1.0
+    date: 2026-06-04
+    url: https://github.com/feehpadula/captain-cortex/releases/tag/v1.1.0
+  - version: v1.0.0
+    date: 2026-06-04
+    url: https://github.com/feehpadula/captain-cortex/releases/tag/v1.0.0

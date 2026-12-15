@@ -1,0 +1,45 @@
+device: hagiwo-mod2
+name: s0ca MOD2 firmwares
+summary: >-
+  Collection of about thirty Arduino firmwares with UF2 builds for the MOD2 and the MELON variant, including the author's own envelope, quantizer, looper, sequencer and tape-echo sketches alongside credited ports of HAGIWO, WGD Modular and Mutable Instruments firmwares.
+description: >-
+  Rights warning: Radio/source/sample.h is a generated header of about 9 MB holding spoken-word audio whose origin the repository
+  does not state, and radio.uf2 embeds it. The Drums sketch carries sampled vintage drum-machine kits (TR-808, TR-909, TR-606,
+  LinnDrum, Simmons) that its notes say come from an archive.org collection they call public domain, which is not verified here.
+  The repository holds one folder per firmware, with the sketch under source/ and a ready UF2 for the Seeed XIAO RP2350. The
+  author's own sketches are Contour (multi-mode envelope CV), CV Harmonizer (pitch CV quantizer), Trace (CV gesture recorder),
+  Lichen (generative pitch sequencer), Palimpsest (lo-fi tape echo) and String Mouth (plucked-string voice). The rest are
+  credited to HAGIWO (kick, snare, hi-hat, clap, claves, FM drum, VCO and others), WGD Modular and Vincent Maurer (Drums, FX
+  LoPerformer), Poetaster with Modulove (Braids), Mutable Instruments (Tides) and other contributors. Many sketches can pick
+  the plain MOD2 LED or the MELON RGB LED at boot, and the newer builds answer a serial identification command that a web
+  flasher uses. Sketches marked DC-coupled need the MOD2 output modification to give accurate pitch or envelope CV. The Breakbeats
+  and Sample sketches are listed, but their UF2 files and sample packs are kept out of the repository.
+status: active
+authors:
+  - name: s0ca
+    url: https://github.com/s0ca
+source: https://github.com/s0ca/mod2-firmwares
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file, and its README says licensing varies per firmware. The sketch headers read in this
+  check give CC0 1.0 for most of them (Contour, CV Harmonizer, Trace, String Mouth, the HAGIWO drum sketches, Radio and Drums,
+  which keeps the upstream CC0 declaration), GPLv3 with MIT libraries for Braids and for Tides, and no statement in a few
+  others such as Lichen, Palimpsest, Flux, Mod303 and RALPS. Check each sketch before reusing it.
+distribution: download
+requires_stock: MOD2 or MELON module with a Seeed XIAO RP2350
+install_notes: >-
+  Copy a firmware's UF2 file to the XIAO RP2350 while it is in BOOTSEL mode, or use the author's web flasher, which the repository
+  does not include. Disconnect Eurorack power before connecting USB, as the module's page advises. Flashing uses the chip's
+  built-in USB bootloader, so a bad firmware can be replaced the same way. Firmware marked DC-coupled needs the original MOD2
+  output mod (C18 bypassed, JP2 fixed) and does not give accurate CV on the MELON.
+brick_risk: false
+tags: [eurorack, arduino, drums, synth-engine, quantizer, looper, generative, envelope, mutable-instruments-port, collection]
+versions:
+  - version: v0.4.0
+    date: 2026-08-11
+    url: https://github.com/s0ca/mod2-firmwares/releases/tag/v0.4.0
+    notes: The release attaches a ZIP of the public UF2 builds. Later commits add USB identification to the builds and a saved MOD2 or MELON LED selector to Breakbeats, and are not in a release.
+  - version: v0.3.3
+    date: 2026-08-11
+    url: https://github.com/s0ca/mod2-firmwares/releases/tag/v0.3.3

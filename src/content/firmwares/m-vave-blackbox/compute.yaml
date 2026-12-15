@@ -5,13 +5,13 @@ summary: >-
   40 presets with four scenes each, a browser installer and editor, and an LLFX SDK.
 description: >-
   The engine routes audio through a serial chain of up to 16 slots or a two-slot parallel route, and loads each effect as
-  a native LLFX module that can be installed, updated or removed without reflashing the firmware. The catalog lists 93
-  modules, among them amp, drive, pitch, glitch, granular, reverb and cabinet effects, plus an experimental Neural Amp
+  a native LLFX module that can be installed, updated or removed without reflashing the firmware. The README counts 41
+  COMPUTE modules, with a 30-module basic kit, among them amp, drive, pitch, glitch, granular, reverb and cabinet effects, plus an experimental Neural Amp
   Modeler player. Presets and scenes are recalled from the footswitches or MIDI. A browser editor and a Copilot control
   view work over Web MIDI, and the README reports 0.79 ms analog input-to-output latency from one preliminary
   measurement with three effects. The repository includes the LLFX SDK, module sources, an emulator and tests. The
-  README marks it pre-alpha: NAM playback, USB MIDI, BLE MIDI and USB Audio are unfinished, and the installer defaults
-  to a diagnostic build. It carries code from OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed in
+  README marks it pre-alpha: NAM playback, USB MIDI, BLE MIDI and USB Audio are unfinished, and the installer offers the
+  latest COMPUTE release for Legacy and Modern hardware. It carries code from OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed in
   NOTICE.md, and says it is not an M-VAVE product.
 status: active
 authors:
@@ -28,11 +28,11 @@ license_notes: >-
 homepage: https://alexknip-volgastimme.github.io/compute.html
 based_on: donner-pocket-x/openpocket
 distribution: browser-installer
-requires_stock: Blackbox with the 1 MiB flash layout and application at 0x4000 (factory V20 or older; V22 and later are refused)
+requires_stock: Blackbox with factory V20 or older (Legacy) or V23 (Modern); the installer does not convert between the two
 install_notes: >-
   Open the installer page in desktop Chrome or Edge, connect one pedal over USB, allow MIDI with SysEx and choose a
   build; keep power and USB connected throughout. The README says to check the hardware layout first, because factory
-  V22 and later use a different layout and must not be flashed, and to use the page's backup of modules and user space
+  Legacy (V20 and older) and Modern (V23) pedals take different builds, and to use the page's backup of modules and user space
   before updates. The package is written to the application slot, which leaves the chip's own boot ROM in place. An
   interrupted update is finished by reconnecting and resuming with the matching package, and the README names the
   chip's ROM update mode with a board-specific recovery for a pedal that stops answering; older packages, including the
@@ -47,6 +47,11 @@ image:
   source_url: https://github.com/alexknip-volgastimme/compute-blackbox#readme
   first_party: true
 versions:
+  - version: main @ 2b2e131
+    date: 2026-12-15
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/2b2e131d2aaa8f1c2fe5824d6af521714b029c4d
+    notes: >-
+      No GitHub releases; the repository's tags (nebelmaschine-v1 to v8, installer-before-universal-4) mark effect module versions or an installer state, not firmware releases. This is the latest commit, which the README names COMPUTE 0.4.5. Since the previous entry the commits release COMPUTE 0.4.5 as one distribution for Legacy and Modern Black Boxes with four-row effect pages, add direct migration, clean install and sector backups to the installer, add stock-firmware restore for V20 and V23, and publish many new and updated LLFX modules.
   - version: main @ c9c6707
     date: 2026-12-14
     url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/c9c6707695bf543cea50af8a27302fba29c612c3

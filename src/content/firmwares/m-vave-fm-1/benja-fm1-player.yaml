@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: FM-1 player (synth.benja.at)
+kind: tool
+summary: >-
+  Browser page that plays FM-1 firmwares converted to VIBE FM WebAssembly builds on an on-screen FM-1 panel, with
+  WebMIDI controller mapping and a searchable picker of 200-odd firmwares. Part of a repository of browser synths.
+description: >-
+  The page runs a converted firmware in an AudioWorklet, redraws its screen when it changes, and lets the computer
+  keyboard, the mouse or a MIDI controller press the FM-1's keys, buttons and encoders, with a mapping you can learn and
+  that is kept in the browser. MIDI can also go to the firmware's own MIDI input. It is not an emulator of the chip: each
+  firmware is a build made with The Firmware Hub's VIBE FM converter. The firmware list names 206 hub conversions
+  whose licence is known and allows redistribution, and a fetch script downloads each one with its LICENSE and complete
+  source. One firmware, MANIFOLD v1.1.0, was converted in this repository and is kept in it with its source archive.
+  The repository also holds two unrelated browser instruments, a Shepard-tone synth and a subtractive synth, written in Rust
+  with FunDSP, plus a WebMIDI test page. The built firmwares are served from a separate repository on GitHub Pages
+  that this catalog does not list.
+status: active
+authors:
+- name: BambiBenja
+  url: https://github.com/BambiBenja
+source: https://github.com/BambiBenja/synth
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README gives no licence for the player or the two Rust instruments. The
+  bundled MANIFOLD build (fm1/local/manifold) carries an MPL-2.0 LICENSE and its source archive. The firmwares it serves
+  are other authors' works, each shipped with its own licence and source from the hub, and none is licensed by this
+  repository. The fetch script refuses a firmware whose licence the hub lists as unknown.
+homepage: https://synth.benja.at/fm1/
+distribution: browser-installer
+install_notes: >-
+  Open the page in a browser; there is nothing to install and it writes nothing to an FM-1. It needs a cross-origin
+  isolated page, which a bundled service worker provides, and Web MIDI is optional. To build it yourself run
+  ./build.sh, which needs Rust with the wasm32 target and fetches the firmwares.
+brick_risk: false
+tags: [emulator, web, web-midi, converter, performance]
+versions:
+- version: main @ c40645e
+  date: 2026-12-13
+  url: https://github.com/BambiBenja/synth/commit/c40645e49c7307951ef2349427f1369506877f18
+  notes: No tagged releases; this is the latest commit, which loads the converted firmwares from a Pages site instead of rebuilding them.

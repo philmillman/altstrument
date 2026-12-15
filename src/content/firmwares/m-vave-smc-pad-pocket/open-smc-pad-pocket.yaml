@@ -1,0 +1,49 @@
+device: m-vave-smc-pad-pocket
+name: open-smc-pad-pocket
+summary: >-
+  Open firmware platform for the SMC-PAD Pocket: a USB DFU bootloader, an Arduino core for the pads and LEDs with USB-MIDI and BLE-MIDI, and a web page for backup, flashing and recovery.
+description: >-
+  The project replaces the firmware on the Pocket's JieLi AC6966C chip with a bootloader that takes later uploads over USB DFU
+  and drops into DFU by itself after repeated crashes or watchdog hangs. On top sits an Arduino core with libraries for the 16
+  pads with velocity and pressure, the LEDs, USB-MIDI, USB serial and BLE-MIDI. The repository includes the sketches PocketDemo
+  (arpeggiator, loop recording and presets), SMCPadStock (the stock behaviour as a sketch) and MidiFighterSpectra (a sketch that imitates the Midi Fighter Spectra), plus an emulator, a
+  browser page that backs up, restores and flashes the pad and has a Debrick tab, hardware and flash-layout notes, and a Raspberry
+  Pi Pico or ESP32-S3 sketch for the chip's ROM download mode. It builds for both the Pocket (default) and the larger SMC-PAD.
+  The repository history is the Pocket-focused continuation of fedepaj's open-smc-pad and is published here by a different GitHub
+  account. The 12-Step Program firmware builds on this platform.
+status: active
+authors:
+  - name: Federico Paglioni
+    url: https://github.com/fedepaj
+source: https://github.com/DRCRecoveryData/open-smc-pad-pocket
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. Parts derived from JieLi's AC63 SDK are Apache-2.0 (fw/NOTICE), and the JieLi SDK, TinyUSB
+  and other dependencies come in as git submodules with their own terms. The repository has no GitHub fork link; almost all
+  commits are by fedepaj and the repository was published by the DRCRecoveryData account, which made the last commit. The
+  recovery images under host/webui/recovery are the project's own build and bootloader package, and the README says the
+  factory image is kept out of the repository.
+homepage: https://drcrecoverydata.github.io/open-smc-pad-pocket/
+distribution: source-only
+requires_stock: Factory firmware; on the Pocket the install goes through the chip's ROM download mode
+install_notes: >-
+  The README describes an install from the stock firmware over USB-MIDI with host/install_from_stock.py, but docs/bootloader.md
+  says that path hangs on the Pocket and the bootloader goes in through the ROM loader with a Raspberry Pi Pico wired to the
+  USB data lines (hw/jl-usbkey and host/maskrom.py). Afterwards firmware goes on by DFU from the Arduino IDE, dfu-util or the web
+  page. The bootloader updates itself through a staging area and the web page's Debrick tab restores the shipped application and
+  bootloader, but returning to the factory image needs the same ROM-mode route and a Pico.
+brick_risk: true
+tags: [platform, sdk, usb-midi, bluetooth, ble-midi, bootloader, controller-mode, sequencer, editor]
+image:
+  url: https://raw.githubusercontent.com/DRCRecoveryData/open-smc-pad-pocket/main/docs/img/pocket-play.gif
+  alt: Drawing of the SMC-PAD Pocket as a square body with a four-by-four grid of pads numbered 1 to 16, lit in a spread of colors, with a caption saying it runs this firmware in the emulator
+  credit: Federico Paglioni
+  source_url: https://github.com/DRCRecoveryData/open-smc-pad-pocket
+  first_party: true
+based_on: m-vave-smc-pad/open-smc-pad
+versions:
+  - version: main @ f84ab27
+    date: 2026-11-13
+    url: https://github.com/DRCRecoveryData/open-smc-pad-pocket/commit/f84ab27447431dfa19af9b9e7159e613cd7f7736
+    notes: No tagged releases; this is the latest commit. The README says release binaries are not published yet.

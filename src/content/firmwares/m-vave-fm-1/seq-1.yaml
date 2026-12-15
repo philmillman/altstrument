@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: SEQ-1
+summary: >-
+  MIDI sequencer firmware for the FM-1 that drops the onboard synths for 16 tracks of 4 patterns and 64 steps, seven lanes per track, six generative engines, track MIDI effects, LFOs with cross-track patching and 16 flash banks.
+description: >-
+  Built on M-VAVE's FM1 Open V14 SDK, it replaces the internal instruments with a sequencing engine that sends MIDI on channels 1 to 16 over USB and Bluetooth, keeping only a short audition tone and a metronome. Each track has lanes for trigs, pitch with chord voicings, velocity, octave, two CC modulators and an auxiliary lane with accumulators, jumps, micro-tables and conditional trigs. Every lane has its own length, clock division, direction and phase. A conductor page holds a Tonnetz chord lattice, energy curves and groove templates, a song arranger chains scenes, and six generative engines (change ringing, grammars, interference, Tonnetz, counterpoint and process) can be baked into steps. It has 14 MIDI effects per track, four LFOs per track and eight cross-track patch cords. Sixteen compressed project banks live in flash and can be backed up and restored over SysEx from the project's web workbench, which also holds a browser simulator and the USB flasher. The README says v0.2.1 was tried on an FM-1 with each of the two flash chips.
+status: active
+authors:
+- name: PaoloQuaranta
+  url: https://github.com/PaoloQuaranta
+source: https://github.com/PaoloQuaranta/SEQ-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is M-VAVE's FM1 APP license: GPL-3.0-only with an additional section 7 permission to link the binary SDK, which keeps its separate terms (THIRD_PARTY.md). The repository contains M-VAVE's licensed V15 recovery image sdk/firmware/FM-1_015.fwsc, Apache-2.0, git blob ce49cc1595b67347c68a3ac7463017f9fa8c19dd, the same file as in m-vave/fm1_open; its boot files under sdk/tools/pack/ match the ones in that repository too.
+homepage: https://paoloquaranta.github.io/SEQ-1/
+based_on: m-vave-fm-1/fm1-open
+distribution: browser-installer
+requires_stock: V15 or another FM1 Open based firmware
+install_notes: >-
+  Open the SEQ-1 Web Workbench in Chrome or Edge with the FM-1 on USB, choose Device update, tick the backup box and start the update; an offline copy of the workbench is in each release. From stock V15 or a third-party firmware the page may ask you to use Recovery & force update. SEQ-1 uses the FM-1's user flash for its own project banks and does not read projects or samples from other firmwares, so back up first. The workbench has an Original V15 option that returns the unit to stock.
+brick_risk: false
+tags: [sequencer, generative, midi, usb-midi, ble-midi, chords, lfo, arpeggiator, emulator, backup]
+versions:
+- version: v0.2.1
+  date: 2026-12-14
+  url: https://github.com/PaoloQuaranta/SEQ-1/releases/tag/v0.2.1
+  notes: Gives the build its own firmware identity (FM-1_8530100) for The Firmware Hub.
+- version: v0.2.0
+  date: 2026-12-14
+  url: https://github.com/PaoloQuaranta/SEQ-1/releases/tag/v0.2.0
+  notes: First release, with the 16-track sequencer, the web workbench and bank backup and restore over USB MIDI or Bluetooth MIDI.

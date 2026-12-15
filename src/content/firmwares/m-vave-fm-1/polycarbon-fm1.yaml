@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: PolyCarbon FM1
+summary: >-
+  CTL-1-based controller firmware that turns the FM-1 into a panel for PolyCarbon, the author's Korg MS-20-style VST3
+  synth, with pages for sound, filters, envelopes, patch jacks, arpeggiator and sequencer. Early, source only.
+description: >-
+  Starts from Charles Vestal's CTL-1 and keeps its platform, while the app's pages, colours and lights are new. It
+  is meant to run beside a Korg MS-20ic and send MIDI to PolyCarbon, a VST3 plugin by the same author that is styled on
+  the Korg MS-20 and is not published in the repository. The FM-1's four knobs edit the values on each page, and the
+  screen follows PolyCarbon's state, which the plugin sends back by SysEx. Pages cover a seven-bar mixer on HOME, oscillators,
+  filters, envelopes and modulation, bass, SERUM, drums, arpeggiator, a step sequencer, free and live-loop pages, and a list of
+  the synth's 35 patch jacks. PRESET sends program change, REC acts as the plugin's Shift, and the keys send notes with
+  velocity. The repository is three commits from 2026-12-15. A note in it says the first version had not been compiled,
+  and later commits report trying the pages in the host simulator. The README is still CTL-1's, and its install links
+  point to CTL-1's own pages rather than to this firmware. The interface text and design notes are in Italian.
+status: active
+authors:
+- name: ridertrackerpro
+  url: https://github.com/ridertrackerpro
+source: https://github.com/ridertrackerpro/polycarbon-fm1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is the MPL-2.0 text, as in CTL-1, which it builds on with fm1-base and felucca-bsp. Its LICENSING.md
+  is CTL-1's and describes Sonivox EAS and JieLi SDK material that CTL-1 uses; this app's own files were not checked
+  against it.
+homepage: https://github.com/ridertrackerpro/polycarbon-fm1
+based_on: m-vave-fm-1/ctl-1
+distribution: source-only
+install_notes: >-
+  Build with ./build.sh, which needs the JieLi toolchain on Linux x86-64 (BUILDING.md), then install the .fwsc with
+  fm1-base's tools/fm1_install.py over USB. There is no release yet. CTL-1's documentation, which this repository
+  copies, says its web installer can put M-VAVE's firmware back and that an FM-1 failing to start twice comes up in
+  a safe mode the installer can reach.
+brick_risk: false
+tags: [controller-mode, midi, usb-midi, fork, sysex]
+versions:
+- version: main @ 9b367b1
+  date: 2026-12-15
+  url: https://github.com/ridertrackerpro/polycarbon-fm1/commit/9b367b185b0134da950496cd80cb31dfb04b6b49
+  notes: No tagged releases; this is the latest commit, which adds the step-sequencer page and tries it in the simulator.

@@ -1,0 +1,43 @@
+device: modulove-a-ryth-matik
+name: EUCLID + XOX
+summary: >-
+  Reworked Euclid firmware for the A-RYTH-MATIK with step-by-step XOX programming per channel, bar conditions, random rhythm changes, mute mode, an autosaved state, named slots and nine learning presets.
+description: >-
+  Each of the six channels can play a Euclidean rhythm, a pattern drawn step by step, or both. COND chooses which bars of a
+  four-bar cycle a channel plays, in the manner of trig conditions on Elektron sequencers, and RNDM chooses in which bars
+  it changes its rhythm at random. A mute mode has a global cut that restores the earlier mix, and the working state is
+  saved automatically. Navigation is one cyclic chain of items driven by click, double click and long click on the encoder.
+  There are 20 memory slots with three-letter names and nine presets ordered from simple to complex, which replace the factory
+  presets. The firmware also adds a custom 4x7 pixel screen font. It is based on Modulove's Euclid firmware and keeps
+  its architecture from HAGIWO's original sequencer. The author says it is unofficial and was tested on a Modulove A-RYTH-MATIK. Modulove's own repository
+  carries a reworked copy as its Euclid XOX beta. The repository has the sketch, a manual and ready HEX files.
+status: active
+authors:
+  - name: jkocontreras
+    url: https://github.com/jkocontreras
+source: https://github.com/jkocontreras/eucli-xox
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with a 2023 Modulove copyright, as the original firmware. The OLED4x7 font is under the SIL Open Font License 1.1.
+based_on: modulove-a-ryth-matik/a-ryth-matik-firmware
+distribution: download
+requires_stock: A-RYTH-MATIK with an Arduino Nano (ATmega328P)
+install_notes: >-
+  Flash hex/EucliXOX_normal.hex, or the reversed file if the encoder turns the other way, with avrdude through the Nano's serial
+  bootloader, using 57600 baud for the old bootloader, with only USB connected and the Eurorack power off. Slots from the
+  original firmware are not converted, and the README suggests backing up the EEPROM first. The serial bootloader is not overwritten.
+  Building needs arduino-cli with the SSD1306 splash flag, because the firmware nearly fills the Nano's flash.
+brick_risk: false
+tags: [eurorack, sequencer, euclidean, trigger, arduino, oled, fork]
+image:
+  url: https://raw.githubusercontent.com/jkocontreras/eucli-xox/main/images/xox.png
+  alt: Rendered OLED screen of the XOX step mode, with six channels drawn as rings of dots, polygons joining the hits and an inverted XOX label down the left edge
+  credit: jkocontreras
+  source_url: https://github.com/jkocontreras/eucli-xox
+  first_party: true
+versions:
+  - version: main @ b549e20
+    date: 2026-12-02
+    url: https://github.com/jkocontreras/eucli-xox/commit/b549e20bed46506b5e68de6ea52a9e30e26e2591
+    notes: No tagged releases; this is the latest commit.

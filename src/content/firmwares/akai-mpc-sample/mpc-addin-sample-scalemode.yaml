@@ -1,0 +1,42 @@
+device: akai-mpc-sample
+name: MPC Sample Scale Mode
+summary: Archived addin for the MPC Sample firmware 1.3.0.12 that plays the 16 Levels slots in a scale when 16 Levels is held, with a SCALE page, pitch detection for untagged samples and a padctl command line tool.
+description: >-
+  Hold 16 Levels for about a second and the 16 slots (4 pads x 4 banks) play the notes of a chosen scale instead of tune steps, with
+  a SCALE page for scale, root and octave; a short press and Shift+16 Levels behave as stock. It has eight scales (Chromatic, Major,
+  Minor, Harmonic Minor, Dorian, Blues, Phrygian, Mixolydian). The addin hooks the note mapping function and repitches each slot
+  from the sample's own root note, listening to untagged samples to find their pitch. Hits recorded with Scale on keep their scale
+  notes. While Scale is on, most buttons and knobs are held back from MPC so nothing changes under the page. The author archived
+  the repository after Akai added a built-in scale mode for 16 Levels to the firmware and says it needs no further updates. The
+  README credits SampQOL OS, closed-source freeware, for where to hook and the slot-to-note arithmetic, and calls this a separate
+  implementation. The page needs the MPC Sample Draw Handler addin.
+status: archived
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-sample-scalemode
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella. The repository is archived and read-only.
+distribution: download
+requires_stock: MPC Sample firmware 1.3.0.12
+install_notes: >-
+  Install the MPC Sample Draw Handler addin first for the page. Then copy the release zip to the device over SSH and run install.sh.
+  It needs root shell access, which stock firmware does not offer, so the unit must be modded. The README says the preload drop-in is
+  on /run, so reinstall after a reboot. If you had Enable Scale Mode, the earlier name, uninstall it first. The README warns it has
+  not been tested together with SampQOL OS and suggests using one or the other.
+brick_risk: false
+tags: [scales, performance, utility, platform]
+versions:
+  - version: v1.2.0
+    date: 2026-11-10
+    url: https://github.com/jacob-sabella/mpc-addin-sample-scalemode/releases/tag/v1.2.0
+    notes: The SCALE page and Scale toggle together on a hold, a dial press exits, and an input lock keeps buttons and knobs from MPC while Scale is on.
+  - version: v1.0.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-sample-scalemode/releases/tag/v1.0.0
+    notes: First stable release, renamed from Enable Scale Mode, with the SCALE page and pitch detection for untagged samples.
+  - version: v0.1.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-sample-scalemode/releases/tag/v0.1.0
+    notes: First prerelease, as Enable Scale Mode; its build blocked the 16 Levels button.

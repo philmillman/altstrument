@@ -1,0 +1,51 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: MPC Remote
+summary: Addin for MPC OS standalone devices that shows the screen and touchscreen in a web browser and also serves an MCP endpoint, so an AI model can see the screen, touch it, press buttons, play MIDI into MPC and read files.
+description: >-
+  A shared library that MPC loads at start through LD_PRELOAD and that runs inside the MPC process. It captures the screen from
+  the DRM framebuffer, encodes it as PNG, and injects touches into the touchscreen's own evdev node, so a mouse or finger on the web
+  page acts like a finger on the device. An HTTP API covers the screen, touches, hardware buttons and the data dial, and an MCP
+  server at /mcp offers the same to a client such as Claude Code, plus MIDI through an ALSA sequencer client named MPC Remote and
+  read-only file listing in configured folders. There is no login: it listens on the device only, on port 6720, and is reached
+  through an SSH tunnel, and setting bind to 0.0.0.0 lets anyone on the network see and touch the screen. On an MPC Sample it uses
+  that unit's own button table. The README says it was built to work with the MPC Gateway addin.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-remote
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella.
+distribution: download
+requires_stock: MPC OS standalone (Gen1 armv7 or Gen2 aarch64)
+install_notes: >-
+  Download the zip for your generation (armv7 for Live, Live II, One, X, Key 61, Key 37 and Force; aarch64 for Live III, One G2, Key
+  G2 and the MPC Sample), copy the unpacked folder to the device over SSH and run install.sh, which restarts MPC; save the project
+  first. It needs root shell access, which stock firmware does not offer, so the unit must be modded. On MockbaMod the installer adds
+  a hook so the addin loads. Open an SSH tunnel to port 6720. Tested by the author on a Key 37 and, per tested.json, on an MPC
+  Sample. The addin is also in the Open MPC plugin catalog.
+brick_risk: false
+tags: [web, utility, platform, ui]
+versions:
+  - version: v1.4.1
+    date: 2026-11-13
+    url: https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.4.1
+    notes: Installer update that fixes a read-only file system error on MPC OS 3.10.1; the addin is unchanged.
+  - version: v1.4.0
+    date: 2026-11-10
+    url: https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.4.0
+    notes: Adds a built-in button profile and knob and surface button input for the MPC Live III.
+  - version: v1.2.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.2.0
+    notes: Adds a Gen2 aarch64 zip, and on the MPC Sample its own button table so the page's buttons press the Sample's keys.
+  - version: v1.0.2
+    date: 2026-10-09
+    url: https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.0.2
+    notes: Adds pressing the hardware buttons from the page, the HTTP API and MCP.
+  - version: v1.0.0
+    date: 2026-10-06
+    url: https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.0.0
+    notes: First stable release, for Gen1 devices.

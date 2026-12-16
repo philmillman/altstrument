@@ -1,0 +1,34 @@
+device: akai-mpc-live
+name: Jade for MPC
+summary: Native VST2 instrument for Gen2 MPCs built on The Usual Suspects' Jade JD-990 emulation, with banks, expansion boards, a full-patch touchscreen editor and favourites; it needs your own JD-990 ROMs.
+description: >-
+  The plugin wraps Jade, the JD-990 emulation in the gearmulator project, which runs the unit's own firmware, as an MPC OS instrument built on the author's Mini-JV port and Akai's MPC plugin builder SDK. Internal, Preset A and Preset B banks come from the firmware ROM, SR-JV80 expansion boards and PCM cards load from ROM files, and JD-990 or JD-800 SysEx and MIDI files become extra banks, up to 64 in all. The touchscreen shows the whole patch: common, zones, structures, both effect groups, EQ and per-tone filter, amp, pitch, envelopes, LFOs and control assignments, with draggable envelopes, macros that move all four tones together, a named wave picker, RANDOM and 64 named favourites in MPC's PRESET list. Q-Links, CC and NRPN control are supported and edits are saved with the project. Patch mode only; there is no performance or rhythm set mode. The release has no ROMs, and the user supplies the OS 1.05 firmware and three wave ROMs. Gen2 only: a 32-bit build was tried on a Force, needed about 85% of a core and made MPC's CPU meter read 400 to 490%, so it was dropped after v0.1.1.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-jade
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is the GPL version 3 text and the README says GPL-3.0, as gearmulator, with no "or later" grant. Vendored upstream code is listed in VENDORED.md and third-party licences in THIRD_PARTY.md. The JD-990 firmware and wave ROMs are Roland's and are not included.
+distribution: download
+requires_stock: MPC OS 3.x on a Gen2 (64-bit) MPC; tested on a Live III with MPC OS 3.11.0; your own JD-990 ROMs
+install_notes: >-
+  Download the aarch64 zip. On MPC OS 3.10.1 or later you can copy the folder from its portable directory into VST2 Plugins on a drive and turn on Preferences, Enhancements, External Plugin Support. Alternatively run install.sh as root, which stops and restarts MPC and keeps your ROMs and favourites; that route needs root SSH on a modded unit. Put the firmware and wave ROMs in jade-roms/roms inside the plugin folder, then load the plugin again or restart MPC.
+brick_risk: false
+tags: [synth-engine, emulator, sampler, platform]
+based_on: roland-jd-990/jade
+versions:
+  - version: v0.1.2
+    date: 2026-12-09
+    url: https://github.com/sd88me/mpc-vst-jade/releases/tag/v0.1.2
+    notes: Gen2 only; the 32-bit Gen1 and Force build is dropped because it could not run in real time. The sound and skin are unchanged.
+  - version: v0.1.1
+    date: 2026-12-08
+    url: https://github.com/sd88me/mpc-vst-jade/releases/tag/v0.1.1
+    notes: Parameters that pick from named choices become pop-up lists instead of knobs.
+  - version: v0.1.0
+    date: 2026-12-07
+    url: https://github.com/sd88me/mpc-vst-jade/releases/tag/v0.1.0
+    notes: First release, with a 64-bit build tested on a Live III and a 32-bit build that had only run under emulation.

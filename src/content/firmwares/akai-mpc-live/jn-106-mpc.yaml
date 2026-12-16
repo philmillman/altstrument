@@ -1,0 +1,45 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: JN-106 for MPC
+summary: Native VST2 six-voice Juno-style polysynth for MPC OS standalones that runs the Ultramaster KR-106 engine with a panel skin and 256 factory presets for Juno-60 and Juno-106 voicings.
+description: >-
+  The DSP is Ultramaster KR-106 by Karl LaRocca, which models the IR3109 filter,
+  BA662 VCA and MN3009 chorus as circuits and reimplements the 106's control
+  firmware from its CPU disassembly. This port checks it against the Roland
+  service notes, adds a panel skin drawn for the MPC screen with LFO / DCO / HPF,
+  FILTER / AMP / ENV, ARP, PERFORM and SETTINGS pages, an arpeggiator that follows
+  the host tempo and 256 factory presets (128 Juno-60 and 128 Juno-106 patches)
+  in the instruments browser and PRESET list. The author tested it on a Force on
+  MPC OS 3.9.1; on that unit six held notes take about 31% of a block at 2x
+  oversampling and 20% at 1x. The aarch64 build for Gen2 units had not been run
+  on a device.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-jn106
+source_status: open
+based_on: https://github.com/kayrockscreenprinting/ultramaster_kr106
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only, as upstream. The preset names and the 256
+  factory patches come from the upstream project. The plugin skin contains no
+  maker's name or logo. Michroma font is SIL OFL.
+distribution: download
+requires_stock: MPC OS 3.x (tested on 3.9.1)
+install_notes: >-
+  Download the armv7 zip for the Force and Gen1 MPCs or the aarch64 zip for Gen2
+  and follow its INSTALL.md, or install it from the mpc-vst-plugins catalogue. The
+  installer restarts MPC. Use the instruments browser to pick presets on the
+  Force, where the plugin header's PRESET dropdown does not open.
+brick_risk: false
+tags: [synth-engine, emulator, oscillator, platform]
+versions:
+  - version: v0.2.0
+    date: 2026-10-28
+    url: https://github.com/sd88me/mpc-vst-jn106/releases/tag/jn-106-vst-v0.2.0
+    notes: Adds arpeggiator tempo sync, larger touch targets, and Q-Link columns regrouped by panel section.
+  - version: v0.1.0
+    date: 2026-10-21
+    url: https://github.com/sd88me/mpc-vst-jn106/releases/tag/jn-106-vst-v0.1.0
+    notes: First release.

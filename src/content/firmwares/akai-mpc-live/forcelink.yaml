@@ -1,0 +1,29 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Force Link
+summary: Research project that turns an Akai Force into an extra control surface for an MPC Live III, with a controller script for the clip grid, notes, step sequencer and Q-Links, and a switch back to stock on both units.
+description: >-
+  The Live III keeps running its own MPC app, and the Force's own app is stopped so that its pads, buttons, Q-Links and OLEDs drive the Live III over the network or a USB cable. A controller script on the Live III provides the 8x8 clip grid with colours and launching, a note mode that uses the Force's drum bank layout, a 32-step sequencer built from the clip's real notes, a mixer knob page and Q-Links drawn on the OLEDs like the Force's own. Small native helpers run on the two units: flsurf on the Force serves its controller over TCP, and an LD_PRELOAD shim on the Live III adds a "Force Link" MIDI port. An optional separate project, MPC Clip Bridge, lets the step sequencer edit the clip of the track picked on the Force. The author calls it a personal research project that has been tested on one Force running MockbaMod and one Live III, and a switch returns both units to stock. The README says no Akai software is included; the controller script is signed with a checksum salt read from your own MPC binary, or built unsigned on MPC OS 3.11 with Unverified Controller Scripts enabled.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/MPC-ForceLink
+source_status: open
+license: unspecified
+license_notes: The repository has no LICENSE file and the README does not state a licence.
+distribution: source-only
+requires_stock: MPC OS 3.10 or 3.11 on the Live III; a Force with root access (MockbaMod in the author's tests)
+install_notes: >-
+  Build from source with Docker and the dev-box script, putting the two device IP addresses in a local hosts file; the releases carry no downloadable files. Root SSH is needed on both units. Each switch between link and stock restarts MPC on the unit that changes, which closes the open project, so save first. Holding MAIN and MENU on the Live III, or MATRIX and MENU on the Force, switches modes without a computer once the switch add-ins are installed. The README warns to use it at your own risk and says never to leave the Force's USB mux on external while its own MPC runs.
+brick_risk: false
+tags: [midi, performance, sequencer, ui, platform]
+versions:
+  - version: v0.2.0
+    date: 2026-12-16
+    url: https://github.com/sd88me/MPC-ForceLink/releases/tag/v0.2.0
+    notes: Runs on MPC 3.11 and is checked against Akai's MPC SDK; adds a MIXER knob page, a step sequencer rebuilt on the clip's real notes, clip delete and copy from the grid and more Force buttons.
+  - version: v0.1.0
+    date: 2026-11-08
+    url: https://github.com/sd88me/MPC-ForceLink/releases/tag/v0.1.0
+    notes: First release; clip grid, notes, step sequencer and Q-Links over Wi-Fi or a USB cable, with a switch between stock and link.

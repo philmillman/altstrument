@@ -1,0 +1,46 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Profit-08
+summary: Native VST2 eight-voice, two-layer analog-style synth for MPC OS modelled on the Sequential Prophet '08, with stacks and splits, a 4 x 16 gated sequencer, an arpeggiator and banks loaded from your own SysEx dumps.
+description: >-
+  The plugin has two analog-style oscillators per voice with hard sync, a 2 or 4-pole resonant lowpass, three envelopes, four LFOs, four modulation slots and controller routes, a 4 x 16 gated sequencer and an arpeggiator, with layers A and B combined as stacks and splits. Its program is the instrument's own 384 bytes, so program and bank SysEx dumps load unchanged, but no factory programs are shipped: the user puts .syx files, such as the factory bank that the maker publishes, in a Preset_Banks folder. Since 2.0 it has a six-tab MPC screen with Q-Links on every page, a banks page with tile lists, a random program button, and favourites named on an on-screen keyboard. Quality defaults to High 2x on 64-bit MPCs and Eco 1x on the Force. The author decoded the instrument's two OS updates offline to read a unison detune table and a time table, and the README says the analog sound is a model. Tested on a Live III, with a shorter check on a Force. Not affiliated with Sequential or Dave Smith Instruments.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-profit8
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is a GPL version 3 notice for sd88me with the "or any later version" option. The code was MIT before 2026-11-24, and contributed MIT code keeps its notice in LICENSE-MIT. The wordmark outlines come from the Almendra font under the SIL OFL. No factory programs or firmware of the original are included.
+distribution: download
+requires_stock: MPC OS 3.x; your own Prophet '08 SysEx program or bank files
+install_notes: >-
+  One zip per CPU carries the 32-bit Force and 64-bit builds. Install it from the OpenMPC Plugin Manager, or copy the unzipped folder to the device and run install.sh as root, which stops MPC and restarts it, so save first; that needs root SSH on a modded unit, and on MPC OS 3.10.1 and later the sdk zip's folder can go into VST2 Plugins. Your .syx files go in the Preset_Banks folder inside the plugin folder, which the plugin makes on first load. Back up profit08-favourites.dat and Preset_Banks before updating.
+brick_risk: false
+tags: [synth-engine, emulator, sequencer, arpeggiator, platform]
+versions:
+  - version: v2.0.3
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-vst-profit8/releases/tag/profit-08-vst-v2.0.3
+    notes: Licence changes from MIT to GPL-3.0-or-later, and the release adds the one-folder sdk zip for VST2 Plugins.
+  - version: v2.0.2
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-profit8/releases/tag/profit-08-v2.0.2
+    notes: +FAV opens an on-screen keyboard to name a favourite, and RANDOM on BANKS picks from every loaded bank.
+  - version: v2.0.1
+    date: 2026-11-13
+    url: https://github.com/sd88me/mpc-vst-profit8/releases/tag/profit-08-v2.0.1
+    notes: Fixes a knob or Q-Link move being put back to its previous value when it arrived during a screen refresh.
+  - version: v2.0.0
+    date: 2026-11-11
+    url: https://github.com/sd88me/mpc-vst-profit8/releases/tag/profit-08-v2.0.0
+    notes: Native MPC screen with six tabs, Q-Links on every page and a banks page with favourites; the sound engine is unchanged.
+  - version: v0.1.2
+    date: 2026-10-14
+    url: https://github.com/sd88me/mpc-vst-profit8/releases/tag/profit-08-v0.1.2
+    notes: First release with a 64-bit build alongside the 32-bit one.
+  - version: v0.1.0
+    date: 2026-10-08
+    url: https://github.com/sd88me/mpc-vst-profit8/releases/tag/profit-08-v0.1.0
+    notes: First release.

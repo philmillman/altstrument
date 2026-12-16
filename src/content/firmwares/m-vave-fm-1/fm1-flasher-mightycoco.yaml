@@ -1,0 +1,26 @@
+device: m-vave-fm-1
+name: FM-1 Flasher for Android (mightycoco)
+kind: tool
+summary: >-
+  Android app in Kotlin that browses The Firmware Hub, downloads checked firmware packages into a local library and makes a verified read-only backup of an FM-1's flash over USB; flashing is not implemented yet.
+description: >-
+  The Library keeps .fwsc files imported from the file picker. Browse reads thefirmwarehub.com's catalogue with search, artwork, maker, version and licence, caches it for 24 hours and downloads a selected firmware from its maker's GitHub release after matching exactly one .fwsc asset and checking its size and SHA-256. The Device screen finds the FM-1 over USB-MIDI, enters download mode with a guard, talks to the chip through USB mass-storage bulk transfers, loads a hash-checked M-Flasher loader into RAM, reads the 1 MiB flash twice, compares the two dumps and the chip's CRC32 and saves a .bin with JSON metadata for export. The flash erase and program commands are not in the app, and the README says the backup path has not yet been tried on a unit. The flash map screen is a placeholder until the dump's file table is parsed. Another Android flasher is catalogued separately.
+status: active
+authors:
+- name: mightycoco
+  url: https://github.com/mightycoco
+source: https://github.com/mightycoco/fm1-flasher-android
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. The two RAM loader images in FlashLoaderAssets.kt come from M-Flasher, which the source comment calls MIT-licensed; the catalogue data is CC BY 4.0 from The Firmware Hub.
+distribution: source-only
+install_notes: >-
+  Build with Android SDK 36, JDK 17 and Gradle 8.11.1 using gradle assembleDebug. The repository's CI workflow builds a signed debug APK and uploads it as a workflow artifact, with no release page. The app only reads the flash, though it writes its loader to the unit's RAM in download mode.
+brick_risk: false
+tags: [flasher, backup, android, utility]
+versions:
+- version: main @ d36a76d
+  date: 2026-12-16
+  url: https://github.com/mightycoco/fm1-flasher-android/commit/d36a76d7d3687bdd89b34a2e8cdf20ac23fdbcde
+  notes: No tagged releases; this is the latest commit.

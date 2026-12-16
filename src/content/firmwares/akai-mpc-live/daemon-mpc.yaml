@@ -1,0 +1,47 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Daemon for MPC
+summary: Native VST2 instrument that turns typed or spoken requests into chord, bass, melody and beat parts, and in agent mode can add tracks, plugins and effects to an MPC project; it uses a Gemini or Claude API key over the network.
+description: >-
+  Takes a request such as a minor chord progression with a delay and reverb and
+  asks Google Gemini or Anthropic Claude, chosen on the SETTINGS tab, to write a
+  MIDI part in the selected key, scale and length. The part plays through Daemon's
+  own MIDI port and can be saved as a MIDI file. With CONTROL MPC on, agent mode
+  plans numbered steps and runs them only after RUN is pressed, such as loading
+  a clip, adding a plugin track, loading instruments and effects and setting
+  synth parameters through two helper add-ins on the device, mpc-addin-commander
+  and mpc-addin-remote. A Daemon Listen effect on a mic track provides voice
+  input, which needs the Gemini key. The device needs a network connection, and
+  the requests and project details go to the chosen service. Verified on a
+  Force with MPC OS 3.9.1; other devices are built but untested.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-daemon
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and the LICENSE file is the GPL version 3
+  text. The shared wrapper is MIT. The licence gives no right to the Daemon name
+  or branding.
+distribution: download
+requires_stock: MPC OS 2.x or 3.x on the Force and Gen1 MPCs; MPC OS 3.x on Gen2 MPCs
+install_notes: >-
+  Pick the armv7 zip for the Force and Gen1 or the aarch64 zip for Gen2, copy the
+  folder to the device and run its install.sh as root over SSH; it stops MPC,
+  installs the plugin, backs up MPC.settings and starts MPC. Needs a Gemini or
+  Anthropic API key and network access. Agent mode needs the two add-ins and
+  screen automations recorded for your device and MPC OS version (one ships for
+  a Force on 3.9.1).
+brick_risk: false
+tags: [generative, sequencer, chords, platform]
+versions:
+  - version: v1.0.1
+    date: 2026-10-21
+    url: https://github.com/sd88me/mpc-vst-daemon/releases/tag/v1.0.1
+    notes: Q-Links now move parameters on the track edit automation screen.
+  - version: v1.0.0
+    date: 2026-10-21
+    url: https://github.com/sd88me/mpc-vst-daemon/releases/tag/v1.0.0
+    notes: First release.

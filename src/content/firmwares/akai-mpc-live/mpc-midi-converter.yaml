@@ -1,0 +1,48 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: MPC MIDI Converter
+summary: Plug-in for standalone MPCs and Force that converts MIDI files to MPC pattern files on the unit, one file or a whole folder, with track splitting, General MIDI drum mapping and quantize; the repository also holds MIDIMouse, an addin for driving MPC with a USB mouse.
+description: >-
+  A native VST2 plug-in that browses the SD card, internal drive and USB drives on the touchscreen and turns .mid and .midi files into .mpcpattern files, which a track can load so the notes land in that track at the
+  project tempo without MPC's MIDI import making a new sequence. Patterns go into a MIDI Converts folder on the same drive, with the file's tempo added to the name because patterns do not store it, and a folder
+  conversion keeps the pack's folder structure. Options split a multi-track file into one pattern per track, move General MIDI drum notes onto MPC pads and quantize to 1/8, 1/16 or 1/32. The README says damaged
+  files are refused instead of crashing MPC. The same repository ships MIDIMouse, a separate addin with its own releases that preloads into MPC and lets a USB mouse step values with its wheel, latch Shift, cycle
+  the grid tools with right-click and play or stop with the side buttons, with every button remappable in a conf file that applies live. MIDIMouse needs root SSH access and was verified only on an MPC Live II.
+status: active
+authors:
+  - name: 3dthc
+    url: https://github.com/3dthc
+source: https://github.com/3dthc/MPC-MIDI-Converter
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE is MIT and also carries a copyright line for Misha Miroshnikov, whose hwremap MIDIMouse's midimouse.c builds on (catalogued as akai_standalone_remap). GitHub reports NOASSERTION because of the
+  extra line.
+homepage: https://ko-fi.com/3dthc
+distribution: download
+requires_stock: MPC OS 2.x or 3.x; MPC OS 3.10.1 or later to install the converter without SSH
+install_notes: >-
+  Each release has a first-generation armv7 zip, a second-generation aarch64 zip and an SDK zip. On MPC OS 3.10.1 and later, turn on Preferences > Enhancements > External Plugin Support, unzip the SDK zip and copy
+  its plugin folder into a VST2 Plugins folder at the top of a drive. On older MPC OS the Open MPC Plugin Manager or the install.sh in the device zip can be used. MIDIMouse is installed separately from its own
+  zip, with install.sh run as root over SSH, and adds a library that MPC preloads; it needs a modded unit.
+brick_risk: false
+tags: [plug-in, converter, midi, utility, open-source]
+image:
+  url: https://raw.githubusercontent.com/3dthc/MPC-MIDI-Converter/main/docs/images/main.png
+  alt: MPC MIDI Converter in purple on dark, with a list of MIDI files on the left, switches for split tracks, drum map, quantize and list size on the right, and CONVERT FILE and CONVERT FOLDER buttons
+  credit: 3dthc
+  source_url: https://github.com/3dthc/MPC-MIDI-Converter#readme
+  first_party: true
+versions:
+  - version: 1.0.1 (MIDIMouse)
+    date: 2026-12-11
+    url: https://github.com/3dthc/MPC-MIDI-Converter/releases/tag/midimouse-1.0.1
+    notes: MIDIMouse stops re-scanning input devices every two seconds and ships its licence text in the zip.
+  - version: 1.0.0 (MIDIMouse)
+    date: 2026-11-20
+    url: https://github.com/3dthc/MPC-MIDI-Converter/releases/tag/midimouse-1.0.0
+    notes: First MIDIMouse release, marked as a pre-release.
+  - version: v1.0.0
+    date: 2026-11-18
+    url: https://github.com/3dthc/MPC-MIDI-Converter/releases/tag/v1.0.0
+    notes: First release of the converter.

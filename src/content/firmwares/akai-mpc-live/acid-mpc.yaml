@@ -1,0 +1,55 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Acid for MPC
+summary: Native VST2 plugin that generates two TB-303-style acid basslines, blends between them and plays them as MIDI into another track on MPC and Force, with a six-tab touchscreen skin.
+description: >-
+  Acid makes no sound itself. It generates two lines of 2 to 32 steps with
+  density, accent, slide, octave range, a choice of generators (the classic
+  density, accent and slide model plus a second generator that adds
+  non-repeating pitches, clustered runs and pyramid accents), direction and
+  automatic regeneration every 1 to 32 bars. The lines follow MPC's song
+  position and play through a MIDI output port named Acid, which a synth track
+  takes as its MIDI input. Tabs are SEQ A, EDIT A, SEQ B, EDIT B, MOD and
+  GLOBAL: the edit pages give per-step note, accent, slide and lock, and MOD
+  has two LFOs with two destinations each. The pattern model ports the TB-3PO
+  generator via schwung-tb3po and the Phazerville TB_3PO applet. The same engine
+  runs as a Force shadow addon in sd88me/force-acid.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-acid
+source_status: open
+license: GPL-3.0-only
+license_notes: The README states GPL-3.0-only and the LICENSE file is the GPL version 3 text; GitHub reports it as NOASSERTION.
+distribution: download
+requires_stock: MPC OS 3.x; the SDK-format 3.0 build runs on the Live III and other 64-bit MPCs as well as the Force and 32-bit MPCs (v1 and v2 were 32-bit only)
+install_notes: >-
+  On a Live III or other 64-bit MPC, copy the plugin folder from the release zip
+  into a VST2 Plugins folder at the root of a drive the MPC can see and restart.
+  On a Force or other 32-bit MPC, run install-force.sh from the unzipped zip as
+  root over SSH; it stops MPC, copies the plugin to /sdcard/Synths, registers it in
+  MPC.settings and restarts, replacing an older Acid. Then set a synth track's
+  MIDI input to the Acid port and its channel to match.
+brick_risk: false
+tags: [sequencer, generative, midi, platform]
+versions:
+  - version: v3.0.1
+    date: 2026-11-16
+    url: https://github.com/sd88me/mpc-vst-acid/releases/tag/acid-vst-v3.0.1
+    notes: Regen works when the loop is as short as the regen interval, and the MIDI output is tidier.
+  - version: v3.0.0
+    date: 2026-11-12
+    url: https://github.com/sd88me/mpc-vst-acid/releases/tag/acid-vst-v3.0.0
+    notes: One plugin folder for every MPC, including 64-bit units, with a new native touchscreen skin of six tabs.
+  - version: v2.1.0
+    date: 2026-10-22
+    url: https://github.com/sd88me/mpc-vst-acid/releases/tag/acid-vst-v2.1.0
+  - version: v2.0.0
+    date: 2026-10-13
+    url: https://github.com/sd88me/mpc-vst-acid/releases/tag/acid-vst-v2.0.0
+    notes: Adds EDIT A and EDIT B pages with per-step note, accent, slide and lock.
+  - version: v1.0.1
+    date: 2026-09-30
+    url: https://github.com/sd88me/mpc-vst-acid/releases/tag/acid-vst-v1.0.1
+    notes: Earliest published release, for first-generation MPC OS devices.

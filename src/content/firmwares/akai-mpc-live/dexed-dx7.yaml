@@ -1,0 +1,50 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Dexed (DX7) for MPC OS
+summary: Native VST2 port of the Dexed DX7 FM engine for MPC and Force, with a DX7-style touchscreen skin, a cart browser, favourites in MPC's preset list, a random voice generator and per-operator pages.
+description: >-
+  The sound engine is a vendored copy of charlesvestal's schwung-dx7, the Ableton Move build of the Dexed and MSFA six-operator FM engine, wrapped as an MPC OS VST2 plugin with the shared tooling of mpc-vst-plugins. All 32 algorithms, feedback, oscillator sync, the LFO and a draggable pitch envelope are there. Since 2.0.0 the screen is drawn like the DX7 panel with a cart and patch display, a CARTS page that lists every .syx cart on the device, an ALGO page with an algorithm diagram and operator mixer, six operator pages with live envelope graphs, and a GENERATE function that makes or mutates a random voice by style. Favourites, named on an on-screen keyboard, appear in MPC's PRESET list. Carts are 4104-byte single banks or multi-bank dumps, and a set of factory banks is installed with it. The earlier Force Shadow add-on for the Force's own app, force-dx7, is a separate project. Builds are released for 32-bit units such as the Force and for the Gen2 aarch64 units, tested on a Force and also on a Live III.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-dx7
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says GPL-3.0 and the LICENSE file is GPL version 3 with no "or later" grant; the algorithm diagrams follow Dexed's GPL-3.0 layout table and the MSFA files keep their Apache-2.0 headers. The repository includes Dexed's default cart and 32 SynprezFM cart banks as factory sounds.
+distribution: download
+requires_stock: MPC OS 3.x; 3.10.1 or later for the sdk zip; v1.0.x was also rebuilt for MPC OS 2.x
+install_notes: >-
+  Download the armv7 zip for the Force, Live, One, X and Key or the aarch64 zip for Gen2 units, copy the unzipped folder to the device and run install.sh as root, which stops MPC and backs up MPC.settings, so save your project first. The sdk zip holds one folder to copy into VST2 Plugins on MPC OS 3.10.1, and the Plugin Manager also installs it. Root SSH means a modded unit, and the README calls installing this way unofficial. Upgrading keeps your own carts, and favourites from 2.0.5.
+brick_risk: false
+tags: [synth-engine, fm, emulator, platform]
+versions:
+  - version: v2.0.6
+    date: 2026-12-06
+    url: https://github.com/sd88me/mpc-vst-dx7/releases/tag/dx7-v2.0.6
+    notes: A project reloads with the favourite you saved, with its edited values, instead of the cart's original voice.
+  - version: v2.0.5
+    date: 2026-11-18
+    url: https://github.com/sd88me/mpc-vst-dx7/releases/tag/dx7-v2.0.5
+    notes: Upgrades keep favourites.dat, and the README gains a backup and restore section.
+  - version: v2.0.4
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-dx7/releases/tag/dx7-v2.0.4
+    notes: +FAV opens an on-screen keyboard to name a favourite, up to 10 characters.
+  - version: v2.0.2
+    date: 2026-11-12
+    url: https://github.com/sd88me/mpc-vst-dx7/releases/tag/dx7-v2.0.2
+    notes: The plugin folder carries a plugin.json, so it can be copied into VST2 Plugins on MPC OS 3.10.1; adds the one-folder sdk zip.
+  - version: v2.0.1
+    date: 2026-11-11
+    url: https://github.com/sd88me/mpc-vst-dx7/releases/tag/dx7-v2.0.1
+    notes: Fixes clicks and pops at note release by rendering whole 64-sample blocks again.
+  - version: v2.0.0
+    date: 2026-11-11
+    url: https://github.com/sd88me/mpc-vst-dx7/releases/tag/dx7-v2.0.0
+    notes: New DX7-style skin, favourites in the PRESET menu, a CARTS page, GENERATE and operator pages; same plugin ID as 1.x.
+  - version: v1.0.4
+    date: 2026-10-02
+    url: https://github.com/sd88me/mpc-vst-dx7/releases/tag/dx7-v1.0.4
+    notes: Rebuilt against glibc 2.31 so it loads on MPC OS 2.x; tested on a Force.

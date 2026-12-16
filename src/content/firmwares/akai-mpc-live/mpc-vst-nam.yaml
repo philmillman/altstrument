@@ -1,0 +1,57 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: NAM for MPC OS
+summary: Native VST2 insert effect that runs Neural Amp Modeler captures on MPC OS standalones, with a cab impulse response, tone stack, gate, pitch shift, delay, reverb, a model browser and an on-device TONE3000 downloader.
+description: >-
+  Runs NeuralAmpModelerCore (Steven Atkinson, MIT) inside MPC's own plugin host and draws its pages on the MPC touchscreen with
+  Q-Link control. The signal path is mono: input gain, noise gate, the capture, a bass/mid/treble tone stack, a cab impulse
+  response, a pitch shifter of plus or minus 24 semitones, delay, reverb and output gain. A2 slimmable captures run at their Lite
+  size by default, which the author measured at about 13% of one core on a Key 37, while full-size and A1 captures need more
+  than the CPU allows beside MPC. A browser lists the .nam files in the models folder with favourites, recent and a delete that
+  moves files to a recycle folder. A TONE3000 tab downloads captures straight onto the device after you sign in on a phone
+  through a small web page the plugin serves on port 8090. The plugin was developed and measured on an MPC Key 37; on an MPC Sample
+  it shows its own screen page when the draw handler addin is installed and is added to a project with the rack addin. The README
+  says the project is not affiliated with Akai, inMusic, Neural Amp Modeler or TONE3000 and was built with Claude Code.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-vst-nam
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Jacob Sabella (GitHub reports NOASSERTION). Vendored code under src/ keeps its own licences
+  (NeuralAmpModelerCore MIT, Eigen MPL-2.0, nlohmann/json MIT) and the Orbitron and Titillium Web fonts are under the SIL OFL.
+  The repository ships no captures; those you download from TONE3000 are under that site's terms and each creator's licence.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later for the no-SSH route; MPC OS 3.9.1, Force and MPC Sample need root SSH
+install_notes: >-
+  On MPC OS 3.10.1 or later, unzip the mpc-sdk zip into a folder named VST2 Plugins at the root of a drive MPC reads, then turn on
+  Preferences > Enhancements > Enable Enhancements and External Plugin Support and restart; no SSH is needed. On MPC OS 3.9.1,
+  the Force and the MPC Sample, use the armv7 zip (Gen1 and Force) or aarch64 zip (Gen2 and MPC Sample) with its install.sh over
+  root SSH, which stock firmware does not offer, so the unit must be modded; it stops MPC and backs up MPC.settings. The Sample
+  has no plugin browser, so add the plugin with the sample-rack addin. Put your own .nam captures in the plugin's models folder.
+  The TONE3000 tab needs a network connection. Upgrades and uninstalls keep models, cabs and favourites.
+brick_risk: false
+tags: [fx, emulator, ui, platform]
+versions:
+  - version: v1.1.2
+    date: 2026-11-16
+    url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/nam-vst-v1.1.2
+    notes: Release page lists only requirements and install steps; built with the shared MPC plugin framework pinned at f1528a3.
+  - version: v1.1.0
+    date: 2026-11-13
+    url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/nam-vst-v1.1.0
+    notes: Adds a Gen2 aarch64 build, including a screen page for the MPC Sample.
+  - version: v1.0.11
+    date: 2026-11-12
+    url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/nam-vst-v1.0.11
+    notes: First release with an SDK-layout zip for the VST2 Plugins folder of MPC OS 3.10.1.
+  - version: v1.0.9
+    date: 2026-10-10
+    url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/v1.0.9
+    notes: The skin is written in the MPC OS 2.x format, so the plugin should also work on 2.x as well as 3.x; not yet tried on a 2.x unit.
+  - version: v1.0.3
+    date: 2026-10-02
+    url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/v1.0.3
+    notes: Earliest release still on the releases page.

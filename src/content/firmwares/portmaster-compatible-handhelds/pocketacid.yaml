@@ -1,0 +1,89 @@
+device: portmaster-compatible-handhelds
+name: Pocket Acid
+summary: >-
+  Self-contained music studio for cheap Linux handhelds and game controllers, with two bassline synths, a drum
+  machine, a pattern sequencer and an arranger, run from a PortMaster port or on Windows.
+description: >-
+  Rights warning: the built-in drum kits R6, R7, R8 and R9 are described in the README as recordings of drum
+  machines, and neither the README nor the repository says which machines or under what terms. The N1 and AN kits
+  are credited to Salkinitzor and Andreya.
+  Pocket Acid is written in Zig and built for use with the sticks and buttons of a game controller on handhelds such
+  as the R36S. The two bassline synths have a phase-distortion mode and an FM mode, with timbre, envelope, resonance,
+  feedback, decay and accent set from the joysticks, and the drum machine plays one of the built-in kits or a custom
+  kit loaded from a .pkit file. A pattern sequencer and an arranger queue patterns while playing, button
+  combinations mute parts, and a mixer and settings page add drive, delay, ducking and swing. A joyless mode covers
+  controllers with no sticks, and the computer keyboard is mapped to the buttons. Up to 256 project files are
+  saved on exit. A browser page, kit.html, makes custom kits from samples.
+status: active
+authors:
+- name: boomlinde
+  url: https://github.com/boomlinde
+source: https://github.com/boomlinde/pocketacid
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  Read from the license notice in the README, which grants version 3 or any later version; COPYING is the GPL-3.0
+  text. The README lists the UNSCII fonts and stb_image.h as public domain, SDL2 as zlib-licensed, and the Zig
+  standard library as MIT.
+homepage: https://github.com/boomlinde/pocketacid
+distribution: download
+requires_stock: A 64-bit Linux handheld with PortMaster support, such as an R36S running ArkOS, or Windows
+install_notes: >-
+  On an ArkOS device, extract the .portmaster.zip from the release into the ports folder of the EASYROMS
+  partition; Pocket Acid then appears in the ports menu. On Windows, extract the .win64.zip. The README says the
+  executable bit can be lost when the zip is extracted on a Windows filesystem and copied to a Unix one, and that
+  ports/pocketacid/pocketacid must then be marked executable. Nothing is flashed to the device. To build from source,
+  run release.sh to fetch Zig 0.15.2, then zig build -Doptimize=ReleaseFast.
+brick_risk: false
+tags: [synth-engine, sequencer, drums, performance, open-source]
+video:
+  url: https://www.youtube.com/watch?v=6xw3qoWYFCo
+  title: Pocket Acid released!
+  credit: storerestore
+  first_party: true
+  found_via: https://github.com/boomlinde/pocketacid#readme
+versions:
+- version: v1.11.0
+  date: 2026-10-05
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.11.0
+  notes: Adds a one-pole filter in the feedback loops of the bass synths, set with fbr1 and fbr2 on the settings screen; at 0 it has no effect, which is the default for old saves.
+- version: v1.10.0
+  date: 2026-07-16
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.10.0
+  notes: Custom drum kits made from your own samples.
+- version: v1.9.0
+  date: 2026-06-13
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.9.0
+  notes: Adds the AN drum kit by Andreya.
+- version: v1.8.0
+  date: 2026-04-07
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.8.0
+  notes: Adds an FM mode for the bassline synths, chosen per synth on the settings screen and stored in snapshots, and the N1 drum kit by Salkinitzor.
+- version: v1.7.0
+  date: 2026-01-14
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.7.0
+  notes: Disables diagonal movement to prevent accidental input and adds L2+R1+start as a second way into the project picker.
+- version: v1.6.0
+  date: 2025-12-23
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.6.0
+  notes: Supports up to 256 projects, reached with L2+R2+start.
+- version: v1.5.0
+  date: 2025-12-13
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.5.0
+  notes: Adds a macOS build script and a drum pattern rotate command.
+- version: v1.4.0
+  date: 2025-11-27
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.4.0
+  notes: Adds insert and delete row commands in the arranger and a mute indicator at the top left, and handles the exit itself instead of using gptokeyb on PortMaster.
+- version: v1.3.0
+  date: 2025-11-23
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.3.0
+  notes: Adds a joyless mode for controllers without joysticks.
+- version: v1.1.0
+  date: 2025-11-19
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.1.0
+  notes: Adds an option to turn off cursor auto-advance and a pattern clone command in the arranger.
+- version: v1.0.0
+  date: 2025-11-18
+  url: https://github.com/boomlinde/pocketacid/releases/tag/v1.0.0
+  notes: First release, with PortMaster and Windows packages.

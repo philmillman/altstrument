@@ -1,0 +1,37 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Clementine-XT for MPC
+summary: Native VST2 wavetable synth for MPC and Force that plays like the Waldorf Microwave II and XT, with two wavetable oscillators, 13 filter types, a 16-slot modulation matrix and arpeggiator; it loads your own Microwave ROM and .syx banks.
+description: >-
+  The engine is new C code built around the Microwave XT's sound format, so a sound is the XT's 256-byte parameter block and .syx single sounds and bank dumps load and save as they are. It has ten voices at the original's 40 kHz internal rate resampled to 44.1 kHz, two wavetable oscillators with FM, sync and ring modulation, 13 filter types, four envelopes, two LFOs, the modulation matrix with four modifiers, the XT's ten effect types plus chorus and an arpeggiator. It was tuned against the real firmware run offline on a computer as a reference rig, which is not shipped, and the author lists the approximations: four computed wave tables, some filter types and several effects are stand-ins. The plugin has pages for play, sounds, oscillators, waves, filters, envelopes, LFO and arpeggiator, the matrix and modifiers, with Q-Links in groups of four, a random sound and 64 named favourites in MPC's PRESET list. Without a ROM it plays 12 built-in sounds on an original set of wave tables; with your own Microwave II ROM dump, as two 128 KB chip images or one 256 KB image, it reads the 506 original waves and decodes the 256 factory sounds. No ROM, wave, bank or panel art of the original is included. Tested on a Force and an MPC Live III.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-clementineXT
+source_status: open
+license: GPL-3.0-only
+license_notes: The README states GPL-3.0-only and the LICENSE file is GPL version 3. Vendored third-party code is listed in src/VENDORED.md. Waldorf and Microwave are trademarks of their owners and the project says it is not affiliated with them. The Microwave ROM is Waldorf's and has to come from the user.
+distribution: download
+requires_stock: MPC OS 3.x for 2.0.0 (its screen does not work on MPC OS 2.x); optionally your own Microwave II ROM
+install_notes: >-
+  Install it from the OpenMPC Plugin Manager, whose Your ROMs and files step checks and copies your ROM and sound banks. Alternatively download the armv7 zip for the Force and 32-bit MPCs or the aarch64 zip for 64-bit MPCs and run install.sh as root, which stops MPC and keeps your files, or copy the sdk zip's folder into VST2 Plugins on an MPC OS that reads it. The SSH route needs a modded unit, and the README calls installing plugins this way unofficial. Your ROMS folder and favourites.dat are kept on upgrade, but the 2.0 screen groups banks differently from 0.9.x, so recorded Bank automation may pick another bank.
+brick_risk: false
+tags: [synth-engine, wavetable, emulator, platform]
+versions:
+  - version: v2.0.0
+    date: 2026-11-29
+    url: https://github.com/sd88me/mpc-vst-clementineXT/releases/tag/clementine-xt-v2.0.0
+    notes: Redesigned screen with envelope pictures, favourites in the PRESET list, a random sound and banks as on the instrument, with each .syx file as banks A and B; the sound engine is identical to 0.9.7.
+  - version: v0.9.7
+    date: 2026-11-01
+    url: https://github.com/sd88me/mpc-vst-clementineXT/releases/tag/clementine-xt-v0.9.7
+    notes: The installer app checks your ROM and .syx files before copying them into ROMS.
+  - version: v0.9.6
+    date: 2026-10-21
+    url: https://github.com/sd88me/mpc-vst-clementineXT/releases/tag/clementine-xt-v0.9.6
+    notes: Q-Links move parameters on the track edit automation screen.
+  - version: v0.9.0
+    date: 2026-10-02
+    url: https://github.com/sd88me/mpc-vst-clementineXT/releases/tag/clementine-xt-v0.9.0
+    notes: First release, a 32-bit build.

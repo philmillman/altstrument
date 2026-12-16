@@ -1,0 +1,31 @@
+device: akai-mpc-live
+name: Nova Audio
+summary: Addin library for standalone MPCs that copies the audio the MPC reads from its inputs into a ring buffer, so a plug-in can play a hardware synth as its own track; written for Nova Editor but not tied to the MiniNova.
+description: >-
+  MPC opens its audio inputs exclusively, so a plug-in cannot open them itself. This library is loaded into MPC's own process through LD_PRELOAD and hooks the ALSA capture calls MPC uses, copying every frame
+  into a ring buffer while MPC gets back exactly what the hardware delivered. A plug-in in the same process finds the buffer with a dlsym lookup and plays it out, which lets a hardware synth sit on one ordinary MPC
+  track that is monitored, recorded, mixed and resampled without a separate audio track. The README gives the added latency as about one audio block, about 3 ms at 44.1 kHz, says the audio thread takes no locks
+  and makes no extra system calls, and says every hook outside the MPC process is a pass-through. It handles several sample formats and up to eight channels. It was written for the Nova Editor plug-in and follows the hooking approach of
+  Jacob Sabella's mpc-addin-usb-audio. The README says it ran on an MPC Live II with MPC OS 3.9.1 and 3.10 under the Hakai mod, and that the second-generation and MPC OS 2.x builds are built but never run.
+status: active
+authors:
+  - name: 3dthc
+    url: https://github.com/3dthc
+source: https://github.com/3dthc/mpc-addin-nova-audio
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE and README state MIT. The vendored ALSA headers are LGPL-2.1-or-later and used for types and macros only, with libasound loaded at runtime.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation MPC or Force with root SSH; second-generation builds untested
+install_notes: >-
+  Needs a modded unit with root SSH. Copy the unpacked release folder to the device and run install.sh as root; it installs to /data/mpc-addins/nova-audio and adds the library to MPC's LD_PRELOAD, keeping what is
+  already there, and the installer refuses a zip that does not match the device's architecture. Where a launcher script such as Hakai's sets LD_PRELOAD itself, the library has to be appended to that script by
+  hand, with a backup and a writable root filesystem. On a second-generation MPC Live III with MPC OS 3.10 the installer's drop-in is lost at every reboot unless the Open MPC add-in restore patch is also installed.
+brick_risk: false
+tags: [platform, usb-audio, utility, sdk, open-source]
+versions:
+  - version: v0.2.0
+    date: 2026-11-03
+    url: https://github.com/3dthc/mpc-addin-nova-audio/releases/tag/nova-audio-v0.2.0
+    notes: Earliest tagged release, with armv7 and aarch64 zips.

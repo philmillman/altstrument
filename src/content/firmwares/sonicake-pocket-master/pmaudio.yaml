@@ -1,0 +1,28 @@
+device: sonicake-pocket-master
+kind: firmware
+name: pmaudio
+summary: Replacement application firmware for the Pocket Master that makes it a 2-in 2-out USB audio interface, a USB-MIDI button controller, an on-pedal Neural Amp Modeler amp and an ambient effects box.
+description: >-
+  The firmware replaces the application on the pedal's main chip, built on Molecular's board bring-up and audio link. In audio interface mode the pedal is a class-compliant 44.1 kHz, 16-bit USB device. The two side buttons send CCs, latching toggles or program changes over USB-MIDI. The NAM amp mode runs an A2-lite capture with a noise gate and three-band tone, and takes .a2r or three-channel .nam files that you copy onto the pedal, which shows up as a USB drive. The ambient mode has hall, room and plate reverbs, delay, tape, ping-pong, shimmer and a combined chorus, delay and reverb. It also has a settings menu and a battery meter, and the pedal stays off when USB power is plugged in. The effects chip keeps Sonicake's own program. The author tested on one pedal, on stock 1.3.3 and on the community 1.5.1 build, and has not measured latency or long-term drift. The repository carries no compiled image and does not include MVsilicon's SDK, which the build needs.
+status: active
+authors:
+  - name: 0TheRain0
+    url: https://github.com/0TheRain0
+source: https://github.com/0TheRain0/pmaudio
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0-only per the README, with SPDX headers in the source files. It includes MIT-licensed code from OpenGP5 NAM-Loader and a demo capture from NeuralAmpModelerCore. The MVsilicon BP10xx SDK, which states no open licence, and the Andes toolchain are not in the repository.
+homepage: https://github.com/0TheRain0/pmaudio#readme
+based_on: sonicake-pocket-master/molecular
+distribution: source-only
+requires_stock: Sonicake Pocket Master; the author tested on firmware 1.3.3 and on Pocket Master CFW 1.5.1.
+install_notes: >-
+  Build it yourself with the MVsilicon BP10xx SDK, which you must obtain, and the Andes nds32 toolchain run in Docker, then make an update file with tools/make_update.py. The README installs it on macOS with the tools/pmmidi helper, which reboots the pedal into update mode and sends the update; on other systems you send the SysEx messages with a MIDI tool that waits for each acknowledgement. The update replaces only the application section and never the boot loader. Holding both side buttons while powering on brings back update mode, and Sonicake's own manager reinstalls the original firmware. Keep a copy of the firmware you have now.
+brick_risk: false
+tags: [usb-audio, usb-midi, nam, amp-modeler, fx, reverb, delay, ambient]
+versions:
+  - version: main @ 4539c86
+    date: 2026-12-15
+    url: https://github.com/0TheRain0/pmaudio/commit/4539c86
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,42 @@
+device: valeton-gp-200
+kind: tool
+name: GP200 Linux
+summary: Native Rust and egui editor, preset librarian and firmware updater for the Valeton GP-200 on Linux, with a headless command-line tool.
+description: >-
+  An unofficial editor for the GP-200 written in Rust with the egui toolkit, built for Linux x86_64. It reads the pedal over USB MIDI and edits the current buffer and stored presets with undo, A/B comparison and preset diffs, and keeps a local library with tags, favorites and setlists. It imports and exports native .prst files, prepares WAV impulse responses locally, and renders Neural Amp Modeler captures offline; the README marks the NAM calibration as experimental and says pedal upload is not verified. A built-in simulator and a demo mode let it run without a pedal.
+
+  The updater sends a GP-200 V1.8.2 image that the user supplies; the project does not bundle or download firmware, and it rejects other images and the GP-200LT and GP-200JR. The author reports a recovery from V1.6.3 to V1.8.2 on one pedal, and the README says that result does not cover other versions or a full restore of presets and IR audio. Releases are marked as previews.
+status: active
+authors:
+  - name: geordyd
+    url: https://github.com/geordyd
+source: https://github.com/geordyd/gp200-linux
+source_status: open
+license: MIT
+license_notes: Applies to the project's own code; third-party code, fonts and dependencies keep their own licences, and the repository includes their notices.
+homepage: https://github.com/geordyd/gp200-linux#readme
+distribution: download
+requires_stock: A GP-200 firmware V1.8.2 image from Valeton, supplied by the user, for the updater only; the editor needs no firmware file.
+install_notes: >-
+  Download the AppImage from the release page, make it executable and run it, or extract the portable .tar.gz and run install-user.py. Packages target Linux x86_64 with glibc 2.39 or newer. Or build with Rustup (cargo build --locked --release -p gp200-gui -p gp200-cli). Connect the pedal in normal USB mode and close other editors. The updater asks for separate confirmations before entering update mode and before transfer, and keeps recovery history; keep the original library and image.
+brick_risk: false
+tags: [editor, librarian, flasher, nam, usb-midi, linux, rust, cli]
+image:
+  url: https://raw.githubusercontent.com/geordyd/gp200-linux/main/docs/images/editor-dark.png
+  alt: GP200 Linux editor in a dark theme connected to a simulator, showing a signal chain of effect tiles with an amp block selected, its gain and tone knobs, and patch details.
+  credit: geordyd
+  source_url: https://github.com/geordyd/gp200-linux#readme
+  first_party: true
+versions:
+  - version: v0.2.2
+    date: 2026-12-16
+    url: https://github.com/geordyd/gp200-linux/releases/tag/v0.2.2
+    notes: Preview release with the redesigned interface. Versions 0.2.0 and 0.2.1 were tagged but never published.
+  - version: v0.1.1
+    date: 2026-10-14
+    url: https://github.com/geordyd/gp200-linux/releases/tag/v0.1.1
+    notes: Preview release.
+  - version: v0.1.0
+    date: 2026-10-14
+    url: https://github.com/geordyd/gp200-linux/releases/tag/v0.1.0
+    notes: First preview release.

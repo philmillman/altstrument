@@ -9,58 +9,62 @@ description: >-
   Called GP-200 Mod Studio until 2026-12-05, when the repository was renamed Live-Studio; the songbook that it used to carry is now the separate Live Stage project. The desktop app (a local Python server with a browser interface, packaged as a Windows installer) and an Android app talk to the pedal over USB MIDI SysEx, or the Android app reaches the desktop app over Wi-Fi. It edits the 11-block chain with drag-and-drop reordering, scenes, A/B compare and undo, browses TONE3000 and uploads NAM captures and impulse responses, and has an offline mode that builds .prst presets without the pedal. With the MX42/MX43 mod it also handles dual chains, NAM A2 Lite and SnapTone. The Custom Firmware Studio checks an image's SHA-256, changes the LCD colours, effect icons and SAVE LED, recomputes the checksum and writes a .bin; it does not flash the pedal. The interface is in Spanish, and the README calls the project experimental.
 status: active
 authors:
-  - name: livestage-labs
-    url: https://github.com/livestage-labs
-source: https://github.com/livestage-labs/Live-Studio
+  - name: copperchain-labs
+    url: https://github.com/copperchain-labs
+source: https://github.com/copperchain-labs/Live-Studio
 source_status: open
 license: unspecified
 license_notes: No LICENSE file in the repository.
-homepage: https://livestage-labs.github.io/
+homepage: https://copperchain-labs.github.io/
 distribution: download
 requires_stock: A stock or Goaltoday MX42/MX43 GP-200 image, for the firmware builder only; the editor works with either firmware.
 install_notes: >-
-  Download the Windows installer or the Android APK from the livestage-labs.github.io portal, or on Linux clone the repository and run launch.sh. The Android app updates itself from the portal. Images built by the Custom Firmware Studio are flashed separately with Valeton's own updater; keep the stock image for rollback. Since v1.8.0 the Windows and Linux builds also have a firmware updater of their own, which the release notes say can install the latest Goaltoday mod, return to Valeton's stock firmware, which its code fetches from Valeton's own download page, or load a .bin you supply.
+  Download the Windows installer or the Android APK from the copperchain-labs.github.io portal, or on Linux clone the repository and run launch.sh. The Android app updates itself from the portal. Images built by the Custom Firmware Studio are flashed separately with Valeton's own updater; keep the stock image for rollback. Since v1.8.0 the Windows and Linux builds also have a firmware updater of their own, which the release notes say can install the latest Goaltoday mod, return to Valeton's stock firmware, which its code fetches from Valeton's own download page, or load a .bin you supply.
 brick_risk: false
 tags: [editor, firmware-patching, nam, usb-midi, android, linux, windows]
 versions:
+  - version: v1.9.0
+    date: 2026-12-16
+    url: https://github.com/copperchain-labs/Live-Studio/releases/tag/v1.9.0
+    notes: Adds a new light and dark look across Windows, Linux and Android, a four-band global EQ with a full-screen landscape view on Android, matching hardware and classic knob skins, and a fuller Android USB-C OTG connection that controls global settings, EQ, footswitches and rhythms without a PC. The firmware updater accepts more images, among them Goaltoday, GP Forge, GP-Snap and stock V1.8.2, and the release hardens the local server against SSRF and oversized requests. The release notes still link the old livestage-labs portal address.
   - version: v1.8.2
     date: 2026-12-14
-    url: https://github.com/livestage-labs/Live-Studio/releases/tag/v1.8.2
+    url: https://github.com/copperchain-labs/Live-Studio/releases/tag/v1.8.2
     notes: Supports Goaltoday Mod v0.8.1 with a live 1/16 drum pattern editor, drum length settings and saving a pattern to the GP-200's flash with a CRC check. Also fixes Windows auto-sync and preset backup hangs, Android USB-OTG and Bluetooth handling and several PC interface errors.
   - version: v1.8.1
     date: 2026-12-11
-    url: https://github.com/livestage-labs/Live-Studio/releases/tag/v1.8.1
+    url: https://github.com/copperchain-labs/Live-Studio/releases/tag/v1.8.1
     notes: Adds a Dual Chain viewer to the Android app that shows the parallel chain with its A and B branches, pan, mix and FX Loop pins, a warm parchment light theme and a Crimson Night dark theme, and fixes panel flicker and block selection on PC and the close button and search box in the Android drop-downs.
   - version: v1.8.0
     date: 2026-12-11
-    url: https://github.com/livestage-labs/Live-Studio/releases/tag/v1.8.0
+    url: https://github.com/copperchain-labs/Live-Studio/releases/tag/v1.8.0
     notes: Supports Goaltoday Mod v0.8 (independent Pan A and Pan B, Dual Chain together with an external FX Loop, and management of all 32 NAM slots). Adds a native firmware updater for Windows and Linux, a redesigned Dual Chain view, live control of the global settings, tuner, looper, tap tempo, EXP 1 and CTRL 1 to 8, and a zip backup of all presets with their four scenes. Hardware auto-sync is on by default.
   - version: main @ f9e91bf
     date: 2026-12-05
-    url: https://github.com/livestage-labs/Live-Studio/commit/f9e91bfbb6bd1647ecdc50ad45f8e783b16db318
+    url: https://github.com/copperchain-labs/Live-Studio/commit/f9e91bfbb6bd1647ecdc50ad45f8e783b16db318
     notes: >-
       No tagged releases; this is the latest commit. Since the previous entry the commits repair the Linux installer, desktop launcher and terminal install command, and rework the README with an icon header and direct download links.
   - version: main @ 46f2db1
     date: 2026-12-05
-    url: https://github.com/livestage-labs/Live-Studio/commit/46f2db1a13cfaff8ed9f0d9a6ac6d5ab983b8fdc
+    url: https://github.com/copperchain-labs/Live-Studio/commit/46f2db1a13cfaff8ed9f0d9a6ac6d5ab983b8fdc
     notes: >-
       No tagged releases; this is the latest commit (the app reports version 1.7.2). The repository is now named Live-Studio under livestage-labs. Since the previous entry the commits add a red LED dot on effect blocks, PC interface zoom, a native Windows title bar, a v1.7.2 Android Cloud OTA update by commit SHA, and a README warning that the project is experimental and in active development.
   - version: main @ 736f6f5
     date: 2026-12-04
-    url: https://github.com/livestage-labs/gp200-mod-studio/commit/736f6f5f7eb641458338d999cd51ad9543a5500b
+    url: https://github.com/copperchain-labs/Live-Studio/commit/736f6f5f7eb641458338d999cd51ad9543a5500b
     notes: >-
       No tagged releases; this is the latest commit. Since the previous entry the commits add Live Studio v1.6 to v1.7.1 (a Live Stage theme engine with 20 accents in dark and light, Spanish, English and Portuguese interface text, QA fixes for OTA, TONE3000 IR upload and Live Stage sync), drop the songbook and tuner code, and add a fuller README.
   - version: main @ b30798a
     date: 2026-12-03
-    url: https://github.com/livestage-labs/gp200-mod-studio/commit/b30798ae706e6bf411105a4f5a4cc6796c65b7c8
+    url: https://github.com/copperchain-labs/Live-Studio/commit/b30798ae706e6bf411105a4f5a4cc6796c65b7c8
     notes: >-
       No tagged releases; this is the latest commit. Since the previous entry the commits add a Windows port with a native launcher and an .exe build, a PC editor and a standalone Android Live Studio controller that finds the PC over a hotspot, faster live sync between PC and phone, Live Stage themes and accent colors, and automatic USB reconnect. The repository moved from cabreraguido2023-svg to livestage-labs.
   - version: main @ 891f9cb
     date: 2026-11-28
-    url: https://github.com/livestage-labs/gp200-mod-studio/commit/891f9cb83dd1ac5fa4cbcb21671155b0718ed8f3
+    url: https://github.com/copperchain-labs/Live-Studio/commit/891f9cb83dd1ac5fa4cbcb21671155b0718ed8f3
     notes: >-
       No tagged releases; this is the latest commit. Since the previous entry the commits rework the cloud-sync page by removing a hardcoded default user, adding Android native Google sign-in, fixing user search by name, email and accents, adding group roles, approval requests and synced group events, and loading profile photos for friends, requests and group members.
   - version: main @ a5757b1
     date: 2026-11-28
-    url: https://github.com/livestage-labs/gp200-mod-studio/commit/a5757b1a7f55f7a6882578363c2c2be2a01c5a1f
+    url: https://github.com/copperchain-labs/Live-Studio/commit/a5757b1a7f55f7a6882578363c2c2be2a01c5a1f
     notes: No tagged releases; this is the latest commit.

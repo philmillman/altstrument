@@ -1,0 +1,47 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: Tuner for MPC OS
+summary: Native VST2 insert effect that works as a chromatic tuner on an MPC track, drawing a live needle straight into the MPC's display memory.
+description: >-
+  Shows the note, the cents sharp or flat and the frequency of one note at a time, from 27 Hz to about 1.4 kHz, with the reference
+  pitch settable from 430 to 450 Hz and a mute switch so the track is silent while tuning. MPC skins only redraw on parameter
+  changes, so the plugin leaves a blank area in its skin, finds that area on screen by two colour patterns and draws the needle
+  into the buffer MPC paints its own interface into, 20 to 24 times a second from a background thread. The README warns that a
+  firmware update could break this because MPC OS does not offer plugins such a way to draw. The author's offline tests land every
+  test note within 0.4 cents. On the MPC Sample the needle shows on the Sample's own screen when the draw handler addin is installed.
+  The README says the project is not affiliated with Akai or inMusic and was built with Claude Code.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-vst-tuner
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella (GitHub reports NOASSERTION).
+distribution: download
+requires_stock: MPC OS standalone; MPC OS 3.10.1 or later for the no-SSH route
+install_notes: >-
+  On MPC OS 3.10.1 or later, copy the folder from the mpc-sdk zip into a VST2 Plugins folder at the root of a drive and switch on
+  Enhancements and External Plugin Support in Preferences; no SSH is needed. On MPC OS 3.9.1 or the MPC Sample use the armv7 zip
+  (Gen1 and Force) or aarch64 zip (Gen2 and MPC Sample) with its install.sh over root SSH, which stock firmware does not offer, so
+  the unit must be modded. Put it on a track's insert. The README says no Gen2 MPC other than the MPC Sample has been tested.
+  On the Sample it is added to a project with the rack addin.
+brick_risk: false
+tags: [utility, ui, platform]
+versions:
+  - version: v1.1.4
+    date: 2026-11-25
+    url: https://github.com/jacob-sabella/mpc-vst-tuner/releases/tag/tuner-vst-v1.1.4
+    notes: Rebuilt against the shared plugin framework with Knob FX knob definitions for the MPC Sample.
+  - version: v1.1.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-vst-tuner/releases/tag/tuner-vst-v1.1.0
+    notes: On the MPC Sample the needle appears on the Sample's own screen through the draw handler addin.
+  - version: v1.0.0
+    date: 2026-11-04
+    url: https://github.com/jacob-sabella/mpc-vst-tuner/releases/tag/tuner-vst-v1.0.0
+    notes: First stable release, with Gen1 and Gen2 zips.
+  - version: v0.0.1
+    date: 2026-10-26
+    url: https://github.com/jacob-sabella/mpc-vst-tuner/releases/tag/tuner-vst-v0.0.1
+    notes: First prerelease.

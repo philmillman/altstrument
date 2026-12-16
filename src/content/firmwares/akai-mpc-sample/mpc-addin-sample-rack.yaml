@@ -1,0 +1,46 @@
+device: akai-mpc-sample
+name: MPC Sample Rack
+summary: Addin for the MPC Sample that adds a RACK page for adding, removing and switching off the plugins in a project's inserts, which the Sample has no screen for, by editing the project and restarting MPC.
+description: >-
+  The Sample cannot load or unload a plugin in a running project, so this addin edits the project for it. A long hold of PAD FX
+  opens a RACK page that lists the plugins on the input, outputs, submixes and tracks, with add, ON/OFF and remove, and a dial press
+  on a plugin opens that plugin's own page when it has one. On firmware 1.4 a pad's Knob FX is Submix 1's insert and the header names
+  the pads sent to it. A PAGES list shows every open plugin page. ON/OFF acts at once on a running plugin by passing its input
+  straight to its output with a one-block crossfade; APPLY saves the edits and runs a separate systemd unit that stops MPC, edits the
+  project's working copy and starts MPC again, so the project must be saved first. Limits are one of each plugin per project and four
+  inserts per channel, and MPC's own effects are shown but not changed. It exports an interface that MPC Commander uses for its rack
+  panel. It needs the MPC Sample Draw Handler addin for the page.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-sample-rack
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella.
+distribution: download
+requires_stock: MPC Sample firmware 1.3.0.12 or 1.4.0.8
+install_notes: >-
+  Install the MPC Sample Draw Handler addin first. Then download the aarch64 zip, copy the unpacked folder to the device over SSH and
+  run install.sh, which restarts MPC. It needs root shell access, which stock firmware does not offer, so the unit must be modded. The
+  addin loads through a drop-in on /run, so the README lists it as gone after a reboot until the installer is run again. Save the
+  project before APPLY, which restarts MPC.
+brick_risk: false
+tags: [utility, platform, ui]
+versions:
+  - version: v1.1.0
+    date: 2026-11-25
+    url: https://github.com/jacob-sabella/mpc-addin-sample-rack/releases/tag/sample-rack-addin-v1.1.0
+    notes: Adds a PAGES list of every open plugin page, pad names on submix headers (a pad's Knob FX is Submix 1's insert) and reads firmware 1.4's settings file.
+  - version: v1.0.1
+    date: 2026-11-21
+    url: https://github.com/jacob-sabella/mpc-addin-sample-rack/releases/tag/sample-rack-addin-v1.0.1
+    notes: Packaged with the current addin installer, which finds the Sample's ac50 service; RACK itself is unchanged.
+  - version: v1.0.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-sample-rack/releases/tag/sample-rack-addin-v1.0.0
+    notes: First stable release, with ON/OFF that acts at once on a running plugin.
+  - version: v0.2.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-sample-rack/releases/tag/sample-rack-addin-v0.2.0
+    notes: First prerelease still listed.

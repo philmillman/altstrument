@@ -1,0 +1,50 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Maze for MPC OS
+summary: Pair of native VST2 plugins for MPC and Force inspired by the Moog Labyrinth, a monophonic thru-zero FM, wavefolder and filter voice with two LFOs and a randomiser, and a dual 8-step generative MIDI sequencer that drives it.
+description: >-
+  Maze Voice is a monophonic instrument with a sine oscillator and a triangle modulation oscillator that frequency-modulate each other, a ring-mod tap, noise, a wavefolder, a state-variable filter that morphs from low-pass to band-pass, a route switch that sets whether the folder or the filter comes first, two tempo-syncable LFOs with nine destinations each and a randomiser that rolls chosen pages. It has 63 parameters spread over tabs for voice, fold and filter, tone and LFOs. Maze Sequencer makes no sound: it plays two random 8-step lines, each with its own MIDI channel, as MIDI that is quantised to a scale and key, and a Corrupt control lets the lines rewrite themselves as they play, with Length, Reset Both, Trig Mix and two LFOs on its own controls. MPC OS ignores a plugin's own MIDI output, so the sequencer sends notes over an ALSA MIDI port named after it, which another track selects as its MIDI input. Both plugins share one repository and are released separately, so this entry covers the pair. The DSP is the same core as the Schwung and Force versions of Maze by the same author. Tested on a Force; the 64-bit builds are host-tested only, and the README says a 2.x unit has not tried the 1.0.3 and later builds.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-maze
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is a GPL version 3 notice for sd88me with the "or any later version" option, and the README says the same. The code was MIT before 2026-11-24 and contributed MIT code keeps its notice in LICENSE-MIT.
+distribution: download
+requires_stock: MPC OS 3.x; the 1.0.3 and later builds are also made for 2.x skins but untested there
+install_notes: >-
+  Download the armv7 zip (Force, MPC Live, Live II, One, X, Key 61) or the aarch64 zip (Live III) for each plugin, copy the unzipped folder to the device and run install.sh as root, which stops MPC, backs up MPC.settings, adds the plugin and restarts, so save first. From 2.0 the sdk zip holds one folder to copy into VST2 Plugins on MPC OS 3.10.1 or later. Root SSH means a modded unit, and the README calls installing plugins this way unofficial. Maze Sequencer needs libasound.so.2. To play the sequencer through the voice, set the receiving track's MIDI input to the Maze Sequencer port and match the line's MIDI channel.
+brick_risk: false
+tags: [synth-engine, sequencer, generative, platform]
+versions:
+  - version: Voice v2.0.1
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-vst-maze/releases/tag/maze-voice-vst-v2.0.1
+    notes: Installer for MPC OS 3.10.1 and later puts the plugin in VST2 Plugins.
+  - version: Sequencer v2.0.1
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-vst-maze/releases/tag/maze-sequencer-vst-v2.0.1
+    notes: With the same installer change as the voice.
+  - version: Voice v2.0.0
+    date: 2026-11-14
+    url: https://github.com/sd88me/mpc-vst-maze/releases/tag/maze-voice-vst-v2.0.0
+    notes: New Moog-style screen with voice, fold and filter, tone and LFO tabs, and LFO settings are now saved with the project.
+  - version: Sequencer v2.0.0
+    date: 2026-11-14
+    url: https://github.com/sd88me/mpc-vst-maze/releases/tag/maze-sequencer-vst-v2.0.0
+    notes: New screen with both lines laid out with more room, MIDI channel as a pop-up list and new starting values.
+  - version: Sequencer v1.0.6
+    date: 2026-10-12
+    url: https://github.com/sd88me/mpc-vst-maze/releases/tag/maze-sequencer-vst-v1.0.6
+    notes: Fixes the sequencer playing about one audio block behind the other tracks.
+  - version: Sequencer v1.0.5
+    date: 2026-10-11
+    url: https://github.com/sd88me/mpc-vst-maze/releases/tag/maze-sequencer-vst-v1.0.5
+    notes: A note-on transposes the pattern from C4, and a tempo change no longer makes a step play twice.
+  - version: Voice v1.0.0
+    date: 2026-10-01
+    url: https://github.com/sd88me/mpc-vst-maze/releases/tag/maze-voice-vst-v1.0.0
+    notes: First Maze Voice release in this repository.

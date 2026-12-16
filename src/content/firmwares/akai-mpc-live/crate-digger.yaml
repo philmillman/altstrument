@@ -1,0 +1,49 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Crate Digger for MPC
+summary: Native VST2 instrument for MPC that finds random releases by genre, style, decade, region and country on Discogs, or searches YouTube, and streams them into a track for auditioning and resampling.
+description: >-
+  Crate Digger has three pages, PLAY, FILTERS and FIND, in a vintage-sampler look with a green LCD, or in a deck look with a turntable, a record crate and an amp. A search returns up to 16 results in a paged list; tapping one resolves a playable stream, usually from YouTube, and plays it with transport keys, 15-second jumps, a GAIN fader, a level meter and, in the deck look, a pitch fader and 33 or 45 speeds. A SYNC key loads a result and waits silent until MPC's Play, for resampling. Other sources are free-text YouTube search with length limits and random uploads from channels or playlists listed in a channels.txt file. Discogs search needs the user's own free Discogs token in a text file in the plugin folder. It plays audio and makes no MIDI notes. The engine is Charles Vestal's schwung-webstream core, built without fork, and the plugin folder, about 125 MB for 32-bit and 180 MB for 64-bit, bundles yt-dlp, Python and ffmpeg. The streamed recordings belong to their rightsholders and nothing is stored in the repository, but playback depends on yt-dlp working against the linked sources, which the README says break from time to time. Version 2.2 is tested on a Live III; 2.1 and 2.2 are not yet tested on a 32-bit unit.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-cratedigger
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README says GNU General Public License, version 3 or later, since 2.2.1 on 2026-11-24; earlier versions were MIT, and that text is kept in LICENSE-MIT for contributed code. The streaming core from schwung-webstream stays MIT (UPSTREAM_LICENSE.txt). The bundled yt-dlp, Python and ffmpeg programs in the release zips carry their own licences.
+distribution: download
+requires_stock: MPC OS 3.x with a network connection; 64-bit MPCs use the aarch64 package and 32-bit ones the armv7 package
+install_notes: >-
+  Download the package for your device and unzip it. On MPC OS that loads plugin folders, copy sd88me - VST - Crate Digger into a VST2 Plugins folder at the root of a drive, turn on Preferences, Enhancements, Enable Enhancements and VST2 Support, restart and add it from External VST Plugins. On a Force and other MPC OS that lists plugins in MPC.settings, run install-force.sh as root over SSH, which stops MPC, copies the plugin to /sdcard/Synths, backs up and edits MPC.settings and restarts MPC; this needs a modded unit. Put your own Discogs token in discogs_token.txt in the plugin folder, which upgrades keep.
+brick_risk: false
+tags: [sampler, utility, web, platform]
+versions:
+  - version: v2.2.4
+    date: 2026-12-04
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v2.2.4
+    notes: Tracks start much faster on the Live III and a break near the end of a track is fixed.
+  - version: v2.2.3
+    date: 2026-12-04
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v2.2.3
+    notes: Discogs search needs your own free token, kept in discogs_token.txt in the plugin folder.
+  - version: v2.2.1
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v2.2.1
+    notes: Licence changes from MIT to GPL-3.0-or-later; the plugin does not change.
+  - version: v2.2.0
+    date: 2026-11-19
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v2.2.0
+    notes: Adds the deck look with a turntable, tonearm, pitch fader, record crate and amp.
+  - version: v2.1.0
+    date: 2026-11-17
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v2.1.0
+    notes: Faster Discogs searches, with parallel lookups and a two-week cache; a cold search on a Live III went from about 6 s to about 2 s.
+  - version: v2.0.0
+    date: 2026-11-12
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v2.0.0
+    notes: New PLAY, FILTERS and FIND screens styled after a vintage MPC, with a GAIN fader and level meter.
+  - version: v1.0.0
+    date: 2026-09-24
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v1.0.0

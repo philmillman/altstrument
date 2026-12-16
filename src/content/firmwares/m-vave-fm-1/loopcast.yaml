@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+name: LOOPCAST
+summary: >-
+  Four-channel loop synth for the FM-1, made to build one melodic or harmonic scene and print it over USB audio into
+  a sampler such as an MPC.
+description: >-
+  Each of the four channels has its own engine, effects, four patterns, level, pan and mute, and the four together
+  are the scene. The first processor core runs channels 1 and 2 and the second runs 3 and 4, each with a pool of 12
+  voices that its two channels share. The screen draws one record deck per channel with a ring of steps and a
+  tonearm that follows the loop. It has a 16-step sequencer, recording from the keys, scale lock and chord modes,
+  scenes grouped by genre and saving of scenes in flash. There are no drums, no sample playback and no song
+  timeline. The manual says it was tried in a simulator and in the fm1-emu emulator and then listened to by its
+  maker, and asks for reports from a real FM-1. It builds on fm1-base and felucca-bsp, with a site that has a browser
+  emulator, the manual and an installer.
+status: active
+authors:
+- name: Graham Coulby (gcoulby)
+  url: https://github.com/gcoulby
+source: https://github.com/gcoulby/loopcast-fm1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  MPL-2.0 (LICENSE and LICENSING.md). fm1-base and felucca-bsp are MPL-2.0 submodules, and three Apache-2.0 JieLi
+  AC79 SDK files are added by the build and not stored in the repository.
+homepage: https://gcoulby.github.io/loopcast-fm1/
+distribution: browser-installer
+install_notes: >-
+  Download loopcast-0.2.fwsc from the release and install it with M-Flasher, which backs up the FM-1 first, or from
+  Chrome or Edge on the site's Install page, or with tools/fm1_install.py. The manual says the web installer can
+  write M-VAVE's own firmware back, and the README says installing is at the user's own risk. To build from source,
+  use Linux x86-64 or WSL2 with the JieLi toolchain that fm1-base sets up.
+brick_risk: false
+tags: [synth-engine, sequencer, looper, fx, chords, usb-audio, emulator]
+versions:
+- version: '0.2'
+  date: 2026-12-15
+  url: https://github.com/gcoulby/loopcast-fm1/releases/tag/v0.2
+  notes: Gives the package its own identity (FM-1_581977), because the shorter FM-1_58 prefix was already in use by another firmware. The release page has only a changelog link.
+- version: '0.1'
+  date: 2026-12-15
+  url: https://github.com/gcoulby/loopcast-fm1/releases/tag/v0.1
+  notes: First release, with the four-channel scene, sequencer, effects and saving, built on GitHub from its tag.

@@ -1,0 +1,63 @@
+device: akai-mpc-live
+name: Xenia for MPC
+summary: Native VST2 instrument that runs the Waldorf Microwave XT firmware on gearmulator's emulators on 64-bit MPCs, with a touchscreen skin in the look of the XT's front panel; it needs your own XT ROM.
+description: >-
+  Runs the original Microwave XT firmware on the 68k and DSP56300 emulators of
+  gearmulator, where the XT emulation is called Xenia. Since v1.0.0 it is built
+  on Akai's MPC Plugin SDK with ten pages, two skins (Classic and a dark Shadow
+  Edition), a bank browser for the ROM banks and your own SysEx sound banks,
+  a random-sound button and named favourites in MPC's PRESET list. Q-Links
+  cover every page. On an MPC Live III the DSP thread takes about 35% of one
+  core. The Force and 32-bit MPCs are not supported because the emulator's JIT
+  has no 32-bit ARM backend. In Multi mode the multi, wave editor and Global
+  menu are not exposed. No ROM is included: you copy your own Microwave II or
+  XT firmware image into the plugin folder. Tested on an MPC Live III.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-xenia
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README states GPL-3.0. The emulation is
+  gearmulator and dsp56300 (GPL-3.0), the skin art is the xtDefault skin by
+  theusualsuspects (GPL-3.0), the JIT is AsmJit (zlib). The plugin is not
+  affiliated with Waldorf and ships no ROM.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later for the SDK zip; MPC OS 3.x for the older zip; a 64-bit (Gen2) MPC such as the Live III
+install_notes: >-
+  Needs your own Microwave II or XT firmware image (the 256 kB .bin, its two
+  128 kB halves, or an OS update .mid next to a full ROM) in the plugin
+  folder's xenia/roms/. The SDK zip is installed by copying its folder into a
+  VST2 Plugins folder on a drive the MPC can see, turning on Enhancements and
+  External Plugin Support and restarting. The older zip is installed with the
+  OpenMPC Plugin Manager or over root SSH with its install.sh. Both are the
+  same plugin; use one.
+brick_risk: false
+tags: [synth-engine, emulator, wavetable, platform]
+versions:
+  - version: v1.1.0
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-xenia/releases/tag/v1.1.0
+    notes: Redraws the PLAY page like the XT's front panel, adds named favourites and a SKIN key, and gives cleaner output.
+  - version: v1.0.2
+    date: 2026-11-13
+    url: https://github.com/sd88me/mpc-vst-xenia/releases/tag/v1.0.2
+    notes: The bank and sound in the display take the data wheel and Q-Links, one step per click.
+  - version: v1.0.1
+    date: 2026-11-13
+    url: https://github.com/sd88me/mpc-vst-xenia/releases/tag/v1.0.1
+    notes: Fixes a bank or sound tile that sometimes ignored a tap on the BANKS page.
+  - version: v1.0.0
+    date: 2026-11-13
+    url: https://github.com/sd88me/mpc-vst-xenia/releases/tag/v1.0.0
+    notes: Rebuilt on Akai's MPC Plugin SDK with a new screen, your own sound banks and a second skin.
+  - version: v0.1.2
+    date: 2026-11-03
+    url: https://github.com/sd88me/mpc-vst-xenia/releases/tag/v0.1.2
+    notes: The emulator threads run on the Live III's fast cores, about 58% of a core with 8 voices instead of 110%.
+  - version: v0.1.0
+    date: 2026-10-27
+    url: https://github.com/sd88me/mpc-vst-xenia/releases/tag/v0.1.0
+    notes: First release.

@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: FM1 BSR
+kind: tool
+summary: >-
+  Windows app that revives an FM-1 with a black screen and no USB device, using a Raspberry Pi Pico wired to the FM-1's USB-C data pins; it backs up the flash and writes back the official V15.
+description: >-
+  A graphical wrapper around the recovery scripts and Transporter firmware of MvaveFM1Unbricker, which it vendors with one local patch that keeps waiting for the loader hand-off. The app walks through preparing the Pico, wiring D+, D- and ground, connecting to the chip, a double-read backup of the whole 1 MB flash, a dry run and the write, which covers only the firmware sectors from 0x4000 to 0x92FFF and is verified sector by sector and by a full read-back. The Prepare step downloads the official V15 package and JieLi's loader on the user's PC, checks their SHA-256 values and builds the Pico firmware there, so neither is in the repository or the installer. V16 is refused because it does not fit the area this method writes. Backups and logs go to a folder under Documents. The repository holds the app, an Inno Setup installer script, a wiring diagram and an illustrated guide.
+status: active
+authors:
+- name: Swamp82
+  url: https://github.com/Swamp82
+source: https://github.com/Swamp82/FM1_BSR
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. The vendored MvaveFM1Unbricker files under vendor/ keep their own MIT licence, and the V15 package and JieLi loader are downloaded at run time, not included.
+based_on: m-vave-fm-1/fm1-unbricker
+distribution: download
+install_notes: >-
+  Run FM1-Unbrick-Setup.exe from the release on Windows 10 or 11; it is not code-signed, so SmartScreen warns, and the release page lists its SHA-256. Needs a Raspberry Pi Pico, a USB-C cable that can be cut or a breakout, and an FM-1 with a charged battery. The first Prepare step needs internet. The write touches only the firmware area and the app asks for a typed WRITE after a mandatory backup.
+brick_risk: false
+tags: [flasher, loader, backup, utility]
+versions:
+- version: v1.1.0
+  date: 2026-12-16
+  url: https://github.com/Swamp82/FM1_BSR/releases/tag/v1.1.0
+  notes: Adds a board picker with a wiring picture per board for the Raspberry Pi Pico, Seeed XIAO RP2040 and Waveshare RP2040-Zero (the last untested), and refuses RP2350 boards, which the Transporter firmware does not support.
+- version: v1.0.3
+  date: 2026-12-16
+  url: https://github.com/Swamp82/FM1_BSR/releases/tag/v1.0.3
+  notes: Adds Sponsor and GitHub buttons and corrects wiring labels in the app.
+- version: v1.0.2
+  date: 2026-12-16
+  url: https://github.com/Swamp82/FM1_BSR/releases/tag/v1.0.2
+  notes: Redraws the wiring diagram.
+- version: v1.0.1
+  date: 2026-12-16
+  url: https://github.com/Swamp82/FM1_BSR/releases/tag/v1.0.1
+  notes: Waits for the loader hand-off, allows a single running instance and writes UTF-8 output.
+- version: v1.0.0
+  date: 2026-12-16
+  url: https://github.com/Swamp82/FM1_BSR/releases/tag/v1.0.0
+  notes: First release with the Windows app, installer and guide.

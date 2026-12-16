@@ -1,0 +1,46 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Chordsmith for MPC OS
+summary: Native VST2 instrument that plays full chords from MPC pads, keys or chord buttons, with scales, progression sets, a custom chord builder, voicings, strum, arpeggio and pattern modes, MIDI out to other tracks and a preview synth.
+description: >-
+  Pick a key and scale, one of 20 progression sets or eight chords of your own, and pads or keys play whole chords. A chord builder
+  forms a chord from a root plus held type and extension buttons, with 43 qualities. Voicings include close, drop 2, drop 3 and
+  spread, inversions and voice leading, and a chord can be played at once, strummed, arpeggiated, run as a harp across four octaves
+  or as one of three rhythms in time with the project tempo. Because MPC OS ignores a plugin's VST MIDI output, the notes go out
+  through its own ALSA sequencer port, Chordsmith MIDI Out, which you enable for tracks in Preferences and select on the track whose
+  instrument should sound; a built-in preview synth lets you try it without routing. The skin is also written in the MPC OS 2.x
+  format. It ships as a 32-bit ARM build; the README says every function was exercised on a Key 37 with firmware 3.9.1.2.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-vst-chordsmith
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella (GitHub reports NOASSERTION).
+distribution: download
+requires_stock: MPC OS standalone Gen1 (32-bit ARM); MPC OS 3.10.1 or later for the no-SSH route
+install_notes: >-
+  On MPC OS 3.10.1 or later, copy the folder from the mpc-sdk zip into a VST2 Plugins folder at the root of a drive and switch on
+  External Plugin Support in Preferences; no SSH is needed. Otherwise copy the armv7 zip to the device and run install.sh over root
+  SSH, which stock firmware does not offer, so the unit must be modded; it stops MPC and restarts it. Only the armv7 build exists,
+  so Gen2 models are not supported. Set the track's pads to plain chromatic notes starting at the PAD 1 NOTE setting.
+brick_risk: false
+tags: [chords, scales, arpeggiator, midi, ui, platform]
+versions:
+  - version: v1.0.6
+    date: 2026-11-16
+    url: https://github.com/jacob-sabella/mpc-vst-chordsmith/releases/tag/chordsmith-vst-v1.0.6
+    notes: Rebuilt against the shared plugin framework.
+  - version: v1.0.5
+    date: 2026-11-12
+    url: https://github.com/jacob-sabella/mpc-vst-chordsmith/releases/tag/chordsmith-vst-v1.0.5
+    notes: Adds an SDK-layout zip for the VST2 Plugins folder of MPC OS 3.10.1.
+  - version: v1.0.2
+    date: 2026-10-10
+    url: https://github.com/jacob-sabella/mpc-vst-chordsmith/releases/tag/chordsmith-vst-v1.0.2
+    notes: The skin is written in the MPC OS 2.x format, so it draws on 2.x as well as 3.x; not yet tried on a 2.x unit.
+  - version: v1.0.0
+    date: 2026-10-04
+    url: https://github.com/jacob-sabella/mpc-vst-chordsmith/releases/tag/chordsmith-vst-v1.0.0
+    notes: First stable release.

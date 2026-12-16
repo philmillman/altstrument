@@ -1,0 +1,46 @@
+device: akai-mpc-sample
+name: MPC Sample Draw Handler
+summary: Addin for the MPC Sample that owns the screen on behalf of plugins and addins that draw full-screen pages on it, handing it to one client at a time and routing the soft keys, dial and knobs to that client.
+description: >-
+  The Sample's own interface has no plugin page, so this addin wraps ioctl in the MPC Sample process, saves MPC's frame on each page
+  flip or atomic commit and paints the owning client's 320x240 layer over it; the last client to ask gets the screen until it
+  releases it. A client that asks for input receives B1 to B3, the dial and the knobs instead of MPC. A long hold of PAD FX opens a
+  home page (the rack addin's manager by default) or cycles through the open pages. Plugins find the interface with dlsym, so they
+  still load where the addin is missing. A local HTTP control on port 6740 reports status and can hand the screen around, send
+  input events and capture the screen, which lets a page be checked without touching the device. It refreshes only the changed rows
+  because each refresh of the SPI panel holds back MPC's audio. The author's NAM, Stompbox, Keyscope and Tuner plugins and the
+  scale mode, rack and kit load addins use it.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-sample-draw-handler
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella.
+distribution: download
+requires_stock: MPC Sample firmware 1.3.0.12 or 1.4.0.8
+install_notes: >-
+  Download the aarch64 zip, copy the unpacked folder to the device over SSH and run install.sh, which restarts MPC; save the project
+  first. It needs root shell access, which stock firmware does not offer, so the unit must be modded. The release notes say the
+  installer's preload drop-in is on /run on this unit, so the README lists the addin as gone after a reboot until the installer is run
+  again. Tested per tested.json on firmware 1.3.0.12 (1.0.1) and 1.4.0.8 (1.1.1).
+brick_risk: false
+tags: [ui, utility, sdk, platform]
+versions:
+  - version: v1.1.1
+    date: 2026-11-25
+    url: https://github.com/jacob-sabella/mpc-addin-sample-draw-handler/releases/tag/sample-draw-handler-addin-v1.1.1
+    notes: A button's release now goes to the client that got its press, so a page opened by one of MPC's own key presses does not leave MPC thinking the key is held.
+  - version: v1.1.0
+    date: 2026-11-25
+    url: https://github.com/jacob-sabella/mpc-addin-sample-draw-handler/releases/tag/sample-draw-handler-addin-v1.1.0
+    notes: Follows the atomic commits that firmware 1.4 uses instead of page flips and lets pages with the same name be told apart.
+  - version: v1.0.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-sample-draw-handler/releases/tag/sample-draw-handler-addin-v1.0.0
+    notes: First stable release; a long hold of PAD FX cycles the plugin pages.
+  - version: v0.6.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-sample-draw-handler/releases/tag/sample-draw-handler-addin-v0.6.0
+    notes: First prerelease still listed.

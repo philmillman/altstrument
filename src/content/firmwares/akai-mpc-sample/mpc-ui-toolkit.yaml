@@ -1,0 +1,37 @@
+device: akai-mpc-sample
+kind: tool
+name: MPC Sample UI Toolkit
+summary: C library for drawing on the MPC Sample's 320x240 screen and reading its pads, knobs, encoder and buttons, with widgets such as lists, a file browser, a text editor, USB SD sharing and a help viewer, plus fifteen example apps packed as SD-card autorun zips.
+description: >-
+  A small C library, cross-compiled with zig cc to static aarch64 binaries, for apps that run from the MPC Sample's SD-card autorun
+  folder. It draws boxes, text and highlights on the 320x240 panel and has widgets for soft keys (B1 to B3), three knobs, scrolling
+  lists, a 4x4 pad grid, a board grid, pad-held mode switching, a menu shown while a button chord is held, a single-line text editor
+  played on the pads, a Markdown help viewer compiled into the program, a file browser with copy, move, rename and delete, and a USB
+  mode that unmounts the SD card and shares it with a computer. A script packs a built program into an autorun folder and zip with
+  the hash file the stock runner checks. The fifteen examples include a diagnostics suite that lights each button LED and tests the
+  pads, knobs and encoder, a Sudoku game and a text input demo. The author uses it for their MPC Sample ports of Furnace,
+  a Game Boy Pokemon player, Cave Story and TIC-80. The release holds the example binaries only; later commits on main are not in a release.
+status: active
+authors:
+  - name: garrettjwilke
+    url: https://github.com/garrettjwilke
+source: https://github.com/garrettjwilke/mpc-ui-toolkit
+source_status: open
+license: CC0-1.0
+license_notes: >-
+  The LICENSE file is CC0 1.0 Universal; the history shows the licence was changed to CC0 on 2026-11-10. The Terminus font is under
+  the SIL OFL (assets/fonts/OFL.txt), and the md4c Markdown parser (a submodule) and stb_image.h keep their own licences.
+distribution: download
+requires_stock: MPC Sample with the stock SD-card autorun runner; firmware version not stated
+install_notes: >-
+  Build with make (zig and python3 needed) to get bin/<name> and bin/<name>.zip for each example, or take the release zip. Copy a
+  zip's autorun folder to the SD card or add the zip with mpc-boot-thingy, then insert the card and boot. The programs are copied to
+  /run and started from there, and the autorun.check file must be regenerated after any rebuild. Remove the autorun folder to return
+  to stock.
+brick_risk: false
+tags: [sdk, library, ui, c, platform]
+versions:
+  - version: v1.0.0
+    date: 2026-10-24
+    url: https://github.com/garrettjwilke/mpc-ui-toolkit/releases/tag/v1.0.0
+    notes: Release zip of the static aarch64 example binaries; main has commits up to 2026-11-15 beyond it.

@@ -1,0 +1,47 @@
+device: m-vave-fm-1
+name: EMPTY-32
+summary: >-
+  Standalone MT-32 and GM/GS sound module for the FM-1 with a clean-room Linear Arithmetic synthesis engine that uses no
+  Roland ROM data, MIDI in over USB and TRS, SysEx timbre dumps and USB audio out.
+description: >-
+  Two modes share one unit. MT-32 mode has nine parts and 32 partials, 128 factory presets, 64 SysEx timbres, 30
+  rhythm timbres, four reverb modes, 20-character LCD text and an optional filter that imitates the first-generation
+  analogue output. GM/GS mode answers all 16 channels with 189 GM and GS variation programs, 10 drum kits, stereo
+  reverb and chorus, 32-character LCD text and GS controllers, using filtered PCM, struck-string models, vocal formant
+  synthesis and compact sampled voices. AUTO switches mode on an MT-32, GM or GS SysEx message, and the screen colour
+  follows the mode. Voices render across both cores at 32 kHz and are upsampled to 44.1 kHz, and a unit whose second
+  core is unstable drops it. Notes arrive over USB-MIDI or the 3.5 mm TRS input, audio can go to the unit, to USB or
+  both, and a latency switch trades 12 ms for 64 ms buffering. The 27 keys play the active channel. The README says
+  a few acoustic and percussion waves are derived from the GeneralUser GS sound font.
+status: active
+authors:
+- name: Mike Saarna
+  url: https://github.com/msaarna
+source: https://github.com/msaarna/empty32
+source_status: open
+license: GPL-2.0-only
+license_notes: >-
+  GPL-2.0-only for the source and the compiled sound banks (LICENSING.md names the author). The vendored felucca-bsp
+  is MPL-2.0 and is combined under its section 3.3. The package carries three boot and config files from JieLi's AC79
+  SDK (Apache-2.0), and some sampled waves derive from GeneralUser GS by S. Christian Collins. LICENSING.md says no
+  Roland ROM data is included or needed.
+homepage: https://stuff.8bitdev.org/empty32
+distribution: browser-installer
+install_notes: >-
+  Use the web flasher on the project page in Chrome, Edge or Brave over USB, or install empty32.fwsc with fm1_install.py
+  from felucca-bsp. The README advises a full-flash backup first and installing M-VAVE's m-bootloader, and warns not
+  to write raw EMPTY-32 images with M-Flasher, which keeps the flash area the sound bank needs. The installer leaves
+  the first 16 KiB boot area and the settings and calibration block untouched.
+brick_risk: false
+tags: [synth-engine, midi, usb-midi, usb-audio, sysex, presets, performance]
+image:
+  url: https://raw.githubusercontent.com/msaarna/empty32/main/docs/img/lcd-mt32.png
+  alt: "EMPTY-32 MT screen with a green LCD look: the title across the top, eight level bars for parts 1 to 8 and rhythm, a patch name, channel 02, 64 ms buffer and mode readouts"
+  credit: Mike Saarna
+  source_url: https://github.com/msaarna/empty32
+  first_party: true
+versions:
+- version: '1.0'
+  date: 2026-12-15
+  url: https://github.com/msaarna/empty32/releases/tag/v1.0
+  notes: Initial release, with empty32.fwsc and SHA256SUMS.

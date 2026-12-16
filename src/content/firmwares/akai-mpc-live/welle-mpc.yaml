@@ -1,0 +1,57 @@
+device: akai-mpc-live
+name: Welle for MPC
+summary: Native VST2 instrument that runs the Waldorf Wave OS 1.700 on mo0kid's Wave emulation on 64-bit MPCs, with the Wave's LCD, eight performance faders and a full touchscreen editor; it needs the Wave OS files.
+description: >-
+  Rights warning: the repository and releases include a PPG V6 wavetable sample
+  bank decoded from a research ROM image supplied by the maintainer, embedded as
+  the plugin's lower 30 wavetables, and a blank Wave startup disk. The author
+  states that this third-party data is not relicensed by the project's GPL.
+  Built on Wave Emulation by mo0kid, a model of the Wave's voice circuits
+  (wavetable voices, ES2 ASIC and CEM3387 filters) driven by the instrument's
+  own OS 1.700 on emulated 68000s. The MAIN page reproduces the 480 x 64
+  graphic LCD using the fonts from your OS file and eight faders in Quick or
+  Perf mode. Pages cover disks of 256 performances loaded from .set or .img
+  files, waves, envelopes, filter, amp, LFO, four modulation pages and free
+  envelopes, plus random choice and named favourites in MPC's PRESET list. It
+  spreads voices over three fast cores and defaults to eight voices on a Live
+  III. Gen1 MPCs and the Force are not supported. Waldorf's OS and sound sets
+  are not included.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-welle
+source_status: open
+based_on: https://github.com/mo0kid/wave
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README states GPL-3.0; the upstream Wave
+  Emulation is GPL-3.0-or-later and the JUCE modules are AGPL-3.0. src/wave-data
+  holds the decoded PPG V6 wavetable samples (245,760 bytes) and a blank Wave
+  disk image (BlankWave.img), included at the maintainer's direction and
+  explicitly not covered by the GPL grant; the executable ROM images are not
+  in the repository. No Waldorf firmware or sound sets are included.
+distribution: download
+requires_stock: MPC OS 3.x (3.10.1 or later for the SDK zip); a 64-bit (Gen2) MPC such as the Live III
+install_notes: >-
+  Put the Wave OS 1.700 files w2sys.bin and wdv.sys, which Waldorf publishes on
+  its legacy Wave page, in the plugin folder's Content/roms/ and your Wave .set
+  or .img sound sets in Content/banks/. The SDK zip is installed by copying the
+  VST2 Plugins folder to a drive the MPC can see, turning on Enhancements and
+  External Plugin Support and restarting. The older zip is installed with the
+  OpenMPC Plugin Manager, which has a step for your files.
+brick_risk: false
+tags: [synth-engine, emulator, wavetable, platform]
+versions:
+  - version: v0.3.1
+    date: 2026-11-18
+    url: https://github.com/sd88me/mpc-vst-welle/releases/tag/v0.3.1
+    notes: Favourites are kept when you upgrade the plugin.
+  - version: v0.3.0
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-welle/releases/tag/v0.3.0
+    notes: Adds a random button and a disk readout with steppers on the DISKS page, and a drawn on-screen keyboard to name favourites.
+  - version: v0.2.0
+    date: 2026-11-11
+    url: https://github.com/sd88me/mpc-vst-welle/releases/tag/v0.2.0
+    notes: Earliest published release, with the OpenMPC Plugin Manager step for the Wave OS files and sound sets.

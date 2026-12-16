@@ -1,0 +1,45 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Reverbicon 224
+summary: Native VST2 reverb that runs the Lexicon 224 v4.4 firmware on an emulated 8080, DSP and converter boards on MPC OS standalones; it needs the five 224 ROM chips from a unit you own.
+description: >-
+  Runs the 224's own firmware instead of imitating its sound: an emulated 8080
+  control computer executes the v4.4 ROMs and programs an emulated DSP row by
+  row, and models of the 12-bit gain-ranging converters and the input and output
+  board filters surround it. The plugin presses the front panel for you, so the
+  six programs, slider behaviour, the red LED readout and the sound come from the
+  firmware. Controls are the six program keys, bass and mid decay, crossover,
+  treble decay, depth, pre-delay and diffusion, Mode Enhancement, Decay
+  Optimization, four output pairs, Dirt, input and mix, with a headroom meter and
+  16 presets. Dirt is an addition that adds converter hiss and small gain
+  mismatches. The emulator is built and tested against reflecticon-224 by Joe
+  Landers, whose code is included unchanged. No ROMs are included; only v4.4
+  works.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-reverbicon224
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The LICENSE file is AGPL-3.0 and the README states AGPL-3.0. The bundled
+  reflecticon-224 code is AGPL-3.0 too. The plugin is not affiliated with
+  Lexicon and ships no ROM.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later for the SDK zip; MPC OS 3.x for the armv7 and aarch64 zips
+install_notes: >-
+  Copy your five Lexicon 224 v4.4 ROM1 to ROM5 EPROM images (2048 bytes each;
+  file names do not matter, chips are recognised by checksum) into the plugin
+  folder's Content/ROMs/. The SDK zip is installed by copying its folder into a
+  VST2 Plugins folder on a drive the MPC can see, turning on Enhancements and
+  External Plugin Support and restarting. The armv7 zip (Force and 32-bit MPCs)
+  and aarch64 zip (Live III and other 64-bit MPCs) are installed with the
+  OpenMPC Plugin Manager or over root SSH.
+brick_risk: false
+tags: [fx, reverb, emulator, platform]
+versions:
+  - version: v1.0.0
+    date: 2026-11-17
+    url: https://github.com/sd88me/mpc-vst-reverbicon224/releases/tag/v1.0.0
+    notes: First release.

@@ -1,0 +1,46 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Profit-5
+summary: Native VST2 five-voice analog polysynth for MPC OS circuit-modelled on an early SSM-chip Prophet-5, with Rev 2 and Rev 4 voicings, 38 factory programs, Poly-Mod, a banks page and import of Repro-5 patches and Prophet SysEx banks.
+description: >-
+  The plugin has two oscillators per voice with hard sync, a four-pole resonant lowpass, Poly-Mod, a wheel-mod section with LFO and noise, glide and unison, and one switch that changes the whole voicing between Rev 2 with SSM chips and stepped controls and Rev 4 with CEM-style smooth controls, velocity and aftertouch. Since 3.0 the Rev 2 voice is rebuilt from schematics and the service manual after the Lemus method, with each section simulated in ngspice and trimmed to the service manual's calibration steps, while values with no data are estimates marked in docs/improvements.md. A BANKS page lists every bank and program, and u-he Repro-5 .h2p patches and Prophet-5 or Prophet-10 Rev 4 SysEx banks, loose or zipped, import from a banks folder. Favourites are named on an on-screen keyboard and appear in MPC's PRESET menu. The 38 factory programs use the names from the 1978 patch-sheet booklet with knob settings read by hand, and the README says no firmware, ROM, manual, schematic scan or photograph is included. Tested on a Live III and a Force during development; quality defaults to High on 64-bit units and Eco on the Force. Not affiliated with Sequential or Dave Smith Instruments.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-profit5
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is a GPL version 3 notice for sd88me with the "or any later version" option. The code was MIT until version 3.0.2 on 2026-11-24, and the old MIT text stays in LICENSE-MIT with the TinyPro5 MIT notices for the import code. The repository's default branch is a branch named claude/optimistic-pascal-xbed8c rather than main.
+distribution: download
+requires_stock: MPC OS 3.x; your own Repro-5 patches or Prophet SysEx banks are optional
+install_notes: >-
+  Install or update it from the OpenMPC Plugin Manager, or download the armv7 zip for the Force and 32-bit MPCs or the aarch64 zip for 64-bit units, copy the unzipped folder to the device and run install.sh as root, which stops MPC and restarts it, so save first; that needs root SSH on a modded unit. Imported patches go in the banks folder inside the plugin folder and are read when the plugin loads. Upgrades keep the banks folder and favourites, and a project saved with 2.0 or earlier keeps playing with the 2.0 engine.
+brick_risk: false
+tags: [synth-engine, emulator, presets, platform]
+versions:
+  - version: v3.0.2
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-vst-profit5/releases/tag/profit-5-vst-v3.0.2
+    notes: Licence changes from MIT to GPL-3.0-or-later with no functional change from 3.0.1.
+  - version: v3.0.1
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-vst-profit5/releases/tag/profit-5-vst-v3.0.1
+    notes: Adds an on-screen mod wheel and a Q-Link for it on the MOD SWITCHES page.
+  - version: v3.0.0
+    date: 2026-11-23
+    url: https://github.com/sd88me/mpc-vst-profit5/releases/tag/profit-5-vst-v3.0.0
+    notes: Circuit-modelled Rev 2 voice from the service manuals, a Rev 4 CEM 3320 filter, a BANKS page and Prophet-5 and Prophet-10 SysEx import.
+  - version: v2.0.0
+    date: 2026-11-13
+    url: https://github.com/sd88me/mpc-vst-profit5/releases/tag/profit-5-vst-v2.0.0
+    notes: Native MPC screen, Q-Links on every page and named favourites; the sound engine is unchanged.
+  - version: v0.2.0
+    date: 2026-10-22
+    url: https://github.com/sd88me/mpc-vst-profit5/releases/tag/profit-5-vst-v0.2.0
+    notes: Rev 2 and Rev 4 voicing, 38 factory programs and import of Repro-5 .h2p patches.
+  - version: v0.1.0
+    date: 2026-10-21
+    url: https://github.com/sd88me/mpc-vst-profit5/releases/tag/profit-5-vst-v0.1.0
+    notes: First test build, checked on a Force.

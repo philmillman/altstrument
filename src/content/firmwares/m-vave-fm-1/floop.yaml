@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: Floop
+summary: >-
+  Experimental fork of SLOOP 3 for the FM-1 with six tracks, a USB-MIDI host mode, Bluetooth headphone output, a Wi-Fi sample hotspot and a FAT32 stick import, plus an optional ESP32-S3 sample library bridge.
+description: >-
+  Floop starts from SLOOP 3.4.4-beta and the fm1-base and Felucca BSP it builds on, and adds a second drum kit as a sixth track, a USB host mode that takes a class-compliant MIDI keyboard or controller, an A2DP Bluetooth source for headphones, a hotspot that accepts sample uploads from a phone, a FAT32 stick import and a Wi-Fi signal control called Ghost. The factory sample bank is cut from 191,190 to 142,348 bytes and the effect buffers are shorter to make room. An ESP32-S3 N16R8 board can serve as an optional sample library that sends samples to the four user slots over USB-MIDI SysEx; its Arduino source and firmware images are in the repository. Each release also contains a build for RemoteFM1 on iPhone and iPad, and a browser player runs the published modules. The README calls every release experimental and says the USB, Bluetooth and headphone paths have not yet been tested on a unit. Projects saved by Floop use format 18, which older firmware cannot open.
+status: active
+authors:
+- name: DenisMtfl
+  url: https://github.com/DenisMtfl
+source: https://github.com/DenisMtfl/Floop
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository has no top-level LICENSE file. The README says the original GPL-3.0 licensing and attribution are preserved, and source/sloop3/LICENSE, source/fm1-base/LICENSE and source/ESP32_FM1/LICENSE are the GPL-3.0 text. fm1-base carries Apache-2.0, BSD-2-Clause and font licences under its LICENSES folder.
+homepage: https://denismtfl.github.io/Floop/
+based_on: m-vave-fm-1/sloop-3
+distribution: browser-installer
+install_notes: >-
+  Needs m-bootloader on the unit, as SLOOP 3 does. Back up the full 1 MB flash with M-Flasher, open the installer HTML from the release in Chrome or Edge, and follow its MIDI MODE, backup and install steps. The ESP32-S3 bridge is optional and flashed separately through its UART port; the full first-install image overwrites that board's whole flash. docs/USB_BT_COEXISTENCE.md has the recovery steps.
+brick_risk: false
+tags: [fork, groovebox, sampler, usb-midi, bluetooth, usb-host, esp32, felucca]
+versions:
+- version: v3.6.2-BT-USB-R4.1-exp
+  date: 2026-12-16
+  url: https://github.com/DenisMtfl/Floop/releases/tag/v3.6.2-BT-USB-R4.1-exp
+  notes: Pre-release. Paired FM-1 and RemoteFM1 builds from one source commit; speeds up the start-up sample decoder and reduces stack use in the mixer and reverb.
+- version: v3.6.0-BT-USB-R4.1-exp
+  date: 2026-12-15
+  url: https://github.com/DenisMtfl/Floop/releases/tag/v3.6.0-BT-USB-R4.1-exp
+  notes: Pre-release. Adds the on-device sample hotspot, the FAT32 stick import and Ghost, with the USB and Bluetooth coexistence work.
+- version: v3.5.0-BT-USB-R4.1-exp
+  date: 2026-12-15
+  url: https://github.com/DenisMtfl/Floop/releases/tag/v3.5.0-BT-USB-R4.1-exp
+  notes: Pre-release. Adds the sixth track with a second independent drum kit; paired FM-1 and RemoteFM1 builds.
+- version: v3.4.11-BT-USB-R4.1-exp
+  date: 2026-12-07
+  url: https://github.com/DenisMtfl/Floop/releases/tag/v3.4.11-BT-USB-R4.1-exp
+  notes: Pre-release. The R4.1 line of the 3.4.4 firmware with the USB host and Bluetooth audio changes listed in the changelog.

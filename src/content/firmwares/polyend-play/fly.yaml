@@ -1,0 +1,34 @@
+device: polyend-play
+also_devices: [polyend-play-plus]
+name: Fly
+summary: Replacement firmware for the i.MX RT generation of the Polyend Play and for the Play+ that turns them into a 16-track step sequencer and synth composer with 17 pattern generators, wavetable, FM and drum engines and support for Polyend's synth plugins. Derived from Moth.
+description: >-
+  Fly carries Moth's sequencer to the i.MX-based Play and Play+, which have a faster processor than the first-generation Play that Moth targets. It has 16 tracks with an eight-lane step sequencer, 17 pattern generators, wavetable, FM, drum and sample engines, a modulation matrix, clips and a song arranger, with 192 factory presets and a PC simulator. It can load Polyend's own synth plugins (ACD, DIRT, FAT, PERC, PHZ, VAP and WTFM) that the user copies from the Tracker CE repository, and it reads the stock Play+ patch folders; the kit contains no Polyend plugins or firmware. The default clock of 600 MHz and the optional 720 MHz setting, switched on by an empty file on the SD card, are above the 528 MHz rating of some i.MX parts, and the README tells users to back up the card first. The README calls the project experimental and says physical acceptance of the current update files and a cold boot on each hardware revision still need confirmation. It is an independent project that Polyend does not support.
+status: active
+authors:
+  - name: Graham Wheeler
+    url: https://github.com/gramster
+source: https://github.com/gramster/fly
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, with the copyright line of Moth's author carried over. THIRD_PARTY.md lists the Inter Tight font (SIL OFL 1.1), an altered copy of zlib's puff decoder and the Polyend synth plugin header from Tracker CE under its upstream licence; the moth-sdk submodule is MIT. The Polyend factory synth binaries are omitted.
+homepage: https://github.com/gramster/fly#readme
+based_on: polyend-play/moth
+distribution: source-only
+requires_stock: Polyend Play with the i.MX RT processor, or a Play+
+install_notes: >-
+  No release exists yet. Build from source with the Arm GNU toolchain (sh tools/build_imx_kit.sh), or download the fly-firmware.zip artifact of a successful CI run on GitHub after signing in. Put exactly one .ppf (PolyendPlay_Fly.ppf for the Play, PlayPlus_Fly.ppf for the Play+) in /Firmware/ on the SD card and merge the matching Moth folder into the card root, then install through Settings, Firmware, Update Firmware on stock firmware, or by Polyend's emergency flashing with the recessed reset button. To go back, flash only your model's original Polyend .ppf the same way. Save the stock firmware and a copy of the whole card first; creating /Moth/720MHZ.ON enables the overclock and deleting it restores the default clock. Not for the first-generation K66 Play, which Moth covers.
+brick_risk: false
+tags: [groovebox, sequencer, generative, synth-engine, wavetable, fm, drums, sampler, emulator]
+image:
+  url: https://raw.githubusercontent.com/gramster/fly/main/docs/fly-panel.png
+  alt: Emulator panel of a Polyend Play with a black screen showing an eight-lane step page, rows of knobs and buttons with labels, and an 8 by 16 pad grid lit in several colours.
+  credit: Graham Wheeler
+  source_url: https://github.com/gramster/fly#readme
+  first_party: true
+versions:
+  - version: main @ 1725cbf
+    date: 2026-12-15
+    url: https://github.com/gramster/fly/commit/1725cbfc3d81a9e31878c8be69d4d00776917db2
+    notes: No tagged releases; this is the latest commit. Firmware builds come from CI, and a v0.1.0 tag would create a draft release.

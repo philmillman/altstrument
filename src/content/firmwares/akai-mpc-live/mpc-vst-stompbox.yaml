@@ -1,0 +1,51 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: Stompbox for MPC OS
+summary: Native VST2 insert effect that runs a guitar rig built from guitarix and GxPlugins DSP (219 models, 40 factory presets) on MPC OS standalones, with a touchscreen skin and Q-Links.
+description: >-
+  A rig of gate, compressor, wah, any number of pedals, amp, tone stack, power amp, cabinet, post effects, modulation, delay,
+  reverb and EQ slots, each with a model picker and up to 12 knobs, on six pages of the MPC screen. The DSP is guitarix and
+  GxPlugins.lv2 by Hermann Meyer and contributors, fetched at build time by pinned commit and compiled unchanged; the repository
+  holds the glue, the rack engine, the preset converter and the skin. The 40 factory presets are converted from guitarix's own
+  files. Rig changes fade over 5 ms. The author measured the starting rig at about 12% of the time MPC allows for a 128-frame block
+  on a Key 37 and the heaviest preset at about 33%, and advises one or two instances per project. On the MPC Sample the plugin
+  can show a page on the Sample's own screen through the draw handler addin. The README says the project is not affiliated with
+  guitarix and was built with Claude Code.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-vst-stompbox
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and the LICENSE file is the GPL v3 text. The guitarix and GxPlugins code fetched at build is
+  GPL as well. The impulse responses used by the IR loader are David Fau Casquel's BestPlugins Mega Pack 2 (GPL-2.0-or-later)
+  as shipped with guitarix, converted at build time rather than committed.
+distribution: download
+requires_stock: MPC OS standalone; MPC OS 3.10.1 or later for the no-SSH route
+install_notes: >-
+  Download the release zips and follow INSTALL.md inside: copy the armv7 zip (Gen1 and Force) or aarch64 zip (Gen2 and MPC
+  Sample) to the device over root SSH and run install.sh, which stops MPC and restarts it. Root SSH is not offered by stock
+  firmware, so the unit must be modded. The mpc-sdk zip is the folder layout for the VST2 Plugins folder of MPC OS 3.10.1 and
+  later, with External Plugin Support switched on in Preferences. Put it on a track's insert. A pad that is silent does not run
+  its insert, so use a track.
+brick_risk: false
+tags: [fx, emulator, ui, platform]
+versions:
+  - version: v1.1.3
+    date: 2026-11-25
+    url: https://github.com/jacob-sabella/mpc-vst-stompbox/releases/tag/stompbox-vst-v1.1.3
+    notes: Knob FX labels for the MPC Sample (Amp 1-3 and SHIFT Tone 1-3).
+  - version: v1.1.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-vst-stompbox/releases/tag/stompbox-vst-v1.1.0
+    notes: Adds an MPC Sample page with presets on the data dial and five knob banks on the keys above the screen, through the draw handler addin.
+  - version: v1.0.0
+    date: 2026-11-04
+    url: https://github.com/jacob-sabella/mpc-vst-stompbox/releases/tag/stompbox-vst-v1.0.0
+    notes: First stable release.
+  - version: v0.0.1
+    date: 2026-10-26
+    url: https://github.com/jacob-sabella/mpc-vst-stompbox/releases/tag/stompbox-vst-v0.0.1
+    notes: First prerelease.

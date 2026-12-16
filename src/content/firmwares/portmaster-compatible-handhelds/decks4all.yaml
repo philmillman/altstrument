@@ -1,0 +1,61 @@
+device: portmaster-compatible-handhelds
+name: decks4all
+summary: >-
+  Single- or double-deck DJ player in C on SDL2, packaged for PortMaster handhelds and also built for Windows, macOS,
+  Linux and Android, with beat sync, stick effects, stems, a three-band isolator, MIDI mapping and two-player control
+  over a local network.
+description: >-
+  Plays MP3, FLAC, WAV, AIFF and M4A on one or two decks, analysing each track once for BPM, beat grid, auto cue, key
+  and loudness and caching the result. Sync uses a phase-locked loop and key lock a time-stretch. Cue, loops, beat jumps
+  and pitch ranges follow CDJ conventions. Stick effects per deck cover low-pass and high-pass filters, beat-synced echo
+  and roll, reverb, gate, crush, flanger and noise. A three-band isolator EQ, five crossfader curves, tracks split into
+  vocals, drums, bass and other stems on a computer, auto-gain, a beat grid editor, a folder browser, headphone cue
+  with split or two-device routing and rebindable button and MIDI layers complete it. Two players can share control and
+  library over WiFi, which the README says to use only on a trusted private network because it is unencrypted. It was
+  made for 720 by 720 screens and tuned on the Anbernic R36 Ultra under ROCKNIX. The release notes warn that automatic
+  beat and bar placement can be wrong, so the grid should be checked before performing. The Android build is a debug
+  test build.
+status: active
+authors:
+- name: kimschultzdev
+  url: https://github.com/kimschultzdev
+source: https://github.com/kimschultzdev/decks4all
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README gives GPL version 3 or any later version for the project's own code, and THIRD_PARTY.md says the combined
+  executable is GPL version 3 only because it includes xwax 1.9 (GPL-3.0-only). Bundled parts keep their own licences:
+  FAAD2 (GPL-2.0-or-later), Apple's ALAC decoder (Apache-2.0), SDL2 (zlib), dr_libs, stb and minimp4 (public domain or
+  MIT or CC0), yxml (MIT) and the Barlow Condensed font (SIL OFL 1.1).
+homepage: https://github.com/kimschultzdev/decks4all
+distribution: download
+install_notes: >-
+  Handhelds: unzip decks4all-<version>-PortMaster.zip from the release into roms/ports/. On EmuELEC-based firmware
+  keep the decks4all folder in roms/ports/ and put decks4all.sh in roms/ports_scripts/. It installs by copying files
+  to the SD card and flashes nothing. Windows, Mac (Apple silicon, ad hoc signed and not notarised) and Linux x86_64
+  archives, a debug Android APK and the source come from the same release page.
+brick_risk: false
+tags: [performance, utility, effects, midi, open-source]
+versions:
+- version: 1.5.2
+  date: 2026-12-16
+  url: https://github.com/kimschultzdev/decks4all/releases/tag/v1.5.2
+  notes: Fixes multiplayer clients showing the previous track's waveform after the host loads a new track, in every client layout.
+- version: '1.5'
+  date: 2026-12-16
+  url: https://github.com/kimschultzdev/decks4all/releases/tag/v1.5
+  notes: Adds M4A playback (AAC and Apple Lossless), a constant-delay headphone cue for two devices, a text size setting and an FN button layer. Fixes 125 BPM tracks reading at 250 and SELECT doing nothing on EmuELEC-style firmware.
+- version: '1.420'
+  date: 2026-12-15
+  url: https://github.com/kimschultzdev/decks4all/releases/tag/1.420
+  notes: Reworks tempo detection, waveform bar lines and metronome accents. The notes say automatic beat and bar placement can still be wrong, and older analyses refresh on first scan.
+- version: 1.3.4
+  date: 2026-12-13
+  url: https://github.com/kimschultzdev/decks4all/releases/tag/1.3.4
+- version: '1.2'
+  date: 2026-12-07
+  url: https://github.com/kimschultzdev/decks4all/releases/tag/1.2
+  notes: Adds stems played from files split on a computer, a START button layer, three skins with 17 palettes and a memory guard for 1 GB devices.
+- version: '1.0'
+  date: 2026-12-06
+  url: https://github.com/kimschultzdev/decks4all/releases/tag/1.0

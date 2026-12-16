@@ -1,0 +1,49 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: MPC File Browser
+summary: Addin for MPC OS standalone devices that runs FileBrowser Quantum beside MPC, so the device's drives can be browsed, uploaded to, downloaded from and edited in a web browser without pulling the SD card.
+description: >-
+  A shared library that MPC loads at start through LD_PRELOAD and that launches a script, which runs an unmodified FileBrowser
+  Quantum binary at low CPU and disk priority and stops it when MPC exits. From a computer or phone you can browse the device's
+  internal storage, SD cards and USB drives, upload samples and projects, download your work, play audio in the page, edit text
+  files such as MPC.settings, and rename, move or delete files. It listens on the device only, on port 6760, so by default you reach
+  it through an SSH tunnel; setting bind to 0.0.0.0 opens it to the network. The default login is admin with the password
+  mpcadmin, which the README says to change at once, and the server runs as root. With the MPC Gateway addin installed it can accept
+  the gateway's login instead. The README says the project is not affiliated with FileBrowser Quantum and was built with Claude Code.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-filebrowser
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Jacob Sabella. The release zips carry an unmodified FileBrowser Quantum binary (Apache-2.0,
+  licence included as LICENSE-filebrowser); the repository holds none of its code, and the build checks it against a pinned SHA-256.
+distribution: download
+requires_stock: MPC OS standalone (Gen1 armv7 or Gen2 aarch64)
+install_notes: >-
+  Download the zip for your generation (armv7 for Live, Live II, One, X, Key 61, Key 37 and Force; aarch64 for Live III, One G2 and
+  Key G2), copy the unpacked folder to the device over SSH and run install.sh, which restarts MPC; save the project first. It needs
+  root shell access, which stock firmware does not offer, so the unit must be modded. The addin is also listed in the Open MPC
+  plugin catalog. The author tested it on a Key 37 and, per tested.json, on an MPC Sample. Open an SSH tunnel to port 6760 and
+  change the default password. To remove it, run uninstall.sh in its folder.
+brick_risk: false
+tags: [web, utility, platform]
+versions:
+  - version: v1.1.1
+    date: 2026-11-13
+    url: https://github.com/jacob-sabella/mpc-addin-filebrowser/releases/tag/filebrowser-addin-v1.1.1
+    notes: Installer update that fixes a read-only file system error on MPC OS 3.10.1; the addin is unchanged.
+  - version: v1.1.0
+    date: 2026-11-09
+    url: https://github.com/jacob-sabella/mpc-addin-filebrowser/releases/tag/filebrowser-addin-v1.1.0
+    notes: Declares its web page for the MPC Gateway start page, can use the gateway's login, and starts in the MPC Sample's process too.
+  - version: v1.0.0
+    date: 2026-10-24
+    url: https://github.com/jacob-sabella/mpc-addin-filebrowser/releases/tag/filebrowser-addin-v1.0.0
+    notes: First stable release, running FileBrowser Quantum 2.0.1 on port 6760.
+  - version: v0.1.0
+    date: 2026-10-23
+    url: https://github.com/jacob-sabella/mpc-addin-filebrowser/releases/tag/filebrowser-addin-v0.1.0
+    notes: First prerelease.

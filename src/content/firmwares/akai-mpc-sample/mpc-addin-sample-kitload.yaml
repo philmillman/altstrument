@@ -1,0 +1,34 @@
+device: akai-mpc-sample
+name: MPC Sample Kit Load
+summary: Addin for the MPC Sample that loads a kit bank by bank, putting the kit's banks onto the banks you choose and leaving every other pad and the sample pool alone, instead of replacing the whole drum program.
+description: >-
+  Stock Load Kit replaces the whole drum program and clears the sample pool. With this addin, B3 Load Kit first opens a KITLOAD page
+  that shows the kit's name and the banks it fills, with one row per bank of the project; a dial press steps which kit bank goes onto
+  that row. B1 to B3 then choose ALL, which loads the whole kit as stock does, LOAD, which changes only the mapped banks and keeps
+  the sample pool, or CANCEL. Every pad outside the mapped banks is copied back from the program the load replaced. Undo and redo
+  are MPC's own. The page can be switched off, leaving Load Kit as stock, and its map is stored in a conf file. The addin checks
+  every address it patches before patching and stays off on any firmware other than 1.4.0, where Load Kit is unchanged. Program-wide
+  settings still come from the kit, and samples no pad uses stay in the pool until it is purged. It needs the MPC Sample Draw Handler
+  addin for the page.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-sample-kitload
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella.
+distribution: download
+requires_stock: MPC Sample firmware 1.4.0
+install_notes: >-
+  Install the MPC Sample Draw Handler addin first. Then download the aarch64 zip, copy the unpacked folder to the device over SSH
+  and run sh install.sh, which restarts MPC. It needs root shell access, which stock firmware does not offer, so the unit must be
+  modded. The addin loads through a drop-in on /run, so the README lists it as gone after a reboot until the installer is run
+  again. Tested per tested.json on firmware 1.4.0.8.
+brick_risk: false
+tags: [sampler, drums, utility, platform]
+versions:
+  - version: v1.0.0
+    date: 2026-11-25
+    url: https://github.com/jacob-sabella/mpc-addin-sample-kitload/releases/tag/sample-kitload-addin-v1.0.0
+    notes: First release.

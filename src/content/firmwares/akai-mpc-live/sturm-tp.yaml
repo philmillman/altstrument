@@ -1,0 +1,38 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Sturm-TP
+summary: Native VST2 six-voice analog-style drum and synth voice for MPC OS modelled on the DSI Tempest, with a kit mode that plays 16 sounds from pads, eight modulation paths and Tempest sound dump loading.
+description: >-
+  The plugin has two analog oscillators with sync and a sub oscillator, two sample oscillators that can bypass the filters, a Curtis-style 2 or 4-pole lowpass that rings on its own, a 2-pole highpass, feedback, five envelopes with delay and peak hold, two LFOs and eight modulation paths, on a seven-tab skin with Q-Links. A sound is the instrument's own 127 fields, so Tempest sound and project dumps load as they are, and a project's sounds become banks of 128. Kit mode plays 16 sounds of a bank from 16 pad notes at their own pitch, sharing the voices, with choke and voice assignment. The engine is new code that follows formulas and breakpoints fitted to what the author read from the instrument's firmware and manual, and the README says no firmware data is in the repository. The drum and percussion samples are the author's stand-ins, rendered by the repository's own tools, not the original's. Prophet VS program ROM chips supplied by the user can replace the wave slots. The README lists the sequencer, NRPN and sound export as not in this release, and reports that it has been installed and played on a Force only. Not affiliated with Dave Smith Instruments or Sequential.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-sturm
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is a GPL version 3 notice for sd88me with the "or any later version" option. The code was MIT before 2026-11-24, and contributed MIT code keeps its notice in LICENSE-MIT. The sample stand-ins in the repository are the project's own generated signals, and no vendor ROM or firmware is included.
+distribution: download
+requires_stock: MPC OS 3.x; your own Tempest SysEx files and optionally Prophet VS wave ROM images
+install_notes: >-
+  The README says to copy the plugin folder, the .so and its skin, into Synths on the device's internal storage or a card and restart MPC, while the releases carry armv7 and aarch64 zips whose install.sh does this as root and restarts MPC, so save first. That needs root SSH on a modded unit, and on MPC OS 3.10.1 and later the sdk zip's folder can go into VST2 Plugins. Your own .syx dumps go in the SYSEX folder and WAVs or ROM chip images in SAMPLES, both made on first load. It was tested on a Force only.
+brick_risk: false
+tags: [synth-engine, drums, emulator, platform]
+versions:
+  - version: v0.1.3
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-vst-sturm/releases/tag/sturm-tp-vst-v0.1.3
+    notes: Licence changes from MIT to GPL-3.0-or-later, and the release adds the one-folder sdk zip for VST2 Plugins.
+  - version: v0.1.2
+    date: 2026-10-21
+    url: https://github.com/sd88me/mpc-vst-sturm/releases/tag/sturm-tp-v0.1.2
+    notes: Q-Links move parameters on the track edit automation screen.
+  - version: v0.1.1
+    date: 2026-10-09
+    url: https://github.com/sd88me/mpc-vst-sturm/releases/tag/sturm-tp-v0.1.1
+    notes: Larger names and values on the SOUND page and a popup menu for the kit page.
+  - version: v0.1.0
+    date: 2026-10-09
+    url: https://github.com/sd88me/mpc-vst-sturm/releases/tag/sturm-tp-v0.1.0
+    notes: First release.

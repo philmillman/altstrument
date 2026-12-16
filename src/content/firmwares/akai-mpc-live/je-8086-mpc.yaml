@@ -1,0 +1,51 @@
+device: akai-mpc-live
+name: JE-8086 for MPC
+summary: Native VST2 instrument that runs the Roland JP-8000 firmware on gearmulator's emulators on 64-bit MPCs, with envelope graphs and a nine-page touchscreen skin; it needs your own JP-8000 ROM.
+description: >-
+  Runs the JP-8000's original OS on gearmulator's emulation of the synth's
+  chips, with ARM64 speed-ups taken from schwung-je8086 and the look of
+  gearmulator's jeTrancy skin. The pages are MAIN, BANKS, OSC, FILTER / AMP,
+  ENVELOPES with draggable graphs, EFFECTS, PERFORM, CONTROL and VELOCITY, and
+  the Upper/Lower performance modes, arpeggiator and key modes of the original
+  work. It has an INIT sound, a random-sound button, extra bank files
+  (.syx .mid .pat .pfm .j8k) and named favourites in MPC's PRESET list, and the
+  arpeggiator, delay, chorus and LFO follow MPC's tempo. Gen1 MPCs and the
+  Force are not supported. No ROM is included; you supply the JP-8000 OS update
+  files or a full ROM dump. A separate port of the same emulation for
+  Ableton Move is catalogued as schwung-je-8086.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-je8086
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README states GPL-3.0; bundled parts keep
+  their own licences (GPL-3.0, zlib, BSD/LGPL, SIL OFL). The plugin is not
+  affiliated with Roland and ships no ROM.
+distribution: download
+requires_stock: MPC OS 3.10 or later (3.10.1 for the SDK zip); a 64-bit (Gen2) MPC such as the Live III
+install_notes: >-
+  Put your own JP-8000 ROM files (the eight OS update files _00001.mid to
+  _00008.mid, or a full .bin dump) in the plugin folder's je8086/roms/ by
+  hand; the OpenMPC Plugin Manager has no ROM step for it. The SDK zip is
+  installed by copying its folder into a VST2 Plugins folder on a drive the MPC
+  can see, turning on Enhancements and External Plugin Support and
+  restarting. The older zip is installed with the OpenMPC Plugin Manager or
+  over root SSH.
+brick_risk: false
+tags: [synth-engine, emulator, platform]
+versions:
+  - version: v1.0.0
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-je8086/releases/tag/v1.0.0
+    notes: Rebuilt on the MPC Plugin SDK with a new native skin, envelope graphs and named favourites.
+  - version: v0.1.1
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-je8086/releases/tag/v0.1.1
+    notes: The emulator runs on the fast cores, about 25% less CPU on a Live III, and looks ahead to avoid dropouts when a sound loads.
+  - version: v0.1.0
+    date: 2026-11-02
+    url: https://github.com/sd88me/mpc-vst-je8086/releases/tag/v0.1.0
+    notes: First release.

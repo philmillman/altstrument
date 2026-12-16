@@ -1,0 +1,51 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: MPC Gateway
+summary: Addin for MPC OS standalone devices that puts the web pages of other addins behind one HTTPS address and one password, using the Caddy web server, with a start page, a settings page and a device name on the local network.
+description: >-
+  A shared library that MPC loads at start through LD_PRELOAD and that launches a script, which runs an unmodified Caddy
+  build beside MPC. Addins such as MPC Remote, MPC Commander and MPC File Browser each serve a web page that listens on the
+  device only; the gateway lists every addin whose addin.manifest declares a web page, shows whether it is running, and
+  serves them all behind one login. It listens on the device only until bind is set to 0.0.0.0, so by default one SSH tunnel
+  reaches everything. The settings page changes the port, the password, the device's name (the MPC then answers at
+  name.local) and your own forwarded ports. The device makes its own certificate authority, which browsers accept only for
+  local names and private addresses, and a certificate page gives install steps for iPhone, iPad, Mac, Windows, Android and
+  Linux. The default login is mpc with the password mpc, which the start page warns about until it is changed. The README
+  says the project is not affiliated with Caddy and was built with Claude Code.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-gateway
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Jacob Sabella. The release zips carry an unmodified Caddy binary (Apache-2.0, licence
+  included as LICENSE-caddy); the repository holds none of its code, and the build checks it against a pinned SHA-256.
+distribution: download
+requires_stock: MPC OS standalone (Gen1 armv7 or Gen2 aarch64)
+install_notes: >-
+  Download the zip for your generation (armv7 for Live, Live II, One, X, Key 61, Key 37 and Force; aarch64 for Live III, One G2,
+  Key G2 and the MPC Sample), copy the unpacked folder to the device over SSH and run install.sh, which restarts MPC; save the
+  project first. It needs root shell access, which stock firmware does not offer, so the unit must be modded. The addin is also
+  listed in the Open MPC plugin catalog. On an MPC Sample the preload drop-in lives on /run, so reinstall after a reboot.
+  Change the default password before opening the gateway to a network. To remove it, run uninstall.sh in its folder.
+brick_risk: false
+tags: [web, utility, platform, ui]
+versions:
+  - version: v1.1.0
+    date: 2026-12-15
+    url: https://github.com/jacob-sabella/mpc-addin-gateway/releases/tag/gateway-addin-v1.1.0
+    notes: Adds a settable device name reachable at name.local, a certificate page with install steps per system, and a certificate authority limited to local names; an upgrade keeps the older unrestricted one until you replace it.
+  - version: v1.0.2
+    date: 2026-11-13
+    url: https://github.com/jacob-sabella/mpc-addin-gateway/releases/tag/gateway-addin-v1.0.2
+    notes: Installer update that fixes a read-only file system error on MPC OS 3.10.1; the addin is unchanged.
+  - version: v1.0.0
+    date: 2026-11-09
+    url: https://github.com/jacob-sabella/mpc-addin-gateway/releases/tag/gateway-addin-v1.0.0
+    notes: First stable release, with the start page, login and per-addin routes through Caddy.
+  - version: v0.1.0
+    date: 2026-11-09
+    url: https://github.com/jacob-sabella/mpc-addin-gateway/releases/tag/gateway-addin-v0.1.0
+    notes: First prerelease.

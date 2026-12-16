@@ -1,0 +1,32 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: SD88ME Pedal Rack
+summary: Twelve circuit-modelled effects pedals and filters as native MPC OS insert effects, among them a bucket-brigade delay, a phaser, a RAT-style distortion, a Tube Screamer overdrive and Prophet-5, SH-101 and Juno filters, each with a touchscreen page and Q-Links.
+description: >-
+  The repository holds twelve separate insert-effect plugins, each modelled from a schematic or service manual: Analog Delay BBD-104, Lowpass Filter LPF-101, Phaser PHS-103, Filter Array MRF-105, Sync Oscillator FRQ-107, Chorus Flanger CFX-108, Distortion GNAW-308, Distortion DST-1, Overdrive TS808, and the filters VCF-PROFIT, VCF-101 and VCF-JUNO. The analog stages are built as netlists and solved every sample with the nodal DK method and Newton iteration on the nonlinear parts, the approach of the Lemus project. Each pedal has a panel-style screen, Q-Links in groups of four, readouts in real units, true bypass, tempo sync and tap tempo where the hardware has them, and factory presets taken from the original manuals plus up to 64 user presets saved as MPC preset files. Some pedals take MIDI controller numbers from the originals they model. Each pedal is released on its own, as one plugin folder per release, so this entry covers the whole rack. The README says the plugins run on MPC OS 3.10.1 and later with External Plugin Support on, on 64-bit units and on the 32-bit MPC X, Live, Live II, One, Key and Force, and a tested.json file lists what has been run on a device. The names of the vintage originals belong to their owners, and the author states there is no affiliation.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-pedalrack
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The README and each release say AGPL-3.0-only, because the pedals build on the Lemus solver and a RAT model. VCF-JUNO also carries GPL-3.0 constants from a KR-106 emulation and VCF-PROFIT has netlists transcribed from the GPL-3.0 Profit-5 port; THIRD-PARTY-NOTICES.txt lists them. Maker names of the modelled originals are trademarks of their owners.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with External Plugin Support on; on MPC OS 3.9 by hand
+install_notes: >-
+  Each release zip holds one plugin folder named sd88me - VST - followed by the pedal's name. On MPC OS 3.10.1 and later copy the folder into VST2 Plugins on a drive and restart MPC; the pedals then appear under sd88me in the effect list. On MPC OS 3.9, such as on a Force, copy the folder to /sdcard/Synths and add a plugin-list entry to MPC.settings with the pedal's uid and its arm32 library while MPC is stopped. User presets live outside the plugin folder, and 1.0.1 renamed every pedal, so move presets into the new folder name when updating from 1.0.0.
+brick_risk: false
+tags: [fx, emulator, filter, delay, platform]
+versions:
+  - version: v1.0.1
+    date: 2026-12-06
+    url: https://github.com/sd88me/mpc-vst-pedalrack/releases/tag/vcf-profit-v1.0.1
+    notes: >-
+      Twelve per-pedal releases of the same day, tagged bbd-104-v1.0.1 through vcf-profit-v1.0.1; this link is the Filter VCF-PROFIT one. Each plugin is renamed to say what it is first, then the model, so presets move into the new plugin folder name.
+  - version: v1.0.0
+    date: 2026-12-03
+    url: https://github.com/sd88me/mpc-vst-pedalrack/releases/tag/bbd-104-v1.0.0
+    notes: >-
+      First releases, one per pedal between 3 and 4 December (bbd-104-v1.0.0 and so on); this link is the Analog Delay BBD-104 one.

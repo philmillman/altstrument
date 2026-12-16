@@ -1,0 +1,38 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: MPC Skipback
+summary: Addin for MPC OS that records the main output all the time and, on a button double-press, saves the last 30 to 60 seconds as a 24-bit WAV file, with LED feedback and a file trigger for scripts.
+description: >-
+  Skipback runs inside the MPC process as an LD_PRELOAD library and keeps a rolling buffer of the audio MPC plays to its output, so nothing is written until a save is triggered. On a Force, double-pressing Rec Arm saves; on the other MPC models the default is Shift with Overdub, and a button=learn setting lets you teach it any button, since the MPC models' button numbers come from TheKikGen's MPCLiveXplore-libs and have not been checked on a device. The button's LED flashes quickly when the gesture registers and slowly when the file is written. Files are named by date and time and go to a Skipback folder on a USB drive or SSD if present, else an SD card, else the Samples folder, or to a folder you set. A script can also start a save by creating a trigger file and read the result from another file. The README reports use on a Force with MPC OS 3.9.1 and on a Gen2 Live III with 3.10, and the other models are untested. The buffer grows to about 48 MB of RAM. It follows the audio hook technique of Jacob Sabella's mpc-addin-usb-audio, and the idea and first Force version come from the author's force-audio-jack.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-addin-skipback
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is a GPL version 3 notice for sd88me with the "or any later version" option. The code was MIT before 2026-11-24, and contributed MIT code keeps its notice in LICENSE-MIT.
+distribution: download
+requires_stock: MPC OS 3.x; tested on a Force with 3.9.1 and a Gen2 Live III with 3.9.1 and 3.10
+install_notes: >-
+  Needs root SSH on a modded unit. Download the zip for the device's CPU, armv7 for Gen1 and the Force or aarch64 for Gen2, copy it over, unzip it and run install.sh as root, which adds the addin to MPC's LD_PRELOAD and restarts MPC, so save the project first. The addin lives in /data/mpc-addins/skipback, and the OpenMPC Plugin Manager can install it. On MPC OS 3.10.1 the Gen2 drop-in is written under /run and is cleared at reboot, so the Addin Restore patch has to put it back. If MPC will not start, SSH stays available and uninstall.sh can be run with MPC stopped. The README says the MockbaMod add-on version should not be run at the same time, and with MockbaMod the trigger file is the reliable route.
+brick_risk: false
+tags: [utility, performance, sampler, platform]
+versions:
+  - version: v0.6.4
+    date: 2026-11-24
+    url: https://github.com/sd88me/mpc-addin-skipback/releases/tag/skipback-v0.6.4
+    notes: The release notes name a Gen2 (aarch64) unit as the requirement; the zips for both CPUs are attached.
+  - version: v0.6.3
+    date: 2026-11-12
+    url: https://github.com/sd88me/mpc-addin-skipback/releases/tag/v0.6.3
+    notes: New installer for MPC OS 3.10.1, which loads the addin through a drop-in on a Gen2 unit because /etc is read-only; the addin itself is unchanged.
+  - version: v0.6.2
+    date: 2026-11-03
+    url: https://github.com/sd88me/mpc-addin-skipback/releases/tag/v0.6.2
+    notes: Gen2 Live III fixes, finding the audio card from /proc/asound/cards and using controller 84 for the Overdub LED.
+  - version: v0.6.0
+    date: 2026-10-14
+    url: https://github.com/sd88me/mpc-addin-skipback/releases/tag/v0.6.0
+    notes: First stable release, tested on a Force with MPC OS 3.9.1.

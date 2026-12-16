@@ -1,0 +1,39 @@
+device: akai-mpc-sample
+kind: tool
+name: mpc2stems
+summary: Desktop tool that renders an MPC Sample project into per-pad 24-bit WAV stems that sum back to the unit's own Song export, by running the stock 1.4.0.8 firmware's exporter in QEMU, with an optional GarageBand project.
+description: >-
+  Rights warning: the repository commits a test project (project1, with 28 sample WAVs) and a 7.7 MB mixdown WAV whose source and licence are not stated. It also carries documentation of reverse-engineering the stock firmware. The tool takes an .xpj
+  project and its ProjectData folder and, with the stock MPC Sample 1.4.0.8 updater that the user supplies, assembles a disk image with qemu-img, boots the firmware in QEMU and runs its Song exporter on temporary
+  project copies, once per pad with the other faders at zero. The output is one 24-bit stereo WAV per pad used in the song, the firmware's own mix, a report and optionally a mix-interaction WAV holding what shared
+  effects, clipping and rounding add, so that the stems sum to the export sample for sample. A Tk desktop app and a command line are provided, and a GarageBand .band project can be created with each pad on its
+  own track. An offline model that renders stems without the firmware is described as a separate, less exact path. Firmware rendering supports a Song arrangement with one drum program on track 0. The firmware
+  images stay local to the user's machine; the repository holds none. The README calls it independent of the author's MiniMod mod.
+status: active
+authors:
+  - name: ioma8
+    url: https://github.com/ioma8
+source: https://github.com/ioma8/mpc2stems
+source_status: open
+license: unspecified
+license_notes: >-
+  There is no LICENSE file and the README states no licence; pyproject.toml has no licence field. The bundled GarageBand donor project and audio-slot template derive from svedki/gb-mcp (MIT, copyright rafaqat),
+  with its licence text in src/mpc2stems/data. The provenance of project1's sample WAVs and of project1-mixdown/Song1.wav is not stated.
+distribution: source-only
+requires_stock: The stock MPC Sample 1.4.0.8 updater zip or app, supplied by the user; Python 3.12 or later, uv, Tk, QEMU and OpenSSH
+install_notes: >-
+  Run from a repository checkout with uv, as uv run mpc2stems gui or uv run mpc2stems convert with the .xpj and its sibling ProjectData folder and the updater path. A cold cache builds a local boot kit and caches
+  the firmware runtime by hash; the firmware images and the runtime's SSH identity are kept local. Use a fresh output directory. Nothing is written to the MPC.
+brick_risk: false
+tags: [converter, sampler, desktop, python, research]
+image:
+  url: https://raw.githubusercontent.com/ioma8/mpc2stems/main/docs/screenshots/converter-gui.png
+  alt: MPC Sample Stem Converter desktop window with fields for the firmware 1.4.0.8 updater and the project file, and buttons Render stems, Open output folder and Create GarageBand project
+  credit: ioma8
+  source_url: https://github.com/ioma8/mpc2stems#readme
+  first_party: true
+versions:
+  - version: main @ 4e9f64f
+    date: 2026-12-04
+    url: https://github.com/ioma8/mpc2stems/commit/4e9f64f
+    notes: No tagged releases; this is the latest commit.

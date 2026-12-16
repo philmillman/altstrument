@@ -1,0 +1,32 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Acid-303
+summary: Native VST2 bass synth for MPC and Force with a circuit-modelled TB-303 voice from the Lemus project, switchable Devil Fish mods, a Boss DS-1 style distortion and 24 factory presets.
+description: >-
+  The voice is the TB-303 machine from the Lemus instrument host, version 0.1.3, solved as circuit equations from the service-notes schematic: oscillator and square shaper, four-capacitor ladder filter with its resonance loop, envelopes, accent sweep, slide and VCA. The author modified it to run on 32-bit MPC hardware and uses only the voice, not Lemus's emulated sequencer CPU, so no ROM is needed. A second tab holds switchable Devil Fish mods after Robin Whittle's manual, with soft attack, separate normal and accent decay, filter tracking, overdrive, slide time, filter FM, sweep speed, accent sweep and muffler; the sweep capacitor values and the muffler clipping shape are estimates. Since 2.0 there is a distortion modelled on the Boss DS-1 circuit, 24 factory sounds, your own presets saved with an on-screen keyboard into MPC's PRESET menu, and Q-Links in blocks of four. Accent is velocity 100 or above, slide is overlapping notes or CC 65, and the plugin answers to CC 20 to 29 and NRPN. Quality is HQ, AUTO or ECO. Builds exist for 32-bit and 64-bit MPCs and the Force, not affiliated with Roland, Boss or Lemus.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-acid303
+source_status: open
+license: AGPL-3.0-only
+license_notes: The README says the Lemus voice is AGPL-3.0 and that Acid-303, as a modified version, is AGPL-3.0 too; the LICENSE file is the AGPL version 3 text. Product names belong to their owners.
+distribution: download
+requires_stock: MPC OS 3.x for 2.0.0; the 1.x releases also target first-generation units
+install_notes: >-
+  Download the zip for your device: armv7 for the Force and MPC Live, Live II, One, X and Key 61, aarch64 for the Live III and other 64-bit MPCs. Unzip it and follow INSTALL.md; install.sh copies the plugin folder to the device, registers it and restarts MPC, and needs root SSH on a modded unit. The sdk zip holds one folder with both builds to copy into VST2 Plugins with external plugins switched on, but then the factory presets are not separate preset files. Install one way only. The Plugin Manager can also install it. Updating from 1.x keeps the plugin name, id and parameter numbers.
+brick_risk: false
+tags: [synth-engine, emulator, fx, platform]
+versions:
+  - version: v2.0.0
+    date: 2026-11-30
+    url: https://github.com/sd88me/mpc-vst-acid303/releases/tag/acid303-vst-v2.0.0
+    notes: Moves to Akai's MPC Plugin SDK with a new skin, a DS-1 style distortion, 24 factory presets with user presets, a single SUB OSC knob and Q-Links in blocks of four. Fixes note attack, swapped ACCENT SWEEP and MUFFLER positions and MIDI timing.
+  - version: v1.0.2
+    date: 2026-10-22
+    url: https://github.com/sd88me/mpc-vst-acid303/releases/tag/acid303-vst-v1.0.2
+  - version: v1.0.0
+    date: 2026-10-22
+    url: https://github.com/sd88me/mpc-vst-acid303/releases/tag/acid303-vst-v1.0.0
+    notes: First release; a 32-bit build measured at about 19% of an audio block on a Force in ECO.

@@ -1,0 +1,47 @@
+device: akai-mpc-live
+name: MPC USB Audio
+summary: Addin for first-generation MPC OS standalones that makes the MPC a class-compliant USB audio interface on its USB device port, alongside its USB MIDI, with its main out and inputs as recording channels and a playback device that feeds MPC's inputs.
+description: >-
+  A shared library that MPC loads at start through LD_PRELOAD. It adds a UAC2 function to the USB gadget that MPC builds with
+  libusbgx, hooks the ALSA calls MPC makes, and copies MPC's main out and inputs into lock-free rings that a forwarder thread feeds
+  to the gadget's sound card, steering the card's pitch controls so the USB clock follows the MPC codec without resampling. The
+  computer gets a recording device carrying main out plus MPC's inputs (4 channels by default, up to 16) and a playback device
+  whose audio arrives at MPC's inputs, summed with or replacing the physical ones, and it works with the drivers built into Linux,
+  macOS and Windows 10 and 11. Latency is about 8 to 12 ms each way at the default setting. The README says it does not work on the
+  Force, MPC Live II or MPC X because their USB-B socket sits behind the internal USB hub in standalone mode, and that on hardware
+  only enumeration and the MPC-to-computer path were verified, on a Key 37. Where MPC builds no gadget it can build its own,
+  with audio only.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-usb-audio
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella.
+distribution: download
+requires_stock: MPC OS standalone Gen1 (32-bit ARM) with the USB port wired to the socket
+install_notes: >-
+  Unzip the armv7 release on the device and run install.sh as root; it adds the library to MPC's LD_PRELOAD list and restarts MPC.
+  It needs root shell access, which stock firmware does not offer, so the unit must be modded. On HAKAI the launcher sets its own
+  LD_PRELOAD, so the library has to be added there by hand; MockbaMod cards get a hook from the installer. Only the Key 37 path is
+  verified. Settings are in usbaudio.conf and enabled=0 switches it off. Uninstall.sh removes the files and the settings file.
+brick_risk: false
+tags: [usb-audio, utility, platform]
+versions:
+  - version: v1.2.1
+    date: 2026-11-13
+    url: https://github.com/jacob-sabella/mpc-addin-usb-audio/releases/tag/usb-audio-addin-v1.2.1
+    notes: Installer update that fixes a read-only file system error on MPC OS 3.10.1; the addin is unchanged.
+  - version: v1.2.0
+    date: 2026-11-08
+    url: https://github.com/jacob-sabella/mpc-addin-usb-audio/releases/tag/usb-audio-addin-v1.2.0
+    notes: On the Force, MPC Live II and MPC X it now says USB audio is not possible in standalone mode instead of building a gadget the device hears itself.
+  - version: v1.1.0
+    date: 2026-10-24
+    url: https://github.com/jacob-sabella/mpc-addin-usb-audio/releases/tag/usb-audio-addin-v1.1.0
+    notes: Builds its own audio-only gadget when MPC builds none, as reported on an MPC One on HAKAI; run on a Key 37 only at release time.
+  - version: v1.0.0
+    date: 2026-10-06
+    url: https://github.com/jacob-sabella/mpc-addin-usb-audio/releases/tag/usb-audio-addin-v1.0.0
+    notes: First stable release.

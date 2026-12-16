@@ -1,0 +1,47 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: Keyscope for MPC OS
+summary: Native VST2 insert effect that listens to audio or MIDI on a track and names its key, chord, bass note and tuning, with a circle-of-fifths touchscreen skin; the audio passes through untouched.
+description: >-
+  Mixes the input to mono, takes the spectral peaks every 46 ms on a worker thread and compares the resulting pitch classes with
+  key profiles (Krumhansl-Kessler, Temperley or a plain weighted scale) over a memory of 10 seconds up to the whole song. Pages
+  show the key on a circle of fifths that can be tapped to lock a key, the notes sounding now, the chord heard with its bass
+  note, a history of key changes and the tuning against A = 440, plus a setup page. It can also read notes from its own ALSA MIDI
+  port, named Keyscope MIDI In, and counts audio and MIDI half each by default. The author measured about 4% of the 2.9 ms block at
+  worst p99 on a Key 37. On the MPC Sample it shows its readouts on the Sample's own screen when the draw handler addin is installed.
+  The README says it was tested on a Key 37 with firmware 3.9.1.2 and the releases list a later test on 3.10.1.12.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-vst-keyscope
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella (GitHub reports NOASSERTION).
+distribution: download
+requires_stock: MPC OS standalone; MPC OS 3.10.1 or later for the no-SSH route
+install_notes: >-
+  On MPC OS 3.10.1 or later, copy the folder from the mpc-sdk zip into a VST2 Plugins folder at the root of a drive and switch on
+  External Plugin Support in Preferences; no SSH is needed. Otherwise use the armv7 zip (Gen1 and Force) or aarch64 zip (Gen2 and
+  MPC Sample) with its install.sh over root SSH, which stock firmware does not offer, so the unit must be modded; it stops and
+  restarts MPC. Add Keyscope as an insert on the track to read. To read MIDI, route a MIDI track's output to the Keyscope MIDI In
+  port. On the MPC Sample the plugin is added to a project with the rack addin.
+brick_risk: false
+tags: [utility, chords, scales, ui, platform]
+versions:
+  - version: v1.1.3
+    date: 2026-11-25
+    url: https://github.com/jacob-sabella/mpc-vst-keyscope/releases/tag/keyscope-vst-v1.1.3
+    notes: Rebuilt against the shared plugin framework with Knob FX knob definitions and the Sample page opening after audio starts.
+  - version: v1.1.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-vst-keyscope/releases/tag/keyscope-vst-v1.1.0
+    notes: Adds an aarch64 zip for Gen2 MPCs and the MPC Sample, with a Sample screen page through the draw handler addin.
+  - version: v1.0.2
+    date: 2026-10-10
+    url: https://github.com/jacob-sabella/mpc-vst-keyscope/releases/tag/keyscope-vst-v1.0.2
+    notes: The skin is written in the MPC OS 2.x format, so it draws on 2.x as well as 3.x; not yet tried on a 2.x unit.
+  - version: v1.0.0
+    date: 2026-10-04
+    url: https://github.com/jacob-sabella/mpc-vst-keyscope/releases/tag/keyscope-vst-v1.0.0
+    notes: First stable release.

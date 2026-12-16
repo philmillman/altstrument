@@ -1,0 +1,35 @@
+device: akai-mpc-sample
+name: mpc-stemloop
+summary: SD-card mod for the MPC Sample on firmware 1.3.0.12 that splits a loop of up to about eight seconds into drums, bass, other and vocals on four new pads, running a Hybrid Demucs model on the unit with no network.
+description: >-
+  An offline bounce-to-stems utility rather than a live effect. On the Sample page, with a loop selected and four pads free, SHIFT + DATA splits the loop into Drums, Bass, Other and Vocals on new pads. The
+  separation model is Hybrid Demucs run through ONNX Runtime, with the Fourier transforms done as plain Rust code outside the model to keep it small and memory use flat; loops longer than the model's four-second
+  window are processed in overlapping windows and cross-faded. The engine is written in Rust and the author says it matches a Python reference to about 3e-7. The mod loads from the SD card's autorun folder through
+  LD_PRELOAD using the author's mpc-sample-sdk, and a boot-time picker lets one card hold several mods. The README says the author's code is original and not derived from another MPC mod, it was built on the Rockchip
+  RK3566 unit, and later commits than the last release add live knob handling and make StemLoop the default mod. It is unofficial and experimental.
+status: active
+authors:
+  - name: pzuzarte
+    url: https://github.com/pzuzarte
+source: https://github.com/pzuzarte/mpc-stemloop
+source_status: open
+license: MIT
+license_notes: >-
+  The README states the project's own code is MIT, and that Demucs, ioma8's mpc-sample-sdk and ONNX Runtime are MIT; the model weights derive from Demucs' pretrained release (MIT). There is no LICENSE file in the
+  repository. The release zip is about 209 MB because it carries the ONNX model.
+distribution: download
+requires_stock: MPC Sample firmware 1.3.0.12
+install_notes: >-
+  Unzip the release onto the top level of an SD card so it has an autorun folder and the hdemucs_mmi_4s_net.onnx file at its root, insert the card and power on. The README says the first split after power-on is
+  slower because the model loads once, and that on any other firmware the mod does nothing. To remove it, delete the autorun folder and power-cycle; nothing is written to the unit's internal storage.
+brick_risk: false
+tags: [sampler, fx, utility, rust, mod, platform]
+versions:
+  - version: v0.1.1
+    date: 2026-11-11
+    url: https://github.com/pzuzarte/mpc-stemloop/releases/tag/v0.1.1
+    notes: Shows a short STEM SPLIT ready banner at power-up to confirm the mod loaded.
+  - version: v0.1.0
+    date: 2026-11-11
+    url: https://github.com/pzuzarte/mpc-stemloop/releases/tag/v0.1.0
+    notes: First release.

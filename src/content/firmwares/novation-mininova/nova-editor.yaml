@@ -1,0 +1,51 @@
+device: novation-mininova
+runs_on: [akai-mpc-live]
+kind: tool
+name: Nova Editor
+summary: Editor and librarian plug-in on the MPC for the Novation MiniNova synthesizer, with MPC touchscreen pages, a SysEx patch librarian that also works with other synths, and a small bridge daemon that shares the synth over USB.
+description: >-
+  A native VST2 plug-in for MPC OS that edits a Novation MiniNova from the MPC's screen. Every control maps to a MiniNova CC, NRPN or packed NRPN switch and only changed values are sent. CC, NRPN and program
+  changes from the synth move the controls, and edits are tracked against the loaded patch so leaving a changed patch asks first. The librarian keeps banks A to C and imported .syx files on the SD card, calls up
+  a patch from a row tap, writes a patch to a slot and exports the banks. With another synth, an identity request names it and the plug-in works as a librarian only, sending each dump back to the slot it came
+  from. The plug-in has no synthesis engine. MPC does not recognise the MiniNova over USB, so a bridge daemon in the repository opens the synth and shares it as an ALSA sequencer port, and the separate Nova Audio
+  addin brings the synth's sound onto the plug-in's own track. The README reports it running on an MPC Live II with MPC OS 3.9.1 and 3.10 under the Hakai mod; MPC OS 2.x and 64-bit models are built but never run.
+  It is unofficial and unaffiliated with Novation.
+status: active
+authors:
+  - name: 3dthc
+    url: https://github.com/3dthc
+source: https://github.com/3dthc/Nova-Editor
+source_status: open
+license: MIT
+license_notes: >-
+  The README states MIT for the repository's own code. The vendored ALSA headers are LGPL-2.1-or-later and used for types only, and the Inter font is under the SIL OFL. MiniNova and Novation are trademarks of
+  their owners.
+homepage: https://ko-fi.com/3dthc
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation standalone MPC or Force with root SSH; a Novation MiniNova
+install_notes: >-
+  Needs a modded unit with root SSH. Three pieces are installed in order. First copy the bridge folder to the device and run its install.sh as root; it remounts the system drive read-write, adds a systemd service
+  that starts before the MPC app and removes an older MiniNova USB service, and an uninstall.sh reverses it. An MPC OS or Hakai update replaces the system drive, so the script must be run again, or the optional
+  restore script in bridge/restore can re-run it at MPC start. Then optionally install the Nova Audio addin for sound, and finally unzip the plug-in release and run its install.sh as root, which stops MPC, backs up
+  MPC.settings, registers the plug-in and restarts MPC. On MPC OS 3.10.1 and later the plug-in folder can also be copied into VST2 Plugins. In MPC turn on Track for the MiniNova MIDI port under Preferences > MIDI.
+brick_risk: false
+tags: [plug-in, editor, librarian, sysex, midi, open-source]
+image:
+  url: https://raw.githubusercontent.com/3dthc/Nova-Editor/main/nova-editor-main.png
+  alt: Nova Editor on dark grey, with a patch name display reading Hollow Bass between arrow buttons, and sections for oscillator, filter, envelope, LFO and output with round knobs and value boxes
+  credit: 3dthc
+  source_url: https://github.com/3dthc/Nova-Editor#readme
+  first_party: true
+versions:
+  - version: v0.7.2
+    date: 2026-11-17
+    url: https://github.com/3dthc/Nova-Editor/releases/tag/nova-editor-v0.7.2
+    notes: Shows as its own card under Sounds > INSTRUMENTS in the MPC.
+  - version: v0.7.1
+    date: 2026-11-13
+    url: https://github.com/3dthc/Nova-Editor/releases/tag/nova-editor-v0.7.1
+    notes: Adds MPC OS 3.10.1 plugin.json and an Akai SDK-format zip; released for the MPC only, with no desktop builds.
+  - version: v0.7.0
+    date: 2026-11-03
+    url: https://github.com/3dthc/Nova-Editor/releases/tag/nova-editor-v0.7.0
+    notes: Earliest tagged release, with armv7 and aarch64 zips.

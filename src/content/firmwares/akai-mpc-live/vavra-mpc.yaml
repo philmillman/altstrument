@@ -1,0 +1,47 @@
+device: akai-mpc-live
+name: Vavra for MPC
+summary: Native VST2 instrument that runs the Waldorf microQ firmware on gearmulator's emulators on 64-bit MPCs, with a 15-page touchscreen editor and three skins; it needs your own microQ ROM dump.
+description: >-
+  Runs the microQ's OS 2.23 on gearmulator's emulation of its 68k controller
+  and DSP56362 voice DSP, where the microQ plugin is called Vavra. The screen
+  has fifteen pages covering the oscillators, filters, envelopes, LFOs, the
+  modulation matrix, both effects and the arpeggiator with its 16-step user
+  pattern, plus a bank browser, a random-sound button and named favourites in
+  MPC's PRESET list. Three skins are included and the arpeggiator and clocked
+  LFOs follow MPC's tempo. The 300 ROM sounds are available and your own
+  .mid or .syx sound sets appear as extra banks. It takes about 45 to 50% of
+  one core on an MPC Live III. Gen1 MPCs and the Force are not supported. No
+  ROM is included; you supply a 512 kB flash dump of your own microQ.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-vavra
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README states GPL-3.0; bundled parts keep
+  their own licences (GPL-3.0, zlib, BSD/LGPL, SIL OFL). The emulation is
+  gearmulator by dsp56300 and the skin script is from theusualsuspects. The
+  plugin is not affiliated with Waldorf and ships no ROM.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; a 64-bit (Gen2) MPC such as the Live III
+install_notes: >-
+  Put your own microQ 512 kB flash dump (OS 2.23, as read or byte-swapped) in
+  the plugin folder's vavra/roms/; the OS update file alone boots but leaves
+  banks A to C empty. The SDK zip is installed by copying its folder into a
+  VST2 Plugins folder on a drive the MPC can see, turning on Enhancements and
+  External Plugin Support and restarting. The older zip is installed with the
+  OpenMPC Plugin Manager or over root SSH. The first load spends about a
+  minute reading the ROM sound names in the background.
+brick_risk: false
+tags: [synth-engine, emulator, platform]
+versions:
+  - version: v1.0.0
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-vavra/releases/tag/v1.0.0
+    notes: New native screen in the look of the microQ's front panel in three skins, with a random-sound button and named favourites.
+  - version: v0.1.0
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-vavra/releases/tag/v0.1.0
+    notes: First release.

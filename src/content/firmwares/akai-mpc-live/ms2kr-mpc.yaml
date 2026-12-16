@@ -1,0 +1,52 @@
+device: akai-mpc-live
+name: MS2KR for MPC
+summary: Native VST2 instrument that runs the Korg MS2000R's own firmware on an emulated H8S and DSP56362 on 64-bit MPCs, with a six-page touchscreen skin laid out like the front panel; it needs your own flash dump.
+description: >-
+  Runs the MS2000R's firmware on the ms2000r-emu emulation of its Hitachi H8S
+  main CPU and Motorola DSP56362, so programs, the vocoder, the arpeggiator,
+  the mod sequencer and the effects behave as on the hardware. The screen has
+  six pages (PLAY, BANKS, OSC, FILTER / EG, LFO / FX / PATCH, ARP / SEQ) with
+  an LCD showing the firmware's own two lines, plus a random-program button and
+  named favourites in MPC's PRESET list. Programs you store with WRITE and the
+  GLOBAL settings stay in the plugin folder. Gen1 MPCs and the Force are not
+  supported because the emulation needs the Gen2 CPU. No ROM is included; you
+  read the 1 MB main flash and the DSP boot ROM from your own MS2000 or
+  MS2000R.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-ms2kr
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README states GPL-3.0. The emulator is
+  ms2000r-emu by Tuth (GPL-3.0) and the DSP emulation is dsp56300 by The
+  Usual Suspects (GPL-3.0). The plugin is not affiliated with Korg and ships no
+  ROM.
+distribution: download
+requires_stock: MPC OS 3.10 or later (3.10.1 for the SDK zip); a 64-bit (Gen2) MPC such as the Live III
+install_notes: >-
+  Copy flash.bin (the 1 MB flash, read from your unit with the MS2000 Flash
+  Tool from the ms2000r-emu release; never use that tool on an MS2000B or
+  MS2000BR) and boot-362.bin into the plugin folder's Content/roms/. The SDK
+  zip is installed by copying its folder into a VST2 Plugins folder on a drive
+  the MPC can see, turning on Enhancements and External Plugin Support and
+  restarting. The older zip is installed with the OpenMPC Plugin Manager or
+  over root SSH. The manager's ROM step arrives after v0.2.0; before that, copy
+  the files by hand.
+brick_risk: false
+tags: [synth-engine, emulator, platform]
+versions:
+  - version: v0.2.1
+    date: 2026-11-18
+    url: https://github.com/sd88me/mpc-vst-ms2kr/releases/tag/v0.2.1
+    notes: Packaging release; adds a ROM step to the OpenMPC Plugin Manager. The sound engine and screens are as in 0.2.0.
+  - version: v0.2.0
+    date: 2026-11-17
+    url: https://github.com/sd88me/mpc-vst-ms2kr/releases/tag/v0.2.0
+    notes: New six-page native screen modelled on the MS2000R's front panel, with a random-program button and named favourites. The sound is unchanged.
+  - version: v0.1.0
+    date: 2026-11-15
+    url: https://github.com/sd88me/mpc-vst-ms2kr/releases/tag/v0.1.0
+    notes: First release.

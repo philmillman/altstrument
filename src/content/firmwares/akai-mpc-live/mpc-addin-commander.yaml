@@ -1,0 +1,53 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: MPC Commander
+summary: Addin and Linux desktop app that show the plugins loaded on an MPC OS standalone drawn with their own skins on a computer or in a browser, with live two-way parameter control, MPC transport, the project's tracks and MIDI.
+description: >-
+  Two parts. The addin is a shared library that MPC loads at start through LD_PRELOAD; it sees every VST2 plugin instance MPC
+  creates, polls their parameters, and serves them with the plugins' own skin files over HTTP and a WebSocket on port 6730, and it
+  opens an ALSA sequencer port named MPC Commander through which MPC's clock and MMC come in as transport state and the app's MIDI
+  and transport commands go out. The desktop app, written in Rust with egui and released for Linux x86_64 only, renders each plugin
+  from its skin, or a generic knob panel, and shows a transport bar, a timeline, the project's tracks, an on-screen keyboard and
+  incoming MIDI. The same panels are available in any browser at the addin's port. Akai's own plugins appear read-only from the last
+  saved project. On an MPC Sample with the sample-rack addin, the browser page also gets a rack panel to add, remove and switch
+  plugins, applied by restarting MPC. The addin has no login and runs as root, so it listens on the device only and is reached
+  through an SSH tunnel.
+status: active
+authors:
+  - name: Jacob Sabella
+    url: https://github.com/jacob-sabella
+source: https://github.com/jacob-sabella/mpc-addin-commander
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, copyright Jacob Sabella.
+distribution: download
+requires_stock: MPC OS standalone (Gen1 armv7 or Gen2 aarch64)
+install_notes: >-
+  Download the addin zip for your generation, copy the unpacked folder to the device over SSH and run install.sh, which restarts
+  MPC; save the project first. It needs root shell access, which stock firmware does not offer, so the unit must be modded. Open
+  an SSH tunnel to port 6730 and connect the desktop app (a separate release tagged v1.x, Linux x86_64) or a browser. Enable the
+  MPC Commander MIDI port in MPC's preferences for transport and MIDI. Run the installer again after a firmware update. The addin
+  is also in the Open MPC plugin catalog. The author tested it on a Key 37 and, per tested.json, on an MPC Sample.
+brick_risk: false
+tags: [editor, web, midi, ui, platform]
+versions:
+  - version: v1.3.2
+    date: 2026-11-16
+    url: https://github.com/jacob-sabella/mpc-addin-commander/releases/tag/commander-addin-v1.3.2
+    notes: Latest addin release; it finds plugin skins by plugin.json for plugins installed in the VST2 Plugins layout of MPC OS 3.10.1.
+  - version: v1.3.0
+    date: 2026-11-09
+    url: https://github.com/jacob-sabella/mpc-addin-commander/releases/tag/commander-addin-v1.3.0
+    notes: Declares its web page so the MPC Gateway start page can list it.
+  - version: v1.2.0
+    date: 2026-11-06
+    url: https://github.com/jacob-sabella/mpc-addin-commander/releases/tag/commander-addin-v1.2.0
+    notes: Adds MPC Sample support, the browser UI, a rack panel for the MPC Sample and a compact parameter view.
+  - version: v1.1.0
+    date: 2026-10-22
+    url: https://github.com/jacob-sabella/mpc-addin-commander/releases/tag/commander-addin-v1.1.0
+    notes: Adds a Gen2 aarch64 build and fixes preload chaining so it works beside other addins that wrap the same calls.
+  - version: v1.0.0
+    date: 2026-10-06
+    url: https://github.com/jacob-sabella/mpc-addin-commander/releases/tag/commander-addin-v1.0.0
+    notes: First stable addin release, for Gen1 devices; the desktop app has its own v1.0.0 release the same day.

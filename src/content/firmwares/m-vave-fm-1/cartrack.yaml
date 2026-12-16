@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+runs_on: [trimui-brick]
+name: CartRack
+kind: tool
+summary: >-
+  Handheld app for the TrimUI Brick Pro on KNULLI that browses FM-1 firmwares, keeps a shelf of downloaded packages, installs them over USB and saves whole-flash cassettes for restore.
+description: >-
+  A native ARM64 program started from the Ports menu. Discover lists 485 entries from a bundled snapshot of The Firmware Hub's catalogue and downloads the .fwsc package of a listing from its maker's GitHub release after checking its catalogue identity, length and SHA-256. A shelf of cartridges holds the packages, and the FM-1 plugs into the handheld's USB host port. Install goes through m-bootloader 2.4 in MIDI MODE, which can save the unit first, or through a normal-boot route for Felucca-family installers that needs no bootloader and has so far passed simulation only. Sessions called cassettes store a full 1 MiB flash read twice with checks, and restore refuses a different unit. The release is a public alpha tested on one Brick Pro and several FM-1s, and standard Brick and Anbernic models are untested. No firmware is bundled. The README warns that writing can erase music or leave the unit unable to boot.
+status: active
+authors:
+- name: Andy Tanguay
+  url: https://github.com/aTanguay
+source: https://github.com/aTanguay/FM1_CartRack
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, copyright Andy Tanguay, but the README and NOTICE.md say no open-source licence has been chosen for the original code and artwork. NOTICE.md lists the third-party parts: stb_truetype, a public-domain SHA-256 and DejaVu Sans Bold. The bundled catalogue snapshot is derived from The Firmware Hub (CC BY 4.0), which does not cover the listed firmwares or their artwork.
+distribution: download
+requires_stock: m-bootloader 2.4 on the unit for the main install route
+install_notes: >-
+  Download CartRack-0.14.0-Knulli-arm64.zip from the release, extract it and merge its ports folder into roms/ports on the handheld's share partition, then open Ports, CartRack. Downloads need Wi-Fi and a correct clock. For installs, back up first with m-bootloader in MIDI MODE, connect one FM-1 by USB data cable and keep power connected. The normal-boot route makes no backup and has not been tried on hardware.
+brick_risk: false
+tags: [flasher, backup, handheld, utility]
+image:
+  url: https://raw.githubusercontent.com/aTanguay/FM1_CartRack/main/docs/images/library.png
+  alt: "CartRack Library screen on a handheld: a row of cartridge covers with Felucca by hugelton in the middle, the section bar reading Discover, Library, Tools and a status line for the FM-1 and Wi-Fi"
+  credit: aTanguay
+  source_url: https://github.com/aTanguay/FM1_CartRack
+  first_party: true
+versions:
+- version: 0.14.0
+  date: 2026-12-16
+  url: https://github.com/aTanguay/FM1_CartRack/releases/tag/release
+  notes: First public alpha. Adds the normal-boot USB hand-off and keeps the optional backup before restore from 0.13.0.

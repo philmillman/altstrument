@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: Heal Synth
+summary: >-
+  Stereo drone synth for the FM-1: eleven sine voices over nine fixed root tunings, three LFOs with wavefolding, a 0 to 30 second
+  crossfade between tunings and Ableton Link over Wi-Fi.
+description: >-
+  The nine roots are 174, 285, 396, 417, 528, 639, 741, 852 and 963 Hz, queued on the white keys and confirmed with SEL, so the
+  frequencies in between are never played. The black keys pick eleven voices from Deep Sub to Two Octaves, each with its own level.
+  Three LFOs move volume and pan and can be free or synced to Link; LFO 3 adds a wavefolder. INIT is silent and a preset area holds saved
+  slots. The Link page joins a 2.4 GHz WPA2-Personal network from the unit, and K1 then changes the shared session tempo. A MIDI note gates the selected
+  tuning, and there is no USB audio. The README says the screenshots and pitch measurements come from the simulator, that 0.1.4 was
+  installed over 0.1.2 on one FM-1, and that tests on both flash revisions, an install straight from stock V15 and Link timing are open.
+  The preset area at 0xD4000 overlaps the end of CHOPPAH's optional bank 1 and the Wi-Fi settings at 0xD6000 are shared with compatible Link builds. The artwork was made with an image generator.
+status: active
+authors:
+- name: customliverigs
+  url: https://github.com/customliverigs
+source: https://github.com/customliverigs/heal-synth-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README links GPL-3.0-only and the LICENSE file is the GPL-3.0 text. notices/LICENSING.md lists third-party parts, among them fm1-base and felucca-bsp (MPL-2.0 and GPL-3.0-only), Apache-2.0 SDK files, a micro-ecc BSD-2-Clause file and the Barlow and Terminus fonts.
+homepage: https://github.com/customliverigs/heal-synth-fm1#readme
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Download Heal-Synth-FM1-0.1.4.fwsc from the release, compare its hash with SHA256SUMS and install it with an FM-1 updater, or use base/tools/fm1_install.py after the setup in BUILD.md. The install replaces the whole instrument and cannot import another firmware's projects, so back up first. A nonempty unrecognised preset area blocks preset writes. To go back, use the official firmware on The Firmware Hub or M-VAVE's downloads; the FM-1 wiki's recovery guide covers a failed update.
+brick_risk: false
+tags: [drone, synth-engine, lfo, fx, link, wifi, presets, ambient]
+image:
+  url: https://raw.githubusercontent.com/customliverigs/heal-synth-fm1/main/docs/home.png
+  alt: "Heal Synth home screen: a lotus on water under an aurora with the title Love, the subtitle Love and well-being, 528 Hz, DRONE ON, and LOCAL 120 BPM SLOT 1"
+  credit: customliverigs
+  source_url: https://github.com/customliverigs/heal-synth-fm1#readme
+  first_party: true
+versions:
+- version: v0.1.4
+  date: 2026-12-17
+  url: https://github.com/customliverigs/heal-synth-fm1/releases/tag/v0.1.4
+  notes: Beta, marked as a pre-release. One file for the early Puya P25Q80 and the later UC25HQ80 flash chips, with the newer display initialisation; identity FM-1_5289400. Installed over 0.1.2 on one unit; separate tests of each flash revision are open.

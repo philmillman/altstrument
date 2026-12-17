@@ -1,0 +1,40 @@
+device: paintaudio-midi-captain
+name: MC10-FM3
+summary: >-
+  Firmware for the PaintAudio MIDI Captain 10 that controls a Fractal FM3: stomp-box layout, scenes, a looper mode that follows the FM3, and a browser config editor. Distributed as a .uf2; the source is not published.
+description: >-
+  The pedal follows the FM3's preset, scene, effect on or off states, channels and tempo, and shows them on its display and LEDs, which needs a MIDI cable in each direction. The factory layout puts six effects on switches 1 to 3 as short and long presses, tap tempo, preset up and down, and scenes 1 to 8 on the lower row, with two-switch combos for amp and delay channels and the looper. A looper mode gives REC, PLAY, STOP, ONCE, REVERSE, HALF and ERASE their own switches. A single HTML editor opens in Chrome or Edge, talks to the pedal over USB and sets the job of each switch, the CC numbers, colours, display rows and font sizes, and several configs can be kept on the pedal. The firmware is not CircuitPython or PySwitch: it is built on the arduino-pico core and loaded as a .uf2. The author calls it independent of PaintAudio and Fractal Audio.
+status: active
+authors:
+  - name: farkasgyulaattila74
+    url: https://github.com/farkasgyulaattila74
+source: https://github.com/farkasgyulaattila74/MC10-FM3
+source_status: binary-only
+license: proprietary
+license_notes: >-
+  The README allows personal, non-commercial use only and forbids selling it, bundling it into a paid product or using it to earn money. It says the source code is not published. Third-party components such as the arduino-pico core keep their own licenses.
+distribution: download
+requires_stock: PaintAudio MIDI Captain 10
+install_notes: >-
+  Load FM3_MC10Std_C6.24.0.uf2 the same way as PaintAudio's own firmware updates, following section 4 of the setup guide in the repository, and set up the FM3's MIDI options first. Hold switch 1 while powering on to enter config mode for the editor. To go back to 6.21.5, send the FACTORY layout or a config made with editor v1.35m, then load the 6.21.5 .uf2 from its release.
+brick_risk: false
+tags: [controller-mode, midi, looper, ui, editor]
+image:
+  url: https://raw.githubusercontent.com/farkasgyulaattila74/MC10-FM3/main/docs/images/pedal-normal-mode.jpg
+  alt: "MIDI Captain STD pedal running MC10-FM3, with the display showing a grid of effect boxes, the FM3 preset number, scene name and expression pedal rows, and two switch LEDs lit blue"
+  credit: farkasgyulaattila74
+  source_url: https://github.com/farkasgyulaattila74/MC10-FM3#readme
+  first_party: true
+versions:
+  - version: 6.24.0
+    date: 2026-12-15
+    url: https://github.com/farkasgyulaattila74/MC10-FM3/releases/tag/v6.24.0
+    notes: Adds a new display with selectable font sizes and movable rows, any job on any of the ten switches, and editor v2.4m.
+  - version: 6.21.5
+    date: 2026-11-05
+    url: https://github.com/farkasgyulaattila74/MC10-FM3/releases/tag/v6.21.5
+    notes: A tap on the TAP switch resyncs with the FM3 when the display shows NOT SYNC.
+  - version: 6.21.4
+    date: 2026-10-15
+    url: https://github.com/farkasgyulaattila74/MC10-FM3/releases/tag/v6.21.4
+    notes: In looper mode the LEDs and display follow the FM3 looper.

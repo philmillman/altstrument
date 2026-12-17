@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: RemoteFM1 for iOS
+kind: tool
+summary: >-
+  iPhone and iPad app and AUv3 instrument that runs FM-1 firmware cores on the device, with an on-screen FM-1 or a real
+  FM-1 running RemoteFM1 firmware as the panel; free on the App Store.
+description: >-
+  The host side of RemoteFM1 on Apple devices. The app runs built-in firmware cores (ChoralRoot, Felucca, FIZZ, Saadet,
+  Boardwalk) and imported .rfm1 files, which are firmware builds compiled to WebAssembly and run with wasm3, so the sound is
+  made on the phone while a connected FM-1 supplies keys, knobs and screen over USB or Bluetooth MIDI. Without an FM-1 it
+  draws one on screen in three views. It keeps each firmware's flash with safety copies, named states and full backups,
+  downloads more firmwares from a catalog after checking their SHA-256, and can install RemoteFM1 on the FM-1 from the app.
+  The AUv3 instrument plays a core inside a host and shares one FM-1 with the app through a lease. The README
+  says an earlier state of the app had not been tried on a real FM-1, iPhone or third-party host. Companion .rfm1 files are
+  collected in Quixotic7/RemoteFM1FW, and RemoteFM1 on Android is a port of this app.
+status: active
+authors:
+- name: Quixotic7
+  url: https://github.com/Quixotic7
+source: https://github.com/Quixotic7/RemoteFM1IOS
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only, except the MIDI map and learn and the OMX-27 files, which are MPL-2.0. It also uses wasm3
+  (MIT), FM1Kit (MIT), OFL fonts and cores that keep their own licences. Saadet's PPG engine is left out because its source
+  does not carry the ROM images.
+homepage: https://apps.apple.com/app/remotefm1/id6827935496
+distribution: download
+requires_stock: Optional; the FM-1 panel needs the RemoteFM1 firmware, which the app can install
+install_notes: >-
+  Install the free app from the App Store, or join the TestFlight beta; it can also be built with Xcode from the
+  repository's submodules. To use an FM-1 as the panel, connect it over USB or Bluetooth MIDI and use Settings, Install
+  RemoteFM1 on the FM-1, which downloads the release, checks its SHA-256 and writes it; if cut off, the FM-1 waits in its
+  update loader and the app finishes the install. Open a .rfm1 file in the app to add a firmware.
+brick_risk: false
+tags: [ios, emulator, synth-engine, platform, usb-midi, ble-midi, midi]
+versions:
+- version: main @ bb83b0a
+  date: 2026-12-15
+  url: https://github.com/Quixotic7/RemoteFM1IOS/commit/bb83b0aa9cee44ab6167ea6430046566e2a5a3aa
+  notes: No tagged releases; this is the latest commit, the merge of the version 1.4 (build 35) release branch.

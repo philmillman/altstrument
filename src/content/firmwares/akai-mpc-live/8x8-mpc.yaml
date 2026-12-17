@@ -1,0 +1,37 @@
+device: akai-mpc-live
+name: 8X8
+summary: Native VST2 TR-808 drum plugin for 64-bit (Gen2) MPCs, built on sd88me's TR-MPC and 8W8 ports with the voices solved as circuits by Lemus instead of hand-modelled.
+description: >-
+  A Gen2 variant of the 8W8 drum plugin that sd88me ports from athousanddetails' Schwung module. It keeps 8W8's
+  panel, drive and distortion per voice, reverb and delay sends and master bus, and plays all sixteen 808 voices on
+  the 16 pads, but the voices come from the Lemus circuit solver fed with the service-note schematics and fitted to a
+  real unit. The README adds controls the hardware lacks, such as Tune and Decay on voices the 808 left fixed and Attack
+  on the kick and maracas, and a Latency setting of 0 to 3 blocks that gives the circuits more render time. It needs
+  the CPU of a 64-bit unit such as the MPC Live III; other MPCs use 8W8, which is lighter and hand-modelled. The same
+  engine is used for the 808 slots of TR-MPC on Gen2. The README says it is not affiliated with Roland or Akai.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-TR-MPC
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The 8X8 folder carries its own AGPL-3.0 LICENSE because of the vendored Lemus code; the rest of the repository is
+  GPL-3.0, as the upstream Schwung modules. The plugin is not affiliated with Roland or Akai.
+homepage: https://github.com/sd88me/mpc-vst-TR-MPC#readme
+distribution: download
+requires_stock: MPC OS 3.x on a 64-bit (Gen2) unit such as the MPC Live III; the 32-bit Force, MPC Live, Live II, One, X and Key 61 are not supported
+install_notes: >-
+  The release has an aarch64 zip with an install.sh. Copy the unzipped folder to the unit and run the script over SSH
+  with the Synths folder as its target (/nvme/Synths on a Live III); it stops MPC, backs up MPC.settings, adds the plugin
+  to MPC's plugin list and restarts MPC. Stock MPC OS does not offer root SSH, so the unit must be modded. The release
+  also has an SDK-layout zip for the VST2 Plugins folder route that the repository README describes for the other
+  plugins. Save your project first, and treat the install as unofficial.
+brick_risk: false
+tags: [drums, emulator]
+versions:
+  - version: v1.0.1
+    date: 2026-11-21
+    url: https://github.com/sd88me/mpc-vst-TR-MPC/releases/tag/8x8-vst-v1.0.1
+    notes: Plugin folder install layout with an install script that replaces the older /sdcard/vst install.

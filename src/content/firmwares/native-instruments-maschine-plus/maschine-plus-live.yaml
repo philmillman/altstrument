@@ -1,0 +1,38 @@
+device: native-instruments-maschine-plus
+kind: tool
+name: maschine-plus-live
+summary: Ableton Live 12 control-surface script for Maschine+ in MIDI mode, with a clip-grid session ring, mixer and device knobs and transport, plus tools to test it without hardware. Untried on a real Maschine+.
+description: >-
+  The first stage is a MIDI-mode script for Live that shapes the Maschine+ with a public Controller Editor template and talks to a
+  script called MaschinePlusLive over one MIDI port pair. The pads launch clips in a 4 by 4 session ring or play a Drum Rack or a
+  scale, the knobs act as a mixer or as the selected device's controls, and transport, tempo and undo work from the buttons. The
+  screens are meant to show the knob page as text. A second set of tools, mpl-agent, tries to talk to Native Instruments' own
+  controller agent for the full colour screens. The README says nobody has run any of it on a Maschine+ yet: the script was tested in
+  Live 12.4.16 Trial on a Mac against a fake controller, 27 end-to-end tests over three runs, and the hardware session is only
+  planned in docs/HARDWARE_SESSION.md. Port names, LED values and whether the agent answers are listed as unknown. A step sequencer,
+  chords, browser and the pixel screens in Live are not built. It needs Live 12.1 or later, and uv to set up the Python 3.11 tools.
+status: active
+authors:
+  - name: silver-gr
+    url: https://github.com/silver-gr
+source: https://github.com/silver-gr/maschine-plus-live
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE header says GPL-3.0-or-later and adds a section 7 permission to link or combine with Ableton Live. The vendored
+  CustomMaschineMK3 controller template under third_party keeps its own GPL-3.0 licence. The project says it is not made or endorsed
+  by Native Instruments or Ableton.
+distribution: source-only
+requires_stock: Ableton Live 12.1 or later; Maschine+ in Controller Mode with MIDI mode switched on
+install_notes: >-
+  Run uv sync, then uv run python scripts/install.py --copy to put the remote scripts into Live's User Library, and in Live's Link, Tempo and
+  MIDI settings add a Control Surface slot set to MaschinePlusLive with the Maschine+ ports, with Track switched on for the input so pad
+  notes reach the tracks. The tools never open the USB device, never touch the DFU interface, never stop a Native Instruments service and
+  never replace a driver, according to the README, and nothing is flashed to the Maschine+.
+brick_risk: false
+tags: [midi, daw, controller, python, research]
+versions:
+  - version: master @ 3bc0157
+    date: 2026-12-11
+    url: https://github.com/silver-gr/maschine-plus-live/commit/3bc0157
+    notes: No tagged releases; this is the latest commit.

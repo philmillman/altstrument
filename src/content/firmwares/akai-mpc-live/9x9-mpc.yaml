@@ -1,0 +1,40 @@
+device: akai-mpc-live
+name: 9X9
+summary: Native VST2 TR-909 drum plugin for 64-bit (Gen2) MPCs, built on sd88me's TR-MPC and 9W9 ports with circuit-solved voices from Lemus; hats and cymbals need your own 909 ROM dumps.
+description: >-
+  Rights warning: the 909 hi-hat and cymbal sample ROMs are Roland's and are not included; you supply your own dumps. A
+  Gen2 variant of the 9W9 drum plugin that sd88me ports from athousanddetails' Schwung module. The kick, snare, toms,
+  rim shot and clap are solved as circuits by Lemus from the service-note schematics and calibrated against recordings
+  of real units, while the hi-hat, ride and crash play the 909's ROMs, which you copy into the plugin's engine/roms
+  folder. Without those files these voices fall back to 9W9's samples. It keeps 9W9's panel with drive and distortion
+  per voice, reverb and delay sends and a master bus, and adds controls the hardware lacks, such as kick sweep, tom attack
+  and hat tune. It needs the CPU of a 64-bit unit such as the MPC Live III; other MPCs use 9W9. The same engine is used
+  for the 909 slots of TR-MPC on Gen2. The README says it is not affiliated with Roland or Akai.
+status: active
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/mpc-vst-TR-MPC
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The 9X9 folder carries its own AGPL-3.0 LICENSE because of the vendored Lemus code; the rest of the repository is
+  GPL-3.0, as the upstream Schwung modules. The fallback cymbal samples come from ER-99 (GPL-3.0). The 909 ROM dumps are
+  not distributed with the plugin and remain Roland's. The plugin is not affiliated with Roland or Akai.
+homepage: https://github.com/sd88me/mpc-vst-TR-MPC#readme
+distribution: download
+requires_stock: MPC OS 3.x on a 64-bit (Gen2) unit such as the MPC Live III; the 32-bit Force, MPC Live, Live II, One, X and Key 61 are not supported
+install_notes: >-
+  The release has an aarch64 zip with an install.sh. Copy the unzipped folder to the unit and run the script over SSH
+  with the Synths folder as its target (/nvme/Synths on a Live III); it stops MPC, backs up MPC.settings, adds the plugin
+  to MPC's plugin list and restarts MPC. Stock MPC OS does not offer root SSH, so the unit must be modded. The release
+  also has an SDK-layout zip for the VST2 Plugins folder route that the repository README describes for the other
+  plugins. Put your own copies of the hi-hat, crash and ride ROM files (hn61256p__c43.ic69, hn61256p__c42.ic62,
+  hn61256p__c44.ic54) in engine/roms inside the plugin folder; upgrades and uninstalls keep them. Save your project first.
+brick_risk: false
+tags: [drums, emulator]
+versions:
+  - version: v1.0.1
+    date: 2026-11-21
+    url: https://github.com/sd88me/mpc-vst-TR-MPC/releases/tag/9x9-vst-v1.0.1
+    notes: Plugin folder install layout with an install script that keeps your ROM files and moves them from the older /sdcard/vst location.

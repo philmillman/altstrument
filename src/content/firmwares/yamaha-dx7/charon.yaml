@@ -2,13 +2,13 @@ device: yamaha-dx7
 also_devices: [korg-volca-fm]
 name: Charon
 kind: tool
-summary: Desktop app that sends DX7 and Volca FM SysEx files to a real MIDI port, checking each checksum first, and builds new 32-voice banks from two source banks without re-encoding the voices. It is not a browser tool; it runs from source with uv.
+summary: Desktop app that sends DX7 and Volca FM SysEx files to a real MIDI port, checking each checksum first, builds new 32-voice banks from two source banks without re-encoding the voices, and previews voices with a built-in FM engine. Runs with uv or as a native macOS app.
 description: >-
   Charon lists the system's MIDI ports with hot-plug tracking, takes .syx files from a file picker or drag and drop, splits files
   that hold several messages, and recognises DX7 32-voice bulk dumps and single voices. It checks the checksum before sending,
   can force the MIDI channel and spaces messages with an adjustable delay, and never splits one message. The bank workshop loads two banks,
   picks voices from them and writes or sends a third, copying the 128-byte voice blocks unchanged and recalculating the
-  checksum. It was written because the author's earlier Web MIDI loader needs a secure page, which is awkward in a studio. The
+  checksum. Since v0.2.0 it can also play the selected voice through a six-operator FM engine with 32 algorithms and a five-octave on-screen keyboard, without a machine connected; the bytes sent to the machine stay a bit-for-bit copy of the original, and the preview is not an emulation of the Volca FM. Since v0.2.1 the preview starts at -12 dB with a volume slider that is remembered. A separate native macOS app, which needs no Python or uv, covers sending, the bank workshop and the preview with a MIDI keyboard. It was written because the author's earlier Web MIDI loader needs a secure page, which is awkward in a studio. The
   interface is in French. Nothing is flashed.
 status: active
 authors:
@@ -20,10 +20,13 @@ license: MIT
 license_notes: >-
   The code is MIT. The DotGothic16 font in the repository is under the SIL Open Font License 1.1, and its text is included.
 homepage: https://github.com/obareau/charon
-distribution: source-only
+distribution: download
 install_notes: >-
-  Install uv, clone the repository and run uv run charon. On Linux, ALSA headers (libasound2-dev) are needed if the
-  python-rtmidi wheel has to be built. macOS uses CoreMIDI and Windows uses WinMM.
+  Run a release wheel with uv: uvx --from the charon-0.2.1 .whl file from the release page, then charon. Or clone the
+  repository and run uv run charon. On macOS the release page also has Charon-macos-1.0.0.zip: unzip it and move Charon.app to
+  Applications, then allow it under Privacy and Security because Apple has not notarised it. On Linux the preview needs
+  libportaudio2, and ALSA headers (libasound2-dev) are needed if the python-rtmidi wheel has to be built. The Python app
+  uses CoreMIDI on macOS and WinMM on Windows.
 brick_risk: false
 tags: [librarian, sysex, midi, presets, python, fm]
 image:
@@ -33,7 +36,15 @@ image:
   source_url: https://github.com/obareau/charon#readme
   first_party: true
 versions:
-  - version: main @ 19e8879
-    date: 2026-09-15
-    url: https://github.com/obareau/charon/commit/19e887961dd7121a41f68a57b86289e70ac7a7d8
-    notes: No tagged releases; this is the latest commit.
+  - version: v0.2.1
+    date: 2026-12-16
+    url: https://github.com/obareau/charon/releases/tag/v0.2.1
+    notes: Lowers the preview volume, which started far too loud, to -12 dB and adds a volume slider that is remembered between sessions.
+  - version: macos-v1.0.0
+    date: 2026-12-16
+    url: https://github.com/obareau/charon/releases/tag/macos-v1.0.0
+    notes: First native macOS app, for Apple Silicon and Intel on macOS 12.3 or later, with no Python or uv needed. It sends .syx files, has the bank workshop and the FM preview, and was tested with a Volca FM. Not notarised by Apple.
+  - version: v0.2.0
+    date: 2026-12-16
+    url: https://github.com/obareau/charon/releases/tag/v0.2.0
+    notes: Adds the FM preview with a six-operator engine, 32 algorithms and a five-octave keyboard, and fixes the package build and the tests on Linux, macOS and Windows.

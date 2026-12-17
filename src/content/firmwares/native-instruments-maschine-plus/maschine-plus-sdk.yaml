@@ -1,0 +1,31 @@
+device: native-instruments-maschine-plus
+kind: tool
+name: Maschine+ SDK
+summary: Native Instruments' cross-compiling SDK for software that runs on Maschine+, a Yocto toolchain and sysroot for x86-64 and ARM64 Linux build computers, published with Maschine+ firmware 2.4.
+description: >-
+  The SDK is a Yocto SDK installer that runs on a Linux computer, either x86-64 or ARM64, and builds for the x86-64 processor of
+  Maschine+. It holds gcc and g++ 11.5, binutils, gdb, the headers and libraries of the device system with glibc 2.35, an
+  environment script for make and autotools, a CMake toolchain file and matching cmake, ninja, meson and pkg-config. Native
+  Instruments' guide covers builds for plug-ins, Lua-scripted pages and your own applications, and describes a Docker image for
+  building on macOS and Windows. It sits beside two other downloads on the same page, a developer image that boots Maschine+ from a
+  USB drive and a Reflasher that restores the system image. The SDK is closed: the installers are downloaded from a Native Instruments
+  page and no licence terms were found.
+status: active
+authors:
+  - name: Native Instruments
+    url: https://www.native-instruments.com/
+source_status: closed
+license: unspecified
+license_notes: >-
+  The installers are served from maschine-plus-lab.native-instruments.com and the page shows no licence terms for them. The
+  example plug-ins that build with it are a separate MIT project.
+homepage: https://docs.native-instruments.com/online-guides/maschine-plus-manual/en/maschine-plus-lab
+distribution: download
+requires_stock: Builds run on a Linux computer; the plug-ins and apps it builds need Maschine+ firmware 2.4 or later
+install_notes: >-
+  Download the installer for the build computer's processor, make it executable and run it with -d and a target directory, then load
+  the environment-setup script in each shell that builds. A computer-side install does not change the Maschine+. Built software is
+  copied to the device, plug-ins to Native Instruments/VST on the SD card once Custom VSTs is switched on. Native Instruments calls
+  third-party plug-ins and scripts experimental, and notes that a plug-in can slow the unit down or crash it.
+brick_risk: false
+tags: [official, sdk, platform, plug-in, toolchain]

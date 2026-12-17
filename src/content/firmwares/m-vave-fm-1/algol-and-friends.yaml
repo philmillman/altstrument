@@ -1,0 +1,46 @@
+device: m-vave-fm-1
+name: Algol and friends
+summary: >-
+  Unofficial fork of LOOM-8 for the FM-1 that adds a song machine in six styles, a four-voice fugue machine, Euclid, Stars
+  and Nebula generators and two optional drum sound packs, with three builds and a 396 MHz clock on one flash chip.
+description: >-
+  A copy of LOOM-8 from its v0.12.1 (commit 105c70e) with some later LOOM-8 fixes carried over by hand, and most newer
+  LOOM-8 features absent. The fork adds a song machine that writes whole songs in hip-hop, new wave, goth, house, trance
+  and techno styles, a fugue machine that writes a four-voice fugue from a seed, and Euclid, Stars (27 constellations) and
+  Nebula generators that run as players on a track. Two optional drum sound packs are Fiber Art and PhotoSynthesis. The
+  fork leaves out LOOM-8's sample and slice engines with your own samples, the phaser, Weave, the large-type setting,
+  Bluetooth MIDI and the USB MIDI host, and keeps Bluetooth audio. On an FM-1 with flash chip ID 856014 it runs at 396
+  MHz instead of 360, and other units stay at 360. Three builds share seven synth engines (knit, rayon, jacquard,
+  bellows, cane, voile and acid): Algol, the default, with song and fugue and no sound pack, and two named custom builds
+  that add one of the sound packs. Most of the changes were written with AI agents under the author's direction, and
+  the README says the 1.0 files had not run on an FM-1 when it was written. It states that bugs belong in this fork's
+  issues, not LOOM-8's.
+status: active
+authors:
+- name: romanjeff
+  url: https://github.com/romanjeff
+source: https://github.com/romanjeff/fm1-loom-algol
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says each firmware as a whole is GPL-3.0-only (COPYING); most files are MPL-2.0 file by file, and
+  LICENSING.md and CREDITS.md have the details. The bundled sound packs list a source, licence and trim for each core in
+  SOURCES.md; one photo-pack core is CC BY 4.0 with its credit in the manual.
+homepage: https://romanjeff.github.io/fm1-loom-algol/
+based_on: m-vave-fm-1/loom-8
+distribution: browser-installer
+install_notes: >-
+  Browser installer in Chrome or Edge. The README says to make a full backup of the flash with M-Flasher first: the
+  first install writes over the last 4 KB at 0x93000 of an FM-1 running M-VAVE's version 015, which holds that unit's
+  factory settings, and no download brings them back, only the unit's own backup. Check that the backup file is
+  1,048,576 bytes with 55 AA AA 55 at 0x93000, and keep two copies (builds/INSTALL_0x94000.md). Do not install on an FM-1
+  running M-VAVE's version 016: the update is refused and the unit can stay in update mode until a backup is restored.
+  Going back to M-VAVE's firmware means restoring that backup with M-Flasher. Installs do not write projects, the stock
+  Bluetooth data or the stock voices. The author says the install is at your own risk.
+brick_risk: true
+tags: [groovebox, sequencer, generative, sampler, synth-engine, drums, chords, fork]
+versions:
+- version: algol-1.0
+  date: 2026-12-17
+  url: https://github.com/romanjeff/fm1-loom-algol/tree/algol-1.0
+  notes: Git tag; no GitHub release page. First release, from LOOM-8 v0.12.1.

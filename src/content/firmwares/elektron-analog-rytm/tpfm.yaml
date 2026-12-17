@@ -1,0 +1,27 @@
+device: elektron-analog-rytm
+name: TPFM
+summary: >-
+  Two-oscillator percussion voice for the Sidecar | Expander, packaged as a Pi user machine (.rmp): triangle or square VCOs with FM and hard sync, noise, a 4-pole ladder filter and three decay envelopes, for kicks, toms, snares, hats and clangs.
+description: >-
+  VCO 1 can modulate VCO 2's pitch or sync it, each oscillator has its own level, and noise joins them before a low-pass or high-pass ladder filter and an amplifier. Every trig fires a pitch envelope, a filter envelope and an amp envelope. The machine is mono with one voice per track, the note sets the pitch two octaves down so p-locked notes give tuned toms, and velocity sets the level. Sixteen knobs sit on two pages on the Sidecar, with the played settings on page 1 and the set-up on page 2. The README lists starting settings for kick, toms, snare, clang and hats. Version 2.x is a rebuild that keeps the machine id of 1.0.0 so old projects load, but the knobs mean different things, so 1.0.0 sounds must be set again. The author played it on a Sidecar on a Pi 5 with a Rytm and ran desktop checks of random settings and rolls. A user machine is native code that runs inside the Sidecar engine without a sandbox.
+status: active
+authors:
+  - name: amnmkkr
+    url: https://github.com/amnmkkr
+source: https://github.com/amnmkkr/tpfm
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. The README says the code was written from scratch for the Sidecar, and the machine builds against the Sidecar firmware's plugin SDK and packer, which are separate projects.
+based_on: elektron-analog-rytm/sidecar-expander
+distribution: source-only
+requires_stock: Sidecar on a Pi 4 or Pi 5 with plugin API 2
+install_notes: >-
+  The repository holds the source and no built package. Run build.sh on Linux or WSL with an AArch64 cross-compiler and a checkout of the Sidecar firmware (set SIDECAR to its path) to produce twinperc.perc-2.1.0.a64.rmp, then load that file on the Sidecar. The Sidecar machine registry also carries this machine's package (id twinperc.perc, version 2.1.0). The Sidecar needs a patched Rytm OS, as described on its entry. Removing the machine undoes the install.
+brick_risk: false
+tags: [drum-machine, synth-engine, user-machine, sidecar, fm, percussion]
+versions:
+  - version: v2.1.0
+    date: 2026-12-16
+    url: https://github.com/amnmkkr/tpfm/tree/v2.1.0
+    notes: Git tag; no GitHub release page.

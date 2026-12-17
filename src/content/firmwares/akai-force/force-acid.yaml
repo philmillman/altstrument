@@ -1,0 +1,36 @@
+device: akai-force
+name: Force Acid
+summary: MockbaMod addon for the Akai Force that generates two TB-303-style acid basslines from the Force's clock and plays them as MIDI to other tracks, with a browser panel and a touchscreen page.
+description: >-
+  A port of the author's Schwung Acid module to run as a standalone process on the Force. It makes no sound itself.
+  It follows the Force's MIDI clock and transport and writes generated notes to a virtual MIDI port that an
+  instrument or CV track takes as input. Two sequencers of 2 to 32 steps each have an Algo knob that blends the
+  classic density, accent and slide model with a second generator, plus Generate and Mutate, jitter, offset,
+  direction, twelve scales, swing, slide and a blend between the two. Force-only additions are a separate output
+  channel for each sequencer, automatic regeneration every 1 to 32 bars, a CV mode that sends accent as velocity
+  and slide as mod wheel for a CV track, and export of a pattern as a MIDI clip. The package holds a Q-Link track
+  template, a browser control panel, and a touchscreen page that needs the author's force-shadow addon. It needs
+  MockbaMod on the Force and no other add-on. The repository was archived in September 2026.
+status: archived
+authors:
+  - name: sd88me
+    url: https://github.com/sd88me
+source: https://github.com/sd88me/force-acid
+source_status: open
+license: GPL-3.0-only
+license_notes: The README states GPL-3.0 for the whole repository and the LICENSE file is the GPL version 3 text. It credits schwung-tb3po and the Phazerville TB_3PO applet as the origin of the primary generator. The vendored RtMidi library keeps its own licence.
+based_on: ableton-move/schwung-acid
+distribution: download
+requires_stock: Akai Force running MockbaMod
+install_notes: >-
+  Download the zip from the release, not the source archives, and unzip it onto the SD card root over AddOns/ForceAcid.
+  Then run manage.sh ENABLE for the engine and for the web panel on the device over SSH. In the Force's MIDI
+  preferences enable Sync and Track on the Acid In port and Track on the Acid Out port, then route an instrument
+  track from Acid Out.
+brick_risk: false
+tags: [sequencer, generative, midi, platform]
+versions:
+  - version: v1.0.0
+    date: 2026-09-23
+    url: https://github.com/sd88me/force-acid/releases/tag/v1.0.0
+    notes: First tagged release, with the README, a GPL-3.0 licence and a one-command deploy script.

@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: VENA
 summary: >-
-  Two-operator FM synth for the FM-1 with 32 presets in six categories, four projects, a 16-step sequencer and an arpeggiator, a later fork of ANALMECH with a new black, bone and red screen style and a Windows flasher.
+  Black, bone and red skinned firmware for the FM-1 with a Windows flasher: VENA 2.0 is MONO2K's six-machine 64-step sequencer under the VENA name, and 1.0.x is a two-operator FM synth forked from ANALMECH.
 description: >-
-  A fork of the author's ANALMECH firmware, built on fm1-base and felucca-bsp. The voice has two FM operators with sine, triangle, saw and square waves, FM ratio and index, a sub oscillator, a percussive control and four drive types, followed by a filter, an ADSR envelope, glide, an LFO and chorus, echo and reverb. The 32 presets fall into kick, bass, lead, scratch, FX and kit groups, and four projects each set a tempo, a pattern and a starting preset. The sequencer holds 16 patterns of 16 steps with accent, slide and gate, and the arpeggiator runs up, down, up-down or random. Ten pages cover synth, oscillator, filter, envelope, modulation, FX, sequencer, arpeggiator, patch and a tool page. The README and release notes are in Russian. The author said that the firmware had been run only in the host simulator before 1.0.2, which the author reports installing on a real FM-1 on 2026-12-15, and says the README screenshots are renders of the screen layout, not photos. The release build is a USB build with Bluetooth switched off. VENA-Flash.exe is a Windows program that finds the FM-1, saves a backup, writes the package and can restore the backup.
+  VENA 2.0 (2026-12-17) swaps the engine, machines, sequencer and sounds for those of MONO2K (six mono machines, 64 steps with parameter locks, trig conditions and ratchets, a lofi bus, four factory scores and a patch editor) and keeps VENA's name, skull start-up screen, colours and installer. It has not been tried on a real FM-1, the release says, and it writes its project to the last 128 KB of the data area, which overwrites what other firmware saved there, so back up first. The 1.0.x line described next remains in its own releases. 1.0 is a fork of the author's ANALMECH firmware, built on fm1-base and felucca-bsp. The voice has two FM operators with sine, triangle, saw and square waves, FM ratio and index, a sub oscillator, a percussive control and four drive types, followed by a filter, an ADSR envelope, glide, an LFO and chorus, echo and reverb. The 32 presets fall into kick, bass, lead, scratch, FX and kit groups, and four projects each set a tempo, a pattern and a starting preset. The sequencer holds 16 patterns of 16 steps with accent, slide and gate, and the arpeggiator runs up, down, up-down or random. Ten pages cover synth, oscillator, filter, envelope, modulation, FX, sequencer, arpeggiator, patch and a tool page. The README and release notes are in Russian. The author said that the firmware had been run only in the host simulator before 1.0.2, which the author reports installing on a real FM-1 on 2026-12-15, and says the README screenshots are renders of the screen layout, not photos. The release build is a USB build with Bluetooth switched off. VENA-Flash.exe is a Windows program that finds the FM-1, saves a backup, writes the package and can restore the backup.
 status: active
 authors:
 - name: ShRekiSss
@@ -13,11 +13,11 @@ source_status: open
 license: MPL-2.0
 license_notes: >-
   LICENSE is the MPL-2.0 text. The firmware is built on fm1-base and felucca-bsp, both MPL-2.0, and the repository carries the Barlow fonts under the SIL OFL. The repository also holds the m-bootloader package of fm1-base's browser installer.
-based_on: m-vave-fm-1/analmech
+based_on: m-vave-fm-1/mono2k
 distribution: download
 requires_stock: V15 or another custom firmware
 install_notes: >-
-  On Windows, run VENA-Flash.exe from the release: it checks the setup, finds the FM-1, saves a full flash backup (the README says to do this first), writes the .fwsc (vena-usb-1.0.2.fwsc in 1.0.2) and can restore the backup. Alternatively run tools/fm1_install.py with the .fwsc in download mode (hold REC while switching on). The 1.0.2 notes report an install on a real unit but say restoring a backup and the m-bootloader were not tested on hardware, so a backup first is still required. The executable is unsigned, so Windows SmartScreen may warn.
+  On Windows, run VENA-Flash.exe from the release: it checks the setup, finds the FM-1, saves a full flash backup (the README says to do this first), writes the .fwsc (vena-usb-1.0.2.fwsc in 1.0.2) and can restore the backup. Alternatively run tools/fm1_install.py with the .fwsc in download mode (hold REC while switching on). The 2.0.0 notes say the package is vena-usb-2.0.fwsc inside VENA-2.0-windows.zip, that the Windows flasher still saves a backup before writing and can restore it, and that 2.0 has not run on a real FM-1. The 1.0.2 notes report an install on a real unit but say restoring a backup and the m-bootloader were not tested on hardware, so a backup first is still required. The executable is unsigned, so Windows SmartScreen may warn.
 brick_risk: false
 tags: [synth-engine, fm, sequencer, arpeggiator, fx, filter, presets, flasher]
 image:
@@ -27,6 +27,10 @@ image:
   source_url: https://github.com/ShRekiSss/vena
   first_party: true
 versions:
+- version: 2.0.0
+  date: 2026-12-17
+  url: https://github.com/ShRekiSss/vena/releases/tag/v2.0.0
+  notes: Rebuilds the firmware on MONO2K's engine, machines, sequencer and sounds with VENA's name, skull start-up, colours and installer; the release states GPL-3.0-only for 2.0 (the repository's LICENSE file still reads MPL-2.0). Host checks pass but it has not been tried on a real FM-1; 1.0.2 stays in its own release and is the version reported working on hardware. Notes are in Russian.
 - version: 1.0.2
   date: 2026-12-14
   url: https://github.com/ShRekiSss/vena/releases/tag/v1.0.2

@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: Expander FM-1 web loader
+kind: tool
+summary: >-
+  Browser page for the Expander, a box that plugs into the FM-1 over USB: it flashes the Expander's own firmware over
+  USB-C and prepares its microSD card with community FM-1 firmware packages.
+description: >-
+  The Expander is a hardware companion that acts as USB host for the FM-1, installs firmware on it from a microSD card or
+  its internal memory without a computer, loads and backs up songs, and passes clock and MIDI between the FM-1 and the rest
+  of a setup. This repository is its public web page: it writes the Expander's ESP32 firmware through Web Serial in Chrome,
+  Edge or Opera, and builds the card's fw, songs and dl folders from a list of free-software FM-1 firmwares (30 listed, among
+  them Felucca, SLOOP, Skiff and AMB-1). The site build downloads the current .fwsc file of each from its author's release
+  page; none is committed here, and the list holds no M-VAVE image. The Expander's internal memory carries M-VAVE's V15
+  package, the Apache-2.0 file, to return an FM-1 to stock. The manual lists a Recovery menu with a full flash backup and
+  a restore, tried on one FM-1. The Expander's own firmware source is in a private repository; this repository holds its
+  compiled loader files.
+status: active
+authors:
+- name: jkocontreras
+  url: https://github.com/jkocontreras
+source: https://github.com/jkocontreras/expander-fm1-web
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README makes no statement for its own code. It says each firmware offered keeps
+  its own licence (data/LICENSES.md) and that the CF Arche Grotesk and CF Crónica Mono fonts are their author's property.
+  The compiled Expander loader files in data/firmware have no source or licence in this repository.
+homepage: https://github.com/jkocontreras/expander-fm1-web#readme
+distribution: browser-installer
+install_notes: >-
+  Open the published page in Chrome, Edge or Opera, connect the Expander to the computer with USB-C on its J1 connector and
+  choose Connect and install; the page restarts the board into download mode by itself and writes in about 10 seconds,
+  keeping the firmwares, songs and backups in the Expander's internal memory. The microSD section needs a card formatted
+  FAT32 with MBR, plugged into the computer. The page is in Spanish and English.
+brick_risk: false
+tags: [flasher, loader, web, utility, backup]
+versions:
+- version: main @ 3d84e56
+  date: 2026-12-17
+  url: https://github.com/jkocontreras/expander-fm1-web/commit/3d84e56a9a3382cd7fe5d0c8f6fdc9b31defb578
+  notes: No tagged releases; this is the latest commit. The page shows version 1.0.

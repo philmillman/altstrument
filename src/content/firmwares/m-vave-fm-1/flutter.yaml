@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+name: flutter
+summary: >-
+  Experimental tape machine for the FM-1: four tape decks that play WAV loops from a USB stick, each with its own speed,
+  length and motor, with tape character and echo, reverb, chorus and flanger sends; both releases are betas.
+description: >-
+  Each deck plays a loop of its own length at any speed, forwards or backwards, with tape stops and spin-ups, drag and
+  push, and three tape speeds. The WAV files on the stick are the master tapes and are only read. A library browses the
+  stick, previews a file and puts up to 64 on the rack, and Make dub writes a mono copy in the FM-1's own format at a
+  slower tape speed. The tapes have wow, flutter, dropouts, saturation, age and hiss, and three-head echo, reverb, chorus
+  and flanger on sends. A session is saved on the stick and comes back when it is plugged in. Version 0.2 adds MIDI in
+  on the TRS jack (start, stop and continue, per-deck channels, control change, program change and pitch bend) and a
+  browser emulator running the same firmware with demo loops. The README says recording onto tapes and recording the
+  output are not there yet, and that MIDI clock is not followed. It needs a USB stick on a charging OTG splitter cable or a
+  powered hub, because the FM-1 does not power its USB port. Built on fm1-base and felucca-bsp, with a reverb ported from
+  Mutable Instruments Clouds through murmur.
+status: active
+authors:
+- name: substatica
+  url: https://github.com/substatica
+source: https://github.com/substatica/flutter-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only. The reverb (app/dsp/reverb.c) is Mutable Instruments Clouds' reverb, MIT, as ported by
+  murmur; fm1-base and felucca-bsp are MPL-2.0. docs/SOURCES.md logs every outside source.
+homepage: https://substatica.github.io/flutter-fm1/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  Browser installer in Chrome or Edge over USB, which can also put M-VAVE's firmware back, or the .fwsc from the releases
+  page with fm1-base's fm1_install.py. The README says to install at your own risk. For playing loops, use a FAT32 or
+  exFAT stick on a charging OTG splitter cable or a powered hub. The default branch of the repository is
+  beta-usb-stick.
+brick_risk: false
+tags: [looper, sampler, fx, delay, reverb, emulator, usb-midi, ambient, performance]
+versions:
+- version: 0.2-beta
+  date: 2026-12-16
+  url: https://github.com/substatica/flutter-fm1/releases/tag/v0.2-beta
+  notes: Adds MIDI in on the TRS jack with three new settings, a browser emulator, and fixes for loop points on an empty deck and for a tape creeping forward after a deck is emptied. The notes say MIDI is tested in the simulator only.
+- version: 0.1-beta
+  date: 2026-12-16
+  url: https://github.com/substatica/flutter-fm1/releases/tag/v0.1-beta
+  notes: First release, with four decks, the library, dubs and the tape effects.

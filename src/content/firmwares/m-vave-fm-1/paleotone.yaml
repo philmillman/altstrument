@@ -1,0 +1,53 @@
+device: m-vave-fm-1
+name: PALEOTONE
+kind: firmware
+summary: >-
+  Prehistoric-themed groovebox for the FM-1 built on SLOOP 2.8.4: six tracks, a creature-call engine (SAURUS), a
+  drone and war-drum engine (ROAR), 200+ presets by kind, a demo song, a browser emulator and a web editor.
+description: >-
+  Carries the presets, samples, SAURUS and ROAR engines, drum kits and effects of an earlier PALEOTONE (built on
+  GHOULBOX) over to SLOOP 2.8.4, so the sequencer, song mode, punch-in effects, piano roll, parameter locks and
+  editor of SLOOP are kept. The six tracks are three synths, an SFX track, a CALLS track that plays SAURUS and a
+  drum track. SAURUS turns one note into one creature call, with twenty creatures and a CALL KIT that puts every one
+  on the keys; ROAR makes drones, war drums and rituals. Presets are grouped in ten kinds, and turning PRESETS names
+  the sound and its kind on screen. The look is called STRATA, with the Clayborn typeface at large sizes on every
+  screen, and the earlier green terminal look stays in the menu. The first power-on plays a demo song. A browser
+  version runs the firmware's own sound, sequencer and screens, and a web editor backs up and restores projects.
+  The package identity is FM-1_988, separate from SLOOP's. The tree also builds RAPTOR, the same groovebox for the
+  SMK-37, but the release carries only the FM-1 package. The latest release is v2.8.4 from November; the main branch
+  has moved on to the STRATA look and CI builds each push to a paleotone-fm1-output branch.
+status: active
+authors:
+- name: fantasmoslam
+  url: https://github.com/fantasmoslam
+source: https://github.com/fantasmoslam/Paleotone
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSING.md say GPL-3.0-only. As in Felucca, the icon atlas and panel image are separate assets
+  with their own terms; the Clayborn typeface is SIL OFL 1.1, and the FM6 engine file is Apache-2.0 (msfa).
+homepage: https://fantasmoslam.github.io/Paleotone/
+based_on: m-vave-fm-1/sloop
+distribution: browser-installer
+install_notes: >-
+  Back up projects with the web editor first. Install from the web installer page in Chrome or Edge over USB, or run
+  tools/fm1_install.py with the .fwsc from the release (needs mido and python-rtmidi). If an install fails and the FM-1
+  does not start, the README says to hold OCT- alone while switching on for USB rescue, and to use a Transporter if
+  that does not help; M-VAVE's own updater returns the unit to the official firmware.
+brick_risk: false
+tags: [fork, groovebox, sequencer, synth-engine, drums, performance, ui, emulator, editor]
+image:
+  url: https://raw.githubusercontent.com/fantasmoslam/Paleotone/main/web/site/art/clayborn-everywhere.png
+  alt: "Nine PALEOTONE screens: boot art with a skull, the six-track list, SAURUS values, an envelope page, a piano roll, a drum roll, MIX, SONG and the drum grid, in bone and ochre on black"
+  credit: fantasmoslam
+  source_url: https://github.com/fantasmoslam/Paleotone
+  first_party: true
+versions:
+- version: main @ b084a64
+  date: 2026-12-17
+  url: https://github.com/fantasmoslam/Paleotone/commit/b084a6420528395c0b312fbaaeca678e0a507dd8
+  notes: No tagged releases after v2.8.4; this is the latest commit, which follows the STRATA look and the new site, installer and editor pages. A v* tag publishes a GitHub release.
+- version: 2.8.4
+  date: 2026-11-08
+  url: https://github.com/fantasmoslam/Paleotone/releases/tag/v2.8.4
+  notes: Package paleotone-fm1-2.8.4.fwsc with a checksum file and the host test log, built from the tag by GitHub Actions.

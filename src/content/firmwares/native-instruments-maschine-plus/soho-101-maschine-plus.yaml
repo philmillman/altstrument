@@ -1,0 +1,48 @@
+device: native-instruments-maschine-plus
+name: SOHO-101 for Maschine+
+summary: Linux VST3 port of the Mono-101 SH-101 emulation for Maschine+, with 55 presets, a Circuit Bent mode and six panel pages across the two displays.
+description: >-
+  A Maschine+ port of sd88me's Mono-101 for MPC, which uses the Lemus SH-101 circuit model. A single voice mixes pulse, saw,
+  sub oscillator and noise into a resonant four-pole filter with a shared envelope for filter and amplifier, an LFO that can
+  follow host tempo, and portamento with an Auto mode. A Pure mode bypasses the circuit modifications and Bent switches on
+  overdrive, filter FM and other changes the README attributes to published circuit-bending descriptions. Patch 00 is Init,
+  patches 01 to 40 reproduce settings from the 1982 SH-101 manual and 41 to 55 are Mono-101's own sounds. Edited settings are
+  stored in the Maschine project, and the MPC naming keyboard and 32 user slots are left out. A probe on a Maschine+ checked
+  48 parameters and 56 programs. No ROM is needed.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-soho-101
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The README states AGPL-3.0-only and the LICENSE file is the AGPL version 3 text, as for the MPC original; corresponding
+  source is in the release. The engine is the Lemus project's SH-101 model. The first 40 patches are settings transcribed from
+  Roland's manual by the original author. The panel integration builds on Native Instruments' MIT example panel, whose licence
+  excludes Native Instruments' own host files; those come from the user's own export and are not in the repository. The wide
+  illustration is AI-generated. Product names belong to their owners.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing files. On Maschine+
+  switch on Settings, System, Advanced, Custom VSTs, press RESCAN and pick the plug-in under Instrument, VST3, CreativeCave.
+  Standard knob control works at that point. The interactive PANEL page needs a second step: export Custom Resources on the
+  device, open the release's Setup.html offline in a desktop browser, select the exported Built-in/3.7.3 folder and merge the
+  generated ZIP onto the card, then switch Custom Resources to RELOAD. The setup reads your own copy of five Native
+  Instruments host files and the README says to keep the generated files private. A faulty plug-in is removed by deleting its
+  bundle from Native Instruments/VST.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, presets]
+based_on: akai-mpc-live/mono-101-mpc
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-soho-101/main/screens/preview-1.png
+  alt: SOHO-101 panel across both Maschine+ displays, with an Init patch display, volume, tune and transpose knobs on the left, and a portamento mode knob and glide and velocity sliders on the right
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-soho-101#readme
+  first_party: true
+versions:
+  - version: v0.1.0
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-soho-101/releases/tag/v0.1.0
+    notes: First release for NativeOS 2.4 and Maschine 3.7.3.

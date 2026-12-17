@@ -3,7 +3,7 @@ name: Phreak (Phreak-o-Mat)
 summary: >-
   Work-in-progress Felucca derivative for techno, dub and deep house: a reduced engine set (analog, drum, FM6, chord stab, complex, tonal drum), its own PHR1 project format with eight slots and no song chain.
 description: >-
-  A copy of the Felucca source with its history, reworked in a series of commits from December 9 to 12. It removes the SLICE, ADPCM, SAMPLE, VOICE, TRIO, WHEEL, GRAIN and PHYS engines, the sample library and the song page, keeps ANALOG, DRUM and FM6, and adds STAB, CMPLX, TDRUM and KICK engines, a chord generator on each track and three LFOs. Parameters get stable ids with sixteen EDIT values per engine, projects use a new PHR1 format with eight slots (A to H) and a larger flash area, and the GLO page now opens the global effects, where a dub delay and a larger reverb (level, pre-delay, modulation, freeze) have been added. It also has a kick sidechain duck and a fixed MIDI CC map in and out. The README now describes Phreak itself and links manuals in English and German, but the repository has no release or tag yet, so it can only be built from source. This is a different project from the catalogued PHREAK by dagnazty, which is a SLOOP fork.
+  A copy of the Felucca source with its history, reworked in a series of commits from December 9 to 12. It removes the SLICE, ADPCM, SAMPLE, VOICE, TRIO, WHEEL, GRAIN and PHYS engines, the sample library and the song page, keeps ANALOG, DRUM and FM6, and adds STAB, CMPLX, TDRUM and KICK engines, a chord generator on each track and three LFOs. Parameters get stable ids with sixteen EDIT values per engine, projects use a new PHR1 format with eight slots (A to H) and a larger flash area, and the GLO page now opens the global effects, where a dub delay and a larger reverb (level, pre-delay, modulation, freeze) have been added. It also has a kick sidechain duck and a fixed MIDI CC map in and out. The README now describes Phreak itself and links manuals in English and German, and the first beta release, 0.9.203, came out on December 16 with a ready-made package. This is a different project from the catalogued PHREAK by dagnazty, which is a SLOOP fork.
 status: active
 authors:
 - name: Phreak-o-Mat
@@ -15,37 +15,17 @@ license_notes: >-
   LICENSE is the GPL-3.0 text and the unchanged README states GPL-3.0-only, as Felucca. LICENSING.md and LICENSES/ keep the licences of the parts it carries (Felucca-Engines and Fukiai MIT, msfa Apache-2.0, felucca-bsp MPL-2.0, fonts under SIL OFL).
 homepage: https://github.com/Phreak-o-Mat/Phreak
 based_on: m-vave-fm-1/felucca
-distribution: source-only
+distribution: download
 install_notes: >-
-  Build with the Felucca toolchain (BUILDING.md: Docker, JieLi clang and three AC79 SDK files) and install the resulting package with tools/fm1_install.py. The repository has no release yet. It keeps Felucca's update loader and the way back to the official V15 that Felucca documents, but the project's own text does not describe a recovery path.
+  Install phreak_<version>.fwsc from the release with tools/fm1_install.py (or build it with the Felucca toolchain, BUILDING.md: Docker, JieLi clang and three AC79 SDK files). The release asks for a backup of your projects first. It keeps Felucca's update loader and the way back to the official V15 that Felucca documents, but the project's own text does not describe a recovery path.
 brick_risk: false
 tags: [fork, synth-engine, sequencer, fx, drums, fm, dub, experimental]
 versions:
-- version: main @ 9b324b9
+- version: 0.9.205
   date: 2026-12-16
-  url: https://github.com/Phreak-o-Mat/Phreak/commit/9b324b935e83df017a38c4d1710b2bd9e040ca48
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits add METAL, the rack machine as a polyphonic synth engine for S1 to S3, give each drum track its own LENGTH, DIV, SHIFT and CHANCE for polymeter and its own parameter locks, add a sound browser and kits for D tracks, and let the RACK's DYN, BASS and GAIN work on a KICK drum track."
-- version: main @ caf4498
-  date: 2026-12-15
-  url: https://github.com/Phreak-o-Mat/Phreak/commit/caf4498bd8395fbce1953bf0f8dd876fa2a991c5
-  notes: "No tagged releases; this is the latest commit. Since the previous row a RACK drum machine of eight lanes, each its own machine, replaces the single drum engine, the chord generator gains swing, the info page shows the load of both cores, and the package is named phreak_<version>.fwsc."
-- version: main @ 6cd1681
-  date: 2026-12-13
-  url: https://github.com/Phreak-o-Mat/Phreak/commit/6cd1681b0e3006ea794aa9142aa01ff9a949b43d
-  notes: "No tagged releases; this is the latest commit. Since the previous row the STAB engine gets a NOISE source, the DUCK releases over 50 to 1000 ms on a depth curve with a limiter that holds its gain while the duck pulls, and the manual explains STAB's rules for staying in key."
-- version: main @ f26dde6
-  date: 2026-12-13
-  url: https://github.com/Phreak-o-Mat/Phreak/commit/f26dde6e19275d0da77104fee4d00bcdfeb4f637
-  notes: "Since the previous row the reverb gets a PLATE type in place of SPRING, a SHIMR (shimmer) type and a second-reverb ROOM2 type, the browser emulator marks CPU and audio readouts as EMU, and the chord generator loop can be rotated from the SEQ TOOLS lane row."
-- version: main @ 0b89007
-  date: 2026-12-12
-  url: https://github.com/Phreak-o-Mat/Phreak/commit/0b890071413b485d100ff3482e547f585d688e95
-  notes: No tagged releases; this is the latest commit. Since the previous row it adds a kick sidechain duck, a second reverb with pre-delay, modulation and freeze, a MIDI CC map in and out, a power-on animation, kick presets and English and German manuals with a quick start and cheat sheet.
-- version: main @ caee9eb
-  date: 2026-12-11
-  url: https://github.com/Phreak-o-Mat/Phreak/commit/caee9eb9d2e91153832301b119baca62bf22b929
-  notes: No tagged releases; this is the latest commit. Since the previous row it adds a KICK engine, a per-track chord generator, three LFOs, six-note chords and a dub delay on the GLO page.
-- version: main @ 6441d4c
-  date: 2026-12-10
-  url: https://github.com/Phreak-o-Mat/Phreak/commit/6441d4cb8d9ffe0c92534b47efb848768d1fb463
-  notes: No tagged releases; this is the latest commit.
+  url: https://github.com/Phreak-o-Mat/Phreak/releases/tag/v0.9.205
+  notes: Release page has no change list. The commits since 0.9.203 make the second core on by default, name the USB device Phreak FM-1, add a project backup that reads slots from flash with more pool memory, fix a missed USB packet that stopped MIDI in or an install, and add the Firmware Hub card files.
+- version: 0.9.203
+  date: 2026-12-16
+  url: https://github.com/Phreak-o-Mat/Phreak/releases/tag/v0.9.203
+  notes: First public beta. Back up your projects before installing, and switch the FM-1 off and on again if the screen stays black after the install.

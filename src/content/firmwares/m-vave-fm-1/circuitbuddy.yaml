@@ -1,0 +1,52 @@
+device: m-vave-fm-1
+name: CircuitBuddy
+kind: firmware
+summary: >-
+  Firmware for the FM-1 that pairs it with a Novation Circuit Rhythm: wavetable, bass, chord, FM and organ synths and
+  a drum kit on the FM-1, a waveform editor for Rhythm samples, a USB bridge, and a phone or browser second screen.
+description: >-
+  Aims at one instrument made of two boxes, with synths and a large waveform editor on the FM-1 and sampling and
+  the final audio output on the Rhythm. The FM-1 runs WTS, Bass, Chord, FM and Organ engines beside the drum kit,
+  a stereo Juno-style chorus, a file library and sample playback. A bridge program on a computer reads a sample
+  from the Rhythm's card and sends the FM-1 a 100-column overview and a RAM copy for auditioning, trimming and
+  slicing, and resampled takes can be written back to a free slot on the card. A second screen draws the FM-1's views
+  in a browser or in an iPhone viewer app, which is an Xcode project rather than a store app. The repository also
+  holds Rhythm-side modules (rhythm-companion/*.mod) in the module format of the Arrhythmia project, which stock
+  Rhythm firmware cannot load; they give the Rhythm a pad grid and a velocity keyboard and are a separate piece
+  from the FM-1 package. The README calls the FM-1 build a first hardware-test build, lists most Rhythm-side saving
+  and standalone USB-host work as still to be done, and says hardware checks are done on the owner's bench. The repository
+  is developed by several AI coding agents at once, coordinated through ROADMAP.md, and its roadmap and notes
+  change daily. There is no release and no committed package; the .fwsc is built locally with fm1-base's build
+  script.
+status: active
+authors:
+- name: jason-bohan
+  url: https://github.com/jason-bohan
+source: https://github.com/jason-bohan/CircuitBuddy
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The original code is MPL-2.0. Bundled parts keep their own notices: the fm1-base SDK submodule (platform/fm1-base),
+  the Rhythm module notice (MIT, from the Arrhythmia project) and the Barlow fonts (SIL OFL). The web folder also
+  holds WAV sample packs; their provenance is not stated in the README.
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+install_notes: >-
+  Clone with submodules and build with python platform/fm1-base/tools/build.py firmware, which needs the toolchain
+  fm1-base specifies. SETUP_AND_RECOVERY.md installs the result with platform/fm1-base/tools/fm1_install.py,
+  which writes only the changed sectors and resumes an interrupted install; it says to keep a known-good package to
+  go back to, and that M-VAVE's own package also works for returning to stock. The install clears the FM-1's working take.
+  Using the Rhythm side needs Arrhythmia on the Rhythm, which is a separate project and install.
+brick_risk: false
+tags: [synth-engine, wavetable, sampler, sequencer, drums, fm, editor, emulator, midi, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/jason-bohan/CircuitBuddy/main/design/sample-editor.png
+  alt: "CircuitBuddy waveform editor on the FM-1's 240 by 240 screen: Track 02, Slot 012, Pocket break, a waveform between blue trim brackets, START 12.5% and key labels along the bottom"
+  credit: jason-bohan
+  source_url: https://github.com/jason-bohan/CircuitBuddy
+  first_party: true
+versions:
+- version: main @ 65253b3
+  date: 2026-12-17
+  url: https://github.com/jason-bohan/CircuitBuddy/commit/65253b3d263fcdd2fc6f75193800cf29bf41b712
+  notes: No tagged releases; this is the latest commit.

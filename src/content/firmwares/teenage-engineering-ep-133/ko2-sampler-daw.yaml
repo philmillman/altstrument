@@ -1,0 +1,38 @@
+device: teenage-engineering-ep-133
+name: KO II Sampler DAW
+kind: tool
+summary: Windows desktop app in Python and Tk that edits local WAV samples, records MIDI, arranges scenes and an audio timeline, and reads device files from an EP-133 over MIDI, starting in dry-run mode.
+description: >-
+  The author's main KO II project, which replaces the earlier Web MIDI Lab. A sample library maps slots to local WAV
+  files and saves as a JSON manifest that points at the originals. The sample editor trims a selection or cuts it into
+  2, 4, 8 or 16 even slices and saves new copies, never changing the source. Other tools record MIDI performances and
+  export them as MIDI files, arrange four group tracks with steps, automation and song chains, and lay out WAV clips on
+  an audio timeline with undo and a stereo mixdown. Device pages list the unit's files and download supported data as
+  bundles with checksums, plus a protocol inspector and a support bundle. The app starts without any MIDI output and
+  asks before opening a live port. The README says it has no upload, delete, move, restore or metadata-write
+  buttons, and that low-level write frames are for protocol research only. Hardware checks were recorded once, in June
+  2026, on a Windows machine. The repository also commits the author's own device-download bundles under
+  daw_projects.
+status: active
+authors:
+  - name: generalgroovy
+    url: https://github.com/generalgroovy
+source: https://github.com/generalgroovy/ko
+source_status: open
+license: unspecified
+license_notes: The repository has no LICENSE file and the README states no terms. Protocol notes were taken from Teenage Engineering's official sample tool, as in the author's older Web MIDI Lab.
+distribution: source-only
+requires_stock: EP-133 KO II; checked on one unit, other firmware versions need rechecking
+install_notes: >-
+  Needs Python 3.11 or newer with Tcl/Tk on Windows. From a checkout, double-click KO2-DAW-STABLE.bat or run python
+  -m ko2_daw; python -m ko2_daw --doctor checks the setup without the GUI. Native Windows MIDI needs no extra
+  packages, the optional mido backend needs mido and python-rtmidi. The full window needs about 1180 by 760 pixels. A
+  USB data cable is required, and the official EP Sample Tool should be closed first. A PyInstaller script builds a
+  Windows folder, which the README says to check before relying on it.
+brick_risk: false
+tags: [sequencer, editor, samples, midi, sysex, usb-midi, python, desktop, librarian]
+versions:
+  - version: main @ ae8880e
+    date: 2026-12-17
+    url: https://github.com/generalgroovy/ko/commit/ae8880e
+    notes: No tagged releases; this is the latest commit.

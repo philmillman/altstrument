@@ -1,0 +1,48 @@
+device: native-instruments-maschine-plus
+name: Model-72 for Maschine+
+summary: Linux VST3 port of the Model-72 Minimoog Model D emulation for Maschine+, with 19 presets and eight panel pages for the two displays.
+description: >-
+  A Maschine+ port of sd88me's Model-72 for MPC and Force, using Idle Foundry's CA-72 engine, which models an early Model D
+  with the CA3046 oscillator board from circuit simulation and measurements of a hardware instrument. Three oscillators, a
+  mixer, a ladder filter, envelopes, feedback patching and stereo placement are spread over eight pages, with a mono, poly or
+  unison mode of up to ten voices in the lighter LO quality and a single voice with the circuit filter in HI. The circuit
+  filter builds lookup tables in the background after load, so the light filter plays until they are ready. The plug-in has no
+  external audio input and the Ext In patch is an internal feedback loop. The 62 parameters are exposed to the host, and no
+  ROM is needed.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-model-72
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and the LICENSE file is the GPL version 3 text, matching the MPC original. The CA-72
+  engine, factory sounds and panel parts come from Idle Foundry; the adapted Worn artwork is Apache-2.0 from a later CA-72
+  revision. The panel integration builds on Native Instruments' MIT example panel, whose licence excludes Native Instruments'
+  own host files; those come from the user's own export and are not in the repository. The wide illustration is AI-generated.
+  Product names belong to their owners.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing files. On Maschine+
+  switch on Settings, System, Advanced, Custom VSTs, press RESCAN and pick the plug-in under Instrument, VST3, CreativeCave.
+  Standard knob control works at that point. The interactive PANEL page needs a second step: export Custom Resources on the
+  device, open the release's Setup.html offline in a desktop browser, select the exported Built-in/3.7.3 folder and merge the
+  generated ZIP onto the card, then switch Custom Resources to RELOAD. The setup reads your own copy of five Native
+  Instruments host files and the README says to keep the generated files private. A faulty plug-in is removed by deleting its
+  bundle from Native Instruments/VST.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, oscillator, presets]
+based_on: akai-mpc-live/model-72-mpc
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-model-72/main/screens/preview-1.png
+  alt: Model-72 panel on both Maschine+ displays, wood and leather style, with preset Felt Bass, mode Mono, 4 voices and quality LO on the left, and cutoff, emphasis, drive and volume knobs on the right
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-model-72#readme
+  first_party: true
+versions:
+  - version: v0.1.1
+    date: 2026-12-16
+    url: https://github.com/photogeen/maschine-vst-model-72/releases/tag/v0.1.1
+    notes: Release for NativeOS 2.4 and Maschine 3.7.3.

@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: fm1.screen~
+kind: tool
+summary: >-
+  Max external that decodes the FM-1's 240 x 240 screen from the USB audio channels 3 and 4 that a supporting firmware
+  streams it on, and outputs it as a Jitter matrix.
+description: >-
+  Firmwares with the screen stream, starting with Solinaesque 1.3, present the FM-1 as a four-channel USB audio device and
+  send a copy of the screen on channels 3 and 4 at 6 frames a second, 4 bits a pixel with a checksum. The external takes
+  those two channels from adc~ and outputs 4-plane ARGB char matrices for jit.pwindow or further Jitter processing. Blocks
+  that fail the checksum are dropped and the last good half stays on screen; a second outlet reports the frame number and the
+  good and failed block counts. A help patch reads live input or a recording. The decoder core is plain C and is tested
+  without Max, and docs/FORMAT.md describes the stream. The audio device has to run at 44100 Hz, and channels 3 and 4 must never
+  be sent to speakers. The release is a macOS build for Apple silicon and Intel; the Windows build is untested.
+status: active
+authors:
+- name: rev3rend
+  url: https://github.com/rev3rend
+source: https://github.com/rev3rend/fm1screen
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only. The max-sdk-base submodule is Cycling '74's and has its own licence.
+distribution: download
+requires_stock: A firmware that sends the screen stream, such as Solinaesque 1.3
+install_notes: >-
+  Unzip fm1screen-0.1.0.zip from the release into Max's Packages folder (for example ~/Documents/Max 9/Packages/), restart
+  Max and choose the FM-1 as the audio input at 44100 Hz. Check the zip against SHA256SUMS. On the FM-1 with Solinaesque,
+  turn on SCREEN OUT on the GLOBAL 3 page. It builds with CMake and the Max SDK for other platforms. Nothing is installed on
+  the FM-1 by this package.
+brick_risk: false
+tags: [ui, usb-audio, utility]
+versions:
+- version: 0.1.0
+  date: 2026-12-17
+  url: https://github.com/rev3rend/fm1screen/releases/tag/v0.1.0
+  notes: First release; decodes the screen stream into a Jitter matrix, with a help patch and a macOS build.

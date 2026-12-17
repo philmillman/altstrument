@@ -1,17 +1,19 @@
 device: 1010music-bluebox-desktop
 name: Tanzanite
-summary: Alpha patcher for the bluebox desktop 1.5.2 firmware that adds a 16-pad clip launcher, recorder and looper in the style of the blackbox Pads view, on top of the Cobalt 1.2 effects, scenes and MIDI features.
+summary: Alpha patcher for the bluebox desktop 1.5.5 firmware that adds a 16-pad clip launcher, recorder and looper in the style of the blackbox Pads view and Octatrack-style crossfader scenes, on top of the Cobalt 1.2 effects and MIDI features.
 description: >-
-  Patches an official 1.5.2 BLUEBOX.BIN in a browser page, with a Python script
+  Patches an official 1.5.5 BLUEBOX.BIN in a browser page, with a Python script
   as an alternative. Its main addition is a Pads view inside EDIT with 16 pads that
   launch, record and loop clips, with toggle, trigger and gate modes, launch
   quantize, a waveform screen, and a file browser with folders, copy, paste and
   preview. Pads play through the tracks they are assigned to, so each track's EQ,
   compressor, gate, sends and fader still apply, and up to twelve streams run
   at once. It carries over Cobalt 1.2 features such as extra delay modes, the
-  Gazer reverb, per-track gates, master saturation, scenes and Program Change
-  control. The author lists an arranger, crossfader scenes and more as planned,
-  and notes that Normalize is switched off for now.
+  Gazer reverb, per-track gates, master saturation and Program Change
+  control. Alpha 2 adds crossfader scenes (16 per project, holding only the
+  controls locked in them, with the crossfader mappable to a MIDI controller),
+  MIDI control of the pads, MIDI pickup, and a working Normalize. The author
+  lists a DAW-style arranger, new effects and a per-track compressor as planned.
 status: active
 authors:
   - name: sticknobills
@@ -19,23 +21,27 @@ authors:
 source: https://github.com/sticknobills/bluebox-tanzanite
 based_on: 1010music-bluebox-desktop/cobalt
 source_status: open
-license: unspecified
+license: GPL-3.0-only
 license_notes: >-
-  The MIT LICENSE covers only Tanzanite's own code and documents. NOTICE.md says
-  the code taken from Cobalt and BlueLex is not covered because neither
-  repository carries a license file, and that Tanzanite claims no licence over it.
+  The LICENSE file is the GPL version 3 text. NOTICE.md says Tanzanite is under
+  GPL version 3, as Cobalt and BlueLex are, with no or-later grant; alpha 1's own
+  code was under the MIT licence. The licence does not cover 1010music's firmware.
 homepage: https://sticknobills.github.io/bluebox-tanzanite/
 distribution: patch-your-own
-requires_stock: 1.5.2
+requires_stock: 1.5.5
 install_notes: >-
-  Needs your own official desktop 1.5.2 BLUEBOX.BIN, which the patcher checks by
+  Needs your own official desktop 1.5.5 BLUEBOX.BIN, which the patcher checks by
   SHA-256 and refuses otherwise. Patch it in the web page, copy the result to the
   root of the microSD card and boot while holding A, releasing at the installer
   screen. Back up the card first. The installer and bootloader are not changed,
-  and installing the official 1.5.2 file the same way restores stock.
+  and installing the official 1.5.5 file the same way restores stock.
 brick_risk: false
 tags: [pads, looper, sampler, clip, fx, scenes, mixer, patcher, recorder]
 versions:
+  - version: v0.1.0-alpha.2
+    date: 2026-12-17
+    url: https://github.com/sticknobills/bluebox-tanzanite/releases/tag/v0.1.0-alpha.2
+    notes: Pre-release; adds crossfader scenes, MIDI control of the pads and MIDI pickup, and moves to official firmware 1.5.5. Fixes Clean deleting a stock recording in use when its name held & or '.
   - version: v0.1.0-alpha.1
     date: 2026-12-05
     url: https://github.com/sticknobills/bluebox-tanzanite/releases/tag/v0.1.0-alpha.1

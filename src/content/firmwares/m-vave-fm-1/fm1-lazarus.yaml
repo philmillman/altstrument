@@ -1,0 +1,48 @@
+device: m-vave-fm-1
+name: FM-1 Lazarus
+kind: tool
+summary: >-
+  Python script for macOS and Linux that walks through recovering an FM-1 that stays black after an interrupted update:
+  it builds and loads a Flipper Zero app, backs up the flash, then writes M-VAVE's stock firmware to the app area.
+description: >-
+  Rights warning: the script downloads M-VAVE's stock FM-1 packages at run time, V15 from an Internet Archive copy of
+  M-VAVE's file host (the same file as the Apache-2.0 V15 in m-vave/fm1_open) and V16 from M-VAVE's own file host, which
+  carries no such licence; the repository holds neither. A guided wrapper around merthsoft's Flipper Zero app, whose source is copied unchanged into the repository. The script
+  checks the USB bus, downloads its helper tools against fixed SHA-256 hashes, builds the Flipper app for the installed
+  Momentum SDK, copies it to the Flipper and has the user send the boot key so the chip enters its ROM download mode.
+  It then runs fm1_rescue.py from felucca-bsp to save a full flash backup and, after the user types yes, to write only
+  the differing sectors between 0x4000 and 0x93000 with read-back checks. It refuses to write when the chip, flash type
+  or boot head is unknown, and counts a recovery only when the FM-1 shows its screen and reports its firmware identity.
+  The firmware it writes is M-VAVE's own V15 or V16, whichever matches the boot head, so custom firmware is replaced and
+  has to be installed again. The README says the same steps recovered one FM-1 by hand, and that the script itself has not
+  yet run end to end on a real unit; steps 1 to 3 are tested.
+status: active
+authors:
+- name: milot
+  url: https://github.com/milot
+- name: Shaun McFall (merthsoft)
+  url: https://github.com/merthsoft
+source: https://github.com/milot/fm1-lazarus
+source_status: open
+license: Unlicense
+license_notes: >-
+  The LICENSE file is the Unlicense and covers the script and the bundled copy of merthsoft's app, which has its own
+  Unlicense file. The tools the script downloads at run time keep their licences: fm1_rescue.py and fm1-base are
+  MPL-2.0, FM-1 Transporter and jl-uboot-tool are MIT.
+distribution: source-only
+requires_stock: >-
+  Needs M-VAVE's V15 and V16 packages, which the script downloads: V15 from an Internet Archive copy of M-VAVE's file host
+  (hash db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a, the same as the Apache-2.0 FM-1_015.fwsc in
+  m-vave/fm1_open) and V16 from M-VAVE's own file host.
+install_notes: >-
+  Run python3 fm1_lazarus.py in a terminal on macOS or Linux with Python 3.9 or newer and sudo. It needs a Flipper Zero on
+  Momentum firmware (tested on mntm-012), a USB-C data cable and a charged FM-1. Use it only when the computer sees no USB
+  device from the FM-1; the README tells what to do for the other cases. Backups go to ~/fm1-lazarus-backups/ and should
+  stay private. Windows is not supported; the README points to merthsoft's own Windows tools.
+brick_risk: false
+tags: [flasher, loader, backup, utility, python]
+versions:
+- version: main @ 4f944cd
+  date: 2026-12-16
+  url: https://github.com/milot/fm1-lazarus/commit/4f944cdd8a479f17d9be18b7c681cb569a688087
+  notes: No tagged releases; this is the latest commit.

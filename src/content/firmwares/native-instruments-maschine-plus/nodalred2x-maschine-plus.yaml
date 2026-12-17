@@ -1,0 +1,60 @@
+device: native-instruments-maschine-plus
+name: NODALRED2X for Maschine+
+summary: Experimental Linux VST3 port of NodalRed2x for Maschine+ that runs your own Nord Lead 2X firmware dump in an emulator, with bank and preset lists and ten panel pages.
+description: >-
+  A Maschine+ port of sd88me's NodalRed2x for MPC. It runs a Nord Lead 2X firmware dump that you supply, in the gearmulator
+  DSP56300 emulation, and gives it two oscillators, FM, sync, ring modulation, a multimode filter, three envelopes, two LFOs,
+  an arpeggiator and 25 morph offsets across ten pages. The ZIP holds eight starter programs and reads single-dump .syx and
+  .mid banks from the plug-in's banks folder, so the Nord Lead 2 factory bank and sound cards, downloaded from Nord, give 14
+  banks and 1,236 entries. The README calls the release experimental: the emulation missed its audio deadlines at the stock
+  rate on a Maschine+, so it plays at 24.55 kHz, transposes incoming notes up 24 semitones to restore pitch, buffers about 35
+  ms and limits the MIDI range to 0 to 103, which slows envelopes, glide and free modulation and changes filter response. Sync
+  accuracy is unverified.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-nodalred2x
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README says GPL-3.0 with no later-version statement, so it is recorded as
+  GPL-3.0-only, as for the MPC original; bundled components keep their own licences. The ZIP and repository contain no Nord
+  Lead firmware: you copy one private 524,288-byte flash dump into the plug-in's roms folder, and the README says a Nord Lead
+  1 or Lead 2 EPROM will not work. The Nord Lead 2 factory programs are downloaded from Nord's site by the user. The wide
+  illustration is AI-generated. Independent of Clavia, Nord and Native Instruments.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing files. On Maschine+
+  switch on Settings, System, Advanced, Custom VSTs, press RESCAN and pick the plug-in under Instrument, VST3, CreativeCave.
+  Standard knob control works at that point. The interactive PANEL page needs a second step: export Custom Resources on the
+  device, open the release's Setup.html offline in a desktop browser, select the exported Built-in/3.7.3 folder and merge the
+  generated ZIP onto the card, then switch Custom Resources to RELOAD. The setup reads your own copy of five Native
+  Instruments host files and the README says to keep the generated files private. A faulty plug-in is removed by deleting its
+  bundle from Native Instruments/VST. Needs your own 512 KiB Nord Lead 2X flash dump copied into
+  NODALRED2X.vst3/Contents/Resources/roms before the plug-in makes sound; allow several seconds for it to boot. Six
+  prereleases (0.1.0 to 0.1.5) were published on 2026-12-17; the README warns that this is an experimental build and that
+  projects with other instruments can still overload the device.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, presets]
+based_on: akai-mpc-live/nodalred2x-mpc
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-nodalred2x/main/screens/preview-1.png
+  alt: NODALRED2X panel across both Maschine+ displays in red, with bank STARTERS, preset INIT, master 70 and random off on the left, and voice mode Mono, portamento, unison and detune on the right
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-nodalred2x#readme
+  first_party: true
+versions:
+  - version: v0.1.5
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-nodalred2x/releases/tag/v0.1.5
+    notes: Builds the bank and preset lists from the files on the device, reading embedded names and matching .txt files and describing unnamed patches from their settings.
+  - version: v0.1.1
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-nodalred2x/releases/tag/v0.1.1
+    notes: Fixes a crash when the Native Instruments plug-in scanner unloads the plug-in.
+  - version: v0.1.0
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-nodalred2x/releases/tag/v0.1.0
+    notes: First release, with eight starter programs, ten panel pages and Nord single-dump support.

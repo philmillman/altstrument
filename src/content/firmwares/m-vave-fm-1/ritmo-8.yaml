@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: RITMO-8
+summary: >-
+  Eight-track sample groovebox for the FM-1 with a step sequencer, parameter locks and conditional trigs, built as an
+  overlay on M-VAVE's FM1 Open kit; the README and interface are in Spanish.
+description: >-
+  Each of the eight tracks plays one sample from a built-in kit of eight synthesised sounds. A track has tune, sample
+  start and length, an amplitude and a filter envelope, a low-pass, band-pass or high-pass filter and drive. Patterns run
+  from 1 to 64 steps with swing, up to four parameter locks per step and trig conditions (probability, A:B, FILL, 1ST,
+  PRE and their inverses). Controls are grouped into pages that the four knobs edit, and a keyboard mode plays a track
+  chromatically and records the notes into the pattern. The pattern saves itself when stopped. The engine is portable C
+  with a desktop test program that renders a pattern to a WAV file. The repository carries an unmodified copy of the FM1
+  Open V14 kit, and a GitHub Actions workflow builds the package from it with the author's overlay files. The README
+  describes the version 0.1 build as not yet tried on a unit and lists synthesis engines and effects as later
+  versions.
+status: active
+authors:
+- name: JaviDelgad0
+  url: https://github.com/JaviDelgad0
+source: https://github.com/JaviDelgad0/fm1-groovebox
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and CC0 for the generated kit samples; the repository has no top-level LICENSE
+  file. The bundled fm1open/ copy keeps M-VAVE's GPL-3.0-only terms with a linking permission for the binary SDK
+  (fm1open/LICENSE.md).
+based_on: m-vave-fm-1/fm1-open
+distribution: source-only
+install_notes: >-
+  No release has been published and the README gives no install steps. The build workflow produces a .fwsc as a
+  workflow artifact on each push to main and publishes a release for tags starting with v. Install it with the usual
+  FM-1 package routes. The repository commits M-VAVE's licensed FM-1 V15 package inside fm1open/ as part of the kit.
+brick_risk: false
+tags: [groovebox, sequencer, sampler, drums]
+versions:
+- version: main @ 934740a
+  date: 2026-12-17
+  url: https://github.com/JaviDelgad0/fm1-groovebox/commit/934740a
+  notes: No tagged releases; this is the latest commit (the README calls it v0.4).

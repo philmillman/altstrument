@@ -1,0 +1,37 @@
+device: native-instruments-maschine-plus
+kind: tool
+name: Maschine+ SDK examples
+summary: Native Instruments' MIT-licensed example project for building VST3 plug-ins for Maschine+ with the Maschine+ SDK and CMake, with one eight-voice synth, Zacken, and one stereo delay, Spur.
+description: >-
+  The repository is Native Instruments' starting point for third-party plug-ins on Maschine+ after firmware 2.4. It holds CMake
+  presets, a Docker build for Windows and macOS, header-only DSP code, a parameter and state layer shared by the plug-ins, an
+  offline render host that runs a chain of plug-ins and writes a WAV file, and two finished plug-ins: Zacken, a synthesizer, and
+  Spur, a delay. Plug-ins have no editor because Maschine+ shows their eight parameters on its knobs and displays. The build
+  needs the closed Maschine+ SDK installer from Native Instruments' developer portal and fetches the Steinberg VST3 SDK, and each
+  plug-in is checked with the VST3 validator as part of the build. A bundle is copied to the Native Instruments/VST folder of
+  the SD card, after which Custom VSTs is switched on in Settings, System, Advanced and the folder is rescanned. The plug-ins
+  show in each sound's plug-in menu under the vendor name Maschine Plus Lab.
+status: active
+authors:
+  - name: Native Instruments
+    url: https://github.com/NativeInstruments
+source: https://github.com/NativeInstruments/maschine-plus-sdk-examples
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE.txt is the MIT License with copyright held by inMusic NI GmbH. THIRD-PARTY-NOTICES.txt records that the build compiles
+  parts of the Steinberg VST3 SDK, also MIT, into each plug-in.
+homepage: https://docs.native-instruments.com/online-guides/maschine-plus-manual/en/maschine-plus-lab
+distribution: source-only
+requires_stock: Maschine+ firmware 2.4 or later with Custom VSTs switched on
+install_notes: >-
+  Install the Maschine+ SDK, build with cmake --preset maschine-plus and copy the .vst3 bundle into Native Instruments/VST on the
+  SD card, by SSH to the device or from a computer. Then switch on Settings, System, Advanced, Custom VSTs and press RESCAN. Native
+  Instruments' manual says a custom plug-in can slow Maschine+ down, crash it or lose unsaved work.
+brick_risk: false
+tags: [official, sdk, platform, synth-engine, delay, plug-in, dsp]
+versions:
+  - version: main @ 37877fb
+    date: 2026-12-16
+    url: https://github.com/NativeInstruments/maschine-plus-sdk-examples/commit/37877fb
+    notes: No tagged releases; this is the latest commit.

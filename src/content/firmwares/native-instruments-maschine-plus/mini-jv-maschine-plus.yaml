@@ -1,0 +1,54 @@
+device: native-instruments-maschine-plus
+name: MINI-JV for Maschine+
+summary: Linux VST3 port of the MINI-JV JV-880 emulator for Maschine+, with a touch-sensitive patch browser and buttons for all four tones; it needs your own JV-880 ROMs.
+description: >-
+  A Maschine+ port of sd88me's MINI-JV for MPC and Force. The JV-880 firmware runs on the emulated H8/300 processor and PCM
+  engine that trace back to nukeykt's Nuked-SC55 through giulioz's mini-jv880 and the Schwung port. Each patch layers four
+  tones with their own wave, pitch, filter, envelopes and modulation, plus chorus and reverb. Encoders 1 and 2 browse banks
+  and patches on the PLAY page and four buttons select a tone and cycle through its seven pages. The three base banks hold 192
+  slots, and SR-JV80 expansion cards 01 to 19 and RD-500 data add banks, up to 4,325 slots in 23 banks. The README says only
+  JV-880 v1.0.0 ROMs work, that firmware v1.0.1 can crash the emulator, and that the instrument is silent without ROMs.
+  Roland's ROMs and cards are not in the repository or the release; a local installer page reads your own files. 0.3.2 stores
+  the card number with saved projects.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-mini-jv
+source_status: open
+license: proprietary
+license_notes: >-
+  Distributed under the original MAME licence inherited from Nuked-SC55 and juce-jv880, as the MPC original is: source-
+  available, not for sale or use in a commercial product or activity, and modified versions must ship complete source. Not an
+  OSI-approved licence. The repository contains no JV-880 ROM, expansion card or other Roland data and the README tells you to
+  supply your own. Third-party notices cover libresample (BSD) and the Schwung plug-in API. The wide illustration is AI-
+  generated.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing files. On Maschine+
+  switch on Settings, System, Advanced, Custom VSTs, press RESCAN and pick the plug-in under Instrument, VST3, CreativeCave.
+  Standard knob control works at that point. The interactive PANEL page needs a second step: export Custom Resources on the
+  device, open the release's Setup.html offline in a desktop browser, select the exported Built-in/3.7.3 folder and merge the
+  generated ZIP onto the card, then switch Custom Resources to RELOAD. The setup reads your own copy of five Native
+  Instruments host files and the README says to keep the generated files private. A faulty plug-in is removed by deleting its
+  bundle from Native Instruments/VST. Needs your own JV-880 v1.0.0 ROM files, named jv880_rom1.bin, jv880_rom2.bin,
+  jv880_waverom1.bin, jv880_waverom2.bin and jv880_nvram.bin, given to the Setup.html installer, which generates the ROM
+  folder and a bank index. SR-JV80 cards and RD-500 files are optional.
+brick_risk: false
+tags: [plug-in, synth-engine, sampler, emulator]
+based_on: akai-mpc-live/mini-jv-mpc
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-mini-jv/main/screens/preview-1.png
+  alt: MINI-JV panel across both Maschine+ displays, with a green LCD showing bank Preset A, patch A.Piano 1, level 127 and pan 64, and a second LCD showing tones 1 and 2 on and 3 and 4 off
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-mini-jv#readme
+  first_party: true
+versions:
+  - version: v0.3.2
+    date: 2026-12-16
+    url: https://github.com/photogeen/maschine-vst-mini-jv/releases/tag/v0.3.2
+    notes: Lets you install any combination of SR-JV80 cards 01 to 19, with the bank browser skipping cards you lack and projects storing the card number.
+  - version: v0.3.1
+    date: 2026-12-16
+    url: https://github.com/photogeen/maschine-vst-mini-jv/releases/tag/v0.3.1

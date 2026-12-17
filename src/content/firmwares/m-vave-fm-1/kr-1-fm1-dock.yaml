@@ -21,16 +21,19 @@ license_notes: >-
   The repository has a LICENSE file that GitHub detects as GPL-3.0. The module source (kr-1/kr1_module.c) carries an SPDX header
   of GPL-3.0-only, which matches fm1-dock's module interface. libkrypton is MIT and is fetched at build time at a pinned
   commit; the small-label font is CC BY 3.0 and the display font is DejaVu Sans Mono, both only as generated bitmaps.
-distribution: source-only
+distribution: download
 requires_stock: fm1-dock
 install_notes: >-
-  Run build.sh with FM1_DOCK pointing at an fm1-dock checkout and the JieLi toolchain installed, which builds the module through
-  fm1-dock's tools/hbmod.py. The repository gives no deployment steps of its own. A module is not a firmware, so fm1-dock's USB
+  Each release attaches a prebuilt kr-1.dock module and a .sha256 file; the README says to deploy a .dock file to an FM-1 or fm1-emu with the usual fm1-dock tools. To build it yourself, run build.sh with FM1_DOCK pointing at an fm1-dock checkout and the JieLi toolchain installed, which builds the module through fm1-dock's tools/hbmod.py. A module is not a firmware, so fm1-dock's USB
   rescue and updater stay in place.
 brick_risk: false
 tags: [drum-machine, rhythm, korg-kr-55, module, platform, open-source]
 versions:
+  - version: v2
+    date: 2026-12-17
+    url: https://github.com/cmatsuoka/fm1-dock-module-kr-1/releases/tag/v2
+    notes: "The tempo knob steps 0.1 BPM on slow turns and up to 5 BPM on fast ones, group knobs on the volume pages update the mixer in place, and libkrypton 0.4.3 lowers the render cost (worst rhythm 61.1% of the block budget)."
   - version: v1
     date: 2026-12-13
-    url: https://github.com/cmatsuoka/fm1-dock-module-kr-1/tree/v1
-    notes: A git tag named Version 1, with no GitHub release. Since the commit 4ec7edc of 2026-12-11 the changes add a README with screenshots and a licence file, latched rhythm and A, B and C selection, reworked rhythm key gestures, a transport that is armed under external MIDI sync, and a PLAY press that toggles the transport from the menu.
+    url: https://github.com/cmatsuoka/fm1-dock-module-kr-1/releases/tag/v1
+    notes: Initial release with a prebuilt kr-1.dock; it was a git tag with no release page until later. Since the commit 4ec7edc of 2026-12-11 the changes add a README with screenshots and a licence file, latched rhythm and A, B and C selection, reworked rhythm key gestures, a transport that is armed under external MIDI sync, and a PLAY press that toggles the transport from the menu.

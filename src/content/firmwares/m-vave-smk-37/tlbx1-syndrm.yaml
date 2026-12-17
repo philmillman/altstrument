@@ -1,0 +1,30 @@
+device: m-vave-smk-37
+name: TLBX-1 SynDRM
+summary: >-
+  Fourteen-lane drum machine for the SMK-37 Pro, ported from the SynDRM engine of the TLBX-1 desktop app: seven synthesized drum voices, seven sample lanes, a 128-step sequencer with parameter locks and 64 factory patches.
+description: >-
+  Rights warning: the built-in sample bank was cut from a folder of tracker-style sample files with no source or permission stated, and the repository's own LICENSING.md says to confirm redistribution rights for those sounds before publication.
+
+
+  Seven lanes are synthesized drum voices (kick, snare, clap, hat, a plucked perc, an FM perc and a crash) and seven play a built-in bank of 51 sounds in 16 kits, stored as 4-bit ADPCM. Each lane has voice parameters, level, probability, a filter (Moog low-pass, low-pass, high-pass, band-pass) with drive, and one of 14 choke groups. The sequencer has 14 lanes of 128 steps with velocity and parameter locks per step. There are 64 factory patches, including eight-bar Industrial, Ambient and Techno or Trance grooves, and 64 user patches kept in the firmware's own flash area. Distortion, chorus, delay and reverb come from the Animate and Melodee effects, with MIDI clock and transport, a browser simulator that runs the same C code, and a browser page that backs up and restores saved data over USB. The docs report that the author tested builds on an SMK-37 Pro and that USB MIDI to the computer uses endpoint 4. It builds on the Melodee platform, itself a modified Felucca.
+status: active
+authors:
+  - name: MMI Studios
+    url: https://github.com/MMI-Studios
+source: https://github.com/MMI-Studios/tlbx1-syndrm-smk37
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL v3 text and LICENSING.md names GPL-3.0-only. Board, loader, USB and packaging sources are vendored from Melodee and Felucca with their original notices, and the effects reuse Animate and Melodee code, including Charles Vestal's MIT-licensed space-delay-derived code. The generated sample bank is not covered by that grant: its masters are not in the repository and no permission for them is stated. The official stock V016 image is user-supplied and is not in the repository.
+based_on: m-vave-smk-37/melodee-smk37
+distribution: patch-your-own
+requires_stock: M-VAVE SMK-37 Pro firmware V016, which the builder supplies from M-VAVE's download page for packaging
+install_notes: >-
+  No release is published yet. Build with tools/build.py after fetching Zig 0.13.0 and the JieLi pi32v2 Linux toolchain, then package with tools/package.mjs, which needs the SMK-37 Pro V016 file from M-VAVE placed in assets/stock and checked by hash; it is not in the repository. Install the syndrm-update.bin update file with the browser updater in web/update.html (Chrome or Edge, Web MIDI), keeping USB and power connected until verification and restart. The docs say a saved-data backup can be made from the same page before switching firmware. Switch back with the other firmware's own updater.
+brick_risk: false
+tags: [drums, sampler, sequencer, synth-engine, emulator, fx, presets, fork]
+versions:
+  - version: main @ a79b74a
+    date: 2026-12-17
+    url: https://github.com/MMI-Studios/tlbx1-syndrm-smk37/commit/a79b74a80585d3d7f8e880decb80bf5e72c1c74b
+    notes: No tagged releases; this is the latest commit.

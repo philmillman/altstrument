@@ -1,0 +1,55 @@
+device: m-vave-fm-1
+name: VOXBOX
+kind: tool
+summary: >-
+  RP2350 box that acts as USB host for an FM-1 and shows what it plays as a landscape on a 3.5 inch SPI touch screen,
+  with controls, a MIDI recorder, a desk page and a shelf for installing firmware on the FM-1 from its card.
+description: >-
+  First called AISLING Mór. A Waveshare RP2350-PiZero reads the FM-1's USB MIDI out and paints a reduced version of
+  AISLING's web visualiser on an ELEGOO ILI9486 touch screen, where a strip of the eight pieces sends program changes
+  back. Later builds add the FM-1's own screen and knobs on the box, effects and an XY pad, a REC button that writes the
+  FM-1's MIDI to the card as .MID files, a firmware shelf that installs a package from the card's FM1 folder, and text
+  profiles on the card that let the box drive firmwares other than AISLING. Build 31 added a desk page with a clock, weather
+  and counts that a program on a Mac sends down the USB cable, and build 32 has six looks for it. The code is the author's
+  own on pico-sdk, TinyUSB and Pico-PIO-USB, and the README says the panel register values come from the ILI9486 datasheet.
+  The release carries a .uf2 for the board, the Mac feeder script and the profile examples. Builds 28, 30 and 31 also have a mini-HDMI
+  variant; build 32 has none.
+status: active
+authors:
+- name: Stephen Cummins
+  url: https://github.com/stephencummins
+source: https://github.com/stephencummins/aisling-viz-box
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is GPL-3.0 and the README says GPL-3.0, as AISLING, which the catalogue lists as GPL-3.0-only. A built
+  .uf2 also contains the Pico SDK, TinyUSB, Pico-PIO-USB and FatFs under their own licences, listed in NOTICES.md; the page
+  typefaces are SIL OFL.
+homepage: https://aisling.stephen8n.com/voxbox/
+based_on: m-vave-fm-1/aisling
+distribution: download
+requires_stock: An FM-1 running AISLING for the landscape; profiles on the card cover other firmwares
+install_notes: >-
+  Hold BOOT while plugging the board into a computer and copy voxbox-32.uf2 to the RP2350 drive. The parts are the Waveshare
+  RP2350-PiZero and an ELEGOO 3.5 inch SPI touch screen that plugs onto its header. Never power both USB-C sockets from two
+  sources at once, since they share one VBUS that also powers the FM-1. The firmware shelf writes a package from the card's
+  FM1 folder to the FM-1; the README says that part was checked on a Mac only.
+brick_risk: false
+tags: [midi, usb-midi, ui, display, recorder]
+versions:
+- version: voxbox-32
+  date: 2026-12-17
+  url: https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-32
+  notes: Six looks for the desk page and a wide card for Next, without an HDMI build.
+- version: voxbox-31
+  date: 2026-12-14
+  url: https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-31
+  notes: Adds the desk page, a clock, weather and counts fed from a Mac.
+- version: voxbox-30
+  date: 2026-12-03
+  url: https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-30
+  notes: Adds profiles so the box can drive firmwares other than AISLING, with 13 examples.
+- version: voxbox-28
+  date: 2026-11-30
+  url: https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-28
+  notes: First release; adds REC, which writes the FM-1's MIDI to the card as .MID files.

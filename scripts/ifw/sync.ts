@@ -26,9 +26,11 @@ import { parseSource } from '../../src/lib/forge-url';
 const FILE = 'src/data/info-yaml-repos.json';
 const IDS_FILE = 'src/data/forge-ids.json';
 const SITE_REPO = 'philmillman/altstrument';
-/** The spec's schema URLs, up to the version. The host is still a placeholder upstream. */
-const SCHEMA_MARK = 'instrument-firmware.example/info/v1.json';
-const IFW_MARK = 'instrument-firmware.example/ifw/v1.json';
+/**
+ * The spec's schema hosts: the real one (ifw-working-group/ifw-core#34) and the
+ * placeholder files written before it, which consumers still read as the same schema.
+ */
+const SPEC_HOSTS = ['schema.ifw-wg.org', 'instrument-firmware.example'];
 const TOPIC = 'instrument-firmware';
 
 export interface InfoYamlRepo {
@@ -118,9 +120,11 @@ const added = option('--add');
 if (added) {
   note(added, 'manual');
 } else {
-  for (const url of codeSearch(SCHEMA_MARK, 'info.yaml')) note(url, 'code-search');
-  for (const url of codeSearch(SCHEMA_MARK, 'info.yml')) note(url, 'code-search');
-  for (const url of codeSearch(IFW_MARK, '.ifw.yaml')) note(url, 'code-search');
+  for (const host of SPEC_HOSTS) {
+    for (const url of codeSearch(`${host}/info/v1.json`, 'info.yaml')) note(url, 'code-search');
+    for (const url of codeSearch(`${host}/info/v1.json`, 'info.yml')) note(url, 'code-search');
+    for (const url of codeSearch(`${host}/ifw/v1.json`, '.ifw.yaml')) note(url, 'code-search');
+  }
   for (const url of topicRepos()) note(url, 'topic');
   for (const url of publishIssues()) note(url, 'publish-issue');
 }

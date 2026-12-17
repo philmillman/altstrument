@@ -15,8 +15,12 @@
  *   their ETags. An unchanged repo answers 304; a failed fetch reuses the last copy,
  *   or leaves the entry hand-written. It never fails the build.
  * - An info.yaml no entry matches is reported, not listed (listing them is for later).
+ * - The spec's schemas moved from the placeholder host to schema.ifw-wg.org
+ *   (ifw-working-group/ifw-core#34), and files on either host are the same schema.
+ *   Each file's top-level `schema:` is read as the host the installed ifw-core
+ *   declares, so files on both hosts load whichever version is installed.
  */
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import type { Loader, LoaderContext } from 'astro/loaders';
 import { computeId, globMatch, ingest, parseInfo } from 'ifw-core-preview/core';
 import { applyAuthorFacts, matchEntries, type Candidate, type FoundEntry, type Problem } from '../lib/ifw-ingest';
@@ -28,6 +32,19 @@ const API = 'https://api.github.com';
 const ENTRY_FILES = ['info.yaml', 'info.yml'];
 const DEFAULTS_FILES = ['.ifw.yaml', '.ifw.yml'];
 const META_PREFIX = 'ifw:';
+/** Hosts the spec's schemas have been published under, current first. */
+const SPEC_HOSTS = ['schema.ifw-wg.org', 'instrument-firmware.example'];
+/** The host the installed ifw-core's schemas name in their `$id`s. From the repo root: Astro bundles this module elsewhere. */
+const CORE_HOST = new URL(
+  JSON.parse(readFileSync(`${process.cwd()}/node_modules/ifw-core-preview/schemas/info/v1.json`, 'utf8')).$id as string,
+).host;
+const SCHEMA_LINE = new RegExp(`^(schema:[ \t]*["']?https://)(${SPEC_HOSTS.map((h) => h.replace(/\./g, '\\.')).join('|')})/`, 'm');
+
+/** A file's top-level `schema:` URL on the host the installed ifw-core expects. */
+const onCoreHost = (text: string) => text.replace(SCHEMA_LINE, `$1${CORE_HOST}/`);
+
+/** parseInfo, after moving the file's schema URL to the installed core's host. */
+const parse = (file: string, text: string) => parseInfo(file, onCoreHost(text));
 /** Bump when the cached shape or the mapping changes. */
 const CACHE_VERSION = 1;
 
@@ -111,7 +128,7 @@ async function fetchRepo(repoId: string, wantedRef: string | undefined, cached?:
 /** Every info.yaml entry in the repo, ingested by ifw-core's rules. */
 function ingestRepo(repoId: string, inputs: RepoInputs) {
   const rootDefaults = DEFAULTS_FILES.map((f) => inputs.files[f]).find((t) => t !== undefined);
-  const rootDoc = rootDefaults !== undefined ? parseInfo(DEFAULTS_FILES[0], rootDefaults) : undefined;
+  const rootDoc = rootDefaults !== undefined ? parse(DEFAULTS_FILES[0], rootDefaults) : undefined;
   const globs = (rootDoc?.data as any)?.entries as string[] | undefined;
 
   const entryPaths = Object.keys(inputs.files).filter((p) => ENTRY_FILES.includes(baseName(p)));
@@ -133,8 +150,8 @@ function ingestRepo(repoId: string, inputs: RepoInputs) {
       files.length === 1
         ? ingest(
             {
-              entry: parseInfo(files[0], inputs.files[files[0]]),
-              defaults: chain.map((p) => parseInfo(p, inputs.files[p])),
+              entry: parse(files[0], inputs.files[files[0]]),
+              defaults: chain.map((p) => parse(p, inputs.files[p])),
               releases: inputs.releases,
               entries: dirs.length,
             },

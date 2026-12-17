@@ -1,0 +1,162 @@
+# Maps altstrument device slugs to ids in the ifw-core hardware registry
+# (https://github.com/ifw-working-group/ifw-core/tree/main/registry), the names
+# an info.yaml `hosts` list uses. altstrument keeps its own slugs and URLs
+# (issue #79); this table is the bridge. Read through src/lib/registry.ts and
+# checked by `pnpm validate` against the registry in the pinned
+# `instrument-firmware` devDependency.
+#
+# A device slug needs no row when it already is a registry device slug, or one of
+# that device's `aliases:`. Every other slug is in exactly one of the two lists
+# below, or `pnpm validate` fails.
+#
+# mapped:    slug -> the registry slugs it stands for. Several when the altstrument
+#            page covers products the registry splits one record each. A target is
+#            the slug of a device, family or platform record, never an alias (the
+#            alias stays resolvable, but the table names the record).
+# unmapped:  pages that have no registry record, so an author cannot name them in
+#            `hosts`. Cross-device tool pages, and products the registry lacks.
+#
+# Adding a device page: if the registry has the product under the same slug, do
+# nothing. If it has it under another slug or split into several, add a row. If it
+# has no record, list the slug under unmapped. When the registry gains a record
+# for an unmapped page, validate fails until the slug moves to `mapped`.
+#
+# Comments marked "unsure" are judgement calls to confirm.
+
+mapped:
+  # --- one page, several registry devices ---------------------------------
+  akai-z4-z8: [akai-z4, akai-z8]
+  bpcmusic-telex: [bpcmusic-telexo, bpcmusic-telexi]
+  critter-and-guitari-organelle:
+    # Registry also has a family for the shared OS 5 and an `-1` for the original;
+    # this page is the M / S / S2 generation.
+    - critter-and-guitari-organelle-m
+    - critter-and-guitari-organelle-s
+    - critter-and-guitari-organelle-s2
+  line-6-dt-series: [line-6-dt25, line-6-dt50]
+  line-6-m-series: [line-6-m5, line-6-m9, line-6-m13]
+  line-6-pod-classic: [line-6-pod, line-6-pod-2, line-6-pod-pro, line-6-pocketpod]
+  line-6-pod-hd:
+    - line-6-pod-hd300
+    - line-6-pod-hd400
+    - line-6-pod-hd500
+    - line-6-pod-hd500x
+    - line-6-pod-hd-desktop
+    - line-6-pod-hd-pro
+    - line-6-pod-hd-pro-x
+  line-6-pod-xt:
+    - line-6-podxt
+    - line-6-podxt-live
+    - line-6-podxt-pro
+    - line-6-pod-x3
+    - line-6-pod-x3-live
+    - line-6-pod-x3-pro
+  line-6-variax:
+    - line-6-variax-standard
+    - line-6-variax-300
+    - line-6-variax-500
+    - line-6-variax-600
+    - line-6-variax-700
+    - line-6-jtv-59
+    - line-6-jtv-69
+    - line-6-jtv-89
+  m-vave-smk-37: [m-vave-smk-37-pro, m-vave-smk-37-elite]
+  novation-launchpad: [novation-launchpad-x, novation-launchpad-mini-mk3, novation-launchpad-pro-mk3]
+  roland-boutique:
+    # unsure: the page says "among others". This lists the Boutique modules the
+    # registry has that the page names (JU-06/A, JP-08, JX-03), plus JX-08 and
+    # SH-01A from Roland's Boutique range. The D-05, TB-03 and JUPITER-08 have
+    # device pages of their own here.
+    - roland-ju-06
+    - roland-ju-06a
+    - roland-jp-08
+    - roland-jx-03
+    - roland-jx-08
+    - roland-sh-01a
+  sega-master-system-game-gear: [sega-master-system, sega-game-gear]
+  sequential-prophet-rev4: [sequential-prophet-5-rev4, sequential-prophet-10-rev4]
+  suzuki-omnichord:
+    - suzuki-omnichord-om-27
+    - suzuki-omnichord-om-36
+    - suzuki-omnichord-om-84
+    - suzuki-omnichord-om-100
+    - suzuki-omnichord-om-108
+    - suzuki-omnichord-om-150
+    - suzuki-omnichord-om-200m
+    - suzuki-omnichord-om-250m
+    - suzuki-omnichord-om-300
+  vox-valvetronix-vtx: [vox-vt20x, vox-vt40x, vox-vt100x]
+  zynthian: [zynthian-v4, zynthian-v5, zynthian-v5-1]
+
+  # --- one page, a family or platform record -------------------------------
+  ornament-and-crime:
+    # unsure: the registry models Ornament & Crime as three `design` platforms by
+    # Teensy generation (the first is also this page's own slug), and a design
+    # covers every device built to it. The page covers o_C, uO_C and ORN8.
+    - ornament-and-crime
+    - ornament-and-crime-t4
+    - ornament-and-crime-orn8
+  spin-fv-1: [spin-fv-1] # platform record (the FV-1 chip); the page covers pedals built on it
+  zoom-multistomp:
+    # unsure: the page covers the MS-50G / MS-60B / MS-70CDR range and the G-series
+    # by effect format (ZDL, ZD2). The registry has a plugin family per format
+    # instead of one record for the range.
+    - zoom-zdl-effects
+    - zoom-zd2-effects
+
+unmapped:
+  # --- cross-device tool and collection pages: no device to name ----------
+  - behringer-tools
+  - elektron-tools
+  - korg-logue-tools
+  - monome-tools
+  - multi-brand-tools
+  - mutable-instruments-tools
+  - portmaster-compatible-handhelds
+  - roland-tools
+
+  # --- products with no registry record ------------------------------------
+  # (candidates to propose upstream: see registry-alias-proposals.md)
+  - 00-modular-cloct
+  - 1010music-bento
+  - 1010music-blackbox-2 # registry has only the original Blackbox, which runs different firmware
+  - 1010music-bluebox-desktop # registry has only the Eurorack bluebox
+  - akai-s700-x7000
+  - analogue-pocket
+  - arturia-minibrute
+  - blokas-midiboy
+  - boss-katana-mkii
+  - clavia-nord-lead-4
+  - cre8audio-east-beast
+  - deemonoise-d-trk
+  - distropolis-goods-prismatic-spray-ii
+  - elektron-analog-four
+  - freepoet-plinky-4x
+  - hagiwo-4ch-sampler
+  - hagiwo-mod2 # registry has MOD1 only
+  - hagiwo-triple-oscillator
+  - m-vave-tank-pro # registry has Tank-B, Tank-G and Tank Mini
+  - m5stack-cardputer-zero # not the ESP32 Cardputer the registry lists
+  - maasijam-osgo
+  - meng-qi-wingie2
+  - modor-dr-2
+  - modulove-a-ryth-matik
+  - moog-mother-32
+  - moog-sub-37
+  - mxmxmx-temps-utile
+  - nanopolis-antigone
+  - native-instruments-maschine-plus
+  - novation-mininova
+  - oberheim-teo-5
+  - plinky-plinky12 # not Plinky or Plinky+
+  - qu-bit-nebulae
+  - randomwaves-drumboy-mini
+  - randomwaves-drumboy-pro
+  - randomwaves-synthgirl-mini
+  - realtimeaudiolab-erreger
+  - roland-system-1 # registry's roland-s-1 is a different product (S-1 tweak synth)
+  - roland-system-8
+  - sequential-prophet-12
+  - sonicake-amphonix-2
+  - thorwegian-noaidi
+  - trimui-brick-pro # registry has the original Brick only; software for it is untested on the Pro

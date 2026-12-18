@@ -1,0 +1,48 @@
+device: m-vave-fm-1
+name: mellodron
+summary: >-
+  Tape-style ambient instrument built on FMEL-1: flute, strings and choir layers, tape wear, four delays, four reverbs,
+  freeze, an arpeggiator and a 16-step sequencer, with 16 factory and 16 user presets. Source only; you build the package.
+description: >-
+  Three Mellotron-style instruments, Layer, LO-FI and variable tape speed, are shaped by tape wear and then by four
+  delays and four reverbs with separate Freeze controls. The panel can be drawn in a MODEL D or an M400 IVORY look. It
+  takes USB MIDI, TRS MIDI input and stereo USB audio. The recordings are Bernie Kornowicz's Mellotron M400S samples
+  from the Leisureland library, which the author states are separate from the GPL code and were not covered by an
+  explicit redistribution permission. For that reason the repository ships no recordings and no firmware image: the
+  build guide has you fetch the WAV archives and FMEL-1 yourself and generate the sample bank locally. The author
+  physically tested the package on one FM-1 with Puya flash and has not tried the UC25HQ80 chip.
+status: active
+authors:
+- name: eduskii
+  url: https://github.com/eduskii
+source: https://github.com/eduskii/mellodron
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Code is GPL-3.0-only (LICENSING.md). The Leisureland Mellotron recordings that every locally built package embeds are
+  not GPL: the sample author publicly allowed freeware use and excluded commercial or for-profit software, and the
+  project says it has not obtained explicit permission to redistribute the processed banks. The project artwork was
+  generated with ChatGPT and is offered under the GPL by the project owner. The JieLi SDK files used at build time are
+  Apache-2.0 and are not in the repository.
+homepage: https://github.com/eduskii/mellodron
+based_on: m-vave-fm-1/fmel-1
+distribution: source-only
+install_notes: >-
+  Build the package with BUILDING.md, then install it with a tool that supports an application-only update, or the
+  included MIDI installer, after backing up the unit (m-bootloader 2.4 is the tested baseline). INSTALLATION.md says to stop if a tool proposes replacing the
+  bootloader or writing a full flash dump. Holding both octave buttons for five seconds enters the USB rescue mode, REC at
+  power-on enters download mode on the tested bootloader, and the previous mellodron version can be applied the same way
+  to roll back.
+brick_risk: false
+tags: [ambient, sampler, looper, fx, reverb, delay, sequencer, arpeggiator]
+image:
+  url: https://raw.githubusercontent.com/eduskii/mellodron/main/screenshots/model-d-home.png
+  alt: "mellodron MODEL D home screen: Flute, Strings and Choir tabs, two tape reels, LO-FI, DIGITAL and CLOUD switches and four knob values"
+  credit: eduskii
+  source_url: https://github.com/eduskii/mellodron
+  first_party: true
+versions:
+- version: 1.0.1
+  date: 2026-12-18
+  url: https://github.com/eduskii/mellodron/releases/tag/v1.0.1
+  notes: First public source release; corrects the direction of the Layer Mix cursor. The release carries only a PDF user manual, and the firmware package must be built locally.

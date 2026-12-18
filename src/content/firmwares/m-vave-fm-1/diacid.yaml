@@ -1,0 +1,55 @@
+device: m-vave-fm-1
+name: Diacid
+summary: >-
+  Fork of X0X for the FM-1 that keeps two 303s with an acid line generator and adds a chord STAB, a SUB and a PAD, with
+  per-part patterns, songs, MIDI clock and Program Change follow for playing beside a drum machine.
+description: >-
+  Fork of Charles Vestal's X0X, modified from X0X 1.3. It removes X0X's 909, 808 and break player and builds the
+  instrument from five parts: two 303s (Open303 with Devilfish-style ranges, each with a TB-3PO line generator), a chord
+  STAB and a PAD, which can also be a two-operator FM voice, and a SUB that is a sine, a reese or a blend. Each part has
+  its own pattern, step length up to 64 and rate, so the parts can drift against each other. It keeps X0X's 32 patterns,
+  song of up to 192 bars, knob motion, per-step p-locks and probability, shared reverb and tape delay, master compressor
+  and stereo USB audio, and adds a MIDI channel per part, MIDI clock in and out, and Program Changes that choose
+  patterns (PC IN CH and PC MAP). The author built it to sit beside a Roland TR-8S. It reports its own firmware number
+  and USB name, so X0X's backup page refuses it and a separate backup script is included; projects saved by X0X 1.3 or
+  earlier do not load. The repository also has a browser emulator and an MCP server for driving the build tools from
+  Claude Code.
+status: active
+authors:
+- name: Besermenji
+  url: https://github.com/Besermenji
+source: https://github.com/Besermenji/diacid-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Stated in the README and LICENSING.md. Open303 is MIT, the delay and drive are ported from 9W9, which follows ER-99
+  (GPL-3.0), the fonts are SIL OFL 1.1 and the JieLi SDK files in the package are Apache-2.0. Felucca's icon set, panel
+  photo and drum pack are not part of the fork.
+homepage: https://besermenji.github.io/diacid-fm1/
+distribution: browser-installer
+install_notes: >-
+  Web installer in Chrome or Edge over USB, or tools/fm1_install.py with the .fwsc from the release. An update keeps the
+  project unless the save format changes; back up first with tools/x0x_backup.py. To go back, install M-VAVE's FM-1
+  file the same way or use M-UPGRADE. After two crashes at start-up it comes up in a silent safe mode where USB still
+  works for reinstalling, and the manual documents a script for an FM-1 stuck in the chip's update mode.
+brick_risk: false
+tags: [synth-engine, sequencer, fx, chords, usb-audio, midi, usb-midi, emulator, fork]
+image:
+  url: https://raw.githubusercontent.com/Besermenji/diacid-fm1/main/docs/img/screen-home.png
+  alt: "Diacid HOME screen at 125 BPM: a row of pattern slots above step rows for 303A, 303B, STAB, SUB and PAD, with TEMPO, SWING and FILTER knobs below"
+  credit: Besermenji
+  source_url: https://github.com/Besermenji/diacid-fm1
+  first_party: true
+versions:
+- version: '1.10'
+  date: 2026-12-17
+  url: https://github.com/Besermenji/diacid-fm1/releases/tag/v1.10
+  notes: A key or button press now ends the boot splash at once. The rest is documentation changes.
+- version: '1.9'
+  date: 2026-12-16
+  url: https://github.com/Besermenji/diacid-fm1/releases/tag/v1.9
+  notes: Holds the boot splash for 1.5 seconds instead of 300 ms, which adds 1.2 seconds to every start. The release says this was not run on a device when it was prepared.
+- version: '1.8'
+  date: 2026-12-15
+  url: https://github.com/Besermenji/diacid-fm1/releases/tag/v1.8
+  notes: First release under the name Diacid, with its own USB name and firmware number.

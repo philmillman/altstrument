@@ -1,0 +1,53 @@
+device: akai-mpc-live
+also_devices: [akai-mpc-sample]
+name: Chirpz
+summary: >-
+  Insert effect plug-in for standalone MPCs that grabs the last beat of a track and scratches it in time with the project
+  tempo, with 16 scratch patterns, a model of a hand-pushed record and a clickless crossfader.
+description: >-
+  Chirpz sits on a track as an insert effect and keeps listening. At the end of every few bars, or when its latching SCRATCH
+  footswitch is on, it takes the last beat or bar of that track, puts it on a virtual record and scratches it in time with
+  the MPC. The patterns are baby, forward, backward, chirp, tear, transformer, one- and two-click flares, orbit, crab, twiddle,
+  scribble, drag, release, hydroplane and a mixed routine. The record is pushed by a hand and pulled back to speed by a
+  platter, the crossfader cuts without clicks and the beat ducks under the scratch. Effects get no MIDI on the MPC, so the
+  pattern is chosen with a knob or Q-Link. Other controls set the grab length, cue point, reach, rate, fill interval and
+  ending, platter speed, pitch, quantize, swing and width. There is also a BENT page of seven circuit bends and 25 programs.
+  The README says it was tried on an MPC Key 61 with MPC OS 3.10.1.12 and that the scratch timings come from studies of
+  DJ technique where figures exist and are otherwise the author's own.
+status: active
+authors:
+- name: GreasyCratez
+  url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/Chirpz
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez, and the README says all DSP is original. Skin fonts are under the SIL
+  OFL (texts in tools/fonts).
+homepage: https://greasy.wtf/cratez
+distribution: source-only
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later
+install_notes: >-
+  The repository has a v0.2.0 tag but no GitHub release and no zip yet. Build it by cloning Akai's MPC Plugin SDK, putting
+  the repository in its plugins folder and running python tools/build_all.py (Python with Pillow); docs/RELEASING.md describes
+  how the author packages a release. On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External
+  Plugin Support, then restart. Unzip the release's mpc-sdk zip and copy the folder GreasyCratez - VST - Chirpz into a folder
+  named VST2 Plugins at the root of an MPC drive, restart, and add it as an insert effect under External VST Plugins. The
+  README says the one folder serves 32-bit and 64-bit MPCs. Delete the folder to remove it. On an MPC Sample it runs as
+  a Knob FX and needs firmware 1.4.0 or later with Custom Plug-In Support switched on under MIDI Config > Dev Enhancements
+  (Beta); copy the folder to the microSD card in SD Card Access mode.
+brick_risk: false
+tags: [plug-in, effect, performance, fx]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/Chirpz/main/docs/screenshots/chirpz.png
+  alt: >-
+    Chirpz's PEDAL page: a teal pedal with eight knobs, a HOLD toggle and two footswitches beside a dark deck of Q-Link
+    knobs for Grab, Pattern, Fill, Cue, Reach, Beat, Rate and Deck
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/Chirpz#readme
+  first_party: true
+versions:
+- version: v0.2.0
+  date: 2026-12-15
+  url: https://github.com/GreasyCratez/Chirpz/tree/v0.2.0
+  notes: Git tag; no GitHub release page.

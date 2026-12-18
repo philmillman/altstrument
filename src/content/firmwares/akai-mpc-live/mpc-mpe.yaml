@@ -1,0 +1,31 @@
+device: akai-mpc-live
+name: mpc-mpe
+summary: Two native VST2 plug-ins for MPC OS 3.10.1 and later, an MPE Synth and an MPE Bridge router, that bring MPE performance from a LinnStrument to an MPC by giving each plug-in its own MIDI ports.
+description: >-
+  The README explains that a plug-in on an MPC track receives all note-ons on channel 1 and discards MIDI it sends back, which breaks MPE. The two plug-ins here open their own MIDI ports at operating-system level, listed
+  beside the hardware ports, so the per-note channel survives. MPE Synth is a 12-voice synth with per-note pitch bend, timbre and pressure that listens on "MPE Synth MIDI In". MPE Bridge is a silent router with "MPE Bridge
+  MIDI In" and "MPE Bridge MIDI Out" that deals notes onto one channel per copy of any MPC instrument and converts bend range, Y and Z, in Thru, Rotate or Single mode. The repository also has a routing guide for a
+  LinnStrument, a recipe that needs no plug-ins, and research notes. The README says both plug-ins at 0.2.2 are in use on an MPC Live III on 3.10.1.12 from a LinnStrument; the Bridge's Single mode, its SHAPE page and CPU
+  cost beyond one figure are unchecked, and the port technique is not in Akai's SDK documentation, so a later OS could stop listing such ports.
+status: active
+authors:
+  - name: uncertainblume
+    url: https://github.com/uncertainblume
+source: https://github.com/uncertainblume/mpc-mpe
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. The README says it is not affiliated with Akai Professional, inMusic or Roger Linn Design.
+distribution: source-only
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  There is no release. Run tools/build.sh, which downloads Akai's SDK and the Zig compiler, then copy the folders MPE Tools - VST - MPE Synth and MPE Tools - VST - MPE Bridge from plugins/*/build into a VST2 Plugins
+  folder on a USB drive or SD card, with Enable Enhancements and External Plugin Support turned on. The README says to treat any FAIL in the SDK host simulator as a reason not to install, because plug-ins run inside
+  the MPC app without crash protection.
+brick_risk: false
+tags: [plug-in, midi, synth-engine, utility, research, open-source]
+versions:
+  - version: main @ 7dfa397
+    date: 2026-11-20
+    url: https://github.com/uncertainblume/mpc-mpe/commit/7dfa397
+    notes: No tagged releases; this is the latest commit.

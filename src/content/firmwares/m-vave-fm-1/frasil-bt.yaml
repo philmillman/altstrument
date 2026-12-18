@@ -1,0 +1,46 @@
+device: m-vave-fm-1
+name: FRASIL BT
+summary: >-
+  Fork of FRASIL 3.5 for the FM-1 that adds Bluetooth audio out, a DUB FX set, a cloud fed by the selected track and a
+  way to swap the firmware from a phone over Bluetooth LE.
+description: >-
+  The release page calls it a personal fork of FRASIL by Styves Goupil, with Bluetooth audio out. It keeps FRASIL's
+  drones, GLINT bells, bass and lead tracks, reverb with freeze, scenes and MIDI, and its README is still FRASIL's. The
+  commit log shows Bluetooth A2DP audio from fm1-base's own stack on a GLO page (audio on or off, device, search, connect),
+  off at power-on, with buffers borrowed from GLINT's delay while it is on. DUB FX adds a tape stop, a throw of the dry sound
+  into the cloud and a kick thud. CLOUD FROM SELECTED feeds the cloud from one track alone. FLY SWITCH BT swaps the firmware
+  from a phone over Bluetooth LE. USB audio runs at 48 kHz as well as 44.1 kHz for phones. To fit the Bluetooth stack the
+  fork turns off USB AUDIO TRACKS and the screen mirror and trims the fonts. The only release is a rolling build called dev
+  that GitHub Actions rebuilds on every push to main.
+status: active
+authors:
+- name: debmasta
+  url: https://github.com/debmasta
+- name: Styves Goupil
+  url: https://github.com/styvesgoupil
+source: https://github.com/debmasta/frasil-bt
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  MPL-2.0, inherited from FRASIL, whose source files carry MPL-2.0 headers. The FRASIL name and logo are copyright of
+  its author and may be redistributed unchanged with the source and packages; the screen fonts are SIL OFL 1.1.
+homepage: https://github.com/debmasta/frasil-bt
+distribution: download
+install_notes: >-
+  Download frasil-bt.fwsc from the rolling dev release and install it with fm1-base's fm1_install.py. FRASIL's README
+  says to go back with M-VAVE's V15 from The FM-1 Firmware Hub, and that holding OCT- while switching on waits for an
+  update over USB. It also warns that saving can overwrite another firmware's data in the Felucca-family flash area and
+  that an install of M-VAVE's V15 writes the whole image, so back up scenes first.
+brick_risk: false
+tags: [ambient, synth-engine, fx, reverb, bluetooth, usb-audio, fork]
+image:
+  url: https://raw.githubusercontent.com/debmasta/frasil-bt/main/docs/img/screen-play.png
+  alt: "FRASIL play page: scale and note labels with drone voices as thin lines of blue specks, CHOIR, PARTIALS, BREATH and WARMTH level bars, and TRACK, PRESET and TIMBRE values below"
+  credit: Styves Goupil
+  source_url: https://github.com/debmasta/frasil-bt
+  first_party: true
+versions:
+- version: main @ 48bd346
+  date: 2026-12-17
+  url: https://github.com/debmasta/frasil-bt/commit/48bd34690e93720eb28f679579f5effe8c442649
+  notes: No tagged releases; this is the latest commit. CI rebuilds a rolling dev release from main.

@@ -1,0 +1,48 @@
+device: m-vave-fm-1
+name: DreamLoop FM
+summary: >-
+  Fork of PlayLoop FM that grows the sequencer to seven lanes, with 24 Plaits engines, Hortator and LXR drums, two filters,
+  two envelopes and two LFOs per sound, parameter locks, a style-based pattern dice, a keyboard mode and a grid mode.
+description: >-
+  Credited to Sleepy Circuits in its README, which says the firmware still calls itself PlayLoop FM in its version string,
+  files and package names, while the boot screen is DreamLoop's. It has seven lanes of 16 steps (bass, synth, melody and four
+  drums) with their own length, speed and sound, up to 128 steps, and per-step parameter locks and sub-sequences. The voices
+  are ANALOG, TRX and EFM synthesized engines taken from Hortator, all 24 Plaits engines, LXR drums ported from Elixir and a
+  four-machine synth voice. Every sound has two filters and two envelopes, and every track has two LFOs. The master has
+  delay, reverb with a long SPACE hall, a compressor and a stereo imager page, and there are 16 punch-in effects, a song list
+  of up to 99 rows and per-pattern mixes. The pattern dice writes bass, chords, melody and drums in about fifteen styles,
+  and there is a keyboard mode, a Launchpad or monome grid mode over USB, songs sent and received over USB, and a browser
+  emulator. The LXR kits and their sampled clicks are not in the repository; a script writes them from your own checkout of
+  Elixir, and without them there are no LXR drum presets. The README says the Bluetooth build is not built or tested in this fork. There are no releases of its own.
+status: active
+authors:
+- name: teafella
+  url: https://github.com/teafella
+source: https://github.com/teafella/dreamloop-fm
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Stated in the README, with the licence file the GPL-3.0 text. The credits list the platform code from Felucca and
+  felucca-bsp, the Hortator drum engines (GPL-3.0-only), Plaits and stmlib (MIT), the LXR voices ported from Elixir (GPL-3.0),
+  from the LXR-02 firmware by Erica Synths, DaisySP models (MIT) and the second-core code (MPL-2.0). The repository commits a few
+  small binary test fixtures (host/ and tools/mirror/ .bin files) and no firmware.
+homepage: https://github.com/teafella/dreamloop-fm
+distribution: source-only
+install_notes: >-
+  No release page. Build with python3 tools/build.py (BUILDING.md has the toolchain) and install build/playloop.fwsc with
+  tools/fm1_install.py over USB; the app slot is nearly full. The README says to stop playback and wait a few seconds
+  before flashing, so the last edit is not lost, and to go back by flashing M-VAVE's official FM-1.fwsc (V15 or V16) with the
+  same installer or the Felucca web installer. Holding OCT- and OCT+ for five seconds while powering on starts update mode.
+brick_risk: false
+tags: [sequencer, drums, groovebox, synth-engine, generative, fx, usb-midi, emulator, fork]
+image:
+  url: https://raw.githubusercontent.com/teafella/dreamloop-fm/main/docs/screens/steps.png
+  alt: "DreamLoop FM steps page: a four by four grid of step squares with filled steps, lane tabs B, S, M and D on the right, and the knob labels Length, Ratchet, Chance and Subseq below"
+  credit: teafella
+  source_url: https://github.com/teafella/dreamloop-fm
+  first_party: true
+versions:
+- version: main @ 45705d3
+  date: 2026-12-16
+  url: https://github.com/teafella/dreamloop-fm/commit/45705d3edbf82c90bb5a302099a7966dba5e2895
+  notes: No tagged releases of its own; this is the latest commit. The tags in the fork are upstream PlayLoop FM's.

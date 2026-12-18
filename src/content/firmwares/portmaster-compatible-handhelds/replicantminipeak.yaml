@@ -1,0 +1,39 @@
+device: portmaster-compatible-handhelds
+name: ReplicantMiniPeak
+summary: Wavetable synthesizer for Linux ARM handhelds, installed as a PortMaster port, with three oscillators per voice, a multimode filter, a modulation matrix, effects, a 16-step sequencer and USB MIDI input. It stays silent until a Novation Peak firmware file is supplied.
+description: >-
+  ReplicantMiniPeak wraps the project's own ReplicantPeak Rust synth engine in a C and SDL2 interface drawn as a monochrome OLED display at 640 by 480 or wider. Each voice has three wavetable oscillators with hard sync, detune and FM, a 12 or 24 dB multimode filter, three envelopes, four LFOs, a 16-slot modulation matrix, and a global effects chain of distortion, chorus, delay and reverb. A 16-step sequencer with four stored patterns, an arpeggiator and an on-screen keyboard make it playable without a controller, and a USB MIDI keyboard can be plugged in. It ships 32 presets, saves user patches as JSON and imports single-patch Novation Peak SysEx dumps. The engine does not execute Novation's firmware: it only checks that a genuine Peak firmware image is present, and uses its hash to seed four user wavetables. A helper script fetches the image from Novation's own download service and verifies its SHA-256. The factory wavetables are procedural approximations, not Novation's data. The promotional artwork in the repository is AI-generated, and the README says the screenshots are real captures.
+status: active
+authors:
+  - name: DanimanX
+    url: https://github.com/DanimanX
+source: https://github.com/DanimanX/ReplicantMiniPeak
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file covers the project's own code. The Novation firmware image the user downloads stays Focusrite and Novation property and is not in the repository or the release archives. The PeakDist03 folder holds 11 community Peak patches credited to Montfrooij, with no licence or permission stated for redistributing them. The bundled Terminus font is under SIL OFL 1.1.
+homepage: https://danimanx.org
+distribution: download
+requires_stock: A Novation Peak firmware .syx file (2.2 build 2108 is the pinned build), fetched by the user and placed in replicantminipeak/firmware
+install_notes: >-
+  Unzip the aarch64 release into the ports folder (userdata/roms/ports on Knulli), run scripts/fetch-firmware.sh or copy a genuine Peak firmware .syx into replicantminipeak/firmware, then start ReplicantMiniPeak from the Ports menu. The README lists RK3566, H700 and A133P handhelds on ArkOS, ROCKNIX, muOS, Knulli, AmberELEC and JELOS. An x86_64 Linux tarball is also released. Nothing is flashed to the handheld.
+brick_risk: false
+tags: [synth-engine, wavetable, sequencer, arpeggiator, handheld, open-source, usb-midi, presets, fx]
+image:
+  url: https://raw.githubusercontent.com/DanimanX/ReplicantMiniPeak/main/assets/screenshot-play.png
+  alt: ReplicantMiniPeak PLAY page in white on black, with a tab row, an oscilloscope, cutoff, resonance, envelope and reverb bars, an arpeggiator row and a two-octave keyboard
+  credit: DanimanX
+  source_url: https://github.com/DanimanX/ReplicantMiniPeak#readme
+  first_party: true
+versions:
+  - version: v0.1.3
+    date: 2026-12-17
+    url: https://github.com/DanimanX/ReplicantMiniPeak/releases/tag/v0.1.3
+    notes: Sharper text on 720p screens such as the TrimUI Smart Pro, and support for hardware volume keys.
+  - version: v0.1.1
+    date: 2026-12-17
+    url: https://github.com/DanimanX/ReplicantMiniPeak/releases/tag/v0.1.1
+    notes: Adds the SEQ page, a 16-step sequencer with four stored patterns, tie, accent and chord voicing.
+  - version: v0.1.0
+    date: 2026-12-17
+    url: https://github.com/DanimanX/ReplicantMiniPeak/releases/tag/v0.1.0

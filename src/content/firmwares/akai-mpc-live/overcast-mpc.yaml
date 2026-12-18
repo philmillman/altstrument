@@ -1,0 +1,44 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Overcast (MPC)
+summary: Insert effect for first-generation standalone MPCs that runs the Mutable Instruments Clouds code with the Parasites firmware's extra modes, a modulation page, and a MIDI input for playing it from a track.
+description: >-
+  A native insert effect for MPC OS that wraps Emilie Gillet's Clouds DSP and Matthias Puech's Parasites firmware, which are vendored in the repository.
+  It has six modes, Granular, Stretch, Looping Delay, Spectral, Oliverb and Resonestor, with knob names that follow the mode. A modulation page has two
+  ADSR envelopes, two LFOs with seven shapes that can be synced to the MPC tempo and an eight-slot matrix to the module's CV targets. Because MPC OS
+  sends no MIDI to insert effects, each instance opens its own MIDI input, Overcast 1, Overcast 2 and so on, so a MIDI track can trigger grains and,
+  with MIDI Pitch on, transpose them like V/OCT. A manual tab is built into the screen. It runs at the MPC's 44.1 kHz instead of the module's 32 kHz.
+  The README says it was developed and tested on an MPC X, and the 32-bit ARM build suits the Live, Live II, One, X, Key 61 and Force.
+status: active
+authors:
+  - name: padbangers
+    url: https://github.com/padbangers
+source: https://github.com/padbangers/overcast
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Padbangers, with a note that the Clouds and Parasites code in third_party is MIT-licensed by Emilie Gillet and
+  Matthias Puech and keeps its own licence; GitHub reports the file as NOASSERTION because of that note. The README says it is not affiliated with
+  Mutable Instruments or Akai. A different project, almogzach's Overcast for a Clouds module, is listed separately.
+distribution: download
+requires_stock: First-generation 32-bit MPC OS standalone unit; root SSH access
+install_notes: >-
+  Needs root SSH access, which stock MPC OS does not offer, so the unit must be modded. Download Overcast-<version>-mpc-armv7.zip, check its SHA-256
+  against the release notes, copy the unzipped folder to the device with scp, save the project, then run install.sh over ssh. It stops MPC, copies the
+  plug-in, backs up MPC.settings, adds it to the plug-in list and restarts MPC. Run the new version's install.sh to update and uninstall.sh to remove
+  it.
+brick_risk: false
+tags: [plug-in, effect, granular, fx, looper, reverb, lfo]
+versions:
+  - version: v1.1.0
+    date: 2026-11-14
+    url: https://github.com/padbangers/overcast/releases/tag/overcast-v1.1.0
+    notes: Adds 64-bit and SDK-format zips next to the 32-bit build; tested on an MPC X with MPC OS 3.10.1.
+  - version: v1.0.6
+    date: 2026-10-04
+    url: https://github.com/padbangers/overcast/releases/tag/overcast-v1.0.6
+    notes: Last of the first day's builds of the 32-bit plug-in.
+  - version: v1.0.0
+    date: 2026-10-03
+    url: https://github.com/padbangers/overcast/releases/tag/overcast-v1.0.0
+    notes: First release.

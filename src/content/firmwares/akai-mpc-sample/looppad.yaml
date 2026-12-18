@@ -1,0 +1,46 @@
+device: akai-mpc-sample
+name: LoopPad
+summary: >-
+  Alpha live looper app for the MPC Sample with 4 or 8 synchronised fixed-length loops on the pads, per-loop levels, waveforms
+  and quantised start and stop, started through MPC Boot Thingy.
+description: >-
+  LoopPad runs on the MPC Sample itself and turns it into a pad-driven looper. In SETUP each pad gets a loop length of one
+  to eight bars, and in LIVE a pad is armed, records from the built-in microphone or the rear input for that length and
+  then plays back in sync. There is a detailed 4-loop view and a compact 8-loop view, count-in modes of next bar, one bar
+  or now, start and stop quantisation to bar, beat or off, phase-locked loops that keep their position while stopped, per-loop
+  level on the fader with soft takeover, a metronome, waveforms with a moving playhead, RGB pad feedback and the side LEDs
+  as input meters. It is written in C, cross-compiled with Zig, and uses TinyALSA and the mpc-ui-toolkit. The README calls
+  it alpha software, says it has no exit or power-off function of its own yet, and lists overdub, undo, session save and
+  MIDI clock as planned.
+status: active
+authors:
+- name: Lars Öholm
+  url: https://github.com/larsoholm
+source: https://github.com/larsoholm/LoopPad
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Lars Öholm. THIRD_PARTY_NOTICES.md covers the mpc-ui-toolkit (CC0) and TinyALSA that
+  go into the binary. It is not affiliated with Akai.
+distribution: download
+requires_stock: MPC Sample with MPC Boot Thingy installed; the README does not name a firmware version
+install_notes: >-
+  Install MPC Boot Thingy on the MPC Sample, connect it over USB, open http://192.168.155.1:8080, choose Install App, select
+  the LoopPad aarch64 binary from the release, leave Args blank, keep Stock as the default boot application and start LoopPad
+  with Boot now. Do not make LoopPad the default boot application: it has no exit of its own, so Boot Thingy is needed to
+  get back to the stock software. The README says to back up the SD card and projects first.
+brick_risk: false
+tags: [looper, performance, sampler, mod]
+image:
+  url: https://raw.githubusercontent.com/larsoholm/LoopPad/main/assets/looppad_mpc.jpg
+  alt: >-
+    LoopPad running on an MPC Sample in 8-loop mode: the small screen shows eight loop panels with waveforms, level and
+    input readouts above the three knobs and lit pads
+  credit: larsoholm
+  source_url: https://github.com/larsoholm/LoopPad#readme
+  first_party: true
+versions:
+- version: v0.6.1-alpha
+  date: 2026-11-22
+  url: https://github.com/larsoholm/LoopPad/releases/tag/v0.6.1-alpha
+  notes: First public alpha binary release, a pre-release on GitHub.

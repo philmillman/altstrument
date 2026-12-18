@@ -1,0 +1,30 @@
+device: m5stack-cardputer
+name: Pond
+summary: Four-track pocket groovebox and DAW for the Cardputer ADV on the AMY synthesizer library, with Juno-6, DX7 and piano voices, a TR-808 drum grid, a 16-step sequencer, an eight-pattern bank and project saving to microSD.
+description: >-
+  Pond runs the AMY synth engine on one ESP32-S3 core and the interface on the other. It has four tracks: a lead, a bass and a keys part that each switch between 128 Juno-6 patches, 128 DX7 patches and a few piano presets, and an eight-lane TR-808 drum track. The sequencer has 16 steps with swing, gate length, accent and slide, plus a bank of eight patterns that can be queued at bar boundaries. Notes are entered from the Cardputer's keyboard, live recording quantises to the nearest step, and each synth track has a multimode filter and an amplitude envelope with live curves. Projects are saved to the microSD card as .pnd files, and a 2 PPQN clock output on the Grove port can drive Pocket Operators and Volcas. The README warns that the project file format may change between 0.x releases. It names MiniAcid as a source of workflow ideas.
+status: active
+authors:
+  - name: Simone Tolomei
+    url: https://github.com/tolomeis
+source: https://github.com/tolomeis/pond
+source_status: open
+license: MIT
+license_notes: The LICENSE file names Simone Tolomei as the copyright holder. The build pulls in the AMY library from Shore Pine Sound Systems.
+distribution: download
+requires_stock: Cardputer ADV; M5Launcher is the recommended installer
+install_notes: >-
+  Copy pond.bin from the release to the microSD card and install it from M5Launcher, or build with PlatformIO and flash over USB-C with pio run -t upload. Pond is pre-1.0 and saved projects may not load in later versions, so keep the build you made them with.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, drums, fm, filter, open-source]
+image:
+  url: https://raw.githubusercontent.com/tolomeis/pond/main/docs/screenshots/01_play.png
+  alt: Pond PLAY view on a dark blue screen with a POND badge, tempo 130, a lead track named J33 Lead I at 80 percent volume, a step preview and a two-octave piano keyboard with three keys highlighted
+  credit: Simone Tolomei
+  source_url: https://github.com/tolomeis/pond#readme
+  first_party: true
+versions:
+  - version: v0.1.0
+    date: 2026-12-17
+    url: https://github.com/tolomeis/pond/releases/tag/v0.1.0
+    notes: First release; one pond.bin image for the Cardputer ADV.

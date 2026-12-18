@@ -1,0 +1,77 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: MPC DJ FX 2
+summary: >-
+  Insert effect plug-in for first-generation MPCs and Force: a one-slot live DJ effect chain of isolator, DJ filter, beat
+  repeat, delay, reverb, flanger, grain delay and limiter, with eight performance macros and a browser panel.
+description: >-
+  MPC DJ FX 2 puts seven stages in series in one insert slot with 48 parameters: a three-band isolator, DJ filter, beat
+  repeat with Fill and Stutter, a tempo-syncable delay, a plate or hall reverb, a through-zero flanger, a grain delay and
+  a true-peak limiter. A macro layer of eight knobs, Glitch, Verb, Fade, LPF, Low-EQ, Mid-EQ, Hi-EQ and Auto-Fill, plays
+  curated sets of those parameters, and the README says the macros reproduce those of Lenny Kiser's DJ-FX rack, measured
+  in Ableton Live 12.4. It ships with two skins, Classic and Rack, switched from a control in the plug-in. Since 3.1.3 the
+  plug-in also serves its own control panel on the local network, port 8102, for a phone or tablet, which can be set read-only
+  or switched off. It uses the sd88me mpc-vst-plugins framework and is a 32-bit ARM build; the author lists a Force and
+  MPCs on MPC OS 2.x and 3.x as hosts.
+status: active
+authors:
+- name: mitchoster
+  url: https://github.com/mitchoster
+source: https://github.com/mitchoster/mpc-vst-djfx2
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright mitchoster. THIRD_PARTY_NOTICES.md covers the borrowed ideas, such as the browser-panel
+  approach from VADER and colour tokens from an MIT design system. The skin names Ableton and MagicStino plug-ins only as
+  references.
+homepage: https://github.com/mitchoster/mpc-vst-djfx2
+distribution: download
+requires_stock: First-generation MPCs and Force on MPC OS 2.x or 3.x, with root SSH access
+install_notes: >-
+  Unzip the armv7 release, copy the folder to the device and run sh install.sh as root; it stops MPC, backs up MPC.settings,
+  installs into /sdcard/Synths/ and registers the plug-in. Start MPC and add it as an insert effect. This needs a modded
+  unit with root SSH. The folder can also be placed in a Synths folder by another installer. The companion panel is on the
+  MPC's IP address at port 8102.
+brick_risk: false
+tags: [plug-in, effect, performance, fx, web]
+image:
+  url: https://raw.githubusercontent.com/mitchoster/mpc-vst-djfx2/main/docs/ui-preview/rack_0.png
+  alt: >-
+    MPC DJ FX 2 Rack interface PERFORM page: a VU meter, DJ filter and resonance knobs, an output knob with limiter switch,
+    PANIC button, and a row of eight macro knobs from Glitch to Auto-Fill
+  credit: mitchoster
+  source_url: https://github.com/mitchoster/mpc-vst-djfx2#readme
+  first_party: true
+versions:
+- version: v3.2.0
+  date: 2026-11-09
+  url: https://github.com/mitchoster/mpc-vst-djfx2/releases/tag/v3.2.0
+  notes: Keeps the Classic and Rack interfaces and removes a third one that duplicated Classic.
+- version: v3.1.3
+  date: 2026-11-02
+  url: https://github.com/mitchoster/mpc-vst-djfx2/releases/tag/v3.1.3
+  notes: >-
+    The plug-in serves its own control panel on the local network with MACRO, FILTER, REPEAT and DELAY faces, readable and
+    writable.
+- version: v3.1.2
+  date: 2026-10-28
+  url: https://github.com/mitchoster/mpc-vst-djfx2/releases/tag/v3.1.2
+  notes: The vendor name changes to LarryDaimond, so it installs into a new folder; the plug-in id is unchanged.
+- version: v3.1.0
+  date: 2026-10-28
+  url: https://github.com/mitchoster/mpc-vst-djfx2/releases/tag/v3.1.0
+  notes: The interfaces ship inside the plug-in folder and are switched from the plug-in itself.
+- version: v3.0.0
+  date: 2026-10-27
+  url: https://github.com/mitchoster/mpc-vst-djfx2/releases/tag/v3.0.0
+  notes: Ships the same sound engine with three separate skins.
+- version: v2.2.0
+  date: 2026-10-27
+  url: https://github.com/mitchoster/mpc-vst-djfx2/releases/tag/v2.2.0
+  notes: Adds an ECHO tab with sixteen columns that scroll the delay's level history.
+- version: v2.0.0
+  date: 2026-10-26
+  url: https://github.com/mitchoster/mpc-vst-djfx2/releases/tag/v2.0.0
+  notes: >-
+    Adds a grain delay in place of a flanger stand-in, a true-peak limiter, a moving band-pass for the Fade macro, tempo-synced
+    delay and a Fill or Stutter switch.

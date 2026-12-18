@@ -1,0 +1,45 @@
+device: akai-mpc-live
+kind: tool
+name: Virtual MPC XL and Live III
+summary: >-
+  Unofficial emulator that runs the stock second-generation MPC firmware 3.10.1 in a virtual machine and shows an MPC XL or
+  MPC Live III in a browser page with touchscreen, pads, knobs and sound; it includes no Akai firmware.
+description: >-
+  A sandbox for trying mods without risking a unit, grown from orrpunk-art's Virtual MPC Sample. The stock MPC app boots to its
+  main screen, the page passes clicks to the touchscreen, pads with velocity and pressure, printed keys, Q-Link knobs, the
+  data wheel and the touch strip, and draws the XL's knob displays. The main outputs play in the browser, a test tone
+  or microphone can feed the input, and projects survive a reboot. Both models can run side by side. The lab can preload your
+  own code, which the README says a real unit on stock 3.10 does not allow. AIR plug-ins and paid content are not in the
+  update image, so they are missing, and some keys are unconfirmed.
+status: active
+authors:
+  - name: Henry Skillz
+    url: https://www.henryskillz.com
+  - name: orrpunk-art
+    url: https://github.com/orrpunk-art
+source: https://github.com/Holla-Back-Entertainment/virtual-mpc-gen2
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright orrpunk-art, with Henry Skillz for the MPC XL and Live III additions. The README says the
+  repository holds no firmware and no factory content.
+based_on: akai-mpc-sample/virtual-mpc-sample
+distribution: source-only
+requires_stock: The MPC Gen 2 3.10.1 update image, which you supply
+install_notes: >-
+  Needs Python 3.9 or later, QEMU 9 or later, OpenSSH and Docker for the build; only a Mac with Apple silicon has been tested.
+  Extract your own copy of the update image with tools/extract_update.py, which checks it against known hashes, run lab.py
+  build once, then lab.py run and open the local page. Nothing is written to a physical device.
+brick_risk: false
+tags: [emulator, web, os, open-source]
+image:
+  url: https://raw.githubusercontent.com/Holla-Back-Entertainment/virtual-mpc-gen2/main/docs/img/xl-panel.jpg
+  alt: Browser page with a virtual MPC XL, its screen showing Sequence 01 above a row of 16 knobs, a 4 by 4 grid of coloured pads, and key groups on both sides
+  credit: Henry Skillz
+  source_url: https://github.com/Holla-Back-Entertainment/virtual-mpc-gen2#readme
+  first_party: true
+versions:
+  - version: main @ 099cfe3
+    date: 2026-11-14
+    url: https://github.com/Holla-Back-Entertainment/virtual-mpc-gen2/commit/099cfe33980f6a251db97ffa4f083141f638f8b9
+    notes: No tagged releases; this is the latest commit.

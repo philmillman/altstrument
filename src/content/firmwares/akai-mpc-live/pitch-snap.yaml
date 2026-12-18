@@ -1,0 +1,38 @@
+device: akai-mpc-live
+also_devices: [akai-mpc-sample]
+name: Pitch Snap
+summary: Native VST2 auto-tune insert effect for standalone MPCs and, as a Knob FX, the MPC Sample, that detects the pitch of a single voice or lead, snaps it to a chosen key and scale and can shift formants on their own.
+description: >-
+  Pitch Snap is a real-time pitch corrector for monophonic sources such as vocals, a lead synth or a bass line. It finds the pitch with the YIN method between 80 Hz and 1 kHz, picks the nearest note in one of 18
+  scales in any of the 12 keys, and retunes with TD-PSOLA, so formants are kept and can be moved separately from minus to plus 12 semitones. Threshold sets how far off a note must be before it is corrected, Speed sets
+  how fast it glides to the note, and Input picks which channel the detector listens to. Latency is 1107 samples and output is always fully processed with no dry/wet control. It has six built-in programs. On the MPC
+  Sample it appears as a Knob FX with Scale, Key and Formant on the knobs and Thresh, Speed and Input with SHIFT held. The author says the DSP is original code.
+status: active
+authors:
+  - name: justinknight93
+    url: https://github.com/justinknight93
+source: https://github.com/justinknight93/pitchsnap
+source_status: open
+license: MIT
+license_notes: >-
+  The README states MIT and that all DSP is original code; the repository has no LICENSE file, and GitHub detects no licence.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later
+install_notes: >-
+  Download the release zip and copy the folder Justin Knight - VST - Pitch Snap into a VST2 Plugins folder on an MPC drive with External Plugin Support turned on. On the MPC Sample use its microSD card, with firmware
+  1.4.0 or later and Custom Plug-In Support turned on, and replace the old folder when updating. Put it on a single-voice track, not the master.
+brick_risk: false
+tags: [plug-in, fx, voice, scales, utility]
+versions:
+  - version: 1.2.0
+    date: 2026-12-02
+    url: https://github.com/justinknight93/pitchsnap/releases/tag/1.2.0
+    notes: Adds an Input control for which channel is listened to and tuned, and fixes stereo samples whose channels cancel and recordings with hum or wind below 100 Hz.
+  - version: 1.1.0
+    date: 2026-12-01
+    url: https://github.com/justinknight93/pitchsnap/releases/tag/1.1.0
+    notes: Rewrites the retuning to stop pops and warble, decides on each note's average pitch, and cuts CPU use about fivefold.
+  - version: 1.0.0
+    date: 2026-12-01
+    url: https://github.com/justinknight93/pitchsnap/releases/tag/1.0.0
+    notes: First release.

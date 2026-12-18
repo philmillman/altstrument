@@ -1,0 +1,48 @@
+device: akai-mpc-live
+name: EPS16 Plus
+summary: Native VST2 instrument for MPC standalones that wraps dudumil's Ensoniq EPS-16 Plus emulator in a touchscreen front panel; it runs your own boot EPROM and OS disk dumps, which are not included.
+description: >-
+  The plug-in runs an emulated Ensoniq EPS-16 Plus: a 68000 executing the sampler's operating system from boot EPROM dumps, with the
+  ES5505 voice chip, ES5510 effects chip, DUART, floppy controller and SCSI port emulated. The README says about 53,000 of the 54,000
+  lines under src/ are the emulator of dudumil and that this project adds a 770-line wrapper for the MPC plugin host and the panel. The
+  panel shows the 22-character display, keypad and instrument buttons, with live LEDs, a latching record button and a Gotek-style disk
+  browser stepped with a Q-Link, and tabs for setup and help. You supply the two boot EPROM files, an OS floppy image and your own
+  disks. The EPS must be set to MIDI mode OMNI on each boot or it ignores the track, and the help tab shows how. Sampling does not work
+  because the plug-in host gives instrument plug-ins no audio input. The README reports it running on an MPC One with MPC OS 3.10.1.
+status: active
+authors:
+  - name: Corpsesoniq
+    url: https://github.com/ericscorpse
+source: https://github.com/ericscorpse/corpsesoniq-eps16-plus
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only because the emulator it wraps is GPL-3.0. Other parts keep their licences: the ES5505 and ES5510
+  emulation derives from MAME (BSD-3-Clause), Musashi is MIT, Berkeley SoftFloat has its own notice, and Titillium Web is under the SIL
+  OFL; NOTICE.md and LICENSES/ have details. The Ensoniq ROMs and operating system are not in the repository or the release zips, and
+  must be your own dumps.
+based_on: https://github.com/dudumil/Ensoniq-EPS-16-Plus-Emulator
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  Turn on Preferences, Enhancements (Beta), Enable Enhancements and External Plugin Support, then copy the plug-in folder from the release
+  into a folder named VST2 Plugins on a drive. Put your own eps16plus-u28.bin and eps16plus-u27.bin EPROM dumps and an os130.img OS
+  floppy image in the folder's Content/ROMs, and your disk images in Content/Disks; without them the display reads NO ROM IN Content/ROMs.
+  After the first boot set EDIT, SYSTEM-MIDI, MIDI MODE to OMNI.
+brick_risk: false
+tags: [sampler, emulator, ui, plug-in]
+image:
+  url: https://raw.githubusercontent.com/ericscorpse/corpsesoniq-eps16-plus/main/docs/screenshot.png
+  alt: EPS16 Plus's front panel with a teal 22-character display reading Load Inst Bank, keypad and function buttons, eight instrument buttons, cursor keys and a Gotek disk dial in the corner
+  credit: Corpsesoniq
+  source_url: https://github.com/ericscorpse/corpsesoniq-eps16-plus#readme
+  first_party: true
+versions:
+  - version: v1.5.0
+    date: 2026-12-10
+    url: https://github.com/ericscorpse/corpsesoniq-eps16-plus/releases/tag/v1.5.0
+    notes: Adds a HELP tab with the ROM file names, the OMNI setup steps and what is not implemented.
+  - version: v1.4.1
+    date: 2026-12-04
+    url: https://github.com/ericscorpse/corpsesoniq-eps16-plus/releases/tag/v1.4.1
+    notes: First release page; the README documents OMNI setup, ROM naming and the lack of sampling.

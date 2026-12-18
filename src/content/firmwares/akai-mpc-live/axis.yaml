@@ -1,0 +1,56 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+kind: tool
+name: AXiS
+summary: Android phone app that turns tilt, twist, shake, compass heading and other phone motion into MIDI, sent over Bluetooth MIDI, Wi-Fi network MIDI or an optional receiver add-on on a Force or MPC.
+description: >-
+  A Flutter app, built as an Android APK, that reads the phone's motion sensors and sends what they measure as MIDI. Each movement
+  (tilt in either direction, twist, shake amount and hits, spin, pushes, compass heading and facing, air pressure, light and
+  microphone level) can be mapped to a CC, 14-bit CC, NRPN, pitch bend, note, channel pressure or program change, with its own
+  channel, sensitivity, rise and fall speed, dead zone and curve. Holding the phone screen-down switches motion on and ignores
+  touches. The app also has touch faders, knobs, XY pads and drum pads, a factory bank of 57 presets and 112 presets written for the
+  author's own MPC plug-ins. Bluetooth MIDI needs nothing on the receiving device. Network MIDI reaches computers and iPads, and an
+  optional AXiS receiver, a small daemon packaged for MockbaMod on a Force or MPC, takes the app's Wi-Fi link directly. A mouse mode
+  turns the phone into a Bluetooth mouse on Android 9 and later. The iPhone version has to be built by the user on a Mac. The README
+  says 0.1.6 is a pre-release that has not yet been tested on a phone.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/AXiS
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 (GitHub reports NOASSERTION). The Nunito font is under the SIL OFL 1.1 and
+  the Flutter packages used keep their own licences.
+distribution: download
+requires_stock: Android phone for the APK; a Force or MPC with root SSH access and MockbaMod for the optional Wi-Fi receiver
+install_notes: >-
+  Download the APK from a release and open it on the phone, allowing installation from that app when Android asks. For iPhone or iPad,
+  follow docs/BUILD_IPHONE.md and build it on a Mac. Pair the phone over Bluetooth with the Force or MPC to use Bluetooth MIDI. The
+  optional receiver zip is installed on a Force with MockbaMod, either from a Windows PC with install.bat or on the device with
+  install.sh, and is removed with the uninstall scripts. It adds a MIDI input called AXiS that is switched on in the MIDI / SYNC
+  preferences.
+brick_risk: false
+tags: [midi, controller, android, bluetooth, performance, utility]
+versions:
+  - version: v0.1.6
+    date: 2026-12-17
+    url: https://github.com/sunskiefer/AXiS/releases/tag/v0.1.6
+    notes: Bluetooth MIDI now sends to every connected device, which fixes a paired Force that received nothing.
+  - version: v0.1.5
+    date: 2026-12-17
+    url: https://github.com/sunskiefer/AXiS/releases/tag/v0.1.5
+    notes: The presets for three of the author's plug-ins send those plug-ins' own NRPN numbers, so they move without MIDI Learn, and plug-in presets are always on.
+  - version: v0.1.4
+    date: 2026-12-17
+    url: https://github.com/sunskiefer/AXiS/releases/tag/v0.1.4
+    notes: Bluetooth MIDI sends one packet at a time so messages are no longer dropped, and no longer demands an encrypted link.
+  - version: v0.1.3
+    date: 2026-12-17
+    url: https://github.com/sunskiefer/AXiS/releases/tag/v0.1.3
+    notes: Adds 112 presets for the author's plug-ins, makes screen-down ignore all touches, and starts new mappings on MIDI channel 16.
+  - version: v0.1.2
+    date: 2026-12-16
+    url: https://github.com/sunskiefer/AXiS/releases/tag/v0.1.2
+    notes: Adds Android mouse mode and brings back the optional AXiS receiver for Wi-Fi into a Force or MPC.

@@ -1,0 +1,64 @@
+device: m-vave-fm-1
+name: Audrey II FM-1
+summary: >-
+  Port of the Synthux Audrey II feedback drone synth to the FM-1 on top of M-VAVE's FM1 Open: a Karplus-Strong string fed
+  back through distortion, reverb and filters, with a tape-style echo, silent until the feedback knob is raised.
+description: >-
+  Fork of Synthux's Audrey II repository that runs its engine on the FM-1. FM1 Open keeps USB, MIDI, Bluetooth, the screen
+  driver and the Workbench updater, while the port takes over the audio interrupt, the panel and the screen. The signal
+  chain, ranges and curves are those of the Daisy original: a string fed constant inaudible noise, then soft-clipping
+  distortion, high-pass and low-pass filters, a reverb, a long body delay back into the string and a limiter. Three screen
+  pages put four knobs on K1 to K4: string (feedback, frequency, body, volume), tone and delay. MAIN is the feedback gain, the
+  keys set the string pitch with glide, and a switch halves the echo time. Because of the FM-1's memory the echo is 16-bit,
+  runs at half rate and is limited to a few hundred milliseconds, 450 ms from 0.1.1. A global menu has a debug page that shows
+  where the audio time goes. There is no MIDI control of the parameters. The README and the release notes say it has not been run on a real
+  FM-1; it was tested on a computer against the Daisy engine and in an FM-1 emulator on both flash chips. The repository
+  still holds the Daisy sources the tests compare against.
+status: active
+authors:
+- name: matheussouza9
+  url: https://github.com/matheussouza9
+- name: Nick Donaldson
+  url: https://github.com/ndonald2
+- name: Roey Tsemah
+  url: https://github.com/roeytsemah
+source: https://github.com/matheussouza9/audrey-II-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says the sound engine in fm1/dsp and the rest of Audrey II are MIT (LICENSE), with parts ported from DaisySP (MIT).
+  The files in fm1/app link against FM1 Open and are GPL-3.0 with the FM1 SDK linking exception, and the firmware also contains
+  M-VAVE's closed engine library under FM1 Open's SDK terms, so a shared firmware binary follows FM1 Open's terms and ships its
+  LICENSE.md and THIRD_PARTY.md. The loader page in each release embeds M-VAVE's licensed FM-1_015.fwsc (git blob
+  ce49cc1595b67347c68a3ac7463017f9fa8c19dd, SHA-256 db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a, Apache-2.0
+  in m-vave/fm1_open) as the way back, read from the pinned FM1 Open submodule; it matches the licensed file.
+homepage: https://matheussouza9.github.io/audrey-II-fm1/
+distribution: browser-installer
+requires_stock: FM-1 with M-VAVE's V15 or FM1 Open
+install_notes: >-
+  Open the loader page from the latest release in Chrome or Edge and connect the FM-1 over USB. It flashes the firmware it was
+  built with and nothing else, and the FM1 Workbench cannot load the .fwsc. Back up projects, samples and DX7 voices in M-VAVE's
+  online Workbench first, because the loader has no backup tools. If the FM-1 runs other firmware, tick Force flash and connect
+  again. The same page restores original V15, and FM1 Open comes back from the Workbench. A build needs Windows and the JieLi
+  toolchain.
+brick_risk: false
+tags: [synth, drone, feedback, fx, reverb, delay, physical-modeling, fork]
+image:
+  url: https://raw.githubusercontent.com/matheussouza9/audrey-II-fm1/main/doc/img/fm1/ui-string.png
+  alt: "Audrey II FM-1 STRING page: the large FREQUENCY readout E2 82.4HZ over four knobs for feedback, frequency, body and volume, with MASTER 100 below"
+  credit: matheussouza9
+  source_url: https://github.com/matheussouza9/audrey-II-fm1
+  first_party: true
+versions:
+- version: v0.1.2
+  date: 2026-12-17
+  url: https://github.com/matheussouza9/audrey-II-fm1/releases/tag/v0.1.2
+  notes: Adds a global menu on GLO with a debug page for the audio load, an about page and a battery reading, and moves fine adjustment to EDIT. The sound is unchanged. Marked a pre-release.
+- version: v0.1.1
+  date: 2026-12-17
+  url: https://github.com/matheussouza9/audrey-II-fm1/releases/tag/v0.1.1
+  notes: Fixes a boot loop by capping the echo at 450 ms, down from 850 ms, which leaves about 106 KB of heap. Marked a pre-release.
+- version: v0.1.0
+  date: 2026-12-17
+  url: https://github.com/matheussouza9/audrey-II-fm1/releases/tag/v0.1.0
+  notes: First release. Marked a pre-release.

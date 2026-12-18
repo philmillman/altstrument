@@ -1,0 +1,31 @@
+device: m5stack-tab5
+name: Tulip for Tab5
+summary: >-
+  Unofficial fork of Tulip Creative Computer that runs it on the M5Stack Tab5's ESP32-P4 with the 1280 by 720 touchscreen, ES8388 audio, USB keyboard and MIDI host and a soft keyboard. A CoreP4X build and a Stick S3 build come from the same fork.
+description: >-
+  The fork adds an ESP32-P4 target to the Tulip tree with board code for the Tab5's MIPI-DSI display and touch, the ES8388 codec running the AMY synthesizer, the IMU, camera, SD card and an on-screen keyboard with a task bar. It also reads USB keyboards through hubs, class-compliant USB MIDI devices and the M5 CardKB, and adds an input method for Japanese text. The Python prompt, editor, synth, sequencer and graphics APIs are Tulip's. The firmware can update itself over Wi-Fi from the fork's rolling release, and the rolling release notes say AMY's drum banks are absent from flash and must be loaded from a microSD card. The fork also builds Tulip for the M5Stack CoreP4X and AMYboard for the M5Stack StickS3, with their own rolling releases. The repository's Tab5 porting note still describes the port as missing, so the release notes are the better guide. The commit history shows AI co-authorship on some changes.
+status: active
+authors:
+  - name: MinoruInachi
+    url: https://github.com/MinoruInachi
+source: https://github.com/MinoruInachi/tulipcc
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is Tulip's MIT licence, inherited from shorepine/tulipcc. Bundled components such as MicroPython, LVGL and AMY keep their own licences.
+homepage: https://github.com/MinoruInachi/tulipcc/releases/tag/tab5
+distribution: download
+requires_stock: M5Stack Tab5
+install_notes: >-
+  Flash tulip-full-TAB5.bin at 0x0 with esptool for a first install, which erases the whole flash, or tulip-firmware-TAB5.bin at 0x10000 to keep the user filesystem and saved settings. Put the Tab5 into download mode if the port does not appear. Later updates come from tulip.upgrade() over Wi-Fi, which reads the fork's tab5 release. M5Stack documents restoring the factory firmware with M5Burner, and the ESP32-P4's ROM download mode is not touched.
+brick_risk: false
+tags: [synth-engine, sequencer, handheld, fork, open-source, usb-midi, python]
+versions:
+  - version: dev_tab5 @ ee37b2e
+    date: 2026-12-17
+    url: https://github.com/MinoruInachi/tulipcc/commit/ee37b2e6ade0e914a0444af45afc513d6b149ed2
+    notes: No tagged releases after the August one; this is the latest commit, and CI rebuilds the rolling tab5 release on each push.
+  - version: v-tab5-2026-08
+    date: 2026-08-16
+    url: https://github.com/MinoruInachi/tulipcc/tree/v-tab5-2026-08
+    notes: Git tag; no GitHub release page.

@@ -1,0 +1,36 @@
+device: akai-mpc-live
+name: driftMod
+summary: Silent plug-in for standalone MPCs with four LFOs, four drawn envelopes and eight multi-segment modulators, started by pads or notes, that move parameters of drum, keygroup, plug-in and CV tracks.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound and needs paramBridge. Pads 1 to 8 start MSEGs, pads 9 to 12 start envelopes and pads 13 to 16
+  open the gates of the LFOs, and notes from a clip or keyboard do the same. Each modulator has two slots, each with a target, a parameter of a track,
+  and an amount from -100 to +100 percent around the target's centre. The LFOs share 19 shapes, among them Perlin, Lorenz and Turing, and an MSEG is a
+  curve of up to 16 marks with jump, linear, exponential or logarithmic arrivals. It updates a target at most once every 10 ms and only when the value
+  changes. The README calls the plug-ins very early development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; the paramBridge add-in
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - driftMod folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is mounted
+  noexec and cannot load plug-ins. It needs the paramBridge add-in, installed over SSH in developer mode.
+brick_risk: false
+tags: [plug-in, lfo, utility, generative, performance]
+versions:
+  - version: v0.2.0
+    date: 2026-12-14
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/driftMod-v0.2.0
+    notes: Adds the MSEG page with multi-segment modulators of up to 16 marks.
+  - version: v0.1.0
+    date: 2026-12-09
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/driftMod-v0.1.0
+    notes: First release, with LFOs and drawn envelopes that move MPC parameters through paramBridge.

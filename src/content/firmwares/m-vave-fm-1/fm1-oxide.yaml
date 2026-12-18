@@ -1,0 +1,48 @@
+device: m-vave-fm-1
+name: OXIDE
+summary: >-
+  Self-playing piano feeding a 3 to 8 second tape loop that wears out pass by pass, with freeze, chords, reverse and a
+  long reverb, as standalone firmware on fm1-dock.
+description: >-
+  A piano plays itself (AUTO) or is played by hand (MANUAL), and what is played goes onto a tape loop that loses highs and
+  level on every pass, grows dropouts and clicks, and drifts in pitch until a new tape is recorded. Knobs set the tape's
+  lifetime from 1 to 60 minutes, the wear per pass, a crush and drive stage called DIRT and a long reverb called ROOM.
+  LFO freezes the tape at any stage of decay so you can play over it or overdub, SCL turns single notes into triads or
+  sevenths, FX plays the loop backwards, and the key lights follow the generated notes. Sounds are a piano, piano with pad,
+  a pad and a pipe organ. The v1.1 release's piano is a soft Steinway from the University of Iowa Musical Instrument
+  Samples, which the README says are free for any use; the sample files are in the repository. The release says it was tried on a computer
+  and in the fm1-emu emulator and that hardware testing is pending.
+status: active
+authors:
+- name: toonvank
+  url: https://github.com/toonvank
+source: https://github.com/toonvank/fm1-oxide
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text and the README states GPL-3.0-only. The piano recordings in samples/ come from the
+  University of Iowa Musical Instrument Samples; the README describes them as free for any use.
+homepage: https://github.com/toonvank/fm1-oxide
+based_on: m-vave-fm-1/fm1-dock
+distribution: download
+install_notes: >-
+  Flash oxide.fwsc from the release like any FM-1 firmware, for example with fm1-dock's tools/fm1_install.py; the unit must
+  stay powered for the whole install. It replaces the firmware, and the README says to back the unit up first and to
+  restore the official firmware with M-VAVE's FM1 Workbench. The recording itself lives in RAM and is lost at power-off.
+brick_risk: false
+tags: [ambient, generative, looper, sampler, reverb, fx, synth-engine, emulator]
+image:
+  url: https://raw.githubusercontent.com/toonvank/fm1-oxide/main/docs/media/hero.png
+  alt: "FM-1 panel in the emulator running OXIDE: a blue frozen tape waveform, two tape reels, the text FROZEN 61% LEFT TRIAD and LIFE, LOOP, WEAR, DIRT and ROOM values, with chord keys lit"
+  credit: toonvank
+  source_url: https://github.com/toonvank/fm1-oxide
+  first_party: true
+versions:
+- version: v1.1
+  date: 2026-12-17
+  url: https://github.com/toonvank/fm1-oxide/releases/tag/v1.1
+  notes: Adds a sampled Steinway piano, a tape freeze on LFO, one-finger chords, reverse playback, phrase lock and separate reverb decay and echo controls. Tested on a computer and in the emulator, not yet on a unit.
+- version: v1.0
+  date: 2026-12-17
+  url: https://github.com/toonvank/fm1-oxide/releases/tag/v1.0
+  notes: First public release.

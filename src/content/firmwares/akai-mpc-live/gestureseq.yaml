@@ -1,0 +1,41 @@
+device: akai-mpc-live
+name: gestureSeq
+summary: Silent plug-in for standalone MPCs that records a LinnStrument in MPE mode with all its expression and the eight faders, loops it in 32 sequences and plays it in a Scala tuning.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound and contains all of scalaMPE. It records what is played on a LinnStrument in MPE mode, including
+  X, Y, pressure, release velocity and the eight faders, and plays it back as a loop over 32 sequences, with live and recorded notes put on one to four
+  voices that each have a MIDI channel and a target track. Notes go out as the nearest 12-tone note plus pitch bend through its own port, gestureSeq
+  MIDI Out, in a tuning read from Scala .scl and .kbm files. The SEQ page is a piano roll by scale degree with select, erase, copy, paste, duplicate and
+  undo, and expression can also move track parameters through paramBridge. The README calls the plug-ins very early development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; a LinnStrument set up for MPE
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - gestureSeq folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is mounted
+  noexec and cannot load plug-ins. A LinnStrument set up for MPE is needed. The sequences and modulation that set MPC parameters need the optional
+  paramBridge add-in, installed over SSH in developer mode, which restarts the MPC app; without it the plug-in still plays MIDI.
+brick_risk: false
+tags: [plug-in, sequencer, midi, scales, controller, looper]
+versions:
+  - version: v0.4.0
+    date: 2026-12-14
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/gestureSeq-v0.4.0
+    notes: Scrolls the parameter assignment list with the Q-Link knobs and lists only automatable parameters.
+  - version: v0.3.0
+    date: 2026-12-09
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/gestureSeq-v0.3.0
+    notes: Q-Link steps on the SEQ page are finer and the Scale and Mapping lists start with built-in 12-EDO and Linear.
+  - version: v0.2.0
+    date: 2026-12-06
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/gestureSeq-v0.2.0
+    notes: Adds the SEQ page, a roll of the edited sequence by scale degree with editing tools.

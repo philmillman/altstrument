@@ -1,0 +1,41 @@
+device: akai-mpc-live
+name: scalaMPE
+summary: Silent instrument plug-in for standalone MPCs that plays a LinnStrument in MPE mode through a Scala tuning, sending notes and pitch bend to one to four voice tracks.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound itself. The MPC has no MPE support, so scalaMPE puts each LinnStrument note on one of one to four
+  voices, each with its own MIDI channel and target track, and sends the nearest 12-tone note plus a pitch bend for the difference through its own MIDI
+  port. Tunings are read from Scala .scl and .kbm files in a Scales folder, and X is counted in pads, one pad being one scale step. Y and pressure go to
+  the voice's channel and the eight faders of the LinnStrument can be mapped to CC numbers. It reads the controller directly, which gives release
+  velocity, or from the track. With the optional paramBridge add-in the expression and faders can also move parameters of the voice tracks. The README
+  calls the plug-ins very early development, and the MIDI port is not part of the official SDK contract.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; a LinnStrument set up for MPE
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - scalaMPE folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart. Each voice's target track needs the MIDI input port
+  scalaMPE MIDI Out and its own channel. The paramBridge add-in is optional and needs developer mode and an SSH install that restarts the MPC app.
+brick_risk: false
+tags: [plug-in, midi, scales, controller, sequencer]
+versions:
+  - version: v0.4.0
+    date: 2026-12-12
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaMPE-v0.4.0
+    notes: Scrolls the parameter assignment list with the Q-Link knobs, and lists only automatable parameters of a plug-in track.
+  - version: v0.3.0
+    date: 2026-12-09
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaMPE-v0.3.0
+    notes: Scale and Mapping lists start with built-in 12-EDO and Linear, and show the name of the file in use.
+  - version: v0.2.1
+    date: 2026-12-06
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaMPE-v0.2.1
+    notes: Reads the LinnStrument as messages arrive instead of polling each millisecond; 0.2.0 added Direct input and release velocity.

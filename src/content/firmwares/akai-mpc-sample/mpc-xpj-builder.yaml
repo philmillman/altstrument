@@ -1,0 +1,73 @@
+device: akai-mpc-sample
+kind: tool
+name: MPC XPJ Builder
+summary: >-
+  Windows GUI and command-line tool, in Python, that builds an MPC Sample drum project (.xpj) from a folder of WAV files
+  and an optional MIDI file, and also edits pads, syncs MIDI clock and records USB audio.
+description: >-
+  MPC XPJ Builder turns a folder of WAV files, and optionally one or more Standard MIDI Files, into an MPC Sample project
+  with a 128-pad map across banks A to H, with gain, pan, tune and loop per sample and several MIDI files becoming several
+  sequences. The .xpj format is closed, so the tool needs a reference project saved on an MPC Sample and clones it, changing
+  only documented fields; without one it refuses to export and only shows a dry run. Later versions add a sample-map editor
+  with audition, a project browser, opening and safely saving an existing .xpj, a pad editor with a live MIDI monitor, audition
+  on the MPC and MIDI learn, MIDI clock sync in both directions, USB audio recording and monitoring of the MPC Sample, batch
+  builds from a JSON manifest and drag and drop from Explorer and Splice. The README and docs are in Russian. It ships as
+  a Windows installer, a portable zip and single executables.
+status: active
+authors:
+- name: cursednik
+  url: https://github.com/cursednik
+source: https://github.com/cursednik/mpc-xpj-builder
+source_status: open
+license: unspecified
+license_notes: The repository has no LICENSE file and the README gives no licence statement.
+distribution: download
+requires_stock: A reference .xpj saved on the MPC Sample; the README does not name a firmware version
+install_notes: >-
+  Run the Windows setup, unzip the portable zip, or use the CLI from Python 3.11 or later with pip install -e . (USB audio
+  and drag and drop need the extras). Give it a reference .xpj, then copy the project and its _[ProjectData] folder to the
+  MPC Sample. It writes project files on the computer and nothing to the MPC's system. Saving over an existing .xpj makes
+  an .xpj.bak backup.
+brick_risk: false
+tags: [editor, sampler, drums, midi, python, converter]
+image:
+  url: https://raw.githubusercontent.com/cursednik/mpc-xpj-builder/main/docs/images/gui-main.png
+  alt: >-
+    MPC XPJ Builder 1.11.0 main window with Russian labels: fields for the WAV folder, MIDI files, project name, BPM, export
+    folder and reference .xpj, buttons for plan, create and map, and a log pane
+  credit: cursednik
+  source_url: https://github.com/cursednik/mpc-xpj-builder#readme
+  first_party: true
+versions:
+- version: v1.11.0
+  date: 2026-11-17
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v1.11.0
+  notes: Samples can be dropped from Splice straight onto a pad in the pad editor.
+- version: v1.10.0
+  date: 2026-11-17
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v1.10.0
+  notes: Adds OLE drag and drop from Splice Desktop and other Electron apps.
+- version: v1.9.0
+  date: 2026-11-17
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v1.9.0
+  notes: Adds audition on the MPC over MIDI and MIDI learn in the pad editor.
+- version: v1.7.0
+  date: 2026-11-17
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v1.7.0
+  notes: Adds a USB Audio window to record and monitor the MPC Sample on the PC.
+- version: v1.6.0
+  date: 2026-11-16
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v1.6.0
+  notes: MIDI clock sync works in both directions, PC to MPC and MPC to PC.
+- version: v1.4.0
+  date: 2026-11-16
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v1.4.0
+  notes: Opens and safely saves an existing .xpj, with name and BPM editing.
+- version: v1.0.0
+  date: 2026-11-07
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v1.0.0
+  notes: First stable release of the WAV plus MIDI to .xpj workflow.
+- version: v0.3.0
+  date: 2026-11-06
+  url: https://github.com/cursednik/mpc-xpj-builder/releases/tag/v0.3.0
+  notes: First public release, a command-line prototype.

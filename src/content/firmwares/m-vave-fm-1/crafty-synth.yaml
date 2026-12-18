@@ -1,0 +1,74 @@
+device: m-vave-fm-1
+name: Crafty Synth
+summary: >-
+  Firmware that turns the FM-1 into a monophonic wavetable synth laid out after the Modal CRAFTsynth 2.0, with eight oscillators,
+  sixteen oscillator modifiers, a morphing filter, a mod matrix, effects, an arpeggiator and a browser editor.
+description: >-
+  Crafty Synth follows the CRAFTsynth 2.0 manual: the same engine layout, controls and MIDI CC chart. It has four oscillators
+  on each of two waves that sweep through banks of five waves, nine factory banks and 32 user banks filled from WAV files,
+  including Serum and Vital wavetables. Wave 1 and Wave 2 work as carrier and modulator through sixteen modifiers, and an
+  OSC B modifier and a sub oscillator go beyond the original. SPREAD gives unison detune or chord shapes, the filter morphs
+  between twelve types, and there are three ADSR envelopes, two LFOs, an eight-source mod matrix in which every parameter is a destination (74 at version 0.8, 77 once the sub oscillator was added), glide
+  and effects: distortion, a sampler-era crusher, phaser, tape-style delay, chorus, a long reverb and OTT. A sequenced arpeggiator
+  plays held notes or a 16-step pattern. There are 64 factory presets and 128 user slots. A browser editor runs the firmware's
+  own engine through WebAssembly and also talks to the FM-1 in Chrome or Edge, and a web flasher installs releases. The
+  same engine is also released as an AU, VST3 and standalone for macOS and as a plug-in for MPCs and the Force on MPC OS
+  3.10.1 or later, which this entry does not cover. The README calls it a 0.2x beta not yet tried on a real FM-1, and says
+  it is not affiliated with Modal Electronics or M-VAVE. It runs on X0X's FM-1 platform.
+status: active
+authors:
+- name: TwistedGenetics
+  url: https://github.com/TwistedGenetics
+source: https://github.com/TwistedGenetics/Crafty-Synth
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README says GPL-3.0. The waves are Crafty Synth's own and Modal's are
+  not copied. docs/UPSTREAM.md lists the credits and licences of the X0X platform and the JieLi SDK files the build pulls
+  in.
+homepage: https://twistedgenetics.github.io/Crafty-Synth/editor/
+distribution: download
+requires_stock: Stock FM-1 V15 or any firmware the flasher can replace
+install_notes: >-
+  Open the web flasher in Chrome or Edge with the FM-1 on USB, back up the unit, and pick a release, or download the .fwsc
+  and choose the file. The README says to read docs/RECOVERY.md before installing: the FM-1 keeps one firmware copy, the
+  chip's mask-ROM boot mode sits below it, and Crafty Synth's package carries DREADNOUGHT 0.43's fixed loader, which erases
+  the app header first and writes it last, so a cut install comes back in update mode. RECOVERY.md also covers X0X's fm1_rescue.py
+  and an FM-1 Transporter board for a unit that stays black.
+brick_risk: false
+tags: [synth-engine, wavetable, editor, web, arpeggiator]
+versions:
+- version: v0.25
+  date: 2026-11-30
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.25
+  notes: Band-limited user wavetables with hard edges are no longer clipped at the 16-bit limit.
+- version: v0.20
+  date: 2026-11-24
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.20
+  notes: Fixes the buzzing click at the start of notes on the ladder and TB-303 filters with high cutoff and resonance.
+- version: v0.16
+  date: 2026-11-23
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.16
+  notes: The FM-1 screen no longer shows a big number over the page; the page picture follows the knob live.
+- version: v0.12
+  date: 2026-11-23
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.12
+  notes: Adds a sub oscillator with level, octave and wave, as a mod destination too.
+- version: v0.8
+  date: 2026-11-22
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.8
+  notes: Every parameter becomes a mod destination, 74 in all.
+- version: v0.5
+  date: 2026-11-22
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.5
+  notes: >-
+    First release in three forms from one engine: the FM-1 firmware, an AU and VST3, and an MPC plug-in.
+- version: v0.4
+  date: 2026-11-22
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.4
+  notes: Adds an OSC B modifier with FM, PM, sync, ring and wavefold.
+- version: v0.1
+  date: 2026-11-22
+  url: https://github.com/TwistedGenetics/Crafty-Synth/releases/tag/v0.1
+  notes: >-
+    First version: the CRAFTsynth 2.0 engine on the FM-1.

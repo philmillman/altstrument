@@ -1,0 +1,39 @@
+device: akai-mpc-live
+name: Scala Retuner
+summary: Silent plug-in for standalone MPCs that retunes the notes on its track to a Scala scale and optional keyboard mapping, so other tracks play them in the new tuning.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound. For each note on its track it finds the nearest 12-tone note and the difference in cents, and
+  sends a pitch bend and then the note through its own MIDI port, Scala Retuner MIDI Out, with each note on its own channel so each gets its own tuning.
+  Keygroup and OPx-4 tracks that take that port play the retuned notes. Scales and mappings are Scala .scl and .kbm files read from the shared
+  /storage/Scales folder, with built-in 12-EDO and Linear first, and the plug-in has a roll page. The README calls the plug-ins very early development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - Scala Retuner
+  folder from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is
+  mounted noexec and cannot load plug-ins.
+brick_risk: false
+tags: [plug-in, midi, scales, utility]
+versions:
+  - version: v1.4.0
+    date: 2026-12-12
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/ScalaRetuner-v1.4.0
+    notes: Cuts the automatable parameters from 262 to 11; all are still saved with the project.
+  - version: v1.3.0
+    date: 2026-12-09
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/ScalaRetuner-v1.3.0
+    notes: Reads scales and mappings from the shared /storage/Scales folder and starts the lists with built-in 12-EDO and Linear.
+  - version: v1.2.4
+    date: 2026-12-06
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/ScalaRetuner-v1.2.4
+    notes: Limits display changes to six per 10 ms to stop clicks.

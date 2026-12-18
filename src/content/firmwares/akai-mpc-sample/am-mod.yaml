@@ -1,0 +1,67 @@
+device: akai-mpc-sample
+name: Am MOD
+summary: Unofficial SD-card mod for the MPC Sample that runs the stock application from RAM with a mixer, original and Henry Skillz effects, a synth, an arranger, recording tools and MPC Mix, with separate builds for firmware 1.3 and 1.4.
+description: >-
+  Am MOD starts from the SD card, copies the application already on the MPC Sample into RAM and patches that copy each time, so
+  the installed firmware and boot loader are never written. It adds a mixer with channels A to H and a master, sends, meters and up to
+  four effects per chain, among them a dynamic EQ, multiband compressor, reverb and de-esser, ten guitar pedals, radio voices and 16
+  effects by Henry Skillz that the author included with permission. An arranger builds songs from MIDI patterns and WAV blocks with a
+  piano roll, independent synth instruments and loop and tempo-map tools. Other additions are step edit and event tools, chord and scale
+  layouts, browser search and preview, pad EQ, resampling, input monitoring, USB SD card access, screen mirror and USB audio, including a
+  profile that sends the master and tracks A to H as 18 channels. The r33a release adds a bridge to the MPC Mix app by orrpunk-art for iPhone
+  and iPad. Firmware 1.4 runs through a compatible 1.3 application that you supply from your own copy of firmware. The README calls
+  r33a a pre-release and arrange and recording beta.
+status: active
+authors:
+  - name: AlekseyMalykh
+    url: https://github.com/AlekseyMalykh
+source: https://github.com/AlekseyMalykh/am-mod
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE is MIT, copyright AM Mod contributors. NOTICE.md says the repository and release packages hold no Akai firmware, application
+  code or factory content, and that release packages also carry unmodified Debian xdg-dbus-proxy binaries (LGPL-2.1-or-later) and a
+  RAM-only USB audio function derived from inMusic's GPL kernel source, whose source is shipped in the zip. The 16 Henry Skillz effects
+  are third-party binaries included with the author's permission and are not relicensed. docs/BUILD.md says the repository alone does not
+  rebuild the release because it depends on private firmware inputs and earlier verified outputs.
+distribution: download
+requires_stock: MPC Sample firmware 1.3.0.12 (r33a_1.3) or 1.4.0.8 (r33a_1.4); the 1.4 build needs your own 1.3.0.12 firmware or application file
+install_notes: >-
+  Back up the whole SD card first, then use the project's installer (installer 1.7.0 for r33a) with a local release zip on an exFAT card.
+  The installer keeps an existing boot loader and other mods; never extract a normal am-mod zip over a loader's root autorun. For OS
+  1.4 it asks for your own 1.3.0.12 update.img, filesystem or application file and checks its fingerprint, and nothing is downloaded or
+  flashed. Restart the MPC and pick the Am MOD entry from the boot menu. To go back to stock, remove the card or boot without it. The
+  author advises keeping a working previous version and separate project backups.
+brick_risk: false
+tags: [mixer, fx, sequencer, synth-engine, sampler, mod, installer, usb-audio]
+video:
+  url: https://www.youtube.com/shorts/jNHb4EHNuc0
+  title: MPC Mix for Akai MPC Sample | iPhone & iPad as External DSP — Real-Time FX & Mixing
+  credit: Aleksey Malykh
+  first_party: true
+  found_via: https://github.com/AlekseyMalykh/am-mod#readme
+versions:
+  - version: r33a_1.4
+    date: 2026-12-13
+    url: https://github.com/AlekseyMalykh/am-mod/releases/tag/r33a_1.4
+    notes: Pre-release for firmware 1.4.0.8, which runs a compatible 1.3 application in a legacy environment; adds MPC Mix, Arrange block editing and a revised export menu.
+  - version: r33a_1.3
+    date: 2026-12-13
+    url: https://github.com/AlekseyMalykh/am-mod/releases/tag/r33a_1.3
+    notes: Pre-release for firmware 1.3.0.12 with the same r33a changes.
+  - version: r32e1
+    date: 2026-12-11
+    url: https://github.com/AlekseyMalykh/am-mod/releases/tag/r32e1
+    notes: Adds four guitar pedals, radio voices, a project metronome volume and Arrange recording.
+  - version: r32c
+    date: 2026-12-02
+    url: https://github.com/AlekseyMalykh/am-mod/releases/tag/r32c
+    notes: Adds Arrange block editing, Piano Roll previews, simultaneous synth MIDI and audio recording and the Henry Skillz effects.
+  - version: r30b
+    date: 2026-11-16
+    url: https://github.com/AlekseyMalykh/am-mod/releases/tag/r30b
+    notes: Adds SD card access as a USB drive and USB audio with a stereo master or an 18-channel mode.
+  - version: r24x
+    date: 2026-10-31
+    url: https://github.com/AlekseyMalykh/am-mod/releases/tag/r24x
+    notes: Earliest release still listed, for firmware 1.3.0.12 only.

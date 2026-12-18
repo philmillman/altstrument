@@ -1,0 +1,50 @@
+device: akai-mpc-live
+name: MPFree
+summary: >-
+  Open-source replacement for the MPC One software, written mostly in Rust, that boots from a USB stick and adds a looper,
+  twelve synths, clips and scenes, a sequencer and a mixer; early test software for the first-generation MPC One.
+description: >-
+  MPFree runs on the MPC One itself, started from a USB stick made with its own creator app, and leaves the MPC's system
+  and software as they were: switching on without the stick starts the factory software. It has eight tabs: Play, with pads,
+  step rows, loops, an XY pad and effect throws; Sequencer with a touch piano roll; Looper with eight loops; Sample; Synth,
+  with twelve synths and Scala tunings; Arrange, with clips, scenes and a song view; Pads; and Mix, with an effect chain
+  per channel, MIDI and CV. It hosts CLAP plug-ins and MPC-format plug-ins, syncs to MIDI clock, plays MPE and CV and gate,
+  and exports mixdowns, stems and MIDI files. The README calls it early test software with no public release, tried only
+  on the original MPC One, on MPC OS 3.10.1. The creator uses the user's own copy of Akai's USB update image and the project
+  says it ships none of Akai's files, plug-ins, presets or sounds.
+status: active
+authors:
+- name: jferments
+  url: https://github.com/jferments
+source: https://github.com/jferments/mpfree
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright The MPFree contributors, and covers its code and documentation. The fonts Inter and
+  JetBrains Mono are under the SIL OFL. The README's factory content policy says Akai's firmware, plug-ins, presets and
+  sounds are not included and activation is not bypassed.
+homepage: https://github.com/jferments/mpfree
+distribution: source-only
+requires_stock: MPC One (Gen 1) on MPC 3.10.1
+install_notes: >-
+  There is no release yet. On a Linux computer install the build tools, clone the repository and run tools/build-usb-creator.sh
+  (about 10 to 20 minutes), then open the creator, point it at Akai's MPC 3.10.1 USB update .img, choose a USB stick of
+  16 GB or more, which is erased, and make the stick. On the MPC turn on the developer panel under Preferences > Enhancements
+  and developer mode under SHIFT+MENU, insert the stick and tap Yes when asked to run autorun.sh; the MPC turns developer
+  mode off and restarts into MPFree, and the first start backs the MPC up onto the stick and takes 20 to 30 minutes. The
+  stock software returns whenever the stick is out.
+brick_risk: false
+tags: [os, sampler, sequencer, looper, synth-engine, rust, mod]
+image:
+  url: https://raw.githubusercontent.com/jferments/mpfree/main/docs/images/play-all-loop.png
+  alt: >-
+    MPFree's Play page: a tab bar, six of eight loops with rings, a drum step grid in banks A to H, throw buttons such as
+    Stutter and Reverb wash, an XY pad and four Q-Link dials
+  credit: jferments
+  source_url: https://github.com/jferments/mpfree#readme
+  first_party: true
+versions:
+- version: main @ 0a14a2f
+  date: 2026-12-02
+  url: https://github.com/jferments/mpfree/commit/0a14a2f98136c4ca8a849bb56a6596d8771ed320
+  notes: No tagged releases; this is the latest commit.

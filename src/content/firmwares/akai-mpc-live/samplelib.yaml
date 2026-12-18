@@ -1,0 +1,45 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: SAMPLELIB
+summary: Native VST2 instrument for MPC OS and Force that streams public-domain and free-to-use recordings into a touchscreen clip pool, with four sample tracks, a 16-step sequencer and chromatic playback across 64 pads.
+description: >-
+  The plug-in lists 30 libraries as a pool of clips on the touchscreen: 17 from the Library of Congress through the Citizen DJ sample
+  sets, seven world folk and traditional music sets, two National Jukebox sets of pre-1923 recordings, three University of Iowa
+  instrument sets and NASA space audio. Holding a clip plays it in context. A clip can be sent to one of four sample tracks, sequenced
+  on 16 steps with 240 factory patterns, or played chromatically across all 64 pads with an ADSR envelope, and the output is a normal
+  MPC track that can be resampled or chopped. The sounds stream over Wi-Fi from the archives that hold them, into memory only, and
+  nothing is saved to the device, so the device needs a network connection. The README says the work follows the ideas of Citizen DJ
+  by Brian Foo and LC Labs. The author tested 0.2.5 on a Force running MPC OS 3.9.1; the Gen2 and SDK builds were not yet tested on
+  a device.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/SAMPLELIB
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 for the plug-in's own code (GitHub reports NOASSERTION). Citizen DJ's data
+  is under the Unlicense, the Old Folk Air track list is CC0, minimp3 is CC0, stb is MIT or public domain, and Titillium Web is under
+  the SIL OFL. The recordings are not in the repository; each belongs to the archive that streams it and is used under that
+  archive's terms.
+distribution: download
+requires_stock: MPC OS 3.9.1 or later with Wi-Fi; MPC OS 3.10.1 or later for the SDK zip
+install_notes: >-
+  The armv7 zip is for the Force and Gen1 MPCs on MPC OS 3.9.1 and the aarch64 zip for Gen2 MPCs. Both are installed with install.sh
+  over root SSH, which stock firmware does not offer, so the unit must be modded. The installer stops MPC, backs up MPC.settings and
+  restarts it, and uninstall.sh keeps your patterns and layout. The SDK zip works on MPC OS 3.10.1 or later by copying the plug-in
+  folder into the VST2 Plugins folder of a drive MPC uses.
+brick_risk: false
+tags: [sampler, sequencer, samples, performance, plug-in]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/SAMPLELIB/main/docs/img/samples.png
+  alt: SAMPLELIB's samples page with a library menu reading Inventing Entertainment, a grid of 4096 clip tiles, and four To Sample buttons along the bottom
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/SAMPLELIB#readme
+  first_party: true
+versions:
+  - version: v0.2.5
+    date: 2026-12-13
+    url: https://github.com/sunskiefer/SAMPLELIB/releases/tag/v0.2.5
+    notes: Tested on a Force; adds the Gen2 and MPC OS 3.10.1 SDK builds and names the source repository in the zips. The changelog lists 0.2.6 as the same plug-in repacked, with no release page.

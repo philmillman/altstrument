@@ -1,0 +1,35 @@
+device: synthstrom-deluge
+also_devices: [ableton-push-2]
+name: DeluQ
+kind: tool
+summary: >-
+  Runs the open-source Deluge firmware engine headless on an Arduino UNO Q, with an Ableton Push 2 as the front panel, a USB audio interface for sound and an HDMI dashboard. Early, with no release yet.
+description: >-
+  DeluQ is a build of the Synthstrom Deluge community firmware's engine for a small Linux board, with no Deluge hardware involved. The repository holds a mirror of the upstream source at a pinned commit, a short series of marked engine patches, and a host layer that stands in for the Deluge's pads, buttons, encoders and displays. The Push 2's pads, buttons and encoders are mapped to Deluge controls, its display shows the Deluge's OLED screen scaled up, and an Audient EVO 4 carries the audio. An HDMI kiosk shows the song, the transport, the engine's load and a meter strip for each track. The author says it is early: the Push display, MIDI link and pad colours have run on a real Push 2, and some features pass tests but are not yet tried on the hardware. A nightly job opens a pull request to move the upstream pin. It is unofficial and not affiliated with Synthstrom Audible or Ableton.
+status: active
+authors:
+  - name: ericdahl-dev
+    url: https://github.com/ericdahl-dev
+source: https://github.com/ericdahl-dev/DeluQ
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and manual say GPL-3.0 with no "or later" wording, and the LICENSE file is the GPL version 3 text copied from upstream. The mirrored engine files are DelugeFirmware's, whose catalogued entry reports version 3 or later in the source headers.
+homepage: https://ericdahl-dev.github.io/DeluQ/
+distribution: source-only
+requires_stock: Arduino UNO Q, an Ableton Push 2, an Audient EVO 4 and an HDMI monitor
+install_notes: >-
+  There are no release packages. The scripts cross-build in Docker on a development machine and copy the engine and kiosk to the board over SSH; hdmi-kiosk.sh kiosk-only makes the board boot into DeluQ and hdmi-kiosk.sh desktop switches back. The build is for the UNO Q's Linux side, and nothing is flashed to a Deluge or a Push 2.
+brick_risk: false
+tags: [emulator, controller, ui, open-source, sequencer, synth-engine]
+image:
+  url: https://raw.githubusercontent.com/ericdahl-dev/DeluQ/master/site/assets/hdmi-mix-page.png
+  alt: DeluQ HDMI dashboard on black, with a song name, bar.beat 12.3, tempo 100, load, CPU, underrun and output tiles above eight coloured track strips with level bars and names such as TR-808 and SUB BASS
+  credit: ericdahl-dev
+  source_url: https://github.com/ericdahl-dev/DeluQ#readme
+  first_party: true
+versions:
+  - version: master @ 8852f6c
+    date: 2026-12-18
+    url: https://github.com/ericdahl-dev/DeluQ/commit/8852f6c41262af6e480f8685ad4d18a9c18d9461
+    notes: No tagged releases; this is the latest commit.

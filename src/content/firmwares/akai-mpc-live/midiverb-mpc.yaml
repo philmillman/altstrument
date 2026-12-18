@@ -1,0 +1,43 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Midiverb (MPC)
+summary: >-
+  Effect plug-in for 32-bit MPCs and Force: an emulator of the Alesis Midiverb, Midifex and Midiverb II reverbs that needs
+  your own ROM dumps, ported from the Schwung module for Ableton Move.
+description: >-
+  Midiverb runs a 23.4 kHz interpreter for the Alesis Midiverb, Midifex and Midiverb II effect programs. The programs live
+  in the units' EPROMs, which the repository does not contain: you dump your own and put the files in the plug-in's roms
+  folder, and without them audio passes through unchanged. The repository compiles the Schwung module unmodified at a pinned
+  upstream commit and presents it to the MPC plugin wrapper through an adapter, with a generated MPC skin. Its README says
+  it is not affiliated with Akai, inMusic or Ableton.
+status: active
+authors:
+- name: Michael Meneses
+  url: https://github.com/michaelmenesescs
+- name: Charles Vestal
+  url: https://github.com/charlesvestal
+- name: thement
+  url: https://github.com/thement
+source: https://github.com/michaelmenesescs/mpc-schwung-ports
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository's own LICENSE is MIT, copyright Michael Meneses, and covers only the adapters, build scripts, port definitions
+  and skins. The upstream Midiverb module is GPL-3.0-only according to NOTICE.md. The repository ships no Alesis ROM images.
+  NOTICE.md lists each upstream licence, and the upstream licence files ship inside the release zip.
+based_on: ableton-move/schwung-midiverb
+distribution: download
+requires_stock: MPC OS 3.10.1 or later (32-bit MPCs and Force)
+install_notes: >-
+  Releases carry an armv7 zip only, for the 32-bit MPCs (Live, Live II, One, X, Key 61) and the Force; the README lists
+  no 64-bit build. Turn on External Plugin Support under Preferences > Enhancements, unzip the release, copy the folder
+  under portable/ into VST2 Plugins at the root of an MPC drive (MPC OS 3.10.1 or later) and restart, or run install.sh
+  from a root shell; INSTALL.md inside the zip covers both. The README says installing plugins on an MPC is unofficial and
+  to back up first. Copy your own ROM dumps into the plug-in's roms folder.
+brick_risk: false
+tags: [plug-in, effect, reverb, emulator, port]
+versions:
+- version: v0.3.0
+  date: 2026-11-26
+  url: https://github.com/michaelmenesescs/mpc-schwung-ports/releases/tag/schwung-midiverb-vst-v0.3.0
+  notes: Release of the port built from the pinned upstream commit.

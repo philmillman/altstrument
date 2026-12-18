@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+name: LOOM-8 Control
+summary: >-
+  Fork of LOOM-8 that adds a two-way control protocol over USB and Bluetooth LE MIDI, with an Android companion app that
+  works LOOM-8 from an Akai APC Key 25 MK2.
+description: >-
+  Keeps LOOM-8's engines, sequencer and effects and adds the LOOM Control Protocol (LCP v1), which syncs tracks,
+  patterns, scenes, drum steps, parameters, transport, meters and the playhead between the FM-1 and a controller, and mirrors
+  the unit's key LEDs. A pattern can be cloned over the protocol. The Android app shows a dashboard in the FM-1's colours,
+  bridges the APC Key 25 MK2's pads, LEDs, knobs and keyboard, manages scenes and patterns, has a drum step sequencer and
+  switches between USB and Bluetooth by itself. Two firmware builds are released, a standard one and one for FM-1s with the
+  m-card or a FAT32 USB drive. The author merges upstream LOOM-8 releases into the fork and labels each build with the
+  LOOM-8 version it is based on; the latest is based on 0.38 work in progress. The first release also carries changes that free flash and RAM. Releases are marked as release candidates.
+status: active
+authors:
+- name: gabrii
+  url: https://github.com/gabrii
+source: https://github.com/gabrii/fm1-loom-control
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says the firmware as a whole is GPL-3.0-only (COPYING), with most files individually MPL-2.0 (LICENSE, which
+  GitHub reports). LICENSING.md has the upstream credits and per-file provenance from LOOM-8, whose acid engine and 909 kit
+  models are GPL-3.0-only. The repository commits only small test fixtures (.syx and store .bin files) and the Gradle wrapper
+  jar as binary files.
+homepage: https://gabrii.github.io/fm1-loom-control/
+distribution: browser-installer
+install_notes: >-
+  Web installer in Chrome or Edge with the FM-1 on USB, with a separate installer page for the SD build (m-card or FAT32 USB
+  drive), or the .fwsc from the releases page. The README says to back up projects first, that the installer has a backup page
+  and can restore M-VAVE's stock firmware at any time. The Android app is an .apk on the release page (Android 11 or later).
+brick_risk: false
+tags: [groovebox, sequencer, drums, midi, usb-midi, ble-midi, controller-mode, fork]
+versions:
+- version: lc-0.38-rc1
+  date: 2026-12-17
+  url: https://github.com/gabrii/fm1-loom-control/releases/tag/lc-0.38-rc1
+  notes: Merges LOOM-8 up to 0.38 work in progress, adapts the protocol to its new Euclid page, per-drum amp envelope and no-pattern scenes, and updates the Android app. Marked a pre-release.
+- version: lc-0.35-rc1
+  date: 2026-12-13
+  url: https://github.com/gabrii/fm1-loom-control/releases/tag/lc-0.35-rc1
+  notes: First release, based on LOOM-8 0.34 and later work. Adds the protocol over USB and BLE MIDI and the Android app. Marked a pre-release.

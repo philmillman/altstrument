@@ -1,0 +1,61 @@
+device: akai-mpc-live
+also_devices: [akai-mpc-sample]
+name: MPC Guitar
+summary: Insert-effect guitar-cabinet convolver for standalone MPCs and the MPC Sample, written in Rust, with touch wah, split-band drive, tremolo, ducked reverse echo and your own impulse-response WAV files.
+description: >-
+  A native VST2 insert effect for MPC OS whose DSP is a Rust library inside a thin C++ shell on the official MPC Plugin SDK. The main stage is a
+  convolver for cabinet impulse responses that adds no latency, running the first 128 taps directly and the rest as partitioned FFT convolution. The
+  signal runs through an optional touch wah, split-band drive that clips only the highs above 250 Hz, the cabinet, gain and tone, tremolo that can lock
+  to the playhead, a reverse echo that is ducked while the guitar plays, and a dry/wet mix. Six factory cabinets are built in and extra WAV files copied
+  into the plug-in's Content/IRs folder follow them on the Cab control, with up to 64 files. A CHAIN page shows the signal path. On an MPC Sample with
+  firmware 1.4.0 or later it runs as a Knob FX. The repository calls itself a starter project, and the README says the touchscreen use, seek and loop
+  reporting and ARM CPU use still need hardware testing.
+status: active
+authors:
+  - name: jbrisbin
+    url: https://github.com/jbrisbin
+source: https://github.com/jbrisbin/mpc-guitar
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  The LICENSE file is the Apache License 2.0, while the README says the starter derives from the MIT-licensed effect template and framework of the SDK,
+  whose notice is kept in the plug-in README. The six factory impulse responses are third-party cabinet files whose source and licence the repository
+  does not state beyond saying that only redistributable IRs should be added.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later for Knob FX
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Download mpc-guitar-<version>-mpc.zip from the
+  v1.8.1 release or earlier, or build the zip with make package, since v1.9.1 and v1.9.2 are tagged without a zip. Copy the MPC Guitar Project - VST -
+  MPC Guitar folder into VST2 Plugins on a drive and restart. On an MPC Sample, enable Dev Enhancements > Custom Plug-In Support and copy the folder to
+  the microSD card in SD Card Access mode. Delete the folder to remove it.
+brick_risk: false
+tags: [plug-in, effect, fx, rust, sdk, tremolo, reverb]
+versions:
+  - version: v1.9.2
+    date: 2026-12-16
+    url: https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.9.2
+    notes: Bumps the SDK version; the release has no zip attached.
+  - version: v1.9.1
+    date: 2026-12-13
+    url: https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.9.1
+    notes: Adds a dark skin, 2x oversampling for the drive, steadier cabinet CPU use and smoother gain, mix and tone automation; no zip attached.
+  - version: v1.8.1
+    date: 2026-12-06
+    url: https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.8.1
+    notes: Adds DRIVE, a split-band overdrive with a blend control, and a Drive card on the CHAIN page.
+  - version: v1.6.3
+    date: 2026-12-05
+    url: https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.6.3
+    notes: Adds the CHAIN page and a before/after control for the tremolo's place relative to the reverse echo.
+  - version: v1.5.0
+    date: 2026-12-05
+    url: https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.5.0
+    notes: Adds the REVERSE tab with ducked reverse echo, and the TREM page.
+  - version: v1.2.0
+    date: 2026-12-04
+    url: https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.2.0
+    notes: Cuts the factory cabinets from 27 to six distinct ones; the convolver is unchanged.
+  - version: v1.1.0
+    date: 2026-12-04
+    url: https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.1.0
+    notes: Becomes a zero-latency cabinet convolver with 27 factory impulse responses and loadable user IRs.

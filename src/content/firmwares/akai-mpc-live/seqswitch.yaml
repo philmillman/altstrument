@@ -1,0 +1,36 @@
+device: akai-mpc-live
+name: seqSwitch
+summary: Silent plug-in for standalone MPCs that switches every scalaSeq, percSeq and gestureSeq in a project to the same bit from 1 to 32, at once or at the next bar line.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound and sends no MIDI. One page shows 32 bit buttons in eight columns by four rows with a Timing
+  choice of AT ONCE or NEXT BAR, and touching a button tells all the sequencer plug-ins to start that bit at its range start. The amber button is the
+  bit that plays and the blue one the bit waiting for the bar line, and the status line counts the plug-ins that follow it. When the MPC is stopped the
+  plug-ins switch at once. The command passes through a small shared-memory area in /dev/shm, which the README says is not part of the official SDK host
+  contract. The README calls the plug-ins very early development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - seqSwitch folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is mounted
+  noexec and cannot load plug-ins. It only acts on scalaSeq, percSeq and gestureSeq from the same repository.
+brick_risk: false
+tags: [plug-in, sequencer, utility, performance]
+versions:
+  - version: v0.2.0
+    date: 2026-12-14
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/seqSwitch-v0.2.0
+    notes: Renames the 32 sequences as bits and cuts the automatable parameters to two.
+  - version: v0.1.0
+    date: 2026-12-06
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/seqSwitch-v0.1.0
+    notes: First release, with one page of 32 buttons and AT ONCE or NEXT BAR timing.

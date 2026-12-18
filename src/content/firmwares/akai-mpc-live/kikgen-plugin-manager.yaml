@@ -1,0 +1,49 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: KikGen MPC and Force Plugin Manager
+summary: Native C++ on-device manager for VST2 plug-ins, addins, device patches and companion apps on MPC Live, Live II, One, X, Key and Force, with an online catalog, offline package cache, MPC.settings backups and sanity checks, started from an autorun folder.
+description: >-
+  A standalone program in C++17 that draws its own touch interface on the MPC's framebuffer and reads the buttons through ALSA and evdev. It lists catalog entries under Discover, Installed and Updates, filtered by
+  instruments, MIDI, effects, addins, device patches and companion apps, installs and removes them, and can cache every release zip for offline installs. On MPC OS 3.10 and later it uses a VST2 Plugins folder at the
+  root of each external drive and leaves MPC.settings alone; on older systems it registers folders in MPC.settings. The README says it stages MPC.settings edits in RAM, makes backups and commits once on exit, and has
+  a ROLL BACK action, a boot log, and Sanity Checks for orphaned or broken plug-in entries. Since V1.1.2 it runs on firmware as old as MPC 2.15. It is a separate program from the Open MPC Plugin Manager and was written
+  for the Open MPC initiative. The repository holds the sources, a Makefile for ARMv7hf cross-compilation and a ready-made autorun folder with the compiled binary.
+status: active
+authors:
+  - name: TheKikGen (Franck Touanen)
+    url: https://github.com/TheKikGen
+source: https://github.com/TheKikGen/KikGen_MPC_Force_Plugin_Manager
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README has no licence statement; GitHub detects none.
+homepage: https://github.com/TheKikGen/KikGen_MPC_Force_Plugin_Manager
+distribution: download
+requires_stock: MPC or Force OS from 2.15 (V1.1.2 and later); the README's 3.10 behaviour applies on MPC OS 3.10 and later
+install_notes: >-
+  Format a USB drive or SD card as exFAT and copy the release's autorun folder to its root. With the MPC fully started, insert the drive; the script starts the setup and asks for a yes. The V1.2.23 release page has no
+  attached file, so take the autorun.zip from V1.2.15 or the autorun folder in the repository. The program changes MPC.settings, with timestamped backups (the last ten) and a ROLL BACK action in
+  its settings; it does not touch the firmware.
+brick_risk: false
+tags: [utility, platform, loader, backup]
+versions:
+  - version: V1.2.23
+    date: 2026-11-23
+    url: https://github.com/TheKikGen/KikGen_MPC_Force_Plugin_Manager/releases/tag/V1.2.23
+    notes: Scans only external hot-plug drives for plug-ins, can uninstall broken installs, reads the MPC version from the MPC binary and follows the VST2 Plugins folder at the drive root on MPC OS 3.10 and later.
+  - version: V1.2.15
+    date: 2026-11-15
+    url: https://github.com/TheKikGen/KikGen_MPC_Force_Plugin_Manager/releases/tag/V1.2.15
+    notes: Multi-drive VST2 Plugins folders, MPC.settings edits staged in RAM and committed once on exit, and sanity checks.
+  - version: V1.1.7
+    date: 2026-11-08
+    url: https://github.com/TheKikGen/KikGen_MPC_Force_Plugin_Manager/releases/tag/V1.1.7
+    notes: Adds an offline cache of all catalog zips.
+  - version: V1.1.2
+    date: 2026-11-07
+    url: https://github.com/TheKikGen/KikGen_MPC_Force_Plugin_Manager/releases/tag/V1.1.2
+    notes: Fixes for MPC firmware 2.15 and older systems.
+  - version: V1
+    date: 2026-11-05
+    url: https://github.com/TheKikGen/KikGen_MPC_Force_Plugin_Manager/releases/tag/V1
+    notes: First autorun package.

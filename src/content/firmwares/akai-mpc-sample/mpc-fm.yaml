@@ -1,0 +1,33 @@
+device: akai-mpc-sample
+name: mpc-fm
+summary: Prototype FM synth add-on for the MPC Sample 1.3.0.12 that makes a pad play a live four-operator FM engine, loaded next to SampQOL OS from the SD card.
+description: >-
+  A preload that runs beside SampQOL OS and swaps three entries of the sample generator's function table so that a pad holding an
+  "FM carrier" WAV plays a live FM engine instead of the recording. A carrier is a recording of an FM sound with the patch hidden in the
+  lowest bits of its first frames, so on a stock MPC, or without mpc-fm, it just plays as a recording. The engine has four operators, eight
+  algorithms, an envelope per operator and feedback on operator 4, while the filter, envelopes, pad EQ, inserts, mixer, 16 Levels, export
+  and resample stay stock. Version 0.2.0 adds an FM page, opened with Shift and Note Repeat, where B1 to B3 pick the page and K1 to K3 edit
+  and the edits are heard at once and saved as text in MPC-FM-Patches. The README says live FM was tested on the device up to 0.1.6 and
+  the FM page is not yet tested on the device. A crash guard turns FM off for the rest of the boot, and its files are pinned by hash.
+status: active
+authors:
+  - name: ThomasTestaud
+    url: https://github.com/ThomasTestaud
+source: https://github.com/ThomasTestaud/mpc-fm
+source_status: open
+license: unspecified
+license_notes: The repository has no LICENSE file and the README gives no licence. The README says it must never contain SampQOL files, whose licence forbids redistribution.
+distribution: source-only
+requires_stock: MPC Sample firmware 1.3.0.12 with an unchanged official SampQOL OS
+install_notes: >-
+  Build it with make, which fetches a pinned zig toolchain, and make dist writes the autorun folder for the card. Copy that folder to the
+  root of an SD card, then copy the official SampQOL OS autorun folder, unchanged, beside it or inside it, and start the MPC; a line under
+  the SampQOL splash shows whether FM is on. The files are pinned by SHA-256 and, if they do not match, SampQOL starts without FM. Put
+  an autorun/mpcfm/DISABLE file in place to turn it off, or remove the card to return to stock.
+brick_risk: false
+tags: [fm, synth-engine, sampler, mod, prototype]
+versions:
+  - version: main @ a0f7113
+    date: 2026-11-08
+    url: https://github.com/ThomasTestaud/mpc-fm/commit/a0f7113
+    notes: No tagged releases; this is the latest commit, labelled 0.2.0 in the repository, which adds the FM page.

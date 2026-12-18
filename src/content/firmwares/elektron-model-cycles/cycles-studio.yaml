@@ -1,0 +1,36 @@
+device: elektron-model-cycles
+name: Cycles Studio
+kind: tool
+summary: Unofficial Linux x86-64 emulator for the Model:Cycles that runs your own stock OS 1.13 file on the digiemu backend, with a virtual front panel, audio capture, storage snapshots and a read-only CPU debugger.
+description: >-
+  Cycles Studio drives the digiemu ColdFire emulator through a confined worker process, one per session. A Qt desktop
+  shows the Model:Cycles controls, the LCD and its LEDs. Audio Lab analyses the output and exports WAV, MP3 and FLAC, or
+  plays it to one named analog output. A Firmware Manager keeps a private catalog of local OS packages by SHA-256 and
+  boots only verified stock OS 1.13, with disposable or persistent virtual storage and snapshots. The debugger shows
+  registers, stack and memory without stepping or breakpoints, and a headless command checks a stock image through two
+  cold boots and a disposable project save. No firmware is included or accepted from the repository, and the README
+  says emulator results cannot establish that firmware is safe on hardware. The commit history is a single commit and
+  the development notes record AI assistance.
+status: active
+authors:
+  - name: barlasardic
+    url: https://github.com/barlasardic
+source: https://github.com/barlasardic/cycles-studio
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  LICENSE is the GPL-2.0 text and the README and NOTICE say GPL-2.0-or-later for the project's own code. digiemu
+  (GPL-2.0-or-later) and Unicorn/QEMU are downloaded separately at setup, not shipped in the repository.
+distribution: source-only
+requires_stock: Model:Cycles OS 1.13 (official .syx or ZIP you supply)
+install_notes: >-
+  Needs x86-64 Linux, Python 3.11 or newer and uv; scripts/setup.py fetches the digiemu backend. The commands take a
+  local stock OS 1.13 file from outside the checkout. Nothing is written to a Model:Cycles, and the tool never opens a
+  MIDI or USB transport.
+brick_risk: false
+tags: [emulator, research, editor]
+versions:
+  - version: main @ be38c01
+    date: 2026-12-17
+    url: https://github.com/barlasardic/cycles-studio/commit/be38c01
+    notes: No tagged releases; this is the latest commit.

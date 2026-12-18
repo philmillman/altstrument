@@ -1,0 +1,85 @@
+device: donner-pocket-x
+also_devices: [m-vave-blackbox]
+name: YAFX
+summary: >-
+  Guitar effects firmware forked from OpenPocket, without amp or cabinet blocks: pitch and octave effects, guitar-driven
+  synth voices, boosts and fuzz, ten reorderable blocks, scenes, a browser editor and a simulator.
+description: >-
+  Independent fork of isod89's OpenPocket that takes the same hardware in a different direction. It leaves out amp
+  models, neural amps and delay and concentrates on pitch effects (poly octave, pitch shift, whammy, bass simulation),
+  synth voices that follow the guitar (organ, strings, choir, brass, a mono synth), boosts and fuzz, a talk box, filters
+  and modulation. There are ten effect blocks that can be reordered, 26 factory sounds and 26 user slots, and up to three
+  scenes per patch. Patch, Stomp and Scene footswitch modes, a leveller, a limiter and an optional output cabinet and room
+  are included. The pedal can be edited from a browser page, reached over USB MIDI, and also appears as a USB sound card for
+  reamping. Version 0.17.0 adds Bluetooth MIDI input for Program and Control Change, marked alpha. Presets saved with
+  OpenPocket do not load in YAFX. The README says the current release was tried on a BlackBox and not yet on a Pocket X.
+  The repository also contains a simulator that runs the pedal interface and engine on a computer.
+status: active
+authors:
+- name: daverage
+  url: https://github.com/daverage
+source: https://github.com/daverage/yafx
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Stated in the README, with the licence file the same. Board support and the loader are MPL-2.0 (felucca-bsp), the
+  Barlow and Inter fonts are OFL 1.1 and the editor's renderer is MIT; NOTICE.md lists them. As in OpenPocket, the
+  repository commits four binary files from JieLi's Apache-2.0 AC79 SDK (two LLVM bitcode drivers and two config
+  files) and no Donner or M-VAVE firmware.
+homepage: https://daverage.github.io/yafx/
+distribution: browser-installer
+install_notes: >-
+  Open the installer page in desktop Chrome or Edge, connect the pedal over USB, press Connect, check the detected model
+  and press Install. The release has one package for each pedal (PocketX_x.y.z.fwsc and BlackBox_x.y.z.fwsc). The README
+  advises backing up presets and keeping a copy of the official firmware first, and links a recovery guide: a crash-looping
+  BlackBox sits in the chip's mask-ROM USB boot state, from which tools/uboot_rescue.py on a Mac rewrites the app area from
+  the official package, and an SD-card recovery for the Pocket X is in the flash folder.
+brick_risk: false
+tags: [fx, synth-engine, presets, editor, simulator, usb-midi, usb-audio, ble-midi, open-source, fork]
+image:
+  url: https://raw.githubusercontent.com/daverage/yafx/main/docs/screenshots/editor-scenes.png
+  alt: "YAFX browser editor showing the Fuzz + wah preset: a chain of ten coloured effect blocks, the Fuzz Face drive page with Fuzz, Volume, Bias and Transistor settings, and a preset list on the left"
+  credit: daverage
+  source_url: https://github.com/daverage/yafx
+  first_party: true
+versions:
+- version: 0.17.0
+  date: 2026-12-17
+  url: https://github.com/daverage/yafx/releases/tag/v0.17.0
+  notes: Adds Bluetooth MIDI input for Program Change and Control Change, off by default and marked alpha; checked on a BlackBox with macOS only.
+- version: 0.16.0
+  date: 2026-12-17
+  url: https://github.com/daverage/yafx/releases/tag/v0.16.0
+  notes: Adds a bass simulation, a talk box and a mono synth, makes the hum filter a global setting, and adds an effect description and help marks to the editor. The mono synth replaces four square-wave synths, so some presets sound different.
+- version: 0.15.0
+  date: 2026-12-17
+  url: https://github.com/daverage/yafx/releases/tag/v0.15.0
+  notes: New pedal screens showing the chain as coloured tiles, and menus that all work the same way with press to edit. Presets and sound are unchanged.
+- version: 0.14.0
+  date: 2026-12-16
+  url: https://github.com/daverage/yafx/releases/tag/v0.14.0
+  notes: Adds ensemble and choir synth voices and replaces several organ, string, choir and brass types with them, reduces pitch-shift dropouts and DSP load, and adds undo and a load list to the editor.
+- version: 0.13.0
+  date: 2026-12-16
+  url: https://github.com/daverage/yafx/releases/tag/v0.13.0
+  notes: Adds a leveller and limiter that train to the player's level and a tight gate, and makes the installer safer.
+- version: 0.12.0
+  date: 2026-12-15
+  url: https://github.com/daverage/yafx/releases/tag/v0.12.0
+  notes: Adds a cabinet and room for playing into a PA, a second CONTINUUM amp, and lower processor load for several effects.
+- version: 0.11.0
+  date: 2026-12-10
+  url: https://github.com/daverage/yafx/releases/tag/v0.11.0
+  notes: Adds a band-by-band noise reducer in the gate block and tightens CONTINUUM's high-gain low end.
+- version: 0.10.0
+  date: 2026-12-10
+  url: https://github.com/daverage/yafx/releases/tag/v0.10.0
+  notes: Adds the CONTINUUM drive, one preamp that moves from a Vox through a Marshall to a Peavey voicing.
+- version: 0.9.0
+  date: 2026-12-10
+  url: https://github.com/daverage/yafx/releases/tag/v0.9.0
+  notes: Introduces major.minor.patch version numbers (formerly v115) and fixes pitch shift and whammy turning harsh after about six minutes of use.
+- version: v114
+  date: 2026-12-10
+  url: https://github.com/daverage/yafx/releases/tag/v114
+  notes: Adds a full-screen bypass indicator and fixes a timer wrap every 179 seconds, a freeze while SAVED showed, and several editor and store checks.

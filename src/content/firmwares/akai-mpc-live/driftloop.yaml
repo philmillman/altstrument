@@ -1,0 +1,49 @@
+device: akai-mpc-live
+name: driftLoop
+summary: Instrument plug-in for standalone MPCs that loops four parts of WAV files at free speeds, not tied to the tempo, with a resonator, filter, granular and tape-delay effects per voice, LFOs, envelopes and a live-recording page.
+description: >-
+  A native VST2 instrument for MPC OS made for live performance. Four voices each loop a part of a WAV file, switched on and off from pads, with speed
+  from a quarter to four times, forward, reverse or ping-pong direction, random start and end drift, crossfades and drawn envelopes. A STRETCH mode
+  separates pitch from time with the Bungee library. Each voice has its own effects in a fixed chain, a Rings-based resonator, filter, drive, bit crush,
+  sample-rate reducer, amplitude modulation, a Beads-based granular processor and a tape delay, and six modulation sources per voice, two LFOs with 19
+  shapes, two envelopes and two multi-segment envelopes, with a modulation matrix. Loops can also be recorded live, from the companion effect driftLoop
+  In placed on an audio track. The repository calls it a very early development stage. It was tested on an MPC One G2 and the other models are untested.
+  It is loosely based on a Max patch by Philip Meyer.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus. The driftLoop notices list Bungee (MPL-2.0, with Eigen under MPL-2.0 and pffft under a BSD-style licence) and the Mutable
+  Instruments Rings, Beads and stmlib code (MIT, Emilie Gillet), with the source of the Bungee files included unchanged. The repository holds four short
+  test WAV files, whose origin is not stated.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; tested on an MPC One G2
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Download the driftLoop zip from the release,
+  copy the blackdingus - VST - driftLoop folder into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the
+  MPC One G2 is mounted noexec and cannot load plug-ins. The plug-in sends no MIDI itself and runs without the optional paramBridge add-in, which needs
+  developer mode and an SSH install.
+brick_risk: false
+tags: [plug-in, looper, fx, granular, synth-engine, performance, lfo]
+versions:
+  - version: v0.7.0
+    date: 2026-12-14
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/driftLoop-v0.7.0
+    notes: Adds two multi-segment envelopes per voice with up to 16 marks, and a RUN FREE / PLAY choice for each LFO and envelope.
+  - version: v0.6.1
+    date: 2026-12-12
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/driftLoop-v0.6.1
+    notes: Fixes the LFO picture showing the free rate while SYNC is on; v0.6.0 trimmed the automatable parameters from 997 to 510.
+  - version: v0.5.0
+    date: 2026-12-09
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/driftLoop-v0.5.0
+    notes: Adds twelve LFO shapes, among them Perlin, Lorenz, Turing and Bounce, each with its own control.
+  - version: v0.3.1
+    date: 2026-12-06
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/driftLoop-v0.3.1
+    notes: Limits display updates to six per 10 ms to stop clicks in the sound.

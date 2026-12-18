@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+name: fm1-emu USB host fork
+kind: tool
+summary: >-
+  Fork of the fm1-emu emulator that adds a USB host port with a virtual flash drive and a USB Ethernet adapter that can reach the internet, plus a configurable flash chip size, for testing FM-1 firmware that uses USB peripherals.
+description: >-
+  Starting from fm1-emu, the fork's fm1-live command adds a host mode for the emulated USB port. A mass-storage device serves a FAT
+  disk image you give with --disk, and a USB Ethernet adapter puts the firmware on a virtual subnet. With --net internet that
+  subnet is routed to the real network, with --forward to forward host ports to the guest, and --net lan also
+  allows the computer's own addresses. A --flash-size option gives the emulated chip 2 to 16 MiB instead of the FM-1's 1 MiB. The
+  fork also adds a workflow that publishes a rolling development build for each push. Its README is fm1-emu's with a few added
+  lines, and the other options are described in fm1-live --help. The firmware it runs must come from its makers.
+status: active
+authors:
+- name: DimmKirr
+  url: https://github.com/DimmKirr
+source: https://github.com/DimmKirr/fm1-emu
+source_status: open
+license: MIT
+license_notes: >-
+  MIT, copyright Joakim Eriksson, as in fm1-emu. The fork's changes carry no separate notice. Firmware the emulator runs belongs to
+  its authors and is not in the repository.
+distribution: source-only
+install_notes: >-
+  Build the Rust workspace as fm1-emu describes, or take a rolling dev build from the releases page. Nothing is written to a real FM-1.
+brick_risk: false
+tags: [emulator, usb-midi, research, fork]
+versions:
+- version: master @ fd91bb9
+  date: 2026-12-18
+  url: https://github.com/DimmKirr/fm1-emu/commit/fd91bb9f14b6e7ee8b19e23978a2ff9e86e3c1b0
+  notes: No tagged releases of its own; this is the latest commit. The v0.3.0 release page is fm1-emu's, and the v0.0.0 pre-release is an automated development build that CI rebuilds on each push.

@@ -1,0 +1,50 @@
+device: akai-mpc-live
+name: scalaSeq
+summary: Silent monophonic pitch-and-gate sequencer plug-in for standalone MPCs that plays Scala tunings as MIDI on other tracks, with parameter lanes, chance operations and parameter locks.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound and is a port of a Max pitch-and-gate sequencer. Notes have a start, a length, a scale degree and
+  the lanes VEL, GLIDE, RATCH, FADE and DUTY, and the sequencer follows the MPC's song position. For each note it sends the nearest 12-tone note and a
+  pitch bend through its own MIDI port, scalaSeq MIDI Out, so keygroup and OPx-4 tracks play it in tune. Scales come from Scala .scl files in a shared
+  /storage/Scales folder, with the built-in 12-EDO first. There are 32 sequences, called bits, and DRAW, SELECT and ERASE tools, and from 3.0.0 four
+  parameter lanes, chance operations and locks that can set MPC parameters directly through paramBridge. The README calls the plug-ins very early
+  development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - scalaSeq folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is mounted
+  noexec and cannot load plug-ins. The sequences and modulation that set MPC parameters need the optional paramBridge add-in, installed over SSH in
+  developer mode, which restarts the MPC app; without it the plug-in still plays MIDI.
+brick_risk: false
+tags: [plug-in, sequencer, midi, scales, generative]
+versions:
+  - version: v3.3.0
+    date: 2026-12-14
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaSeq-v3.3.0
+    notes: Adds a second Q-Link that moves the parameter list by a page.
+  - version: v3.2.0
+    date: 2026-12-09
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaSeq-v3.2.0
+    notes: Reads scales from the shared /storage/Scales folder and starts the list with built-in 12-EDO.
+  - version: v3.1.0
+    date: 2026-12-06
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaSeq-v3.1.0
+    notes: Follows the seqSwitch plug-in and adds the DRAW, SELECT and ERASE tools and multi-note selection.
+  - version: v3.0.0
+    date: 2026-12-04
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaSeq-v3.0.0
+    notes: Adds paramBridge so lanes and locks set MPC parameters directly, four parameter lanes and the PARAM and P MAX chance operations.
+  - version: v2.9.0
+    date: 2026-11-25
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaSeq-v2.9.0
+    notes: Adds copy and paste of a note and drawing a lane with the Q-Links.

@@ -1,0 +1,33 @@
+device: akai-mpc-sample
+kind: tool
+name: mpcsample-kit-converter
+summary: Python command-line tool that turns the .xpm kits of installed Akai MPC expansion packs into ready-to-play .xpj projects for the MPC Sample, one project per kit.
+description: >-
+  A single-file Python script that reads the kit definitions and WAVs of expansion packs in the MPC software's Content folder and writes each kit as a
+  self-contained .xpj project beside a ProjectData folder with its WAV files. It maps every pad to its sample, keeps mute groups and multi-layer pads,
+  reads the BPM from the kit's filename, embeds the demo groove when an .sxq file sits next to the .xpm, and sets sample start and end points. One kit,
+  one expansion or all expansions can be converted, with name filters, a dry run and parallel workers. It needs a template .xpj saved from the user's
+  own MPC Sample, which the .gitignore keeps out of the repository, and only the Python standard library. The tool converts the user's installed packs
+  and the repository holds none of their audio.
+status: active
+authors:
+  - name: ab1428x
+    url: https://github.com/ab1428x
+source: https://github.com/ab1428x/mpcsample-kit-converter
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT with no named copyright holder.
+distribution: source-only
+requires_stock: Python 3.10 or later; an .xpj project saved on the user's MPC Sample as a template; installed MPC expansion packs
+install_notes: >-
+  Save an empty project on the MPC Sample, copy its .xpj into the template folder as device_template.xpj, then run mpc_kit_converter.py with Python 3,
+  for example with --list-expansions to see the installed packs and --dry-run to preview before converting. Copy the generated .xpj files and their
+  ProjectData folders to the MPC Sample's drive. Nothing is installed on the device.
+brick_risk: false
+tags: [converter, sampler, python, cli, drums]
+versions:
+  - version: main @ 7a3a1f1
+    date: 2026-06-06
+    url: https://github.com/ab1428x/mpcsample-kit-converter/commit/7a3a1f1240e916c67cc14d708ce79ad18bfc0acb
+    notes: No tagged releases; this is the latest commit.

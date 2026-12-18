@@ -1,0 +1,42 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Recorder
+summary: Insert-effect master recorder for standalone MPCs that passes the full-float mix through untouched and records it to a 24-, 16- or 8-bit stereo WAV with arm, record and stop controls and a length cap up to two hours.
+description: >-
+  A native VST2 insert effect for MPC OS meant for the master bus. The audio passes through with no gain, filter or added delay, and the README says its
+  build keeps the host's floats where the stock wrapper would reduce a bus to 16 bits. Max Length offers 5, 10, 20, 30 or 60 minutes or two hours, WAV
+  Format offers 24-bit, 16-bit and 8-bit stereo PCM with dither, and Arm, Record and Stop run from the screen and the first Q-Link column. It checks
+  free space before a take and stops before the last 64 MB, stops with a warning when the card is too slow, rewrites the WAV header about once a second
+  so a power cut still leaves a loadable file, and never overwrites a file. Takes go to a Recorder folder on the drive the plug-in loaded from. The
+  README says version 1.1.0 was tested on a Gen 1 MPC One with MPC OS 3.10.1.12, and that Gen 2 and other Gen 1 models are untested.
+status: active
+authors:
+  - name: stampman3000-jpg
+    url: https://github.com/stampman3000-jpg
+source: https://github.com/stampman3000-jpg/mpc-recorder
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says Recorder is GPL-3.0-only, and the LICENSE file is the GPL version 3 text. The compiled plug-in includes the MIT-licensed VST2 wrapper
+  of open-mpc/mpc-vst-plugins, whose notice is in NOTICE.md.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Install it from the Open MPC Plugin Manager,
+  or unzip the armv7 zip for Gen 1 or the aarch64 zip for Gen 2 and copy the Stampman3000 - VST - Recorder folder from portable into a VST2 Plugins
+  folder at the root of a drive, then restart. Insert it on the master. Building needs Docker and a checkout of open-mpc/mpc-vst-plugins.
+brick_risk: false
+tags: [plug-in, utility, effect]
+versions:
+  - version: v1.2.0
+    date: 2026-12-17
+    url: https://github.com/stampman3000-jpg/mpc-recorder/releases/tag/v1.2.0
+    notes: Enlarges the WAV Format keys, the input legend and the peak meter on the screen.
+  - version: v1.1.0
+    date: 2026-12-05
+    url: https://github.com/stampman3000-jpg/mpc-recorder/releases/tag/v1.1.0
+    notes: Adds a two-hour maximum length, 16-bit and 8-bit WAV with dither, and an input meter.
+  - version: v1.0.0
+    date: 2026-12-03
+    url: https://github.com/stampman3000-jpg/mpc-recorder/releases/tag/v1.0.0
+    notes: First release, recording a 24-bit stereo WAV with arm, record and stop.

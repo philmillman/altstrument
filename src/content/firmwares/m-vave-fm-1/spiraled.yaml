@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: SPIRALED
+summary: >-
+  Monophonic synth forked from MONSUN: a voice built on a logarithmic spiral, four switchable filters, two routable
+  envelopes and three modulators that can modulate each other, with MONSUN's effects; no sequencer.
+description: >-
+  Fork of MONSUN that replaces its oscillators with the author's Spiral voice, taken from their 2025 Max for Live
+  synth: three saws, one multiplied by a logarithmic spiral and run through a filter whose coefficients are driven
+  by audio, then clipped. It adds a filter switch between a ladder (MONSUN's), an MS-20 style filter, a clean
+  state-variable filter and a diode ladder, each with its own character page. There are two ADSR envelopes and three
+  modulators with their own levels to 21 destinations, including each other, and a wandering LFO with jitter and
+  smoothing. MONSUN's distortion, modulation, delay, tape and reverb effects stay, with a reorderable chain and a FREEZE
+  that holds the delay. MONSUN's sequencer, drum machine, STORM and HOLD are removed, so it is played from the keys or
+  over MIDI. The README calls it unofficial and a work in progress. It takes tempo from incoming MIDI clock and has
+  no releases yet; GitHub Actions builds an installable .fwsc and a .rfm1 on each push.
+status: active
+authors:
+- name: blisterpop
+  url: https://github.com/blisterpop
+source: https://github.com/blisterpop/Spiraled
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  Stated in the README and the LICENSE file. MONSUN is by swtdr34mz and the Spiral voice and the changes are by
+  blisterpop. CREDITS.md lists fm1-base and felucca-bsp (MPL-2.0), the Terminus fonts (SIL OFL 1.1) and three
+  Apache-2.0 JieLi SDK files that are fetched at build time.
+distribution: source-only
+install_notes: >-
+  No release page yet. The README says the GitHub Actions run on each push and pull request builds the .fwsc
+  (spiraled-firmware) and a .rfm1 for the players as run artifacts, and that releases will come from a hand-pushed
+  v tag. A local build needs the fm1-base submodule (git clone --recursive) and its build.py. The README gives no
+  install or recovery steps; the FM-1's ROM boot mode applies as for other FM-1 firmware.
+brick_risk: false
+tags: [synth-engine, mono, filter, fx, lfo, oscillator, midi, fork]
+versions:
+- version: main @ efde00b
+  date: 2026-12-18
+  url: https://github.com/blisterpop/Spiraled/commit/efde00b8ac585b11880999abe1ff8c604da548df
+  notes: No tagged releases; this is the latest commit.

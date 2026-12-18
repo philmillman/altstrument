@@ -1,0 +1,65 @@
+device: akai-mpc-live
+also_devices: [akai-mpc-sample]
+name: HarmonicFet
+summary: >-
+  Insert effect plug-in for standalone MPCs that blends an even-harmonic and an odd-harmonic generator under the untouched
+  dry signal, in parallel or serial, stereo or mid/side, with a BENT page of circuit bends.
+description: >-
+  HarmonicFet has two generator circuits whose distortion products are mixed under the dry signal. The 2ND section makes
+  even harmonics, a pure second harmonic at low drive and an octave-up crush when pushed. The 3RD section makes odd harmonics,
+  a pure third at low drive and a symmetric hard clip when pushed. Each section has drive, level, a gentle low-pass on the
+  harmonics only, a focus band (full, low, mid or high) and a choice of channels to work on. The sections can run in parallel
+  or in series, in stereo or mid/side, and a Listen To control can solo the added harmonics, the mid or the side. Quality
+  is HQ with 2x oversampling or Eco, and the dry path has zero latency. The BENT page has seven circuit bends and a Bend
+  switch, and with Bend down the plug-in is the stock one. The README says it is modelled on the Vertigo Sound VSM-3 Mix
+  Satellite and is an unofficial tribute, that it is Twin Harmonic renamed and reworked with the same plug-in id, and that
+  version 1.2.0 was tried on an MPC Key 61 with MPC OS 3.10.1.12.
+status: active
+authors:
+- name: GreasyCratez
+  url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/HarmonicFet
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez, and the README says all DSP is original. Skin fonts are under the SIL
+  OFL (texts in tools/fonts). The half-band filter coefficients are the public-domain set from musicdsp.org. Vertigo Sound
+  and VSM-3 are trademarks of their owner.
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support, then restart.
+  Unzip the release's mpc-sdk zip and copy the folder GreasyCratez - VST - HarmonicFet into a folder named VST2 Plugins
+  at the root of an MPC drive, restart, and add it as an insert effect under External VST Plugins. The README says the one
+  folder serves 32-bit and 64-bit MPCs. Delete the folder to remove it. On an MPC Sample it runs as a Knob FX and needs
+  firmware 1.4.0 or later with Custom Plug-In Support switched on under MIDI Config > Dev Enhancements (Beta); copy the
+  folder to the microSD card in SD Card Access mode. If Twin Harmonic is installed, delete its folder GreasyCratez - VST
+  - Twin Harmonic first, because both use one plug-in id. The README says reopening Twin Harmonic projects and the MPC Sample
+  mapping have not been tried on hardware.
+brick_risk: false
+tags: [plug-in, effect, fx, distortion, emulator]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/HarmonicFet/main/docs/screenshots/harmonicfet.png
+  alt: >-
+    HarmonicFet's MAIN page, a gold rack panel with 2nd and 3rd Harmonic rows of Drive, Level, Shape and Focus, a master
+    row of Input, Mix, Output and Listen To, and Path, Stereo and Quality switches
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/HarmonicFet#readme
+  first_party: true
+versions:
+- version: v1.2.2
+  date: 2026-12-14
+  url: https://github.com/GreasyCratez/HarmonicFet/releases/tag/v1.2.2
+  notes: Replaces the logo on the panel and refreshes the screenshot; sound and parameters are unchanged.
+- version: v1.2.1
+  date: 2026-12-13
+  url: https://github.com/GreasyCratez/HarmonicFet/releases/tag/v1.2.1
+  notes: >-
+    Picking a preset in the MPC's PRESET menu now moves the on-screen knobs to the preset's values; the sound is unchanged.
+- version: v1.2.0
+  date: 2026-12-08
+  url: https://github.com/GreasyCratez/HarmonicFet/releases/tag/v1.2.0
+  notes: >-
+    First public release, renamed from Twin Harmonic with a new panel skin, crash hardening, and the BENT page with five
+    Bent programs.

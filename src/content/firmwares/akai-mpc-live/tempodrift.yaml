@@ -1,0 +1,36 @@
+device: akai-mpc-live
+name: tempoDrift
+summary: Insert-effect plug-in for standalone MPCs that changes the project tempo from marks, a drawn curve, random drift or a macro while the audio passes through unchanged.
+description: >-
+  A native VST2 insert effect for MPC OS that needs paramBridge 0.4.1 or later and sets the MPC tempo through it. It can sit on any insert slot of a
+  track, submix or the main output. A MODE switch at the top of every page picks one source at a time, OFF, MARKS, CURVE, DRIFT or MACRO, and it starts
+  OFF, which sends nothing. MARKS, CURVE and DRIFT follow the song position and change the tempo only while the sequence plays, while MACRO also works
+  when it is stopped, and the tempo can be absolute or relative to a base. It counts beats itself because the MPC changes the song position it reports
+  when the tempo changes. The README calls the plug-ins very early development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; paramBridge 0.4.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - tempoDrift folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is mounted
+  noexec and cannot load plug-ins. It needs the paramBridge add-in, version 0.4.1 or later, installed over SSH in developer mode.
+brick_risk: false
+tags: [plug-in, utility, midi, generative, fx]
+versions:
+  - version: v0.1.1
+    date: 2026-12-14
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/tempoDrift-v0.1.1
+    notes: Makes the MODE and LEARN TEMPO buttons 40 pixels high.
+  - version: v0.1.0
+    date: 2026-12-12
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/tempoDrift-v0.1.0
+    notes: First release, with OFF, MARKS, CURVE, DRIFT and MACRO modes.

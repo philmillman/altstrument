@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+runs_on: [trimui-brick, trimui-brick-pro]
+name: fm1-emu Brick port
+kind: tool
+summary: >-
+  Fork of fm1-emu that runs FM-1 firmware packages in real time on a TrimUI Brick or Brick Pro under KNULLI, with an ARM64 translating engine, a firmware picker with a Firmware Hub tab, button layers for the panel and USB MIDI and audio.
+description: >-
+  Adds two crates to fm1-emu 0.6.0: fm1-eng, which translates FM-1 code to ARM64, and fm1-brick, a native port that draws the
+  FM-1's screen, plays its audio and maps the handheld's buttons to the panel (L2 for the function buttons, R2 for the knobs, both for the
+  keys). It also changes fm1-emu's decoder, JIT and core 1 handling and models slow peripherals at a higher level. A picker lists local
+  packages and the Firmware Hub's catalogue, downloading from the makers' GitHub releases with a SHA-256 check, keeps one flash save per
+  package and boots recent firmwares behind the picker. On the Brick Pro the LEDs show the held layer. A USB MIDI keyboard
+  plays the firmware, and connected to a computer the handheld appears as a MIDI and audio device. The README gives measured speeds from
+  1.0 times real time for SHRUB, Felucca and SLOOP, to 0.87 for Melodee, which does not keep up yet. It includes no firmware.
+status: active
+authors:
+- name: Allan Noer (noerdk)
+  url: https://github.com/noerdk
+source: https://github.com/noerdk/fm1-emu
+source_status: open
+license: MIT
+license_notes: >-
+  MIT twice: Joakim Eriksson's notice for fm1-emu and Allan Noer's LICENSE-FORK for the fork's changes and its two new crates. Both
+  notices must stay with copies and binaries. The picker's Barlow and Press Start 2P fonts are SIL OFL 1.1. No firmware is
+  in the repository.
+distribution: source-only
+install_notes: >-
+  No prebuilt release. Build fm1-brick on an Apple-silicon Mac with Rust and Zig (crates/fm1-brick/build.sh), then copy FM-1.sh and the
+  binary into roms/ports on the KNULLI share partition and add your own .fwsc packages, or download them in the HUB tab. Nothing is
+  written to a real FM-1.
+brick_risk: false
+tags: [emulator, handheld, usb-midi, usb-audio, fork]
+versions:
+- version: master @ 1c43c11
+  date: 2026-12-17
+  url: https://github.com/noerdk/fm1-emu/commit/1c43c116d5a3faa6e5f1218b594fd60785c71f39
+  notes: No tagged releases; this is the latest commit.

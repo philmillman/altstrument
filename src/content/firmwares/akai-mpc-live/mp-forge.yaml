@@ -1,0 +1,78 @@
+device: akai-mpc-live
+also_devices: [akai-mpc-sample]
+kind: tool
+name: MP Forge
+summary: >-
+  Free desktop app for macOS, Windows and Linux that has an AI model of your choice write an MPC plug-in from a description,
+  builds it with Akai's MPC Plugin SDK, runs safety checks and sends it to a drive in the MPC.
+description: >-
+  MP Forge is a Tauri desktop app with a Rust engine. The user describes an instrument or effect, remixes a plug-in from
+  the Open MPC catalog, or asks for a surprise, and an AI model writes the plug-in using Akai's MPC Plugin SDK. MP Forge
+  builds it for every MPC, shows the plug-in's MPC screen and plays the real plug-in on the computer, then runs twelve safety
+  checks, and a plug-in that fails them cannot be sent. Up to five plug-ins can be worked on at once, each with its own
+  model, and a version is kept before every change. The models are Claude, ChatGPT, OpenAI, Google, xAI, Mistral, DeepSeek
+  or OpenRouter through the user's own account, or local models through Ollama. A plug-in goes over the network to a USB
+  drive or SD card in the MPC, never to its built-in storage, and a project can be exported to share and prepared for listing
+  in the Open MPC catalog. For the MPC Sample it can also make apps that take over the whole device, and Knob FX; the README
+  calls this experimental. The installers were not signed as of 0.1.16, so macOS and Windows warn at the first start, and
+  the README says Linux is tested only by automated tests.
+status: active
+authors:
+- name: Forge Audio
+  url: https://github.com/Forge-Audio
+source: https://github.com/Forge-Audio/mp-forge
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README says version 3 or later. The README says it is independent of
+  Akai and inMusic and does not include Akai's firmware, plug-ins or sounds; it fetches Akai's SDK at the version in sdk.pin.
+homepage: https://forge-audio.github.io/mp-forge/
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with External Plugin Support on; a USB drive or SD card in the MPC
+install_notes: >-
+  Download the installer for macOS, Windows or Linux from a release or the website's download page. MP Forge checks what
+  it needs and fetches Python and Akai's build tools itself, and offers to set up Claude Code if that model is chosen. It
+  needs an account with an AI service or Ollama. On the MPC turn on External Plugin Support under Preferences > Enhancements
+  (Beta). Apps for the MPC Sample need the SampleBoot boot menu on the SD card, and MP Forge writes only to the card, never
+  to the device's own storage.
+brick_risk: false
+tags: [sdk, plug-in, generative, editor, mod]
+video:
+  url: https://youtu.be/mRqsBG5l61k
+  title: >-
+    MP Forge: describe a plugin, play it on your MPC (free and open source)
+  credit: Forge Audio
+  first_party: true
+  found_via: https://github.com/Forge-Audio/mp-forge#readme
+versions:
+- version: v0.1.16
+  date: 2026-12-08
+  url: https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.16
+  notes: >-
+    Adds a sheet that installs and signs in to Claude Code from inside the app, and a ChatGPT sign-in that needs no separate
+    Codex install.
+- version: v0.1.13
+  date: 2026-11-25
+  url: https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.13
+  notes: >-
+    MPC Sample apps can hear the device microphone and line in and drive the level lights; the app is built on Akai's newer
+    SDK that knows the MPC Sample.
+- version: v0.1.9
+  date: 2026-11-24
+  url: https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.9
+  notes: >-
+    Adds self-updating from GitHub and experimental apps for the MPC Sample, sent over USB or written to an SD card.
+- version: v0.1.5
+  date: 2026-11-18
+  url: https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.5
+  notes: >-
+    Fixes the steps for listing a plug-in on Open MPC and hands over network plug-ins with all of their network code.
+- version: v0.1.1
+  date: 2026-11-17
+  url: https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.1
+  notes: >-
+    First version tested by hand on Windows as well as a Mac; adds up to five plug-ins at once and a model per plug-in.
+- version: v0.1.0
+  date: 2026-11-16
+  url: https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.0
+  notes: First release.

@@ -27,9 +27,10 @@
  *   - for repos with no releases, tags (dated by their commit), with
  *     `notes: Git tag; no GitHub release page.` as CONTRIBUTING asks;
  *   - not dated before the newest date in versions[];
- *   - tagged the way the entry's versions are: the same words around the numbers
- *     (other components of a monorepo, e.g. `smk-` builds in an FM-1 repo, are
- *     skipped).
+ *   - tagged the way the entry's versions are: the same words around the numbers,
+ *     and, when its rows link tags with a component prefix, that whole prefix,
+ *     digits included (other components of a monorepo, e.g. `smk-` builds in an
+ *     FM-1 repo or `king-ex75-` next to `king-ex65-`, are skipped and reported).
  * Entries are left alone, and reported, when the repo's recent releases don't
  * include the anchor and nothing is dated to compare with, when the top version is
  * a `<branch> @ <sha>` commit (switching to releases needs a person), when
@@ -61,8 +62,8 @@ import {
   GITHUB_SOURCE,
   isoDay,
   listed,
+  ownTags,
   SWEEP_SKIP_REPOS,
-  tagInUrl,
   versionSpelling,
   type VersionRow,
 } from '../lib/releases.ts';
@@ -266,18 +267,8 @@ function plan(entry: Entry, refs: RepoRefs): Outcome {
       ? { ...out, held: `none of the repo's ${candidates.length} most recent ${fromTags ? 'tags' : 'releases'} is in versions[] and no version is dated, so it is unclear which are new` }
       : out;
   }
-  // Monorepos tag several components: `smk-1.2`, `palindrome-v1.1`, `v0.46-smk37`, plain `v0.6.0`.
-  // Take only tags whose words (letters other than a lone v) match a listed version's, as
-  // written or as tagged in its URL, or all appear in the entry's own name.
-  const words = (tag: string) => [...new Set(tag.toLowerCase().match(/[a-z]+/g) ?? [])].filter((w) => w !== 'v').sort();
-  const known = new Set(
-    entry.versions.flatMap((v) => [v.version, tagInUrl(v.url)].filter((x): x is string => !!x).map((x) => words(x).join(' '))),
-  );
-  const ownName = `${entry.repo.split('/')[1]} ${entry.name}`.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const ours = (tag: string) => {
-    const w = words(tag);
-    return known.has(w.join(' ')) || (w.length > 0 && w.every((x) => ownName.includes(x)));
-  };
+  // Monorepos tag several components: `smk-1.2`, `palindrome-v1.1`, `v0.46-smk37`, plain `v0.6.0` (see ownTags).
+  const ours = ownTags(entry.versions, entry.repo.split('/')[1], entry.name);
   // Follow the entry's spelling: `1.1.1` for tag v1.1.1, `0.9.77` for loaf-v0.9.77, `build 851` for build-851.
   const spell = versionSpelling(entry.versions);
   // Pre-releases count when the entry already lists one.

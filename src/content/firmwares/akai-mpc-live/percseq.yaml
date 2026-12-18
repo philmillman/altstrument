@@ -1,0 +1,45 @@
+device: akai-mpc-live
+name: percSeq
+summary: Silent 16-row hit sequencer plug-in for standalone MPCs with a playhead per row, chance operations, flams and sample reverse that plays drum tracks and chopped samples as MIDI.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound and is the percussion counterpart of scalaSeq. A bit has 16 rows, each one MIDI note such as a
+  drum pad or a chop slice, and every row has its own Rate, Steps, range, direction and swing, so rows of different lengths make polyrhythms. Hits have
+  a start, a length and the lanes VEL, RATCH, FADE and DUTY. Chance operations draw from a sound pool, with flam and sample reverse, and from 2.0.0
+  there are four parameter lanes per row and eight locks per hit that can set MPC parameters through paramBridge. It plays through its own MIDI port on
+  a drum track and follows the seqSwitch plug-in. The README calls the plug-ins very early development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - percSeq folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is mounted
+  noexec and cannot load plug-ins. The sequences and modulation that set MPC parameters need the optional paramBridge add-in, installed over SSH in
+  developer mode, which restarts the MPC app; without it the plug-in still plays MIDI.
+brick_risk: false
+tags: [plug-in, sequencer, drums, midi, generative]
+versions:
+  - version: v2.2.0
+    date: 2026-12-14
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/percSeq-v2.2.0
+    notes: Adds a second Q-Link that moves the parameter list by a page.
+  - version: v2.1.0
+    date: 2026-12-06
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/percSeq-v2.1.0
+    notes: Follows the seqSwitch plug-in and adds the DRAW, SELECT and ERASE tools and multi-hit selection.
+  - version: v2.0.0
+    date: 2026-12-04
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/percSeq-v2.0.0
+    notes: Adds paramBridge so lanes, locks and chance operations set MPC parameters directly, four lanes per row and eight locks per hit.
+  - version: v1.4.0
+    date: 2026-11-25
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/percSeq-v1.4.0
+    notes: Adds copy and paste of a hit, Max Steps and Restart settings and drawing a lane with the Q-Links.

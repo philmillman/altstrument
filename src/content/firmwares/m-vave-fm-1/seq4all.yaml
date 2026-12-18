@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: seq4all
+summary: >-
+  MIDI sequencer firmware that makes no sound and plays your synths, drum machines and DAW over USB, Bluetooth and USB
+  host: an 8-track step sequencer, a particle box, chord progressions, melodies, chance music and a breakbeat drummer.
+description: >-
+  Seven modes share the FM-1's panel: STEPS is eight tracks of up to 64 steps, each with its own length, rate and direction,
+  chance, rolls, conditions, chords, CC and Euclid fills; BUBBLES is a physics box where each bounce plays a note in the
+  scale; MOODS plays famous chord progressions with modifiers; TUNES composes melodies over the chords; SONG joins the two;
+  DICE is chance music with a Turing machine, Markov chains and random walks; and DRUMMER chops classic breaks. A first-start
+  choice names scales and chords either by feel or in music-theory terms. Every part has its own MIDI channel, ports, velocity
+  mode, note range and transposition, with clock in or out and drum maps for GM, TR-8S and Volca Beats. The same core also builds
+  as a native Linux program for the Anbernic R36 Ultra and other PortMaster handhelds, and as an Apple silicon Mac app; the
+  v0.11 pre-release holds only that R36 zip. The FM-1 firmware is not published as a package and is built from source on fm1-base.
+status: active
+authors:
+- name: kimschultzdev
+  url: https://github.com/kimschultzdev
+source: https://github.com/kimschultzdev/seq4all
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README and firmware.json give GPL-3.0-or-later and the LICENSE file is the GPL-3.0 text. fm1-base, a git submodule,
+  is MPL-2.0. The R36 and Mac builds use SDL2 (zlib), stb libraries (public domain or MIT) and the Barlow font (SIL OFL 1.1).
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+install_notes: >-
+  Build with docs/BUILDING.md: the fm1-base submodule, JieLi's toolchain and AC79 SDK (Docker or a Linux VM on a Mac) produce
+  app/build/seq4all.fwsc, which tools/fm1_install.py installs over USB-MIDI. The author calls the project in development and
+  no FM-1 package is released. The R36 build is a zip to unpack into ports/ and writes nothing to the handheld's firmware.
+brick_risk: false
+tags: [sequencer, midi, generative, chords, euclidean, drums, performance, bluetooth, handheld]
+image:
+  url: https://raw.githubusercontent.com/kimschultzdev/seq4all/main/docs/img/steps.png
+  alt: "seq4all STEPS page on a glossy blue background with soap bubbles: eight coloured tracks of 16 steps, tempo 124, and loop, rate, swing and shift values at the bottom"
+  credit: kimschultzdev
+  source_url: https://github.com/kimschultzdev/seq4all
+  first_party: true
+versions:
+- version: v0.11
+  date: 2026-12-17
+  url: https://github.com/kimschultzdev/seq4all/releases/tag/v0.11
+  notes: Pre-release marked in development. The only asset is the R36 Ultra and PortMaster app; the FM-1 firmware is built from source.

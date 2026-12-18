@@ -1,0 +1,42 @@
+device: akai-mpc-live
+name: paramBridge
+summary: Add-in for the MPC app on the MPC One G2 that lets plug-ins and a command-line tool set and read MPC parameters of drum, keygroup and plug-in tracks directly, without MIDI Learn.
+description: >-
+  A shared library that the MPC app loads, installed over SSH under /data/mpc-addins, together with a command-line tool, pbctl. It reaches pad and
+  program parameters of drum tracks, keygroup parameters and the parameters of VST and built-in plug-ins, and can read or set a value, ramp it over
+  time, list tracks and parameters and read the current sequence and its tempo. The plug-ins percSeq, scalaSeq, scalaMPE, gestureSeq, scalaCV, driftMod
+  and tempoDrift from the same repository use it, and it can also be loaded at app start through a loader setting in /run. Parameter tables were read
+  from the running app. It does nothing on any MPC OS build other than 3.10.1.12, and the README says other Gen 2 models are untested. A disabled file
+  switches it off and an uninstall script removes it.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC One G2 on MPC OS 3.10.1.12; developer mode (SSH)
+install_notes: >-
+  Save the project, turn on developer mode on the MPC by tapping the version, serial number and firmware version values in Preferences > Info, unzip the
+  release and run install.sh from a computer with ssh. It copies param_bridge.so and pbctl to /data/mpc-addins/paramBridge, asks before restarting the
+  MPC app and keeps one previous version for install.sh --rollback. Create a file named disabled in that folder to turn it off, or run uninstall.sh to
+  remove it.
+brick_risk: false
+tags: [platform, utility, midi, sdk]
+versions:
+  - version: v0.5.0
+    date: 2026-12-12
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/paramBridge-v0.5.0
+    notes: Adds API version 5 with reading of the current sequence and any sequence's stored tempo.
+  - version: v0.3.7
+    date: 2026-12-05
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/paramBridge-v0.3.7
+    notes: Fixes a 0.3.6 regression in which the track list came back empty and plug-ins could not assign parameters.
+  - version: v0.3.5
+    date: 2026-12-04
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/paramBridge-v0.3.5
+    notes: Adds the install and uninstall scripts that install, update, roll back and remove it over SSH.

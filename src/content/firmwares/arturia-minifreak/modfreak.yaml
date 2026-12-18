@@ -1,0 +1,27 @@
+device: arturia-minifreak
+name: modfreak
+summary: >-
+  Reverse-engineering notes, Python tools and a browser patcher for MiniFreak firmware 5.0.1, with small patch-file mods: a wider oscillator-page volume bar and a Shift plus step shortcut that sets the MIDI output channel.
+description: >-
+  modfreak documents the MiniFreak update package, which is an uncompressed ZIP of seven images with a checksum header and no signature, plus the dual-core STM32H7 layout, the parameter table and the display protocol. Mods are distributed as patch files that change bytes in the main Cortex-M4 image or append new code to it, never as modified firmware. A browser patcher takes the owner's own official package, applies the chosen mods locally and produces a .mnf that is loaded with MiniFreak V, and a Python script does the same on the command line. The mods so far are a menu label test, an oscillator page layout change, a MIDI channel shortcut that is saved across power cycles and two diagnostic builds, all for firmware 5.0.1.2787. The repository holds no Arturia firmware, only the patches' own code and the few original bytes each one checks. The README says the analysis and tools were developed with Claude as co-author, and that the project is independent of Arturia.
+status: active
+authors:
+  - name: durchgemacht
+    url: https://github.com/durchgemacht
+source: https://github.com/durchgemacht/modfreak
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README gives GPL-3.0-or-later for everything except the mods folder, which is MIT so that patch payloads inside Arturia's proprietary firmware raise no GPL conflict, and the Inter font in docs/fonts, which is SIL OFL 1.1. The firmware itself stays Arturia's property and is not included.
+homepage: https://durchgemacht.github.io/modfreak/
+distribution: patch-your-own
+requires_stock: MiniFreak firmware 5.0.1.2787 from Arturia (all mods target it)
+install_notes: >-
+  Download the official 5.0.1 package from Arturia, build a patched .mnf with the web patcher or tools/build_mnf.py, back up your presets, then flash it from MiniFreak V under Firmware Update, Upload from file. The mods change only the Cortex-M4 and Cortex-M7 images, not the UI controller images that the bootloader key combination probably depends on. To go back, flash the official package the same way; if the unit does not start, hold Shift and Octave down while switching on to reach the update mode, which the author tested with the original firmware. The README warns that modified firmware is at your own risk.
+brick_risk: false
+tags: [patcher, research, web, ui, midi, open-source]
+versions:
+  - version: main @ ba50da8
+    date: 2026-12-17
+    url: https://github.com/durchgemacht/modfreak/commit/ba50da8ae8c699b05fbefde7a1c479e20daf7d5f
+    notes: No tagged releases; this is the latest commit.

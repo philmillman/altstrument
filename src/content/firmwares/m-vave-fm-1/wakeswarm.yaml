@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: WakeSwarm
+summary: >-
+  Pre-alpha test build of a synth for the FM-1 where a swarm of voices flies to the chord you play, drawn as rings on the screen, with a browser version and a web installer.
+description: >-
+  Fork of the author's Overfall FM, which is built on Felucca 1.8.4. The sound engine and screens are replaced by a swarm of voices that sleeps until a key is touched, then moves each voice to the nearest note of the chord. Every ring on the screen is a pitch that sounds. Holding REC lets the swarm climb away from the chord and releasing it drops the voices back, PLAY puts it to sleep, and four knobs set the swarm's level, how loosely it holds to the chord, the lights and the brightness. MIDI notes over USB and TRS play it too. The README calls it a test build with a readout of the FM-1's load; the beat, a bass and a memory of what was played are listed as coming next. Boot, USB, the update and the way back are kept as in Overfall FM. The project site has a browser version of the firmware and a web installer.
+status: active
+authors:
+- name: delirioux
+  url: https://github.com/delirioux
+source: https://github.com/delirioux/wakeswarm
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL version 3 text and LICENSING.md says GPL-3.0-only, as for Overfall FM and Felucca. The hardware layer is felucca-bsp under MPL-2.0, and bundled ports, fonts and CC0 piano samples keep their own licences (LICENSES/, CREDITS.md).
+homepage: https://delirioux.github.io/wakeswarm/dev/install/
+based_on: m-vave-fm-1/overfall-fm
+distribution: browser-installer
+install_notes: >-
+  Web installer on the project site in Chrome or Edge over USB; it also takes you back to M-VAVE's official firmware. The site follows the dev branch, which is where builds come from, and the same page installs a test package from a CI run. Holding OCT- and OCT+ for five seconds enters update mode, and an interrupted install is repeated from there. An FM-1 that no longer starts needs the Transporter.
+brick_risk: false
+tags: [generative, synth-engine, performance, midi, usb-midi, emulator, fork]
+image:
+  url: https://raw.githubusercontent.com/delirioux/wakeswarm/main/assets/logo.png
+  alt: WakeSwarm logo, nested tilted ellipses of short orange, pink, purple and blue arcs with a white dot at the top right, above the wordmark wakeswarm
+  credit: delirioux
+  source_url: https://github.com/delirioux/wakeswarm
+  first_party: true
+versions:
+- version: "dev @ c7f5f10"
+  date: 2026-12-17
+  url: https://github.com/delirioux/wakeswarm/commit/c7f5f10
+  notes: No tagged releases; this is the latest commit on the dev branch, which builds the installer site and a CI package. The default branch main is one commit behind it.

@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: orrery (itsmikato)
 summary: >-
-  Small FM-1 firmware with one six-operator FM sound, one page per button with four values in the knob colours over a picture, 256 sound places, DX7 file loading and a four-track looper.
+  Small FM-1 firmware with 21 six-operator FM instruments of five versions each, one page per button with four values in the knob colours over a picture, 256 sound places, DX7 file loading, a four-track looper and USB recording.
 description: >-
-  A page per button shows four values coloured like KNOB 1 to 4: home, operator edit, envelope, LFO, effects, arpeggiator, sequencer and global settings, with 32 algorithms and sounds on the encoders. The sequencer is one loop of one to four bars with four tracks that each keep their own sound, distortion, filter and phaser, plus a shared chorus, delay and reverb, and a picture of loops drawn as circles. A Python tool loads DX7 cartridges or single voices over USB SysEx, renames and clears places, and backs up and restores all 256 sounds, the tracks and the settings. Places 1 to 128 start as M-VAVE's factory bank, whose data file comes from M-VAVE's open fm1_open repository. The firmware was called orbit while built and renamed before release because another FM-1 firmware has that name. It also plays in a browser emulator. The README says it has run on one unit with the first flash part and not yet on a UC25HQ80 one, and that going back to the official firmware erases what orrery saved. It is built on felucca-bsp.
+  A page per button shows four values coloured like KNOB 1 to 4: home, operator edit, envelope, LFO, effects, arpeggiator, sequencer and global settings, with 32 algorithms and sounds on the encoders. The sequencer is one loop of one to four bars with four tracks that each keep their own sound, distortion, filter and phaser, plus a shared chorus, delay and reverb, and a picture of loops drawn as circles. A Python tool loads DX7 cartridges or single voices over USB SysEx, renames and clears places, and backs up and restores all 256 sounds, the tracks and the settings. Places 1 to 128 hold the built-in sounds, which from 1.3.0 are 21 instruments with five versions each (earlier releases started from M-VAVE's factory bank, whose data file comes from M-VAVE's open fm1_open repository), and places 129 to 256 are free. The firmware was called orbit while built and renamed before release because another FM-1 firmware has that name. It also plays in a browser emulator. The README says it has run on one unit with the first flash part and not yet on a UC25HQ80 one, and that going back to the official firmware erases what orrery saved. It is built on felucca-bsp.
 status: active
 authors:
 - name: itsmikato
@@ -27,6 +27,10 @@ image:
   source_url: https://github.com/itsmikato/orrery
   first_party: true
 versions:
+- version: 1.3.0
+  date: 2026-12-17
+  url: https://github.com/itsmikato/orrery/releases/tag/v1.3.0
+  notes: Replaces the factory bank with 21 instruments of five versions each (105 sounds), including an FM drum kit, adds stereo recording over USB at 44.1 kHz and copying a built-in sound into a user slot with SAVE. Back up first; edited sounds and MIDI program changes may move to other slots. Tested on one FM-1 with the older flash chip.
 - version: 1.2.0
   date: 2026-12-17
   url: https://github.com/itsmikato/orrery/releases/tag/v1.2.0

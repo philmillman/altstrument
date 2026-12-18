@@ -1,0 +1,46 @@
+device: m-vave-smc-mixer
+name: Dueler
+summary: >-
+  Sound-making firmware for the SMC-Mixer: eight drone strips that feed each other, or four drones beside four clockless
+  electroacoustic circuits that set each other off, played through Bluetooth or USB audio with no computer needed.
+description: >-
+  In the drone path each strip is an oscillator exciting a damped delay loop, and the fader sets level, loop gain and the
+  send to its neighbours together, so near the top the loops sing on their own. There are 19 drone recipes and 39 scales,
+  and seven transport buttons act as a keyboard that moves the drones through the scale voice by voice. In the mixed path
+  strips 5 to 8 become circuits that run on a store of charge, discharge at random, are triggered by bursts from the others
+  and trip when overloaded, in eight recipes. Holding Right glides the drones into a new patch over eight seconds. A master
+  stage has a plate reverb, a resonant DJ filter and a volume that drives into saturation. A gesture recorder loops what the
+  hands do, and eight sessions per path survive power-offs and updates. Audio goes out as stereo Bluetooth to a speaker, or as
+  stereo USB audio at 24 kHz named Dueler, and a serial console is available over USB. The firmware is built on open-smc-mixer,
+  and the repository includes a manual, a changelog and the browser installer. The author calls it unofficial and says it
+  replaces M-VAVE's firmware.
+status: active
+authors:
+- name: Nuno Zimas
+  url: https://github.com/nzimas
+source: https://github.com/nzimas/dueler
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md gives GPL-3.0-only for the firmware sources (firmware/). The platform patch, build script, website, installer
+  scripts and logo are MIT, as open-smc-mixer. docs/firmware/install.bin and boot_area.bin are open-smc-mixer's installer and
+  bootloader built for the SMC-Mixer (MIT); dueler.bin is GPL-3.0-only and links JieLi SDK libraries under their own terms.
+  The repository states that nothing of M-VAVE's firmware is in it or in the images it publishes.
+homepage: https://nzimas.github.io/dueler/
+based_on: https://github.com/blen2r/open-smc-mixer
+distribution: browser-installer
+install_notes: >-
+  Open the installer page in desktop Chrome, Edge or Opera with the Mixer on a data USB cable. From M-VAVE's firmware it takes a
+  couple of minutes and one manual power cycle, with no extra hardware: the page uses the stock firmware's SysEx service commands
+  to write a small installer and the open-smc-mixer bootloader into free flash, reads them back, and only then changes one entry
+  in sector 0. If a check fails before the power cycle, M-VAVE's firmware starts as before. After the power cycle the installer
+  replaces M-VAVE's firmware, which is not kept. The disclaimer warns that a power loss at the wrong moment, or a Mixer whose
+  firmware differs from the tested ones, could leave it unable to start, and that recovery then needs extra hardware. The same page
+  updates Dueler later and keeps settings and sessions.
+brick_risk: true
+tags: [drone, generative, synth-engine, fx, reverb, bluetooth, usb-audio, performance]
+versions:
+- version: main @ d7dfd92
+  date: 2026-12-18
+  url: https://github.com/nzimas/dueler/commit/d7dfd92bc3da4e2448781b776b6dce3ef09eac49
+  notes: No tagged releases; this is the latest commit, which publishes firmware build 18 through the installer page.

@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: pi32v2-rust
+kind: tool
+summary: >-
+  Fork of the Rust compiler with a proof-of-concept pi32v2-unknown-none target for JieLi's AC791N chip, built on the pi32v2 LLVM toolchain, with prebuilt rustc and core library packages for writing FM-1 firmware in Rust.
+description: >-
+  Rust 1.100 with a bare-metal target for the pi32v2 CPU core of JieLi's AC79 chips, the one in the FM-1 and the SMK-37 Pro and Elite.
+  A release unpacks to rustc, rustdoc, the computer's own standard library for build scripts and macros, and core, alloc and
+  compiler_builtins built for the target, with the library sources for cargo's -Zbuild-std. It holds no cargo, so any recent one
+  works. It is a nightly compiler, because the port needs the asm_experimental_arch feature, and linking needs ld.lld from the
+  matching pi32v2 LLVM toolchain. The README states that it is unofficial and not affiliated with the Rust project, JieLi or
+  M-VAVE. The pi32v2-isa entry mentions a Rust example that blinks the FM-1's screen.
+status: active
+authors:
+- name: Julius Vitkauskas (jvitkauskas)
+  url: https://github.com/jvitkauskas
+source: https://github.com/jvitkauskas/pi32v2-rust
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  Rust's licence is Apache-2.0 or MIT at the user's option (LICENSE-APACHE, LICENSE-MIT). COPYRIGHT and LICENSES/ list the parts under other licences.
+distribution: download
+install_notes: >-
+  Download the package for your platform from the releases page, link it with rustup toolchain link or point RUSTC at its
+  bin/rustc, and build with cargo for the pi32v2-unknown-none target. Put ld.lld of pi32v2-23.1.8-1 or a later build of the same
+  LLVM on PATH. It writes nothing to an FM-1; the firmware it builds installs as any other FM-1 firmware does.
+brick_risk: false
+tags: [compiler, sdk, rust, research, platform]
+versions:
+- version: pi32v2-1.100.1-1
+  date: 2026-12-17
+  url: https://github.com/jvitkauskas/pi32v2-rust/releases/tag/pi32v2-1.100.1-1
+  notes: Rust 1.100.1, built on the LLVM of pi32v2-llvm pi32v2-23.1.8-1.
+- version: pi32v2-1.100.0-1
+  date: 2026-11-22
+  url: https://github.com/jvitkauskas/pi32v2-rust/releases/tag/pi32v2-1.100.0-1
+  notes: First release, Rust 1.100.0.

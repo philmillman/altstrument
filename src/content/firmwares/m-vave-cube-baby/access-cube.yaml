@@ -1,0 +1,41 @@
+device: m-vave-cube-baby
+name: Access Cube
+kind: tool
+summary: >-
+  Keyboard-accessible Windows editor for the Cube Baby Guitar pedal: edit presets A, B and C with undo, send live edits over
+  USB MIDI, back up and save permanently, with NVDA announcements and a simulator.
+description: >-
+  A portable Windows x64 program built with wxPython that uses native controls, so screen readers read labels and values,
+  with F6 for the status line and optional NVDA result announcements. Each of the three presets has its own undo and redo,
+  and presets and banks can be compared and exported as 16-byte and 48-byte files. Live edits go to the pedal's RAM and are
+  grouped, and a permanent save shows the changes, makes a backup and compares the whole bank after writing. A simulator
+  allows practice without a pedal. A Cabinet IR page converts mono WAV files locally and can export a raw IR sector on
+  supported devices; IR writes and firmware operations are not available. The interface is in English and Indonesian and
+  more languages can be added with JSON files. It supports the Guitar pedal with chip ID 0x4F06 and identifies the AC and Bass
+  versions without writing to them. The protocol facts and test vectors come from the CubeControl project. The author reports
+  working controls on a real Guitar pedal; the executable is unsigned.
+status: active
+authors:
+- name: eyesscube
+  url: https://github.com/eyesscube
+source: https://github.com/eyesscube/access_cube
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text (GitHub reports NOASSERTION because the file starts with a byte order mark). Captured
+  vectors and the sample bank come from the MIT-licensed CubeControl; other projects were consulted as technical references
+  without copying code. The unmodified NVDA controller client DLL is LGPL-2.1 and Python, wxPython, NumPy and SciPy keep their
+  own licences (docs/THIRD_PARTY_LICENSES.md).
+homepage: https://github.com/eyesscube/access_cube
+distribution: download
+install_notes: >-
+  Download the Windows x64 zip from the release, extract the whole folder and run AccessCube.exe; Python is not needed.
+  Close CubeSuite, connect the pedal by USB, select both MIDI ports of the same pedal and use Back up device bank before
+  editing. Backups are kept under %LOCALAPPDATA%\Access Cube\Backups. It writes preset data, not firmware.
+brick_risk: false
+tags: [editor, accessibility, presets, midi, python, desktop, sysex]
+versions:
+- version: 1.0.0
+  date: 2026-12-17
+  url: https://github.com/eyesscube/access_cube/releases/tag/v1.0.0
+  notes: First release; the Windows x64 zip comes with a checksum file.

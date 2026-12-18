@@ -1,0 +1,41 @@
+device: m5stack-cardputer
+name: Cardputer ADV Soundboard Studio
+summary: >-
+  Soundboard for the Cardputer ADV with 36 keyboard-triggered sounds and 16 by 16 pixel animations, a silent Reel Clock that appears when idle, and a Web Studio that edits sounds and sprites, syncs the clock over USB and sets up Wi-Fi.
+description: >-
+  Each of the 36 keys plays a sound with a two-frame animation, selected by pressing once and played by pressing again. When the time is set, the soundboard switches to a Reel Clock after 30 seconds of inactivity, with three reels of the sprite characters that line up on matching times. The clock can be set on the device, from a computer over USB through the Web Studio page, or by Wi-Fi NTP sync, with credentials stored on the device. The Web Studio trims and edits WAV or MP3 clips for a slot, draws sprites and exports a sound_pack.h header that is rebuilt into the sketch in the Arduino IDE; the sounds are compiled into the firmware, not read from an SD card. The README labels the current build a development preview tested on the Cardputer ADV, and calls the installation through M5Launcher unverified. It does not say where the 36 built-in sounds come from.
+status: active
+authors:
+  - name: kariagepompadour
+    url: https://github.com/kariagepompadour
+source: https://github.com/kariagepompadour/Cardputer-ADV-Soundboard
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENCE file is the MIT text with KARIAGEPOMPADOUR as copyright holder. The README does not credit sources for the built-in sounds, the startup artwork or HEART-BEAT-ADV.wav, so their provenance is unconfirmed.
+homepage: https://kariagepompadour.github.io/Cardputer-ADV-Soundboard/
+distribution: download
+requires_stock: Cardputer ADV
+install_notes: >-
+  Download the merged .bin and SHA256SUMS.txt from the release, check the hash, and flash it with M5Burner or another tool, or build the sketch in the Arduino IDE with the custom partitions.csv. Writing the merged image at 0x0 overwrites the first 4 MiB, including the M5Launcher app and saved Wi-Fi and clock settings, so back up first; installing through M5Launcher's web page instead keeps it. The Web Studio can sync the clock without any flashing.
+brick_risk: false
+tags: [sampler, editor, web, utility, usb, open-source]
+image:
+  url: https://raw.githubusercontent.com/kariagepompadour/Cardputer-ADV-Soundboard/main/poster.png
+  alt: Poster for Cardputer ADV Soundboard Studio, showing the Reel Clock with three white pixel-art ducks above a 22:00:00 clock, a Cardputer ADV, and notes on 36 sounds, Reel Clock and Web Studio
+  credit: kariagepompadour
+  source_url: https://github.com/kariagepompadour/Cardputer-ADV-Soundboard#readme
+  first_party: true
+versions:
+  - version: v7.9j.7
+    date: 2026-12-18
+    url: https://github.com/kariagepompadour/Cardputer-ADV-Soundboard/releases/tag/v7.9j.7
+    notes: Pre-release. Adds Wi-Fi NTP clock sync with USB as a fallback and Wi-Fi setup from the Web Studio.
+  - version: v7.9h-M
+    date: 2026-12-16
+    url: https://github.com/kariagepompadour/Cardputer-ADV-Soundboard/releases/tag/v7.9h-M
+    notes: Pre-release. Adds the Reel Clock and USB time sync.
+  - version: v7.8
+    date: 2026-12-16
+    url: https://github.com/kariagepompadour/Cardputer-ADV-Soundboard/releases/tag/v7.8
+    notes: Pre-release. A key is pressed once to select and again to play.

@@ -1,0 +1,37 @@
+device: akai-mpc-live
+name: scalaCV
+summary: Silent plug-in for standalone MPCs that turns MIDI notes and pitch bend, for example from scalaSeq in a Scala tuning, into pitch, gate and velocity values on the MPC's eight CV outputs.
+description: >-
+  A native VST2 plug-in for MPC OS that makes no sound. It receives notes and pitch bend on its track, for example from scalaSeq MIDI Out, works out
+  Pitch, Gate and Velocity for each of up to four voices and assigns them to the eight outputs CV 1 to CV 8, each of which can be off or any of those
+  values. Voices can be mono from all channels or one per MIDI channel 1 to 4. It writes the values into the CV Out parameters of a CV track through
+  paramBridge, and the CV track sends them to the jacks, so the pitch voltage follows the Scala tuning of scalaSeq, percSeq or Scala Retuner. It needs
+  paramBridge. The README calls the plug-ins very early development.
+status: active
+authors:
+  - name: Amos Troitski
+    url: https://github.com/biomassa
+source: https://github.com/biomassa/mpc-plugins
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
+  name blackdingus.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; the paramBridge add-in; an MPC with CV outputs
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the blackdingus - VST - scalaCV folder
+  from the release zip into a VST2 Plugins folder on the MPC's internal storage and restart; the README says the SD card of the MPC One G2 is mounted
+  noexec and cannot load plug-ins. It needs the paramBridge add-in, installed over SSH in developer mode, and a CV track; the MPC app restarts during
+  the install.
+brick_risk: false
+tags: [plug-in, midi, cv, eurorack, scales]
+versions:
+  - version: v1.1.0
+    date: 2026-12-12
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaCV-v1.1.0
+    notes: Cuts the automatable parameters from 16 to 13; all are still saved with the project.
+  - version: v1.0.0
+    date: 2026-12-05
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/scalaCV-v1.0.0
+    notes: First release, with eight CV outputs and mono or per-channel voices.

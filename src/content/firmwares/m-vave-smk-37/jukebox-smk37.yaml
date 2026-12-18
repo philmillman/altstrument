@@ -1,0 +1,42 @@
+device: m-vave-smk-37
+name: jukebox-smk37
+kind: tool
+summary: >-
+  Independent fork of the jukebox Android app that adds the SMK-37 Pro, Elite and MKE-P37: it keeps records of the keyboard's setups with verified backups and switches firmware by writing a chosen record back over USB.
+description: >-
+  Based on jukebox 1.9 by dreaminganimal, whose FM-1 side it leaves as it was. A record keeps the backup history of one
+  firmware setup, and switching first saves the setup that is running. For an SMK-37 the app puts the keyboard in download
+  mode itself, and if the firmware does not answer it asks you to switch it on while holding SEQ REC, which needs m-bootloader.
+  New records come from the SMK-37 firmware lists of mutant.cloud and genkigenki for the keyboard's model, checked against their SHA-256 and
+  kept for offline use. The README says the app never writes the boot area, key calibration, Bluetooth pairings, factory sounds
+  or Bluetooth address, reads every write back, restores a record only onto the SMK-37 it came from and keeps SMK-37 firmware off an
+  FM-1 and the reverse. The README and releases say the fork is not the official jukebox and not supported by its author.
+status: active
+authors:
+- name: sterfried
+  url: https://github.com/sterfried
+source: https://github.com/sterfried/jukebox-smk37
+source_status: open
+license: MIT
+license_notes: >-
+  MIT, copyright dreaminganimal as in jukebox. The notices folder carries the licences of parts taken from M-Flasher, FM-1
+  Backup & Restore and other components. The repository holds one small loader asset, mflr-loader-a.bin, which jukebox also
+  carries. No firmware packages are in the repository.
+distribution: download
+requires_stock: An SMK-37 running firmware with the standard USB updater, or m-bootloader for the SEQ REC download mode
+install_notes: >-
+  Install the APK from the releases page on an Android 13 or newer phone with USB host and MIDI support, connect the keyboard with a
+  data cable and create its profile. The APK is signed with the fork's own key, so it cannot update an install of the original
+  jukebox. Every switch saves the current setup first. The README names the SMK-37 boot area, calibration and pairings as never
+  touched.
+brick_risk: false
+tags: [flasher, backup, recovery, usb-midi, fork]
+versions:
+- version: v1.9-smk37.1
+  date: 2026-12-16
+  url: https://github.com/sterfried/jukebox-smk37/releases/tag/v1.9-smk37.1
+  notes: Pre-release based on jukebox 1.9. The SMK-37 now connects and switches records exactly like the FM-1, using the same records page, checklist and backups, and the separate SMK-37 read and report pages are gone.
+- version: v1.6-smk37.1
+  date: 2026-12-10
+  url: https://github.com/sterfried/jukebox-smk37/releases/tag/v1.6-smk37.1
+  notes: First release, based on jukebox 1.6. Reads an SMK-37 in download mode twice and saves it with a report, adds SMK-37 profiles and records, and installs SMK-37 firmware from the two lists with hash checks.

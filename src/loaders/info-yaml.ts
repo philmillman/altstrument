@@ -45,8 +45,9 @@ const onCoreHost = (text: string) => text.replace(SCHEMA_LINE, `$1${CORE_HOST}/`
 
 /** parseInfo, after moving the file's schema URL to the installed core's host. */
 const parse = (file: string, text: string) => parseInfo(file, onCoreHost(text));
-/** Bump when the cached shape or the mapping changes. */
-const CACHE_VERSION = 1;
+/** Bump when the cached shape or what is fetched changes. */
+const CACHE_VERSION = 2;
+const PER_PAGE = 100;
 
 interface RepoInputs {
   version: number;
@@ -111,10 +112,18 @@ async function fetchRepo(repoId: string, wantedRef: string | undefined, cached?:
 
   let releases = reuse?.releases ?? [];
   let releasesEtag = reuse?.releasesEtag;
-  const rel = await api(`/repositories/${repoId}/releases?per_page=100`, reuse?.releasesEtag);
+  // The first page's ETag stands for the whole list: a new release always changes that page.
+  const rel = await api(`/repositories/${repoId}/releases?per_page=${PER_PAGE}`, reuse?.releasesEtag);
   if (rel.status === 200) {
     releasesEtag = rel.etag;
-    releases = (rel.json as any[]).map((r) => ({
+    const all = [...(rel.json as any[])];
+    for (let page = 2, last = all.length; last === PER_PAGE; page++) {
+      const more = await api(`/repositories/${repoId}/releases?per_page=${PER_PAGE}&page=${page}`);
+      const items = more.status === 200 ? (more.json as any[]) : [];
+      all.push(...items);
+      last = items.length;
+    }
+    releases = all.map((r) => ({
       tag: r.tag_name,
       date: typeof r.published_at === 'string' ? r.published_at.slice(0, 10) : undefined,
       draft: r.draft,
@@ -210,7 +219,8 @@ async function claim(ctx: LoaderContext) {
     if (!inputs) continue;
 
     const found = ingestRepo(repo.repoId, inputs);
-    const candidates: Candidate[] = (byRepo.get(repo.repoId) ?? []).map((c) => ({ id: c.id, dir: c.dir, name: c.data.name }));
+    const entries = byRepo.get(repo.repoId) ?? [];
+    const candidates: Candidate[] = entries.map((c) => ({ id: c.id, dir: c.dir, name: c.data.name }));
     const foundEntries: FoundEntry[] = found.map((f) => ({ id: f.id, dir: f.dir, entry: f.result?.entry as any }));
     const { pairs, unmatchedFound, unmatchedCandidates } = matchEntries(foundEntries, candidates);
 
@@ -219,8 +229,14 @@ async function claim(ctx: LoaderContext) {
       for (const c of unmatchedCandidates) logger.info(`${repo.url}: no info.yaml matched ${c.id}; it stays hand-written`);
     }
 
+    // Device lists as curated, before any claim below changes them.
+    const listing = new Map(
+      entries.map((e) => [e.id, { device: deviceOf(e.data), listed: [...(e.data.also_devices ?? []), ...(e.data.runs_on ?? [])] as string[] }]),
+    );
+
     for (const { found: f, candidate } of pairs) {
-      const full = found.find((x) => x.id === f.id)!;
+      const full = found.find((x) => x.dir === f.dir)!;
+      const together = pairs.filter((p) => p.found === f).map((p) => p.candidate.id);
       const result = full.result;
       if (!result?.entry) {
         const why = full.problem ?? result?.rejected.map((p) => `${p.pointer || '/'} ${p.reason}`).join('; ');
@@ -234,6 +250,8 @@ async function claim(ctx: LoaderContext) {
         releases: result.releases,
         devices: DEVICES,
         device,
+        siblings: together.filter((id) => id !== candidate.id).map((id) => listing.get(id)!),
+        takesNew: together[0] === candidate.id,
       });
       const dropped: Problem[] = result.dropped.map((d) => ({ pointer: d.at ?? d.pointer, reason: d.reason }));
       const data = {

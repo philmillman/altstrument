@@ -6,11 +6,13 @@
  * The rules for reading a file (resolution, releases, what is dropped) are
  * ifw-core's (`ingest` from `ifw-core-preview/core`); this module only maps what
  * ingest kept onto altstrument's entry schema. altstrument's own judgments stay
- * altstrument's: status, brick_risk, quality, distribution, install notes,
- * requires_stock, the image and a curated video.
+ * altstrument's: status, brick_risk, quality, distribution, tags, install notes,
+ * requires_stock, the image and a curated video. Where the author says nothing, the
+ * hand-written value stays.
  */
+import { sameVersion } from 'ifw-core-preview/core';
 import { LICENSES, type License } from '../content/schema';
-import { fromRegistryId } from './registry';
+import { fromRegistryId, toRegistryIds } from './registry';
 
 type Data = Record<string, any>;
 
@@ -44,42 +46,42 @@ const slugify = (s: string) =>
     .replace(/^-+|-+$/g, '');
 
 /**
- * Pairs info.yaml entries with altstrument entries in one repo.
- * 1. An altstrument entry whose source names a folder matches the info.yaml in that folder.
- * 2. Entries whose source is the repo root: with one info.yaml in the repo, it matches;
- *    otherwise by the author's preferred slug (x-altstrument.slug) against the entry's
- *    slug, then by name. Anything left over is reported, never guessed.
+ * Pairs info.yaml entries with altstrument entries in one repo. One file claims every
+ * entry that lists its project, such as a port filed once per device, so their pages
+ * never state different facts.
+ * 1. Entries whose source names a folder take the info.yaml in that folder.
+ * 2. Entries whose source is the repo root take the repo's only info.yaml, unless
+ *    another entry names its folder.
+ * In both cases, when the entries sharing that source are different projects (different
+ * names), and for any other root entry, the author's preferred slug
+ * (x-altstrument.slug) and then the name decide. Anything left over is reported, never
+ * guessed.
  */
 export function matchEntries(found: FoundEntry[], candidates: Candidate[]) {
   const pairs: { found: FoundEntry; candidate: Candidate }[] = [];
-  const free = new Set(found);
   const unmatchedCandidates: Candidate[] = [];
 
-  for (const c of candidates.filter((c) => c.dir)) {
-    const f = found.find((f) => f.dir === c.dir && free.has(f));
-    if (f) {
-      pairs.push({ found: f, candidate: c });
-      free.delete(f);
-    } else unmatchedCandidates.push(c);
-  }
+  const byDir = new Map<string, Candidate[]>();
+  for (const c of candidates) byDir.set(c.dir, [...(byDir.get(c.dir) ?? []), c]);
 
-  const atRoot = candidates.filter((c) => !c.dir);
-  if (atRoot.length && found.length === 1 && free.size === 1 && atRoot.length === 1) {
-    pairs.push({ found: found[0], candidate: atRoot[0] });
-    free.clear();
-  } else {
-    for (const c of atRoot) {
-      const slug = c.id.split('/')[1];
-      const bySlug = [...free].filter((f) => f.entry?.['x-altstrument']?.slug === slug);
-      const byName = [...free].filter((f) => f.entry && slugify(String(f.entry.name ?? '')) === slugify(c.name));
-      const pick = bySlug.length === 1 ? bySlug[0] : byName.length === 1 ? byName[0] : undefined;
-      if (pick) {
-        pairs.push({ found: pick, candidate: c });
-        free.delete(pick);
-      } else unmatchedCandidates.push(c);
+  const named = (c: Candidate, files: FoundEntry[]) => {
+    const bySlug = files.filter((f) => f.entry?.['x-altstrument']?.slug === c.id.split('/')[1]);
+    const byName = files.filter((f) => f.entry && slugify(String(f.entry.name ?? '')) === slugify(c.name));
+    return bySlug.length === 1 ? bySlug[0] : byName.length === 1 ? byName[0] : undefined;
+  };
+
+  for (const [dir, group] of byDir) {
+    const files = dir ? found.filter((f) => f.dir === dir) : found;
+    const oneProject = new Set(group.map((c) => slugify(c.name))).size === 1;
+    const only = files.length === 1 && oneProject && (dir || !files[0].dir || !byDir.has(files[0].dir)) ? files[0] : undefined;
+    for (const c of group) {
+      const pick = only ?? named(c, files);
+      if (pick) pairs.push({ found: pick, candidate: c });
+      else unmatchedCandidates.push(c);
     }
   }
-  return { pairs, unmatchedFound: [...free], unmatchedCandidates };
+  const claimed = new Set(pairs.map((p) => p.found));
+  return { pairs, unmatchedFound: found.filter((f) => !claimed.has(f)), unmatchedCandidates };
 }
 
 /** A registry ref as written in `hosts` / `works_with`: a string, or `{ device }`. */
@@ -97,6 +99,14 @@ export interface ApplyContext {
   devices: Set<string>;
   /** The device page the entry is listed under (its `device`). */
   device: string;
+  /**
+   * The other entries the same file claims: the device each is filed under, and the
+   * devices it lists in also_devices or runs_on. Keeps one project from being listed
+   * twice on a device.
+   */
+  siblings?: { device: string; listed: string[] }[];
+  /** Whether this entry, of those the file claims, lists devices none of them has yet. Default true. */
+  takesNew?: boolean;
 }
 
 /**
@@ -125,10 +135,8 @@ export function applyAuthorFacts(data: Data, author: Data, ctx: ApplyContext) {
   }
   if ('license_notes' in author) set('license_notes', author.license_notes);
   set('homepage', author.homepage);
-  set('source_status', author.source_status ?? 'open');
-
-  const tags = [...new Set([...(author.features ?? []), ...(author.tags ?? [])])].filter((t) => /^[a-z0-9-]+$/.test(t));
-  if (tags.length) set('tags', tags);
+  // Silence isn't a claim that the source is open, though that is core's default.
+  set('source_status', author.source_status);
 
   // Hardware: registry ids to device pages. The primary `device` keeps the page's URL.
   const pages = (list: unknown, pointer: string) => {
@@ -142,37 +150,68 @@ export function applyAuthorFacts(data: Data, author: Data, ctx: ApplyContext) {
     });
     return [...new Set(out)];
   };
+  /**
+   * Replaces a device list with the pages the author named. It stays as it is when they
+   * named none. Devices the registry has no record of are kept, because an author can't
+   * name them, and devices a sibling entry already covers are left to it.
+   */
+  const setDevices = (key: 'also_devices' | 'runs_on', named: string[]) => {
+    if (!named.length) return;
+    const curated: string[] = data[key] ?? [];
+    const siblings = ctx.siblings ?? [];
+    const elsewhere = (d: string) =>
+      d === ctx.device ||
+      siblings.some((s) => s.device === d) ||
+      (!curated.includes(d) && (ctx.takesNew === false || siblings.some((s) => s.listed.includes(d))));
+    const wanted = new Set([...named.filter((d) => !elsewhere(d)), ...curated.filter((d) => !toRegistryIds(d).length)]);
+    set(key, [...curated.filter((d) => wanted.has(d)), ...[...wanted].filter((d) => !curated.includes(d))]);
+  };
   const hosts = pages(author.hosts, '/hosts');
   const worksWith = pages(author.works_with, '/works_with');
   if (author.kind === 'tool') {
-    if (hosts.length) set('runs_on', hosts);
-    set('also_devices', worksWith.filter((d) => d !== ctx.device));
+    setDevices('runs_on', hosts);
+    setDevices('also_devices', worksWith);
   } else {
     if (hosts.length && !hosts.includes(ctx.device)) {
       unused.push({ pointer: '/hosts', reason: `doesn't name ${ctx.device}, the device this page is listed under; the page stays there` });
     }
-    set('also_devices', hosts.filter((d) => d !== ctx.device));
+    setDevices('also_devices', hosts);
   }
   if (author.kind && author.kind !== data.kind) set('kind', author.kind);
 
-  // The release list comes from the forge. A hand-kept version for the same release
-  // keeps its spelling and altstrument's notes (curated release summaries).
+  // The forge's releases win for the versions they cover. A hand-kept row for the same
+  // release keeps its spelling and altstrument's notes (curated release summaries), and
+  // rows the forge doesn't have stay as history. The site sorts the list by date.
   if (ctx.releases.length) {
     const repo = ctx.repoUrl.replace(/\/$/, '');
     const bare = (v: string) => v.replace(/^[vV]/, '');
-    const kept = new Map<string, Data>((data.versions ?? []).map((v: Data) => [bare(String(v.version)), v]));
-    set(
-      'versions',
-      ctx.releases.map((r) => {
-        const old = kept.get(bare(r.version));
-        return {
-          version: old?.version ?? r.version,
-          ...(r.date ? { date: new Date(r.date) } : old?.date ? { date: old.date } : {}),
-          url: `${repo}/releases/tag/${encodeURIComponent(r.tag)}`,
-          ...(old?.notes ? { notes: old.notes } : {}),
-        };
-      }),
-    );
+    const rows: Data[] = data.versions ?? [];
+    const tagOf = (v: Data) => String(v.url ?? '').split('/releases/tag/')[1];
+    type Release = ApplyContext['releases'][number];
+    const tests: ((v: Data, r: Release) => boolean)[] = [
+      (v, r) => [r.tag, encodeURIComponent(r.tag)].includes(tagOf(v)),
+      (v, r) => bare(String(v.version)) === bare(r.version),
+      (v, r) => sameVersion(String(v.version), r.version),
+    ];
+    const rowFor = (r: Release) => {
+      for (const test of tests) {
+        const row = rows.find((v) => test(v, r));
+        if (row) return row;
+      }
+      return undefined;
+    };
+    const used = new Set<Data>();
+    const released = ctx.releases.map((r) => {
+      const old = rowFor(r);
+      if (old) used.add(old);
+      return {
+        version: old?.version ?? r.version,
+        ...(r.date ? { date: new Date(r.date) } : old?.date ? { date: old.date } : {}),
+        url: `${repo}/releases/tag/${encodeURIComponent(r.tag)}`,
+        ...(old?.notes ? { notes: old.notes } : {}),
+      };
+    });
+    set('versions', [...released, ...rows.filter((v) => !used.has(v))]);
   }
 
   // The author's main video, unless a curator already chose one.

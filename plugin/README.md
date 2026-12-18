@@ -39,6 +39,7 @@ Never written by the author, and not in this schema (spec §3.3):
 - **`brick_risk`**: derived from the entry's `install` facts and the device's recovery paths.
 - **Quality**, exclusions and pinning: altstrument's metrics and curators.
 - **Concerns** (legal, trademark, redistribution): altstrument's judgment.
+- **Tags**: curated here. An author's `tags` and `features` don't change them, and a seed never contains them.
 - **Claimed**: altstrument derives it when a valid `info.yaml` is found in the repo an entry's `source` points at, matched by the forge's repo id. An author writing `claimed: true` would be grading themselves (#77).
 - **Overrides** of author fields: a curator overlay, shown on the page as edited by altstrument.
 

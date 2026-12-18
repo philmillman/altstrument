@@ -50,15 +50,53 @@ export function listed(versions: VersionRow[], tag: string): boolean {
   return versions.some((v) => bare(v.version) === bare(tag) || (v.url !== undefined && inUrl(v.url)));
 }
 
-/** The tag a row's release or tree URL points at, decoded; undefined for other URLs. */
+/** The tag a row's release or tree URL points at, decoded; undefined for other URLs. Release tags may hold a slash (`kit/v1.2`). */
 export function tagInUrl(url?: string): string | undefined {
-  const raw = /\/(?:tag|tree)\/([^/?#]+)\/?$/.exec(url ?? '')?.[1];
+  const raw = (/\/releases\/tag\/([^?#]+?)\/?$/.exec(url ?? '') ?? /\/(?:tag|tree)\/([^/?#]+)\/?$/.exec(url ?? ''))?.[1];
   if (raw === undefined) return undefined;
   try {
     return decodeURIComponent(raw);
   } catch {
     return raw;
   }
+}
+
+/** Tag words that describe a build, not a component. */
+const BUILD_WORDS = new Set(['vst', 'release', 'alpha', 'beta', 'rc']);
+
+/**
+ * The part of a tag that names a component, digits included: "king-ex65" for `king-ex65-v1.0.0`,
+ * "kit" for `kit/v1.2`, "" for `v1.2` and `v0.46-smk37`. The version starts at the first part with a
+ * v or a dot (`v1`, `1.2`, `r0.1`), or else at the first number (`rainbow-16`, `builds-20261218-76`).
+ * Words for the build or its stage name no component: `kit-vst-v1.2` and `kit-beta-2` are both "kit".
+ * Undefined when the tag has no version part.
+ */
+export function componentPrefix(tag: string): string | undefined {
+  const parts = tag.toLowerCase().split(/[-_/ ]+/);
+  let at = parts.findIndex((p) => /^(?:v\d|[a-z]{0,2}\d+\.\d)/.test(p));
+  if (at < 0) at = parts.findIndex((p) => /^\d+$/.test(p));
+  return at < 0 ? undefined : parts.slice(0, at).filter((p) => !BUILD_WORDS.has(p)).join('-');
+}
+
+/**
+ * Tells an entry's own tags from those of other components in the same repo. Once the entry's
+ * rows link tags with a component prefix, only tags with one of its prefixes count. The words
+ * of the tag (letters other than a lone v) must also match a listed tag's, or all appear in the
+ * repo's and the entry's name.
+ */
+export function ownTags(versions: VersionRow[], repoName: string, entryName: string): (tag: string) => boolean {
+  const words = (tag: string) => [...new Set(tag.toLowerCase().match(/[a-z]+/g) ?? [])].filter((w) => w !== 'v').sort();
+  const tags = versions.map((v) => tagInUrl(v.url) ?? v.version);
+  const known = new Set(tags.map((t) => words(t).join(' ')));
+  const prefixes = new Set(tags.map(componentPrefix).filter((p): p is string => p !== undefined));
+  const prefixed = [...prefixes].some((p) => p !== '');
+  const names = `${repoName} ${entryName}`.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return (tag) => {
+    const prefix = componentPrefix(tag);
+    if (prefixed && prefix !== undefined && !prefixes.has(prefix)) return false;
+    const w = words(tag);
+    return known.has(w.join(' ')) || (w.length > 0 && w.every((x) => names.includes(x)));
+  };
 }
 
 /**

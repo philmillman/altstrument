@@ -1,0 +1,27 @@
+device: m-vave-smc-pad-pocket
+kind: tool
+name: Pocket Palette
+summary: >-
+  Native macOS editor for the SMC-PAD Pocket: sets pad colors, edits note, channel, velocity range and LED value per pad, and backs up and restores the four presets over USB.
+description: >-
+  A SwiftUI and CoreMIDI app for Apple silicon Macs on macOS 13 or later, with a C transport layer for the pad's settings protocol. It reads the active preset and bank, previews other banks, activates a bank and sends a color to the selected pad as soon as a swatch is clicked. The MIDI settings dialog writes note, channel, minimum and maximum velocity and LED value, and Follow Pads selects the pad that matches an incoming note. All four presets can be backed up to .spp files with a SHA256SUMS file, copied between presets and restored one at a time, each after an automatic backup. Saving to the device writes all four presets at once. Bank and pad names are kept on the Mac, not on the pad. The interface is in English and Japanese. Bluetooth, other controllers and non-Note pad types are out of scope, and the README says other firmware versions have not been tested. The build is ad hoc signed and not notarized, and the offline test suite simulates interrupted writes without hardware.
+status: active
+authors:
+- name: INVADERGRAPHIX
+  url: https://github.com/invadergraphix
+source: https://github.com/invadergraphix/PocketPalette
+source_status: open
+license: proprietary
+license_notes: >-
+  Pocket Palette License 1.0 (LICENSE.md) is source-available, not an open-source licence. It allows personal and professional use, private modification and free redistribution with the complete source for the exact version. Charging for the app or a derivative, bundling it with paid products, in-app advertising and accepting donations or sponsorship for it need prior written permission, and derivatives must use a distinct name, icon and bundle ID under the separate brand guidelines. GitHub reports no licence for the repository.
+distribution: download
+requires_stock: SMC-PAD Pocket connected over USB; the README says firmware versions other than the author's have not been tested
+install_notes: >-
+  Download PocketPalette-1.0.0.dmg from the release and check it against the published SHA-256 file, then drag the app to Applications. The build is ad hoc signed and not notarized, so macOS asks for approval under Privacy and Security on first launch. The DMG runs on Apple silicon only. It can also be built from source with build-app.sh and Xcode 15 or later. Back up all four presets first, because Save All Four Presets to Device overwrites all of them, and keep USB and power connected until verification finishes. The README says there is no automatic rollback if a write is interrupted. The tool changes pad settings only and does not flash firmware.
+brick_risk: false
+tags: [editor, macos, desktop, usb-midi, backup, controller]
+versions:
+- version: v1.0.0
+  date: 2026-12-19
+  url: https://github.com/invadergraphix/PocketPalette/releases/tag/v1.0.0
+  notes: First release (build 20). Adds pad color and MIDI editing, preset backup, copy and restore, device save and English and Japanese interface, with validation of MIDI replies.

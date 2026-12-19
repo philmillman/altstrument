@@ -1,0 +1,48 @@
+device: native-instruments-maschine-plus
+name: OxZygen for Maschine+
+summary: Linux VST3 port of 3dthc's OxZygen sample and synthesis instrument for Maschine+, with 400 presets in 15 banks, 998 bundled CC0 FLAC samples and 11 panel pages; no ROM is needed.
+description: >-
+  A Maschine+ port of 3dthc's OxZygen, which was written for MPC. The instrument layers two sounds from sampled instruments and
+  generated formants, bells, synths and textures, with 32 voices shared between the layers. Encoder 1 and 2 on the PLAYER page
+  browse 15 banks and 400 presets by name. The other pages cover the envelope, layer A and B, world and synth sounds, reverb,
+  delay and drive, a sequencer, and performance controls. The release ZIP carries 998 FLAC files that the README says come from
+  CC0 libraries, listed in CREDITS.md, and the plug-in decodes them at load, so the ZIP is large. The author lists MPC touch
+  gestures, theme switching and the favourites filter as not ported, and says the screen buttons and lists were tested in
+  simulation.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-oxzygen
+source_status: open
+license: MIT
+license_notes: >-
+  GitHub reports no licence for the repository, but the LICENSE file is the MIT License with copyright held by 3dthc, the author
+  of the original OxZygen. CREDITS.md lists the sample sources (VSCO 2 CE, VCSL, the Discord SFZ GM Bank, Karoryfer Weresax and
+  SpectMorph vowel sets) as CC0, and one pack that is not yet verified is marked as unused. Other notices cover dr_flac, vst3-rs
+  and the Barlow font (OFL). The panel integration builds on Native Instruments' MIT example, whose licence excludes Native
+  Instruments' own host files; those come from the user's own export.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing files and copying the
+  whole OxZygen.vst3 bundle including Resources/data. On Maschine+ switch on Settings, System, Advanced, Custom VSTs, press RESCAN
+  and pick the plug-in under Instrument, VST3, CreativeCave, OxZygen; the samples take a few seconds to load. Standard knob
+  control works at that point. The interactive PANEL page needs a second step: export Custom Resources on the device, open the
+  release's Setup.html offline in a desktop browser, select the exported Built-in/3.7.3 folder and merge the generated ZIP, then
+  reload Custom Resources. The README says to keep the generated files private. Save your project and back up the card first. A
+  faulty plug-in is removed by deleting its bundle from Native Instruments/VST.
+brick_risk: false
+tags: [plug-in, synth-engine, sampler, presets, sequencer]
+based_on: akai-mpc-live/oxzygen
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-oxzygen/main/screens/preview-1.png
+  alt: OxZygen PLAYER page across both Maschine+ displays, with bank Voices, preset VOX Saint Air, level 80, random off, and velocity 50, breath 50, air 55 and motion 45 knobs on a lilac panel
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-oxzygen#readme
+  first_party: true
+versions:
+  - version: v0.1.0
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-oxzygen/releases/tag/v0.1.0
+    notes: Pre-release. First release for NativeOS 2.4 and Maschine 3.7.3, with 400 presets, 15 banks and 11 pages.

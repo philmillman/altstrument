@@ -1,13 +1,13 @@
 device: nintendo-game-boy
 name: lsdj-album
 kind: tool
-summary: Builds a stand-alone Game Boy album ROM from the songs in an LSDj save, with a custom logo, song names, a level-meter and waveform visualizer and next and previous song buttons.
+summary: Builds a stand-alone Game Boy album ROM from the songs in an LSDj save, with a custom logo, song names, five visualizer scenes and next and previous song buttons, with a player that replays each sound register write on LSDj's own cycle.
 description: >-
   lsdj-album records each song in a user's LSDj ROM and save with a fork of lsdpack, then builds an MBC5 ROM that
-  replays the recorded sound register writes. The ROM shows a logo converted from a PNG, the song name read from the
-  save, LED-style meters for the two pulse channels, wave and noise, and a scrolling waveform. A moves to the next song,
-  B to the previous one, and songs advance when they end. Each song needs an HFF command at its end, or a global length
-  limit can cut it. The README tests it with LSDj 9.3.9, which needed changes in lsdpack because LSDj 9 drives its
+  replays the recorded sound register writes. The ROM shows a logo converted from a PNG and the song name read from the
+  save. B switches between five scenes: LED meters with a scrolling waveform, the logo flying over a starfield above four channel squares, a pitch spectrum, a synthwave sunset and a cracktro with copper bars. A moves to the next song,
+  LEFT to the previous one, SELECT lets the scenes change by themselves, and songs advance when they end. Each song needs an HFF command at its end, or a global length
+  limit can cut it. The README tests it with LSDj 9.3.9 and 9.4.2, which needed changes in lsdpack because LSDj 9 drives its
   sound engine from the timer interrupt. The repository holds no LSDj ROM and no songs. The result runs on a Game Boy
   flash cartridge or in an emulator, in DMG mode on Game Boy Color and Advance. The README credits Claude as a
   co-author.
@@ -39,6 +39,10 @@ image:
   source_url: https://github.com/M64GitHub/lsdj-album#readme
   first_party: true
 versions:
+  - version: main @ fc45356
+    date: 2026-12-19
+    url: https://github.com/M64GitHub/lsdj-album/commit/fc45356df452b2f79c82e5e517534be02f7260d9
+    notes: Replaces the step-based replay with a timed player that writes note triggers and pitch changes on LSDj's exact cycle, and adds five visualizer scenes, a gradient logo option, a per-song length setting and a SELECT auto-scene mode. No tagged releases; this is the latest commit.
   - version: main @ e29a121
     date: 2026-11-19
     url: https://github.com/M64GitHub/lsdj-album/commit/e29a12111bf262760880dab94ddf310fc3951851

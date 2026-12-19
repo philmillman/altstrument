@@ -1,0 +1,45 @@
+device: m5stack-cardputer
+name: EMPTY-32 for Cardputer ADV
+summary: >-
+  Port of the EMPTY-32 MT-32 and GM/GS sound module to the M5Stack Cardputer ADV, with USB-MIDI in, a MIDI file player
+  for the SD card and optional MIDI out through a USB host cable.
+description: >-
+  The port runs EMPTY-32's own engine and sound bank on the two cores of the Cardputer ADV and plays through the
+  headphone jack and speaker. It keeps the AUTO mode that switches between GM/GS and MT-32 on SysEx, MT-32 timbre
+  uploads, the three Roland-style LCD themes and the meters, laid out for the 240 x 135 screen. The unit appears as a
+  USB-MIDI device for a PC or MiSTer, or in adapter mode acts as a USB host for a class-compliant MIDI cable or
+  keyboard and can send the file player's output to an external module. The keyboard plays two octaves on any MIDI
+  channel, and .mid files on the microSD card play from a folder browser. The README says the code was written with
+  the help of Claude and that the project is experimental and unofficial. The sound bank belongs to EMPTY-32, whose
+  README says some waves derive from GeneralUser GS.
+status: active
+authors:
+  - name: manfredi90
+    url: https://github.com/manfredi90
+source: https://github.com/manfredi90/EMPTY32-Cardputer
+source_status: open
+license: GPL-2.0-only
+license_notes: >-
+  The repository LICENSE is GPL-2.0; the README states the firmware as a whole is GPL-2.0-only and the port's own code
+  (main/, tools/) is GPL-2.0-or-later. components/empty32 holds EMPTY-32's engine and compiled sound banks under
+  GPL-2.0-only, copyright Mike Saarna. Some bank waves derive from GeneralUser GS by S. Christian Collins. The bundled
+  esp_tinyusb is Apache-2.0 with TinyUSB (MIT). The README says no Roland ROM data is included or needed.
+based_on: m-vave-fm-1/empty-32
+distribution: download
+install_notes: >-
+  Download the merged EMPTY32-Cardputer-<version>.bin from the release, copy it to the SD card and install it with M5
+  Launcher, or write it at 0x0 with esptool or esptool-js. It targets the Cardputer ADV. MIDI files go on a FAT32
+  microSD card.
+brick_risk: false
+tags: [synth-engine, midi, usb-midi, sysex, sequencer, open-source, performance]
+image:
+  url: https://raw.githubusercontent.com/manfredi90/EMPTY32-Cardputer/main/docs/cardputer.jpg
+  alt: Cardputer ADV in a case, its screen showing EMPTY-32 GM/GS with part level meters, patch 001 Piano 1, channel 02 and a playing song title
+  credit: manfredi90
+  source_url: https://github.com/manfredi90/EMPTY32-Cardputer
+  first_party: true
+versions:
+  - version: '1.0'
+    date: 2026-12-19
+    url: https://github.com/manfredi90/EMPTY32-Cardputer/releases/tag/v1.0
+    notes: Initial release, a merged image for the Cardputer ADV.

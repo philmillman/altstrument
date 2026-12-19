@@ -1,0 +1,38 @@
+device: teenage-engineering-op-xy
+name: Shaper and Track OTT
+summary: Open-XY extension that adds per-track insert effects to up to four OP-XY instrument tracks, choosing between a transient Shaper, a Track OTT compressor and a step Gate, with a no-build installer for OS 1.2.1.
+description: >-
+  This extension puts an insert on up to four instrument tracks, placed after the instrument filter and before the fader and sends. Each insert is set to Shaper, Track OTT or Gate, with its own bypass, and the
+  settings are saved with the project. It opens with M2 from the Envelope page. The Shaper has Punch and Shape modes with a two-sample stereo-linked transient detector and four-band controls, and the author says it is
+  inspired by the behaviour of LHI Audio's ST4B. Track OTT is a fixed-point port of the co.xfer_ott compressor from the Faust Libraries with a complementary split and segmented detection. Gate has a step pattern,
+  rate, length, swing, envelope, depth, filter, phaser and pan. The README says the standalone package, which adds Gate, has not been tested on a device and has not been validated on Windows, and the only release
+  says the same of its build and of CPU use. It builds against the Open-XY SDK 0.0.8 with an included patch and can be combined with the author's separate master-fx build.
+status: active
+authors:
+  - name: pluto777111
+    url: https://github.com/pluto777111
+source: https://github.com/pluto777111/shaper-ott-opxy
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is MIT, copyright Open-XY contributors, and the README says MIT. Track OTT derives from David Braun's MIT-licensed co.xfer_ott in the Faust Libraries. The SDK patch carries Open-XY code under the Open-XY MIT
+  licence. The repository and the release installer hold no OP-XY OS file; builds use the user's own stock image. The author says it is not affiliated with teenage engineering, LHI Audio or Xfer Records.
+homepage: https://github.com/pluto777111/shaper-ott-opxy#readme
+distribution: patch-your-own
+requires_stock: "1.2.1"
+install_notes: >-
+  Needs the user's own stock OS 1.2.1 os.ldr, copied from /upgrade/firmware/blackfin/bin/os.ldr on the device. The release is an offline HTML installer, which reads that file in the browser, checks it by SHA-256,
+  and produces a ZIP to copy to the OP-XY before writing the OS. To build from source, clone Open-XY at the pinned 0.0.8 commit, apply the repository's patch and run sdk.py build with the extension folder, as
+  the README lists; Apple-silicon Macs need one extra file from the Windows toolchain. Follow the Open-XY build guide for installing the generated candidate folder and keep the stock image for recovery,
+  since Open-XY's authors say a faulty image may not be recoverable.
+brick_risk: true
+tags: [sdk, fx, compressor, patch]
+versions:
+  - version: main @ 4044346
+    date: 2026-12-16
+    url: https://github.com/pluto777111/shaper-ott-opxy/commit/4044346d42f9a45c9ef0342e93587e3b06a3e5d9
+    notes: Latest commit; packages the standalone Track Inserts with Gate, which no release contains yet.
+  - version: v0.1.2
+    date: 2026-12-12
+    url: https://github.com/pluto777111/shaper-ott-opxy/releases/tag/v0.1.2
+    notes: Pre-release with a no-build installer for Shaper and Track OTT; awaits hardware testing and CPU measurements.

@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: GRANULAR-1
+summary: >-
+  Granular synth for the FM-1 with 12 grains and 8 voices, wavetable sources, filter, saturation, reverb, ping-pong delay, launch pads, a generative rhythm, a six-voice drum machine and a formant voice, drawn on an Asteroids-style screen.
+description: >-
+  The grain engine has size, grain count, position, pitch, cloud, spread, detune and shape controls, morph, formant and odd wavetables and a sub oscillator. Effects are filter, saturator, reverb, a tempo-synced ping-pong delay and a modulation effect, with three LFOs that can be assigned to parameters. On the launch page the first 23 keys are effect pads such as stutter, tape stop, throw, reverse, gate and crush. A generative rhythm offers Euclidean and probability patterns with polymeter lanes, and a six-voice synthesized drum machine has eight kits and sidechains the grains. A formant speech voice, in Italian or English, can play on its own or feed the grain buffer. The screen draws the wavetable and grains as vector shapes. It is written in Rust on fm1-rust. A reduced build with 6 grains, 4 voices and no reverb is described in the README but the release carries only the full build. The author says CPU load was not measured on hardware and that the unit it was tried on is one FM-1. The README is partly in Italian and holds an unresolved merge-conflict marker in its credits.
+status: active
+authors:
+- name: psharp5
+  url: https://github.com/psharp5
+source: https://github.com/psharp5/granular-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0 for the original granular-core, drums, FX, speech and UI code, and the LICENSE file is the GPL version 3 text with no later-version notice. fm1-rust is MIT (LICENSE-fm1-rust-MIT.txt). The Hub package embeds Felucca's update loader (MPL-2.0) and v15-head.bin, the unmodified first 16 KiB of M-VAVE's licensed FM-1_015.fwsc flash image (Apache-2.0, with a NOTICE naming the source), which the fm1-rust repository carries too. No complete stock firmware is committed.
+based_on: m-vave-fm-1/fm1-rust
+distribution: download
+requires_stock: M-VAVE V16 or a custom firmware
+install_notes: >-
+  Install the release's .fwsc with The Firmware Hub; it carries the update loader. The release notes report installing from stock V16, reverting through the Hub and installing from another custom firmware, all on one FM-1. The older README instead says to back up in M-Flasher and load the .fwsc in download mode (hold REC at power-on). If an install fails the screen shows UPDATE FAILED and the unit is power-cycled.
+brick_risk: false
+tags: [granular, synth-engine, sequencer, drums, generative, euclidean, fx, reverb, delay, voice, wavetable]
+image:
+  url: https://raw.githubusercontent.com/psharp5/granular-1/main/docs/granular-1-card.png
+  alt: GRANULAR-1 card with an Asteroids-style display of a wavetable line, coloured flying saucers and small ships, captioned polyphonic granular synth for M-VAVE FM-1.
+  credit: psharp5
+  source_url: https://github.com/psharp5/granular-1
+  first_party: true
+versions:
+- version: '1.0'
+  date: 2026-12-19
+  url: https://github.com/psharp5/granular-1/releases/tag/v1.0
+  notes: First release, the full build with the Firmware Hub update loader, package identity FM-1_00000005.

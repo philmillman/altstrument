@@ -1,0 +1,32 @@
+device: elektron-digitone
+name: digitone-harness
+kind: tool
+summary: Python command-line tool for Linux that plays text-file songs to an original Digitone as live MIDI notes and CC/NRPN automation, records the audio over USB and measures the recording; the Digitone's own patterns are not written.
+description: >-
+  digitone-harness uses the computer as the sequencer. A song is a TOML file with tracks, notes, sound parameters, automation, vibrato, effect settings and sections, and it is streamed to the Digitone in real time
+  as MIDI notes, CC and NRPN. Commands list parameters, play a song or part of it, record the Digitone's USB audio through PipeWire, print bar-by-bar level measurements of a recording, record each track as a stem,
+  set the tempo, select a pattern and monitor MIDI. A verification script checks parameter numbers against the Digitone manual. The README also describes compose.py, which runs song composition in stages as headless
+  Claude Code sessions, with prompts kept in the repository. The tool needs Python 3.11 or later with the standard library only, and the Digitone in USB AUDIO/MIDI mode. The README says some behaviour, such as
+  pattern selection by program change, is not yet confirmed on hardware.
+status: active
+authors:
+  - name: EnigmaCurry
+    url: https://github.com/EnigmaCurry
+source: https://github.com/EnigmaCurry/digitone-harness
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README gives no licence, so the default terms apply.
+distribution: source-only
+requires_stock: Digitone (original) with USB AUDIO/MIDI set under SETTINGS > SYSTEM > USB CONFIG
+install_notes: >-
+  Run digitone.py from a checkout on Linux with Python 3.11 or later; recording needs PipeWire and pw-record. On the Digitone, set USB CONFIG to USB AUDIO/MIDI, put tracks 1 to 4 on MIDI channels 1 to 4 and the FX
+  channel on 9, and turn on RECEIVE NOTES and RECEIVE CC/NRPN. Sound parameters sent by a song change the working state of the selected pattern, so the README advises using a scratch pattern. It changes
+  nothing on the device's firmware.
+brick_risk: false
+tags: [midi, sequencer, recording, linux, python]
+versions:
+  - version: master @ 0e9f008
+    date: 2026-12-19
+    url: https://github.com/EnigmaCurry/digitone-harness/commit/0e9f00883f8962249ab72f6cba7411416ba94115
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,46 @@
+device: native-instruments-maschine-plus
+name: Ju-08 for Maschine+
+summary: Linux VST3 port of the Ju-08 Jupiter-8-style synth for Maschine+, with 64 patches in eight groups, an arpeggiator and eight panel pages across the two displays.
+description: >-
+  A Maschine+ port of eldontyrellcorp's mpc-plugin-ju08 for MPC. It has two oscillators with cross modulation and sync, a filter
+  with high-pass and slope controls, two envelopes, an LFO and an arpeggiator. The 64 patches are in eight groups, and the README
+  says they were designed for Ju-08 by its author and that each recalls its effects. Eight panel pages use faders and knobs for
+  the main patch and performance controls. The README says no ROM is needed and describes the project as unaffiliated with
+  Native Instruments, Akai and the original hardware makers.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-ju-08
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License with copyright held by eldontyrellcorp, the author of the MPC original. GitHub detects
+  MIT.
+  The panel integration builds on Native Instruments' MIT example panel, whose licence excludes Native Instruments' own host
+  files; those come from the user's own export and are not in the repository. A VST3 Rust binding notice and an OFL font licence
+  ship in the repository. Product names belong to their owners.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing folders. On Maschine+
+  switch on Settings, System, Advanced, Custom VSTs and Custom Resources, press RESCAN and pick the plug-in under Instrument,
+  VST3, CreativeCave. Standard knob control works at that point. The interactive PANEL page needs a second step: export Custom
+  Resources on the device, run the release's Setup.html in a desktop browser (the README names Chrome) with the exported
+  Built-in/3.7.3 folder, merge the generated files onto the card and switch Custom Resources to RELOAD. The README recommends
+  backing up the card first and keeps the generated files private to you. The shared PANEL package must be version 1.0.3 or
+  later for these controls. A faulty plug-in is removed by deleting its bundle from Native Instruments/VST.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, arpeggiator, presets]
+based_on: akai-mpc-live/ju-08-mpc
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-ju-08/main/screens/preview-1.png
+  alt: Ju-08 panel across both Maschine+ displays, showing bank GROUP A, preset DEEP SUB, an assign mode knob and faders for master volume, VCF cutoff, resonance, envelope mod and analog tolerance
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-ju-08#readme
+  first_party: true
+versions:
+  - version: v0.1.0
+    date: 2026-12-18
+    url: https://github.com/photogeen/maschine-vst-ju-08/releases/tag/v0.1.0
+    notes: First release for NativeOS 2.4 and Maschine 3.7.3.

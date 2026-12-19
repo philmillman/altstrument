@@ -1,0 +1,27 @@
+device: m-vave-smk-37
+name: SMK37 RHODES MK1
+summary: >-
+  M-VAVE's SMK37 Open firmware with an added electric-piano layer on MIDI channel 1, a C port of the EP-MK1 Rhodes-style model (hammer, tone bar, tines and a distorting pickup).
+description: >-
+  The repository is a copy of m-vave/smk37_open with an electric-piano layer added in app/ep_layer and app/ep_mk1, plus five small edits in the MIDI router and audio output. Notes on MIDI channel 1, from the keys by default or from USB, Bluetooth or DIN input, play a mono piano of up to six voices that is mixed into both channels before master gain. Controllers on channel 1 set bar and tine level and decay, pickup gain, symmetry, buzz, pickup filter and attack, hammer, release, tremolo and polyphony, and settings return to defaults at power-up. The README says the sealed sound engine cannot be extended, so the piano is not a sixth source in the track list, the sequencer and arpeggiator cannot trigger it, it has no screen page and it is not stored in projects. To fit the image size limit, the 128-voice DX7 factory bank is replaced by a single INIT voice, and user banks and SysEx still work. The DSP core is checked on a PC against a Python reference and recordings of the original plugin, and CI runs those tests. The README says it has not been tested on a real SMK-37, including CPU load, RAM placement and flash writes. GitHub Actions builds the Pro and Elite packages, and there is no firmware release. Development continues on other branches.
+status: active
+authors:
+- name: michelcury7-dev
+  url: https://github.com/michelcury7-dev
+source: https://github.com/michelcury7-dev/SMK37-RHODES-MK1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The application is SMK37 Open's GPL-3.0 with the SDK linking exception (LICENSE.md, THIRD_PARTY.md), which GitHub reports as no licence. The piano DSP core in mk1-rhodes/src is BSD-3-Clause, but its LICENSE file still has the placeholder "<SEU NOME>" as copyright holder. The model design is by Miguel "Mike" Moreno (EP-MK1), whose BSD-style licence the credits say was declared in an issue on their repository. The repository also carries M-VAVE's binary sound engine library and its SMK37-Pro-V16.fwsc and SMK37-Elite-V16.fwsc recovery images under THIRD_PARTY.md; their blob hashes match m-vave/smk37_open's.
+based_on: m-vave-smk-37/smk37-open
+distribution: source-only
+requires_stock: M-VAVE SMK-37 Pro or Elite; the Pro and Elite packages are separate
+install_notes: >-
+  No release is published. Packages are produced by the repository's GitHub Actions workflow, which needs a PI32 toolchain URL in a secret, and appear as run artifacts: a .fwsc with its SHA-256 and a browser workbench with the firmware embedded for each model. A local build needs Windows, PowerShell and the JieLi 2.5.3 toolchain, with sdk/Build.ps1. Flash through the embedded workbench in Chrome or Edge after backing up projects, voices and samples; its Restore factory V16 option writes the stock package back. The README warns that the image has not been checked on hardware.
+brick_risk: false
+tags: [synth-engine, physical-modeling, midi, polyphonic, fork]
+versions:
+- version: main @ 1c442fb
+  date: 2026-12-19
+  url: https://github.com/michelcury7-dev/SMK37-RHODES-MK1/commit/1c442fb6c2f2be29a5bb4c7ddf753e7281bc1965
+  notes: No tagged releases; this is the latest commit.

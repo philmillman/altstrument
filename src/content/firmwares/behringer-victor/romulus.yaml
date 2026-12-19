@@ -1,0 +1,34 @@
+device: behringer-victor
+name: Romulus
+summary: Replacement firmware for the Behringer Victor that plays a General MIDI SoundFont you supply, with multisample, granular, time-stretch, vocoder and vintage-sampler engines.
+description: >-
+  Romulus shares its repository, pages, modulation matrix, sequencer, filter and effects with Metamorph, and replaces the
+  oscillator models with sample playback. The browser flasher converts a SoundFont you choose and writes it to the module's
+  flash, where about 1.3 MB of samples fit. The engines include multisample, granular, time-stretch, vocoder and
+  vintage-sampler types. The README calls the firmware experimental.
+status: active
+authors:
+  - name: authornull
+    url: https://github.com/authornull
+source: https://github.com/authornull/metamorph-romulus
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is MIT, copyright The Victor Metamorph authors. Third-party parts keep their own MIT notices, listed in
+  THIRD_PARTY.md. No SoundFont is bundled, and the README says no Behringer code or data is in the repository.
+homepage: https://authornull.github.io/metamorph-romulus/
+based_on: behringer-victor/metamorph
+distribution: browser-installer
+install_notes: >-
+  Open the project's flasher in desktop Chrome or Edge, connect the Victor over USB, choose Romulus and a General MIDI
+  SoundFont (.sf2) and follow the page. Installing erases the external flash, which holds patches and samples, so let the
+  flasher back up patches first; settings and calibration stay. Behringer's bootloader is not changed: hold X/MOD and SAVE
+  at power-on for Behringer's own updater, or X/MOD for STM32 DFU. Going back to stock needs Behringer's two V1.06 update
+  files. The README warns that flashing can fail and leave a module unusable, and that going back is not guaranteed.
+brick_risk: false
+tags: [rompler, sampler, granular, vocoder, sequencer, fx, web]
+versions:
+  - version: main @ 2b87736
+    date: 2026-12-19
+    url: https://github.com/authornull/metamorph-romulus/commit/2b877363f166d2bbce28b63564267258a716b4eb
+    notes: No tagged releases; this is the latest commit. The flasher's manifest lists Romulus R0.4.2.

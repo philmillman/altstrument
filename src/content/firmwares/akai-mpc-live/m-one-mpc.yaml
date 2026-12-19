@@ -1,0 +1,54 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: M-One for MPC
+summary: Native VST2 plug-in for standalone MPCs and Force that plays an M1-style ROM workstation from your own ROM files, with 100 programs, 100 combinations, 33 effects and a bank library; silent without the ROMs.
+description: >-
+  A ROM-based workstation plug-in for MPC OS built on Michi71's PicoFaceM1 engine, which the repository vendors. It plays 100
+  programs and 100 combinations from your own M1 ALL DATA dump, runs the M1's 33 effect types, and has eight quick-edit knobs for
+  cutoff, filter envelope, ADSR, vibrato and effect amount. A Library holds .m1b banks in a folder per author, and the release
+  includes Preview, ten original programs written for the plug-in; the README describes the .m1b format so you can convert your
+  own SysEx banks. Since 1.3.3 a saved project remembers the source, bank, mode, program and edits, and 1.3.4 builds the preset
+  menu categories from your own ROMs and banks. The README says nothing from the ROMs is in the repository or the release, and
+  that the display shows NO M1 ROMS and the plug-in stays silent without them. The same folder runs on first and second
+  generation units. Build instructions and an offline test under qemu are included.
+status: active
+authors:
+  - name: fullbann
+    url: https://github.com/fullbann
+source: https://github.com/fullbann/mpc-vst-m-one
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README states GPL-3.0-or-later. The engine is Michi71's PicoFaceM1
+  (GPL-3.0) and the ROM reader is a C++ port of Michi71's MIT extraction tool. No Korg ROM, OS or sound data is included; you
+  supply the PCM chips, coefficient ROM, two OS Rev 19 halves and an ALL DATA dump, and the only bank shipped is the author's own
+  Preview. The README says the project is not affiliated with Korg.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support switched on
+install_notes: >-
+  Unzip M-One-<version>.zip and copy the folder Fullban - VST - M-One into a VST2 Plugins folder at the top of the internal
+  drive, an SD card or a USB drive. One folder works on the Force, Live, One, X and Key and on the XL and Live III. Put your own
+  ROM files in its Content/ROMs folder: IC36 to IC43.bin (eight PCM chips), IC30.bin, the two 64 KB Rev 19 OS halves and one M1
+  ALL DATA .syx dump. The Plus+1 OS is not supported. Restart the MPC and pick M-One under External Plugins. The release also has
+  armv7 and aarch64 zips for the Open MPC catalogue's installers.
+brick_risk: false
+tags: [plug-in, emulator, synth-engine, sampler, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/fullbann/mpc-vst-m-one/main/docs/screen-play.png
+  alt: M-One Play page over a keyboard photograph, with a blue display showing COMBI I87 Piano(L+R), a program and combi switch, eight quick-edit knobs and a sound section with volume, reverb and delay
+  credit: fullbann
+  source_url: https://github.com/fullbann/mpc-vst-m-one#readme
+  first_party: true
+versions:
+  - version: v1.3.4
+    date: 2026-12-16
+    url: https://github.com/fullbann/mpc-vst-m-one/releases/tag/v1.3.4
+    notes: Presets appear in the MPC's PRESET menu in categories, built on the unit from your own ROMs and banks; restart the MPC once.
+  - version: v1.3.3
+    date: 2026-12-01
+    url: https://github.com/fullbann/mpc-vst-m-one/releases/tag/v1.3.3
+    notes: A saved project remembers the source, author, bank, mode, program or combination, volume, quick-edit knobs and FX page.
+  - version: v1.3.0
+    date: 2026-11-15
+    url: https://github.com/fullbann/mpc-vst-m-one/releases/tag/v1.3.0
+    notes: Release for MPC OS 3.10.1 and later on first and second generation units, with your own M1 ROMs.

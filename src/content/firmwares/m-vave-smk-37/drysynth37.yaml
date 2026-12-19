@@ -1,0 +1,37 @@
+device: m-vave-smk-37
+name: DrySynth37
+summary: >-
+  Sequencer-free, effects-free keyboard firmware for the SMK-37 Elite that merges the Jr-106, Organvave, winampFM and smk37_open voices into 445 factory sounds in General MIDI order, plus 32 user slots.
+description: >-
+  Licence note: this is built from GPL-3.0 projects, but it is released as a package only, with no source or licence file. A single SMK-37 Elite firmware that combines the Juno-style engine and patches of Jr-106, the organ engine of Organvave, the sample and physical-model voices of winampFM and the DX7 bank of M-Vave's smk37_open. The README says the sequencer, looper and all audio effects are removed, so output is dry. The 445 factory sounds, deduplicated, are sorted by General MIDI program into 15 categories, and 32 user slots are written with the BT button. With Knob Bank off the 16 pads play a separate pad instrument, DEEP KIT by default, while the keys play the main sound; with it on the pads recall favourite sounds. K1 is master volume, K2 to K6 and the four faders edit the active sound, K7 changes category, K8 and the arrow buttons change sound, and the pedal and mod wheel work on all engines. The package keeps the SMK-37 Elite model identity and the protected stock flash regions, so the stock M-UPGRADE can return the keyboard to the M-Vave firmware. The repository holds the README, documents, build script and the agent skill catalogued separately as SMK37 Elite Firmware Builder, but not the firmware source: the build script runs in the author's own WSL2 working tree, so the release package is the only build.
+status: active
+authors:
+  - name: ohadmanor
+    url: https://github.com/ohadmanor
+source: https://github.com/ohadmanor/SMK37
+source_status: binary-only
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file. The README credits the sources it merges as GPL-3.0-only (Felucca, Jr-106, Organvave and setBfree, winampFM, smk37_open and the SMK-37 board layer), so the firmware is a derivative of GPL code that is released without its source or a licence statement. Jr-106 is a fork of Felucca, and the DX7 voices come from M-Vave's smk37_open. The release package is 651,214 bytes, not the 705,236-byte stock SMK37-Elite-V16.fwsc, and the repository commits no .fwsc.
+distribution: download
+requires_stock: SMK-37 Elite on stock V016; update with M-Vave's M-UPGRADE first if it is on V013 or V015
+install_notes: >-
+  Connect the keyboard by USB-C and install drysynth-smk37-elite.fwsc from the release with the SMK-37 web installer in Chrome or Edge, or with M-Flasher or fm1_install.py. Before the first custom install the README asks for a full flash backup with M-Flasher or jl-uboot-tool, verified by comparing two dumps with the bundled verify_dump.py, because the factory key, pad and wheel calibration at 0xC1224 is unique to the unit. It also asks you to check the package with fwsc_check.py against the model name SMK-37 Elite and never to flash an FM-1 or Pro package onto an Elite. Holding OCTAVE- and OCTAVE+ for five seconds enters update mode, and installing M-Vave's SMK-37 Elite_016.fwsc with M-UPGRADE returns to stock.
+brick_risk: false
+tags: [synth-engine, presets, drums]
+based_on: m-vave-smk-37/jr-106
+image:
+  url: https://raw.githubusercontent.com/ohadmanor/SMK37/main/documents/screens_overview.png
+  alt: Five mockups of the 240 by 240 screen on a dark background - main play with sound PIANO and pad instrument DEEP KIT, category browser, dry sound editor, pad assign and save user sound
+  credit: ohadmanor
+  source_url: https://github.com/ohadmanor/SMK37#readme
+  first_party: true
+versions:
+  - version: "1.0.1"
+    date: 2026-12-19
+    url: https://github.com/ohadmanor/SMK37/releases/tag/1.0.1
+    notes: Release with the drysynth-smk37-elite.fwsc package; the README says the splash screen shows the version. The release text gives no other changes.
+  - version: "1.0.0"
+    date: 2026-12-19
+    url: https://github.com/ohadmanor/SMK37/releases/tag/1.0.0
+    notes: First release, same package name; its release text is empty.

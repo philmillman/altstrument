@@ -4,12 +4,12 @@ summary: >-
   Experimental fork of Charles Vestal's X0X with sequence copy and paste, arrangement blocks, slice playback in a
   browser emulator, a MIDI CC map and straight-time and triplet rate overrides.
 description: >-
-  The prerelease firmware builds add one-to-32-bar blocks with undo, copy and paste of sequences between drum rows and the
+  The firmware builds add one-to-32-bar blocks with undo, copy and paste of sequences between drum rows and the
   two 303s, a RAM query command for inspecting unsaved patterns, a searchable MIDI implementation chart with CC readback,
   and a global straight-rate policy with per-sound triplet overrides. The 0.1.60 build, titled Acultur8 FM-1 Kick, adds hybrid 808 kick shaping and native preset store and recall. A browser emulator runs the X0X engine compiled to
   WebAssembly and plays imported WAV slice banks with marker files at the sequencer tempo without changing pitch. The
-  releases are labelled experimental, each with known-issues and rollback notes; the notes report checks on one unit and
-  list advanced remote-action and Reason clock-sync checks as open. Recorded loops and the optional REX decoder are not
+  early releases are labelled experimental, each with known-issues and rollback notes; the notes report checks on one unit and
+  list advanced remote-action and Reason clock-sync checks as open. Releases from 0.2.45 are titled 3loomin8, are not marked as pre-releases and ship a Windows installer bundle; they add a clock-in switch and per-strip on/off, and the notes still call external-clock follow experimental. Recorded loops and the optional REX decoder are not
   distributed. The default branch is acultur8/main.
 status: active
 authors:
@@ -24,12 +24,20 @@ license_notes: >-
 homepage: https://keyboy250.github.io/fm1-x0x-acultur8/
 distribution: download
 install_notes: >-
-  Download the .fwsc and installer script from a release and install with fm1_install.py (Python 3, mido, python-rtmidi);
-  the expected identity is FM-1_9000xxx. Back up projects first and keep the prior firmware for rollback; the release notes say
+  Download the .fwsc and installer script from a pre-0.2 release and install with fm1_install.py (Python 3, mido, python-rtmidi);
+  the expected identity is FM-1_9000xxx. The 0.2 releases attach a Windows bundle with its own installer, which upgrades from 0.1.94 in steps (0.2.45 first, then 0.2.46). Back up projects first and keep the prior firmware for rollback; the release notes say
   saves made with newer builds need compatible firmware.
 brick_risk: false
 tags: [drums, synth-engine, sequencer, midi, emulator, sampler, fork]
 versions:
+- version: 0.2.46-stripfrontv01
+  date: 2026-12-19
+  url: https://github.com/keyboy250/fm1-x0x-acultur8/releases/tag/v0.2.46-stripfrontv01
+  notes: Titled 3loomin8, not a pre-release. Adds Strip On/Off on the first Sound page, with a warning that many strips may glitch. The Windows bundle upgrades from 0.2.45 on the same USB port. External-clock follow remains experimental.
+- version: 0.2.45-clockinv01
+  date: 2026-12-18
+  url: https://github.com/keyboy250/fm1-x0x-acultur8/releases/tag/v0.2.45-clockinv01
+  notes: Titled 3loomin8. Adds a CLOCK IN switch under GLO, MIDI that starts On at boot, with CLOCK OUT separate. The Windows updater upgrades from 0.1.94; install and rollback were checked on one FM-1. External-clock follow remains experimental.
 - version: 0.1.60-stoppedtrace
   date: 2026-11-02
   url: https://github.com/keyboy250/fm1-x0x-acultur8/releases/tag/v0.1.60-stoppedtrace

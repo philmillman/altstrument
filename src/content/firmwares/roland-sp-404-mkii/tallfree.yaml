@@ -2,47 +2,61 @@ device: roland-sp-404-mkii
 name: Tallfree
 summary: Screen-reader firmware for the SP-404MKII based on system program 5.52. A speech engine reads screen titles, menu items, values, sample names and pad steps aloud so a blind musician can use the display-driven functions.
 description: >-
-  Speech is produced on the SP itself by OpenEVV, a reimplementation of IBM's
-  Embedded ViaVoice, and plays through the main outputs over whatever the unit
-  is playing; it is not recorded when you sample or resample. Reading covers
+  Speech is produced on the SP itself and plays through the main outputs over
+  whatever the unit is playing; it is not recorded when you sample or resample.
+  The voice has been eSpeak NG since release 2026.12.18, with 105 voices and
+  eight English accents, replacing the earlier OpenEVV engine. Reading covers
   screen titles, the selected menu item, changed values, effect names, on and
   off states of GATE, LOOP, REVERSE, BPM SYNC and EXT SOURCE, file and folder
-  names and the step each pad sets in TR-REC. Speed, pitch, voice, volume,
-  abbreviations and screen reading are set from a menu opened with SHIFT and
-  EXIT. The firmware changes 13 bytes of Roland's 5.52 image and adds a small
-  boot loader; to make room for the engine the looper and skip-back buffer is
-  halved, from 27.3 to 13.65 seconds per channel. The speech engine is a
-  separate file that copies itself into internal memory after the first boot.
+  names, the step each pad sets in TR-REC, and since that release DJ mode, CUE MIX,
+  the looper and the name editor. Speed, pitch, voice, accent, volume, abbreviations
+  and screen reading are set from a menu opened with SHIFT and EXIT, and speech can
+  be sent to the headphones only. The firmware changes bytes of Roland's 5.52 image
+  and adds a small boot loader. The looper records its full 16 seconds again and
+  skip-back is 27.3 seconds on its usual setting, as on Roland's firmware; on SBS Long
+  it is about 33 seconds, where Roland's is about 40. The speech engine is a separate
+  file that copies itself into internal memory after the first boot.
 status: active
 authors:
+  - name: izzieg-byte
+    url: https://github.com/izzieg-byte
   - name: Mudb0y
     url: https://github.com/Mudb0y
-source: https://github.com/Mudb0y/tallfree
+source: https://github.com/izzieg-byte/tallfree
 source_status: open
 license: MIT
 license_notes: >-
-  Covers Tallfree's own code. Release zips also contain Roland's unchanged
-  SP404MKII_APP0.bin, which belongs to Roland, and TALLFREE.BIN, which includes
-  OpenEVV (MIT) and IBM language data under the terms in OpenEVV's NOTICE file.
+  Covers Tallfree's own code. Since 2026.12.18 the release has no firmware zip: a patcher page adds Tallfree to Roland's
+  system program, which belongs to Roland. TALLFREE.BIN includes eSpeak NG, which is under the GNU General Public
+  License, version 3 or later. Earlier releases bundled OpenEVV (MIT) and IBM language data.
 distribution: download
 requires_stock: "5.52"
 install_notes: >-
-  Format an SD card of up to 32 GB as FAT32, unzip a release onto it, hold SHIFT
-  while switching on and press the VALUE knob, then delete the two .bin files
-  from the card after the update. Installing Roland's own system program the same
-  way restores stock. If the unit will not start after an engine update, an empty
-  file named NOENGINE in the TALLFREE folder starts it without the engine.
+  Since 2026.12.18: download tallfree-patcher.html from the release and open it in a browser. It tells you where to get
+  Roland's System Program Ver.5.52, adds Tallfree to it and saves a zip for the card; nothing is uploaded. Format an SD
+  card of up to 32 GB as FAT32 (this erases it), copy the zip contents onto it, hold SHIFT while switching on and press
+  the VALUE knob, then delete the .bin files from the card after the update. This release needs the full update, because
+  the new firmware and speech engine only work with each other. Installing Roland's own system program the same way
+  restores stock. If the unit will not start after an engine update, an empty file named NOENGINE in the TALLFREE folder
+  starts it without the engine. Tested on one unit so far.
 tags: [voice, ui, os, accessibility]
 versions:
+  - version: "2026.12.18"
+    date: 2026-12-18
+    url: https://github.com/izzieg-byte/tallfree/releases/tag/2026.12.18
+    notes: >-
+      New maintainer, izzieg-byte, and the repo moves from Mudb0y/tallfree. The voice is now eSpeak NG with 105 voices, the
+      looper records its full 16 seconds again, speech can go to the headphones only, and DJ mode, CUE MIX and the looper
+      are read. Installation is through a patcher page, and existing users must run the full update again.
   - version: "2026.10.06"
     date: 2026-10-06
-    url: https://github.com/Mudb0y/tallfree/releases/tag/2026.10.06
+    url: https://github.com/izzieg-byte/tallfree/releases/tag/2026.10.06
     notes: New speech engine that reads file lists, the pattern screen and recording settings; firmware unchanged.
   - version: "2026.09.29"
     date: 2026-09-29
-    url: https://github.com/Mudb0y/tallfree/releases/tag/2026.09.29
+    url: https://github.com/izzieg-byte/tallfree/releases/tag/2026.09.29
     notes: New speech engine that reads many more screens; firmware unchanged.
   - version: "2026.09.26"
     date: 2026-09-26
-    url: https://github.com/Mudb0y/tallfree/releases/tag/2026.09.26
+    url: https://github.com/izzieg-byte/tallfree/releases/tag/2026.09.26
     notes: First release.

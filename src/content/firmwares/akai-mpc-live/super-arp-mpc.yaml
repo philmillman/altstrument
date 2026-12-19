@@ -1,0 +1,55 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Super Arp for MPC
+summary: Native VST2 arpeggiator for standalone MPCs and Force, made from the Schwung Super Arp module, with 40 patterns, 40 rhythms and seeded random modifiers, sending notes out of its own MIDI port.
+description: >-
+  A port of handcraftedcc's Schwung Super Arp module to MPC OS as a native VST2 plug-in that reports itself as a
+  sequencer. It separates the note order from the rhythm: a MODE (up, down, as played, leaps or chord) or one of 40
+  PATTERNs decides which note comes next, and one of 40 RHYTHMs decides when. Note drops, octave and note randomisation and
+  velocity and gate randomisation each have a seed, so a random result repeats until you change it. The three touch pages
+  are MAIN, PATTERN and MODIFY, with 37 parameters. You hold a chord on its track and the arpeggio follows MPC's tempo or
+  its own BPM. The README says MPC OS ignores a plug-in's own MIDI output, so the plug-in opens its own MIDI port, and you
+  turn Track on for it in Preferences > MIDI and set it as the MIDI input of the tracks that should play. It makes no sound
+  of its own. It is developed in the author's vst_instruments collection, with this repository used for releases.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-superarp
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with a 2026 copyright held by Handcrafted Media, the author of the Move module. The code is
+  vendored from handcraftedcc's move-everything-superarp repository at a pinned March 2026 commit, and the MPC wrapper is
+  built on sd88me's mpc-vst-plugins.
+based_on: ableton-move/super-arp
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SEQ-Super-Arp-<version>-mpc-armv7.zip, copy it to the unit, unzip it and run sh install.sh in its folder as root.
+  The installer stops MPC, so save your project first, backs up MPC.settings, installs the plug-in folder under Synths and
+  starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release notes say
+  stock MPC OS does not offer it. The installer refuses anything other than a 32-bit unit, and the notes call newer models
+  untested. After installing, turn Track on for the plug-in's MIDI port in Preferences > MIDI and pick it as the MIDI input
+  of the tracks that should play. The same plug-in can instead be installed from the author's vst_instruments collection;
+  use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, arpeggiator, sequencer, midi, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-superarp/main/screenshots/page_0.png
+  alt: Super Arp main page on the MPC screen with a MIDI event stream display, sync, rate and triplet controls, a tempo knob, a latch switch, an octave menu and gate, velocity, swing and voices controls
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-superarp#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-superarp/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-superarp/releases/tag/v1.1.0
+  - version: v1.0.0
+    date: 2026-10-09
+    url: https://github.com/saustin2010/mpc-vst-superarp/releases/tag/v1.0.0
+    notes: First release.

@@ -1,0 +1,40 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: miniatureMAKER
+kind: tool
+summary: Program that runs on a computer, makes tile pictures for MPC OS plug-ins from any image and copies them over SSH into each plug-in's folder on the Force or MPC, with restore of the old tile.
+description: >-
+  A computer-side program by L'Cronx, made as one download with no install, in builds for Windows, macOS (Apple chip and Intel) and
+  Linux. It opens a page in the browser served only on the local machine. After the Force's IP address and password are entered, it
+  scans for plug-in folders that have a Plugin Skins folder and lists each with its current tile. An image dropped on a plug-in is
+  cropped to fill, resized and copied to Plugin Skins/browser_images/soundsmode.png, the picture MPC OS reads for the Sounds
+  Instruments page. The size follows an existing tile, or is 270 by 110 if there is none. Several images named after plug-ins
+  can be dropped at once, the crop can be adjusted by hand, and the first replacement backs up the old tile so it can be restored. The
+  README says the mechanism was found by Open MPC and verified there on a Key 37 on MPC OS 3.9.1.2, and that other models and
+  versions are not yet confirmed. The login is root over SSH, the password is kept in memory only, and the tool is not code-signed.
+  It writes no preset files, which MPC OS needs before tapping a tile opens a plug-in.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/miniatureMAKER
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE.md give PolyForm Noncommercial 1.0.0 (GitHub reports NOASSERTION). The SSH and system libraries from
+  golang.org/x (crypto, sys) are vendored under their own BSD 3-Clause licences. The Go source is in the repository; the Windows and
+  Mac/Linux zips are committed in download/.
+distribution: download
+requires_stock: A Force or MPC with SSH turned on and root login by password; MPC OS 3.9.1.2 on a Key 37 is the verified case
+install_notes: >-
+  Download miniatureMaker-Windows.zip or miniatureMaker-Mac-Linux.zip from the download folder of the repository, unzip it and run
+  the program for your system. Windows and macOS warn about an unsigned program, and Linux needs chmod +x. Enter the Force's
+  IP address and password, press Test connection, then Scan for plugins. Only one small picture file per plug-in is written, and
+  Restore the original tile puts the old one back.
+brick_risk: false
+tags: [tool, utility, ui, editor]
+versions:
+  - version: main @ 0ea0069
+    date: 2026-11-29
+    url: https://github.com/sunskiefer/miniatureMAKER/commit/0ea0069
+    notes: miniatureMaker 0.1.0 with the Windows and Mac/Linux downloads committed in download/; the repository has no release.

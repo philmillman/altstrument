@@ -1,0 +1,64 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: RaffoSynth for MPC
+summary: Native VST2 build of the RaffoSynth module for standalone MPCs and Force, a monosynth with four oscillators and a 24 dB ladder filter, with 14 presets and three touch pages.
+description: >-
+  A port of the Schwung RaffoSynth module, itself a port of Nicolas Roulet and Julian Palladino's RaffoSynth, to MPC OS as a
+  native VST2 instrument. The README describes four oscillators with waveform and footage switches (32' to 2') and detune, noise,
+  a 24 dB resonant ladder filter with a contour and a CLEAN or DRIVE switch, a loudness contour, an LFO, mod wheel routing and
+  glide, across MAIN, OSCILLATORS and MODULATION pages. The 14 presets built into the engine are in MPC's PRESET menu and a
+  PATCH browser. The port changed the filter so that EMPHASIS reaches a strong peak below self-oscillation and CUTOFF opens fully;
+  the README says projects saved with the first build open brighter and more resonant. It was first released as Moog and renamed
+  RaffoSynth in v1.2.0 to avoid another company's name. The release is built for 32-bit units; the README says it was checked on
+  an MPC Live II and the release notes say it was tested on a Force. It is developed in the author's vst_instruments repository,
+  with this repository used for releases.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-raffosynth
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with the copyright lines of Nicolas Roulet and Julian Palladino, and the README gives the
+  licence as MIT, as declared in the Schwung module's module.json. The README credits the Schwung port to charlesvestal. The
+  wrapper is built on sd88me's mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-RaffoSynth-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root. The
+  installer stops MPC, backs up MPC.settings, installs the plug-in folder under Synths and starts MPC again; INSTALL.md in the
+  zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. The release
+  notes say newer models are untested. If you installed the earlier Moog build, the v1.2.0 notes say to delete the old Raffo -
+  VST - [SYN] Moog folder from /sdcard/Synths after updating. The same plug-in can instead be installed from the author's
+  vst_instruments collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, bass, presets, open-source]
+based_on: ableton-move/schwung-moog
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-raffosynth/main/screenshots/page_0.png
+  alt: "RaffoSynth MAIN page on the MPC screen in orange on dark: patch selector showing Init, ladder filter panel with a CLEAN and DRIVE switch, and filter and loudness contour envelope panels"
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-raffosynth#readme
+  first_party: true
+versions:
+  - version: v1.3.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-raffosynth/releases/tag/v1.3.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.3.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-raffosynth/releases/tag/v1.3.0
+    notes: Screen layout centred.
+  - version: v1.2.0
+    date: 2026-10-12
+    url: https://github.com/saustin2010/mpc-vst-raffosynth/releases/tag/v1.2.0
+    notes: Renamed from Moog to RaffoSynth, with sound and presets unchanged.
+  - version: v1.1.0
+    date: 2026-10-11
+    url: https://github.com/saustin2010/mpc-vst-raffosynth/releases/tag/v1.1.0
+    notes: EMPHASIS and CUTOFF now reach their full range, and a CLEAN or DRIVE filter switch is added.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-raffosynth/releases/tag/v1.0.0
+    notes: First release, named Moog.

@@ -1,0 +1,45 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: AMGR
+summary: Four-layer granular sample mangler (VST2) for the Force and first-generation MPCs, in the style of the Tasty Chips GR-2, with touch scanning of each waveform, a CPU governor, delay, reverb and factory presets.
+description: >-
+  A granular instrument by L'Cronx for MPC OS. The README describes it as a clean-room engine in the spirit of the Tasty Chips GR-2
+  and its Paulstretch-style stretching, written to use far less CPU. It has four layers, each loading its own sample of up to five
+  minutes from any folder or drive. Tapping a layer's waveform sets where its grains start, and the grain scatter is drawn over the wave.
+  Each layer has density, size, spread, jitter and drive controls, jitter also scattering per-grain pitch, speed and reverse
+  probability. There is a four-stage ADSR per layer, a delay and reverb per layer with width, a presets page with a factory bank
+  (the README gives no count) and unlimited user slots, and a samples browser. A governor lowers grain density under load, steals the
+  grain nearest to finishing when a pool is full and cuts release-stage voices first. The README says it keeps GR-2's hardware limits of
+  16 voices, 128 grains per voice and 4000 grains in total. You supply the samples, and the author tested 0.2.5 on a Force running
+  MPC OS 3.9.1; a modulation matrix and a larger effects chain are listed as planned.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/AMGR
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 (GitHub reports NOASSERTION): free for noncommercial use, no selling.
+  Bundled Titillium Web is under the SIL OFL 1.1. The README says the knob art is derived from the pixels of the VARIANT skin, which is
+  another plug-in by the same author. The VST2 wrapper source (src/wrapper/vst2_wrap.c) is not credited in the README. No GR-2 code or
+  sound content is claimed or bundled, and the zip's Samples folder holds only a readme.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation (32-bit ARM) unit
+install_notes: >-
+  Download AMGR-0.2.5-mpc-armv7.zip from Releases for the Force or another armv7 MPC on MPC OS 3.x, unzip it and follow INSTALL.md
+  inside, or run install.sh on the device (it needs root access and restarts MPC, so save your project first). Put your own wav or
+  flac files on the internal card or an external drive and load them from each layer's SAMPLES box.
+brick_risk: false
+tags: [plug-in, sampler, granular, presets, delay, reverb]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/AMGR/main/docs/img/waves.png
+  alt: AMGR main page with four coloured sample waveforms numbered 1 to 4, grains drawn as small circles around each play position, and four position knobs below
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/AMGR
+  first_party: true
+versions:
+  - version: v0.2.5
+    date: 2026-11-23
+    url: https://github.com/sunskiefer/AMGR/releases/tag/v0.2.5
+    notes: Factory presets vary nearly every parameter, grains run both directions, and a CPU governor and grain stealing are added.

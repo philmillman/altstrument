@@ -1,0 +1,51 @@
+device: native-instruments-maschine-plus
+name: M-ONE for Maschine+
+summary: Linux VST3 port of Fullban's M-One, built on Michi71's PicoFaceM1 engine, for Maschine+, with five panel pages; it needs your own M1 ROM files, Rev 19 OS and an ALL DATA dump.
+description: >-
+  A Maschine+ port of Fullban's M-One for MPC, which uses Michi71's PicoFaceM1 engine for a ROM-based workstation sound
+  set. It lists 100 programs and 100 combinations from your own M1 ALL DATA dump, plus ten presets by Fullban that are parameter
+  settings over the same ROMs. Five pages cover the player, quick edit, effects routing and the two effect slots, with 33 effect
+  types. Extra .m1b banks go in a folder per author, and a script converts a personal dump to that format. An optional Plus+1
+  board set adds 200 more sounds when all seven dumps are present. The README says that without a complete ROM set the instrument
+  shows NO M1 ROMS and stays silent, that no Korg data is included, and that output has not been compared with a physical Plus+1
+  board.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-m-one
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README names GPL-3.0-or-later with source notices preserved. No Korg ROM,
+  OS or sound data is in the repository or the release; the only bank shipped is Fullban's Preview.m1b of ten authored programs.
+  You supply the PCM chips, coefficient ROM, OS halves and an ALL DATA dump, and the README links Korg's factory preload download
+  and says to read its licence. The pinned engine revision is recorded in upstream/m1/UPSTREAM_COMMIT.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Save your project and back up the card. Extract the release ZIP and merge its Native Instruments folder into the SD root,
+  keeping other instruments. You must supply your own M1 files, placed in M-ONE.vst3/Contents/Resources/ROMs: IC36 to IC43.bin
+  (eight PCM chips), IC30.bin, the two Rev 19 OS halves IC32.bin and IC23.bin, and one ALL DATA .syx dump. The Plus+1 board dumps
+  are optional and go in a Resources/Plus1 folder. Switch on Custom VSTs and RESCAN, and save and restart after changing ROMs.
+  For the interactive PANEL, export Custom Resources, run the included Setup.html offline against the Built-in/3.7.3 export,
+  merge the generated ZIP and reload Custom Resources; the README says to keep it private. A faulty plug-in is removed by deleting
+  its bundle from Native Instruments/VST.
+brick_risk: false
+tags: [plug-in, emulator, synth-engine, sampler, presets]
+based_on: akai-mpc-live/m-one-mpc
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-m-one/main/screens/preview-1.png
+  alt: M-ONE PLAYER page across both Maschine+ displays, with bank Factory P, preset Universe, level -4 dB, random off, effects on, and FX amount, cutoff and filter EG controls
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-m-one#readme
+  first_party: true
+versions:
+  - version: v0.1.3
+    date: 2026-12-18
+    url: https://github.com/photogeen/maschine-vst-m-one/releases/tag/v0.1.3
+    notes: Pre-release. BANK needs half the encoder travel in PANEL; hold SHIFT for the old travel. The audio binary is unchanged.
+  - version: v0.1.1
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-m-one/releases/tag/v0.1.1
+    notes: Pre-release. Adds five panel pages, touch-sensitive bank and preset lists and support for the optional Plus+1 board.

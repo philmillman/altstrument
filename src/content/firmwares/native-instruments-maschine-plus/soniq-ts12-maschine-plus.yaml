@@ -1,0 +1,59 @@
+device: native-instruments-maschine-plus
+name: soniq-TS12 for Maschine+
+summary: Linux VST3 port of the TS Reborn emulator for Maschine+ that runs TS-12 OS 3.10 on an emulated 68000 and sound chip, with 180 ROM programs; it needs your own six ROM files.
+description: >-
+  A Maschine+ port of Anthony C. Bartman's TS Reborn, an emulator of the Ensoniq TS-12 workstation. It runs the TS-12 OS 3.10
+  firmware on an emulated 68000, OTTO sound chip and ESP effects chip. The 180 programs are in banks R2, R3 and R4 of 60 sounds
+  each, and are read from the ROM files, so they are not in the repository or the release. PLAY, SHAPE and FX pages offer bank
+  and preset, level, random, bend, modulation, pressure, damper, transpose, velocity scaling, filters, pan and width. An ECO mode
+  routes the dry signal around the ESP effects to save processor time and is the default since 0.1.3; the Original mode runs
+  the effects. The README says the sequencer, disk loading, user banks and sound editor are outside this version, and that the
+  instrument is silent until all six ROM files are present.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-soniq-ts12
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GNU AGPL version 3 text and the README says the port is distributed under AGPL-3.0-or-later, with
+  upstream core copyright held by Anthony C. Bartman. No Ensoniq ROM or sample data is in the repository or the release; the
+  README lists the six files you must supply by size and CRC32 and says ROMs and samples are excluded. Third-party components keep
+  their own licences. The preview illustration is AI-generated, and the README says the project is unaffiliated with Ensoniq or
+  Native Instruments.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Save your project and back up the card. Either use the Chrome installer page, which takes the card's Native Instruments folder
+  and your ROM files and checks them locally, or merge the release ZIP's Native Instruments folder onto the card and run its
+  Setup.html for the PANEL page against your exported Custom Resources. You must supply your own TS-12 OS 3.10 high and low files
+  (ts12_310h.bin, ts12_310l.bin) and four wave ROM dumps (901401_u41.bin, 901301_u43.bin, 901402_u45.bin, 901302_u46.bin), placed
+  under soniq-TS12.vst3/Contents/Resources/roms in os and waves folders. Then restart, switch on Custom VSTs and RESCAN, and
+  reload Custom Resources. If the instrument stays silent and BANK shows Add, the README says to check the file it names. Keep any
+  generated ZIP private. A faulty plug-in is removed by deleting its bundle from Native Instruments/VST.
+brick_risk: false
+tags: [plug-in, emulator, synth-engine, sampler, presets]
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-soniq-ts12/main/screens/preview-1.png
+  alt: soniq-TS12 PERFORMANCE page across both Maschine+ displays, with bank 1/3 R2 (60), preset 00 BABY-GRAND, level -4 dB, random off, and bend, mod, pressure and damper controls
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-soniq-ts12#readme
+  first_party: true
+versions:
+  - version: v0.1.4
+    date: 2026-12-18
+    url: https://github.com/photogeen/maschine-vst-soniq-ts12/releases/tag/v0.1.4
+    notes: Faster CPU and wave ROM access; eight notes in ECO mode used 20 to 28 percent of one core against 32 to 41 percent in 0.1.3, for about 2 MiB more RAM per instance.
+  - version: v0.1.3
+    date: 2026-12-18
+    url: https://github.com/photogeen/maschine-vst-soniq-ts12/releases/tag/v0.1.3
+    notes: New instances start in ECO mode, bypassing the ESP effects; projects saved earlier keep the original effects.
+  - version: v0.1.2
+    date: 2026-12-18
+    url: https://github.com/photogeen/maschine-vst-soniq-ts12/releases/tag/v0.1.2
+    notes: BANK needs half the encoder travel in PANEL; hold SHIFT for the old travel.
+  - version: v0.1.0
+    date: 2026-12-18
+    url: https://github.com/photogeen/maschine-vst-soniq-ts12/releases/tag/v0.1.0
+    notes: First release, with 180 sounds across R2, R3 and R4 and PLAY and SHAPE pages.

@@ -1,0 +1,49 @@
+device: native-instruments-maschine-plus
+name: SQ80 for Maschine+
+summary: Linux VST3 port of the ESQUE80 SQ-80-style digital synth for Maschine+, with six starter presets, three oscillators, four envelopes and optional import of your own SQ-80 waves and banks.
+description: >-
+  A Maschine+ port of Lichthaus's mpc-vst-esque80 for MPC. Each voice has three digital oscillators, a resonant low-pass filter,
+  four envelopes and three LFOs, spread over thirteen panel pages. The public build has six ESQUE80 presets and synthesized
+  waveforms. The Chrome installer can convert the user's own SQ-80 data into files under the plug-in's Resources folder: wave
+  data from sq80rom.low and the 2202 to 2205 wave ROM images, and sounds from a VSD-2 Toolkit disk dump, INTERNALS and ESSNTIAL_1
+  bank files or a combined presets.pcb of 80 programs. The two imports work independently, and the sounds replace the six
+  starter slots. The README says no Ensoniq firmware, factory banks or wave data are distributed in the repository.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-sq80
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License with copyright held by Lichthaus, the author of the MPC original. GitHub detects MIT.
+  THIRD_PARTY.md adds a BSD-3-Clause notice for the ES5503 oscillator algorithm taken from MAME. The repository and release hold
+  no .bin, ROM or bank files; the optional SQ-80 ROM and sound files are the user's own and are converted locally.
+  The panel integration builds on Native Instruments' MIT example panel, whose licence excludes Native Instruments' own host
+  files; those come from the user's own export and are not in the repository. A VST3 Rust binding notice and an OFL font licence
+  ship in the repository. Product names belong to their owners.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing folders. On Maschine+
+  switch on Settings, System, Advanced, Custom VSTs and Custom Resources, press RESCAN and pick the plug-in under Instrument,
+  VST3, CreativeCave. Standard knob control works at that point. The interactive PANEL page needs a second step: export Custom
+  Resources on the device, run the release's Setup.html in a desktop browser (the README names Chrome) with the exported
+  Built-in/3.7.3 folder, merge the generated files onto the card and switch Custom Resources to RELOAD. The README recommends
+  backing up the card first and keeps the generated files private to you. The shared PANEL package must be version 1.0.3 or
+  later for these controls. A faulty plug-in is removed by deleting its bundle from Native Instruments/VST.
+  Optional SQ-80 data is added through the Chrome installer with your own ROM dumps and bank files, then Maschine+ is saved and restarted.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, presets]
+based_on: akai-mpc-live/esque80
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-sq80/main/screens/preview-1.png
+  alt: SQ80 panel across both Maschine+ displays, showing bank START A, preset BASIC, and faders for master, balance, cutoff, resonance, key track and DCA 4
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-sq80#readme
+  first_party: true
+versions:
+  - version: v0.1.0
+    date: 2026-12-18
+    url: https://github.com/photogeen/maschine-vst-sq80/releases/tag/v0.1.0
+    notes: First release for NativeOS 2.4 and Maschine 3.7.3.

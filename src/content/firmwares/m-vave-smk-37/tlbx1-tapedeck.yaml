@@ -1,0 +1,34 @@
+device: m-vave-smk-37
+name: TLBX-1 Tape-Deck
+summary: >-
+  Tape and granular sampler for the SMK-37 Pro, adapted from the Tape-Deck and Granulator designs of the TLBX-1 desktop app: a pitched tape head and a stereo granulator per voice, with a sequencer, step locks and a rhythmic gate.
+description: >-
+  Each note plays a two-second mono tape (22.05 kHz) through a pitched tape head and a stereo granulator, each with its own filter and amplitude envelope, blended and sent to shared distortion, chorus, delay and reverb.
+  Tape controls cover signed speed, rotation, trigger position, loop start and length, glide and overdub; the granulator has pitch, rate, size, contour, warp, spray and a grain bus with feedback, hold and tempo sync.
+  One to eight voices share a grain budget of 8 to 24 grains. A 128-step sequencer takes per-step parameter locks for 45 parameters and motion recording, and the G8 gate adds a 64-level rhythmic gate before or after the effects.
+  The tape can be recorded from the host's USB audio stream or uploaded over USB MIDI, and a synthesized demo tape plays at startup. 64 factory sounds in four banks and 64 user slots are included. A browser simulator runs the same C code.
+  The README says the owner confirmed the polyphonic build passed manual testing on 2026-12-17, and that the full desktop session, multi-track routing and sample library are not implemented. It builds on the Melodee platform, itself a modified Felucca.
+status: active
+authors:
+- name: MMI Studios
+  url: https://github.com/MMI-Studios
+source: https://github.com/MMI-Studios/tlbx1-tapedeck-smk37
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL v3 text and the README names GPL-3.0-only. Board, loader, USB and packaging sources are vendored from Melodee and Felucca with their original notices (see vendor/melodee/LICENSING.md), and the effects include Charles Vestal's MIT-licensed space-delay-derived code. The startup tape is synthesized, and no sample library is bundled.
+  The release .bin file is packaged from M-VAVE's SMK-37 Pro V016 image; its SHA-256 required by the
+  packager matches m-vave/smk37_open's SMK37-Pro-V16.fwsc, which that repo's THIRD_PARTY.md permits
+  redistributing for SMK-37 Pro and Elite devices. The repository itself carries no stock firmware.
+based_on: m-vave-smk-37/melodee-smk37
+distribution: download
+requires_stock: M-VAVE SMK-37 Pro firmware V016, which the builder supplies from M-VAVE's download page for packaging
+install_notes: >-
+  Build with tools/build.py after fetching Zig 0.13 and the JieLi pi32v2 toolchain, then package with tools/package.mjs; packaging needs the SMK-37 Pro V016 file from M-VAVE, supplied separately and checked by hash, and it is not in the repository. Install the matching tapedeck-update.bin with the browser updater in web/update.html on a compatible custom installation, with one keyboard connected. The seven SMK instruments share one storage bank, so back up the running instrument before switching, because confirming storage setup for a different instrument erases the previous patches and settings. The README says interrupted programming can need hardware recovery.
+brick_risk: false
+tags: [granular, tape, sampler, sequencer, parameter-locks, looper, emulator, fx, presets, fork]
+versions:
+- version: v0.1.0
+  date: 2026-12-19
+  url: https://github.com/MMI-Studios/tlbx1-tapedeck-smk37/releases/tag/v0.1.0
+  notes: First tagged release. The release page carries the packaged update file and its SHA-256 and has no notes of its own.

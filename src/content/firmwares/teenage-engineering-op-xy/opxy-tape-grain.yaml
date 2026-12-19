@@ -1,0 +1,31 @@
+device: teenage-engineering-op-xy
+name: Tape Grain
+summary: Open-XY extension that plays the audio already in the OP-XY Tape buffer as overlapping grains, with pitch, scan, size and level controls on the Tape page.
+description: >-
+  Tape Grain turns the audio in the Tape buffer into overlapping grains. On Aux 6 Tape, Shift with a click of encoder 1 switches it on, and the encoders set Pitch from minus 24 to plus 24 semitones,
+  Scan from freeze to 2x, grain Size and Level. Stock recording into the Tape ring carries on while grains play, stop fades the grain output, and a second Shift click returns to stock playback. Settings
+  last for the session. It also has a native entry that an integrated build can hold to enable grains while a key is pressed. The README says the standalone firmware reproduced byte for byte on Apple
+  silicon, host tests cover routing, transport and rendering, and device and Windows validation are pending.
+status: active
+authors:
+  - name: pluto777111
+    url: https://github.com/pluto777111
+source: https://github.com/pluto777111/opxy-tape-grain
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is MIT, copyright Open-XY contributors. The repository holds no OP-XY OS file; builds use the user's own stock image.
+homepage: https://github.com/pluto777111/opxy-tape-grain#readme
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Needs the user's own stock OS 1.2.1 os.ldr and Python 3.11 or later. Clone the pinned Open-XY 0.0.8 SDK at commit 234a769, apply the repository's patch, fetch the toolchain and run sdk.py build with
+  the extension folder and the stock os.ldr, as the README lists; Apple-silicon Macs need one extra file from the Windows toolchain. The extension folder is extension, and the README also lists a unit
+  test command. Follow the Open-XY build guide for installing the generated candidate folder and keep the stock image for recovery, since Open-XY's authors say a faulty image may not be recoverable.
+brick_risk: true
+tags: [sdk, tape, granular, patch]
+versions:
+  - version: main @ 1c281e8
+    date: 2026-12-16
+    url: https://github.com/pluto777111/opxy-tape-grain/commit/1c281e8ec234c57228cc12701e0401f4fda2f83e
+    notes: No tagged releases; this is the latest commit.

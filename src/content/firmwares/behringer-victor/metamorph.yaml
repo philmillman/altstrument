@@ -1,0 +1,41 @@
+device: behringer-victor
+name: Metamorph
+summary: Replacement firmware for the Behringer Victor that turns it into a macro oscillator with 41 synthesis models, a modulation matrix, a sequencer, effects and 64 patch slots, installed from a browser flasher.
+description: >-
+  Metamorph replaces the Victor's four-oscillator firmware with 41 models, among them vector, wavetable scan, analog, FM,
+  physical and granular types, some of them built from Mutable Instruments' Plaits and Braids code. It adds a modulation
+  matrix, LFOs, envelopes with motion recording, a sequencer, a filter and effects. The LA model can use PCM attacks from
+  your own Roland D-50 ROM dumps. A browser editor edits the module over USB and can also run the firmware without a
+  module. The README calls the firmware experimental.
+status: active
+authors:
+  - name: authornull
+    url: https://github.com/authornull
+source: https://github.com/authornull/metamorph-romulus
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is MIT, copyright The Victor Metamorph authors. Third-party parts keep their own MIT notices, listed in
+  THIRD_PARTY.md, and the wave bank is from the CC0 AKWF collection. The README says no Behringer code or data is in the
+  repository; D-50 ROM dumps and Behringer's update file are the user's own.
+homepage: https://authornull.github.io/metamorph-romulus/
+distribution: browser-installer
+install_notes: >-
+  Open the project's flasher in desktop Chrome or Edge, connect the Victor over USB and follow the page. Installing erases
+  the external flash, which holds patches and samples, so let the flasher back up patches first; settings and calibration
+  stay. Behringer's bootloader is not changed: hold X/MOD and SAVE at power-on for Behringer's own updater, or X/MOD for
+  STM32 DFU. Going back to stock needs Behringer's two V1.06 update files. The README warns that flashing can fail and
+  leave a module unusable, and that going back is not guaranteed.
+brick_risk: false
+tags: [oscillator, wavetable, granular, fm, sequencer, envelope, fx, editor, web]
+image:
+  url: https://raw.githubusercontent.com/authornull/metamorph-romulus/main/docs/img/editor-play.png
+  alt: Metamorph browser editor on its Play page, with a one-cycle waveform, modulation source meters and sliders for model, scan, tone, vector X and Y and level
+  credit: authornull
+  source_url: https://authornull.github.io/metamorph-romulus/
+  first_party: true
+versions:
+  - version: main @ 2b87736
+    date: 2026-12-19
+    url: https://github.com/authornull/metamorph-romulus/commit/2b877363f166d2bbce28b63564267258a716b4eb
+    notes: No tagged releases; this is the latest commit. The flasher's manifest lists Metamorph 0.4.14.

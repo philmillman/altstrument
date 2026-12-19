@@ -1,0 +1,48 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Random Sampler
+summary: Native VST2 generative MIDI sequencer for 32-bit MPC and Force units, running the Marbles random-rhythm and random-pitch generators, with three note streams on their own MIDI port and 24 parameters on two touch pages. Lives in the saustin2010 collection.
+description: >-
+  A port of the Marbles code in Emilie Gillet's open-source eurorack repository to MPC OS as a native VST2 plug-in that makes
+  no sound of its own. The collection renamed it from Marbles to Random Sampler on 2026-10-12, saying Mutable Instruments asks
+  that its names not be used on derivative works. The README describes a T section that makes three related gate streams with
+  rate, bias and jitter, an X section that makes random pitches quantised to a scale with SPREAD, BIAS and STEPS, and DEJA VU,
+  which makes both loop. The port runs the original T and X generators clocked from MPC's tempo and plays T1, T2 and T3 as
+  notes of pitch X1, X2 and X3 on MIDI channels 1, 2 and 3, or all on channel 1, out of its own port
+  "[SEQ] Random Sampler MIDI Out". A SETUP page holds scales, ranges and clock ratio. The collection's list marks its screen as
+  not yet checked on the MPC, and the collection says sequencer routing was confirmed on a Live II and a Force. The
+  plug-in has no releases of its own; the folder's deploy/ directory holds the finished 32-bit build.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/vst_instruments/tree/main/mutable-instruments/marbles
+source_status: open
+license: MIT
+license_notes: >-
+  The folder's LICENSE is the MIT text, copyright 2015 Emilie Gillet. The README says the engine is vendored from
+  pichenettes/eurorack at a commit dated 2023-08-16, with one clamp added to an interpolation function. The wrapper and the MIDI
+  adapter come from sd88me's mpc-vst-plugins.
+based_on: mutable-instruments-marbles/marbles-source
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  There is no release zip. Clone or download the vst_instruments repository and run ./install.sh <mpc-address> marbles from its
+  top folder on a Mac or Linux computer; the installer connects as root over SSH, checks every copied file against its SHA-256
+  and, on older MPC OS versions, edits MPC.settings after backing it up, which restarts MPC once. On MPC OS 3.10.1 and later it
+  installs into a VST2 Plugins folder instead. Root SSH means a modded unit; the collection documents a route and says stock
+  MPC OS has none, and that an official Akai update removes it again. To hear it, switch Track on for the port in Preferences,
+  MIDI, then set the playing tracks' MIDI Input Port to it with Monitor on In, not on Random Sampler's own track.
+brick_risk: false
+tags: [plug-in, sequencer, generative, midi, mutable-instruments-port, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/vst_instruments/main/mutable-instruments/marbles/screenshots/page_0.png
+  alt: Random Sampler page in purple on dark panels with T rhythm bias and jitter knobs, Deja Vu off, on and locked buttons, an X pitch spread curve in Major and a MIDI out panel with channel buttons
+  credit: Steve A
+  source_url: https://github.com/saustin2010/vst_instruments/tree/main/mutable-instruments/marbles#readme
+  first_party: true
+versions:
+  - version: main @ ef757a5
+    date: 2026-10-24
+    url: https://github.com/saustin2010/vst_instruments/commit/ef757a52d2d22de8d8e3b926147f7aecc32bb516
+    notes: No tagged releases; this is the latest commit to the plug-in's folder.

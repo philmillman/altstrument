@@ -1,0 +1,48 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Hush One for MPC (saustin2010)
+summary: Native VST2 SH-101-style monophonic synth for 32-bit MPC and Force units, made from the Schwung Hush One module, with 11 presets, TAL-BassLine-101 preset import and 56 parameters on four touch pages. Separate from the michaelmenesescs port.
+description: >-
+  A port of the Schwung HUSH ONE module to MPC OS as a native VST2 instrument. The README describes an SH-101 style voice with
+  one oscillator offering saw, pulse with PWM, sub oscillator and noise, a resonant four-pole filter with envelope and keyboard
+  tracking, an ADSR, an LFO with routing, portamento and the 101's trigger modes. It has 11 built-in presets, and
+  TAL-BassLine-101 presets (.bassline and .vstpreset files) you place in the plug-in's presets folder follow them, up to 512,
+  named by file. The 56 parameters sit on four touchscreen pages, MAIN, SOURCE, MODULATOR and PERFORM, and can be automated;
+  presets also appear in MPC's PRESET menu. This is a separate port from the HUSH ONE (MPC) entry by michaelmenesescs and is
+  developed independently. The plug-in has no releases of its own; the folder's deploy/ directory holds the finished 32-bit
+  build, and the collection says it was developed and tested on an MPC Live II with MPC OS 3.9.1.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/hush1
+source_status: open
+license: unspecified
+license_notes: >-
+  The folder has no LICENSE file, and its README says "Licence: not stated upstream. The source is included as published by
+  its author; ask them before reusing it elsewhere." It credits the module to the Move Everything community without naming a
+  repository, while the catalogued Schwung HUSH ONE by Charles Vestal is MIT, so the README and that entry disagree. TAL
+  presets are not bundled; users add their own. The wrapper is built on sd88me's mpc-vst-plugins.
+based_on: ableton-move/schwung-hush-one
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  There is no release zip. Clone or download the vst_instruments repository and run ./install.sh <mpc-address> hush1 from its
+  top folder on a Mac or Linux computer; the installer connects as root over SSH, checks every copied file against its SHA-256
+  and, on older MPC OS versions, edits MPC.settings after backing it up, which restarts MPC once. On MPC OS 3.10.1 and later it
+  installs into a VST2 Plugins folder instead. Root SSH means a modded unit; the collection documents a route and says stock
+  MPC OS has none, and that an official Akai update removes it again. Re-insert the plug-in after adding preset files. INSTALL.md
+  describes an install by hand.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, bass, presets]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/vst_instruments/main/schwung/instruments/hush1/screenshots/page_0.png
+  alt: Hush One page with an Init patch selector beside a red saw-wave scope, a ladder filter panel with a Bode curve, four ADSR faders and an output stage with a gate or envelope switch
+  credit: Steve A
+  source_url: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/hush1#readme
+  first_party: true
+versions:
+  - version: main @ 45b176e
+    date: 2026-10-23
+    url: https://github.com/saustin2010/vst_instruments/commit/45b176e8005b69edc6e15c1ee21a106bc65b0b24
+    notes: No tagged releases; this is the latest commit to the plug-in's folder.

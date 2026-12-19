@@ -1,0 +1,45 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: LUFest
+summary: Native VST2 loudness meter for the master channel of MPC and Force that shows momentary, short-term and integrated LUFS, loudness range, true peak and level bars without changing the audio.
+description: >-
+  A metering insert by L'Cronx meant for the master channel's effects. It shows momentary (400 ms), short-term (3 s) and gated
+  integrated LUFS, loudness range, the maximum momentary and short-term values, elapsed time, a 4x oversampled true peak and held
+  sample peaks for each side, with left and right level bars and a CLIP lamp. A RESET button clears the integrated reading, maxima,
+  peaks and time, and the ten readouts sit on one Q-Link set. The audio passes through as float and untouched. The author lists what
+  is not verified: the numbers have not been checked against EBU or ITU test signals or a reference meter, it is unknown whether the
+  master insert hears the signal before or after the fader, the cue output is not measured, and the sample rate is assumed to be
+  44.1 kHz until the host reports one. The display moves in steps of about 50 to 100 ms. 0.1.1 was tested on a Force on MPC OS 3.9.1.
+  It is a separate project from the LUFS VU entry for MPC.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/LUFest
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README, LICENSE and NOTICE give PolyForm Noncommercial 1.0.0 for the plug-in's own code (GitHub reports NOASSERTION). The
+  measurement code follows the method of Klangfreund's LUFSMeter (MIT), rewritten without JUCE, and the NOTICE keeps its licence.
+  The mpc-vst-plugins wrapper (MIT) is included as a patched copy that adds a float pass-through. The release zip holds the plug-in,
+  install scripts and metadata only.
+distribution: download
+requires_stock: MPC OS 3.x
+install_notes: >-
+  Download the armv7 zip, unzip it, copy it to the device and run install.sh as root (INSTALL.md is inside), which means a modded
+  unit. Save the project first. uninstall.sh removes it. Put the plug-in on the master channel's effects. The README names 0.1.2 as
+  its current version, but the only release on GitHub is 0.1.1; the changelog says 0.1.2 has the same plug-in file and a new
+  screenshot.
+brick_risk: false
+tags: [plug-in, fx, utility]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/LUFest/main/images/screenshot-0.1.2.png
+  alt: LUFest screen with green, yellow and red level bars and a CLIP lamp above ten tiles for LUFS, LRA, true peak, maxima, peaks and time, and a RESET button
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/LUFest#readme
+  first_party: true
+versions:
+  - version: v0.1.1
+    date: 2026-11-09
+    url: https://github.com/sunskiefer/LUFest/releases/tag/v0.1.1
+    notes: First release; the changelog records a Force test, with the readings not yet compared to a reference meter.

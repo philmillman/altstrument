@@ -1,0 +1,28 @@
+device: m-vave-fm-1
+kind: tool
+name: FM1 DJ
+summary: >-
+  Experimental Android two-deck DJ app with a Windows track-preparation companion and a DJ-only FM-1 firmware that makes the unit a controller and waveform display for the phone.
+description: >-
+  The phone holds the music library and does the playback and processing: two playlists feed decks A and B, with scrolling and overview waveforms, hot cues, low, mid and high EQ with kills, gain, tempo, tempo sync, BPM and beat-grid analysis and held nudge controls that bend speed. Hot cues can be written into the Serato cue tags of MP3 files. The FM-1 firmware boots straight to a two-deck screen with waveforms, playheads, cue markers and level meters, and maps the keys, pads and four knobs to transport, cues, EQ kills, nudges, tempo and faders, with a performance layer of beat repeat, scatter, vinyl brake and backspin. Controls and display data travel over USB or Bluetooth MIDI with a custom SysEx protocol, and audio can go to the FM-1 over USB audio. A Windows app analyses tracks and folders and sends prepared tracks to the phone. The README calls it experimental and not for live use, and lists open problems: playback and headphone detection on one test phone, a USB-to-Bluetooth handoff that can lose control, and unfinished Windows pairing. FM-1 firmware installation and recovery are described as not yet verified on devices. The firmware is built on fm1-base and reuses code from LOOM-8. The tool is listed under the FM-1 because it is what the controller firmware serves.
+status: active
+authors:
+  - name: jujuwashere99
+    url: https://github.com/jujuwashere99
+source: https://github.com/jujuwashere99/fm1-dj
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENSE is the MPL-2.0 text, which GitHub reports, and the FM-1 firmware files carry MPL-2.0 headers. The Android and Windows source files carry GPL-3.0-only headers (COPYING is the GPL-3.0 text), and the Android app bundles SoundTouch under LGPL-2.1. The README tells users to keep each file's notices. The repository commits built APK files and a delivery ZIP with the Android app, the Windows app and the project's own FM-1 package (616,714 bytes, not an M-VAVE stock image).
+homepage: https://github.com/jujuwashere99/fm1-dj
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Android: download the debug APK from the repository's downloads folder and open it; the README warns that uninstalling removes app-private tracks and cues, and that two candidate APKs are unverified. Windows: needs Java 17 or newer and FFmpeg installed separately. FM-1: the delivery ZIP holds an experimental fm1-dj-controller.fwsc, and the firmware can be built with fm1-base's tools (a git submodule). The README says installation and recovery need further real-device verification and tells users to make a recovery plan first. The display changes in the newest source are not in the shipped package. No GitHub release is published.
+brick_risk: false
+tags: [controller, midi, usb-audio, ble-midi, utility, sysex]
+versions:
+  - version: main @ e9f1baf
+    date: 2026-12-19
+    url: https://github.com/jujuwashere99/fm1-dj/commit/e9f1baffc03589623ff04ec9d94a2b41ce2e496d
+    notes: No tagged releases; this is the latest commit. It handles fragmented MIDI messages and adds a clearer Bluetooth handoff, with a candidate APK the README says is not verified on the author's test phone.

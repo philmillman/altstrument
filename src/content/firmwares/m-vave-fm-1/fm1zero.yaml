@@ -1,0 +1,35 @@
+device: m-vave-fm-1
+runs_on: [m5stack-cardputer-zero]
+name: FM-1Zero
+kind: tool
+summary: >-
+  FM-1 firmware manager for the M5Stack Cardputer Zero: a store filtered by the unit's flash chip, a USB-MIDI device checker, a slow-motion emulator preview and a flasher that requires a full-flash backup first.
+description: >-
+  A C++ and LVGL app, packaged as a Debian package for the Cardputer Zero's Linux system, that bundles a snapshot of The Firmware Hub catalogue (517 entries, taken 2026-12-19) and lists only packages that match the FM-1's flash chip, the Puya P25Q80 or the UCUN UC25HQ80. Downloads are accepted only when their SHA-256 matches the catalogue. The checker reads the FM-1's identity, mode and flash JEDEC ID over USB-MIDI. The preview boots a downloaded package in the vendored fm1-emu 0.6.0 arm64 binaries at roughly 0.2 to 0.6 times real time and shows the 240 by 240 panel, so it is not playable. The flash wizard runs five preflight checks, including a package-chip match and a backup on file, before writing over USB-MIDI. A rescue screen guides entry to the download mode and requests a full 1 MiB backup through a helper adapted from fm1-base's rescue script, which also has a restore command that the screen does not call yet. The repository holds no firmware packages. The README says hardware flashing is still being verified on a real unit and calls v0.1 flashing beta; the screenshots are captured on a Cardputer Zero.
+status: active
+authors:
+- name: NaustudentX18
+  url: https://github.com/NaustudentX18
+source: https://github.com/NaustudentX18/fm1zero
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, copyrighted to the M5Stack CardputerZero Community, and the README says the code and documentation are MIT. The rescue helper is adapted from fm1-base's fm1_rescue.py (MPL-2.0) and the vendored fm1-emu 0.6.0 binaries are MIT. The bundled Firmware Hub catalogue snapshot is CC BY 4.0, and the app asks for the attribution line given in the README. Firmware packages are not part of the repository and keep their makers' licences.
+homepage: https://naustudentx18.github.io/fm1zero/
+distribution: source-only
+requires_stock: An FM-1 connected over USB; the Cardputer Zero must run its Linux system image
+install_notes: >-
+  No release is published. Build the Debian package for the Cardputer Zero with the cp0-cross CMake preset and cpack, then install it with apt, or build the desktop simulator on x86-64 Linux with SDL2. A package must be downloaded and verified in the app before it can be previewed or flashed. The flash step is blocked until a backup of the unit's full flash exists. The README warns that hardware flashing is still being verified, so treat writes as beta and use the rescue screen's backup first.
+brick_risk: false
+tags: [flasher, store, backup, emulator, handheld, utility]
+image:
+  url: https://raw.githubusercontent.com/NaustudentX18/fm1zero/main/screenshot/fm1zero-home.png
+  alt: FM-1Zero home screen on the 320 by 170 display, with the message No FM-1 connected and tiles for Store, Check device, Preview, Flash, Settings and Rescue
+  credit: NaustudentX18
+  source_url: https://github.com/NaustudentX18/fm1zero
+  first_party: true
+versions:
+- version: main @ d79c698
+  date: 2026-12-19
+  url: https://github.com/NaustudentX18/fm1zero/commit/d79c698a1135a33be2794cee3f26d8ea13730825
+  notes: No tagged releases; this is the latest commit.

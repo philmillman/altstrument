@@ -1,0 +1,50 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: XXL Pro
+summary: Native VST2 effect for the Force and 32-bit MPCs with fifteen studio-processor emulations (compressors, EQs, tape, reverbs) joined on a touch patch bay, with 59 factory presets.
+description: >-
+  An effect plug-in by L'Cronx for MPC OS; the name's "Pro" stands for Process. It holds fifteen modules, each modelled on a
+  classic studio unit: six compressors (including optical, FET, vari-mu and VCA types), five EQs and preamps, two tape machines
+  and two digital reverbs. An overview page has a tile per module and a patch bay, where tapping a socket and then another
+  joins any module output to any other input or to the output, in series or in parallel. Each module can be used once, loops are
+  refused, and a per-module cost budget refuses cables that would use too much CPU and takes out the newest module if the
+  load stays over the limit. Cables are saved with presets and projects, there are 59 factory presets, and the Q-Links follow
+  the open module's controls. The README says all DSP is the author's code, written to measured behaviour targets, and that the
+  page structure comes from the author's PhyXXL. It lists limits: module costs are estimates, the skin is a first functional one,
+  the 480L-style reverb has 16 programs and 13 controls, tape saturation follows its targets only roughly, and tape wow and
+  flutter can comb a parallel dry path. Tested on an Akai Force on 2026-11-14; version 0.1.0 is an armv7 build only.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/XXL-Strips/tree/main/XXL-Pro
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The folder README states GPL-3.0-or-later and the folder holds the GPL version 3 text; GitHub reports the repository as
+  GPL-3.0. The README says all DSP is the author's code and the two reverbs are the author's own designs tuned to measured
+  behaviour of the originals. The release zip holds 2,430 files, of which 2,415 are PNG skin images (rendered knob frames and
+  button art by SunsKiefer), plus the plug-in binary, install scripts and manifests; no vendor samples, impulse responses or
+  ROMs are in it. The wrapper is the open-mpc mpc-vst-plugins project (the README builds against sunskiefer's copy of it). The hardware names in the module list are the originals' model names,
+  used as descriptions.
+distribution: download
+requires_stock: A first-generation 32-bit MPC OS unit (Force, MPC Live, Live II, One, X, Key 61); newer models are untested
+install_notes: >-
+  Unzip the release zip for the plug-in, copy the folder to the unit and run its install.sh over SSH as root, as INSTALL.md in
+  the zip describes. The installer accepts first-generation 32-bit MPC OS units only (the Force, MPC Live, Live II, One, X and
+  Key 61), stops MPC, copies the plug-in folder into /sdcard/Synths, backs up MPC.settings, adds the plug-in to the plugin list and
+  restarts MPC, so save your project first. Stock MPC OS has no root shell, so a unit with SSH access is needed. A manual
+  install by editing MPC.settings is also described, and uninstall.sh removes the plug-in.
+brick_risk: false
+tags: [plug-in, fx, emulator, reverb, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/XXL-Strips/main/XXL-Pro/docs/img/view_00_overview.png
+  alt: XXL Pro overview page with sixteen tiles, fifteen modules from XXL-2A to XXL-480R marked not patched and a patch bay tile, above input and output meters, a load figure, an output knob and a bypass key
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/XXL-Strips#readme
+  first_party: true
+versions:
+  - version: xxl-v0.1
+    date: 2026-11-14
+    url: https://github.com/sunskiefer/XXL-Strips/releases/tag/xxl-v0.1
+    notes: Release of the four XXL plug-ins; XXL Pro is 0.1.0 in zip XXL-Pro-0.1.0-mpc-armv7.zip.

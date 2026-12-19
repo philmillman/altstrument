@@ -1,0 +1,57 @@
+device: akai-mpc-live
+name: MD Glitch
+summary: Native VST2 insert effect for standalone MPCs that imitates a failing portable disc recorder, with a multi-generation low-bitrate codec, anti-skip stutter and dropouts, and a faulty digital link.
+description: >-
+  An insert effect for MPC OS 3.10.1 and later that models a portable disc recorder that is failing or pushed too hard. The
+  codec section is an original low-bitrate transform codec with up to eight re-encoding generations, bitrate from 24 to 292
+  kbps, an encoder low-pass, long or short blocks and joint stereo, giving pre-echo and watery highs. The disc section is an
+  anti-skip buffer that stutters, drops out and jumps back, with read-error noise, plus Bump and Freeze keys that fire a shock
+  burst or hold the loop. The link section adds clock drift, wander and bit errors that tick, click and flip bits. A PANEL
+  page shows a spinning disc, a 2 x 16 display and meters, an EDIT page holds every control, and an ASSIGN page maps the 16
+  Q-Link slots. Seven programs are included, such as Clean SP, LP2 Daily and Dying Deck. Latency is 734 samples at one
+  generation and grows with Gens, and the MPC reads it once at load, so the README suggests Gens 6 to 8 for playback tracks
+  and resampling rather than live playing. The README gives about 1.7 to 3.0 percent of a 128-frame block on a Key 37 and 4.1
+  to 7.6 percent on a Live II. Version 0.3.0 is a pre-release tested on an MPC Key 37; its armv7 zip has not yet been tried
+  on a first-generation unit, while 0.2.5 was tested on both an MPC Live II and a Key 37.
+status: active
+authors:
+  - name: lichthaus
+    url: https://github.com/lichthaus
+source: https://github.com/lichthaus/mpc-vst-md-glitch
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License with copyright held by Lichthaus. The README says all DSP is original code with no
+  third-party code, ROM or sample data, and that the project is built with the MIT-licensed MPC Plugin Builder SDK from
+  inMusic Brands. MiniDisc and ATRAC are Sony trademarks, which the README says are not used in the name, skin or
+  screenshots, and no Sony code or documents were used.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support switched on
+install_notes: >-
+  Download the zip for your unit, aarch64 for second-generation (64-bit) MPCs or armv7 for first-generation (32-bit) ones,
+  and either run install.sh from the unzipped folder on the MPC or copy the folder Lichthaus - VST - MD Glitch into a folder
+  named VST2 Plugins on a drive the MPC uses, replacing any older copy. In Preferences, Enhancements (Beta), switch on Enable
+  Enhancements and External Plugin Support, restart, and pick it as an insert effect. The README says it can also be installed
+  from the Open MPC catalogue. On a first-generation unit the 0.2.4 notes advise keeping Gens at 1 or 2, and 0.2.5 reports
+  that every Gens setting became usable.
+brick_risk: false
+tags: [plug-in, fx, distortion, delay, looper, open-source]
+image:
+  url: https://raw.githubusercontent.com/lichthaus/mpc-vst-md-glitch/main/docs/screenshot.png
+  alt: MD Glitch PANEL page with a spinning disc, a two-line display reading LP2 132k GEN1 and SKIP 0:42, stereo meters, codec, disc, link and output knobs, and large BUMP and FREEZE keys
+  credit: lichthaus
+  source_url: https://github.com/lichthaus/mpc-vst-md-glitch#readme
+  first_party: true
+versions:
+  - version: v0.3.0
+    date: 2026-12-18
+    url: https://github.com/lichthaus/mpc-vst-md-glitch/releases/tag/v0.3.0
+    notes: Pre-release that brings back the ASSIGN page for the 16 Q-Link slots, built with MPC Plugin SDK 1.2; the armv7 zip is not yet tried on a first-generation unit.
+  - version: v0.2.5
+    date: 2026-11-26
+    url: https://github.com/lichthaus/mpc-vst-md-glitch/releases/tag/v0.2.5
+    notes: About half the CPU on an MPC Live II with unchanged sound, so every Gens setting is usable there.
+  - version: v0.2.4
+    date: 2026-11-26
+    url: https://github.com/lichthaus/mpc-vst-md-glitch/releases/tag/v0.2.4
+    notes: Pre-release. First public release, with the codec, anti-skip buffer and digital link sections and the PANEL and EDIT pages.

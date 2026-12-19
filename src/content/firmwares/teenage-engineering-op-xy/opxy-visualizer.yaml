@@ -1,0 +1,34 @@
+device: teenage-engineering-op-xy
+name: OP-XY visualizer
+summary: Open-XY extension that adds audio-reactive visualizer screens to the OP-XY, with MilkDrop presets and track-driven dot and geometry patterns, opened from an instrument track's Envelope page.
+description: >-
+  On an instrument track's Envelope page, Shift with M2 opens the visualizer. It has two preset families. MilkDrop draws waveform and spectrum scenes from the master or a selected track using 26
+  presets, and GeoSeq and Dots draws reactive dot patterns and track-driven geometry such as Noise, Mesh, Orbit, Fracture, Matrix and Intersections, with a Pitch and EQ view. A Track Reactivity mode has
+  five pages of response controls, presets can advance on a timer or on the beat, and palettes can be edited. The code reads track meters, waveforms and played-note messages. The README shows animated
+  GIFs rendered on a computer, not on a device, and says device testing of the standalone package and Windows validation are pending. Its hook sites overlap with the Track Inserts package, so combining
+  them needs the SDK adapters merged.
+status: active
+authors:
+  - name: pluto777111
+    url: https://github.com/pluto777111
+source: https://github.com/pluto777111/opxy-visualizer
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no licence file of its own and the README gives no licence for the project. GitHub reports MIT, which comes from LICENSE-OPEN-XY, the Open-XY MIT licence for the SDK code that the
+  patch includes. The MilkDrop presets are compiled into the patch from projectM's cream-of-the-crop collection, whose licence file the patch comments say treats them as public domain, and each keeps
+  its author's name in its title.
+homepage: https://github.com/pluto777111/opxy-visualizer#readme
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Needs the user's own stock OS 1.2.1 os.ldr and Python 3.11 or later. Clone the pinned Open-XY 0.0.8 SDK at commit 234a769, apply the repository's patch, fetch the toolchain and run sdk.py build with
+  the extension folder and the stock os.ldr, as the README lists; Apple-silicon Macs need one extra file from the Windows toolchain.  Follow the Open-XY build guide for installing the generated
+  candidate folder and keep the stock image for recovery, since Open-XY's authors say a faulty image may not be recoverable.
+brick_risk: true
+tags: [sdk, visualizer, ui, patch]
+versions:
+  - version: main @ 28913cd
+    date: 2026-12-16
+    url: https://github.com/pluto777111/opxy-visualizer/commit/28913cdd201caf05aec530f007af8a251267ab38
+    notes: No tagged releases; this is the latest commit.

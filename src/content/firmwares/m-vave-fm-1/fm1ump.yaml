@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: FM-1 USB-MIDI 2.0
+summary: >-
+  Dinghy-based firmware that makes the FM-1 a USB-MIDI 2.0 device: its keys go to the host as MIDI 2.0 messages and three knobs send per-note pitch bend, with a sine synth that follows.
+description: >-
+  The FM-1 enumerates with a USB-MIDI 2.0 (UMP) alternate setting and falls back to USB-MIDI 1.0 on hosts without MIDI 2.0 support. Keys are sent as MIDI 2.0 messages and the unit also receives MIDI. Knobs 1 to 3 send per-note pitch bend for the last three held notes, one knob each, and knob 4 sends channel pitch bend. The built-in synth is Dinghy's sine voice and follows both the knobs and the host, with up to 48 semitones per note and 2 for the channel. A MIDI 1.0 host only gets knob 4, since MIDI 1.0 has no per-note bend. The README is titled as written with an AI assistant, and the commit authors are tagged that way. The UMP descriptors follow the layout of the MIDI2.dev tusb_ump project and are written anew for this USB stack. The rest is Dinghy 0.6.1 with the same platform, MIDI clock sync, FM-1 Mirror and backup kit.
+status: active
+authors:
+  - name: atsushieno
+    url: https://github.com/atsushieno
+source: https://github.com/atsushieno/fm1ump
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSING.md state GPL-3.0-only and LICENSE is the GPL-3.0 text. Dinghy's platform files keep their upstream notices. The USB-MIDI 2.0 code follows tusb_ump (MIT) in layout only, and the screen mirror module is MIT. The designburg logo under assets is all rights reserved and not under the GPL.
+homepage: https://github.com/atsushieno/fm1ump
+based_on: m-vave-fm-1/dinghy
+distribution: source-only
+install_notes: >-
+  Build with ./build.sh (the JieLi toolchain and three AC79 SDK files, through Docker on macOS) and install the .fwsc with tools/fm1_install.py. No release is published. If the unit does not start, switch it on and press OCT- within 2 seconds to open the USB rescue, where another build can be installed. If macOS still lists the FM-1 as MIDI 1.0, remove it in Audio MIDI Setup and plug it in again.
+brick_risk: false
+tags: [usb-midi, midi, platform, controller]
+versions:
+  - version: main @ 0dd87e6
+    date: 2026-12-19
+    url: https://github.com/atsushieno/fm1ump/commit/0dd87e60ad50db33939cfef5a977a899cbe439a2
+    notes: No tagged releases; this is the latest commit. It adds per-note pitch bend and channel pitch bend on top of the first commit that added the USB-MIDI 2.0 driver.

@@ -1,0 +1,53 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Mono Voice for MPC
+summary: Native VST2 build of the Mono Voice module (a Monomachine-style digital voice) for standalone MPCs and Force, with 120 parameters on eight touch pages, 12 factory patches and three LFOs.
+description: >-
+  A port of timncox's Mono Voice Schwung module to MPC OS as a native VST2 instrument. The MACHINE page picks the synthesis
+  machine (SuperWave, SID-style chip sounds, user-wave DigiPRO, FM and others, with an arpeggiator), and the 16 controls on the
+  SYNTH page change meaning with the machine. Separate pages cover amp, filter and effect, and three LFOs can each reach any of
+  114 destinations, picked with arrow buttons. The 12 patches of the module's library appear in MPC's PRESET menu and on the
+  MACHINE page's PATCH selector, and the chosen patch is kept with the project. The 120 parameters are automatable. Its
+  touchscreen page was converted from a Google Stitch design. It is developed in the author's vst_instruments repository, with
+  this repository used for releases. The release is built for 32-bit units; the README says it was checked on an MPC Live II
+  and the release notes say it was tested on a Force.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-monovoice
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with the copyright line of Tim Cox, the author of the upstream Schwung module, and the
+  README gives the licence as MIT. The upstream source is vendored at a pinned commit. The wrapper is built on sd88me's
+  mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-Mono-Voice-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root.
+  The installer stops MPC, backs up MPC.settings, installs the plug-in folder under Synths and starts MPC again; INSTALL.md in
+  the zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. The
+  release notes say newer models are untested. The same plug-in can instead be installed from the author's vst_instruments
+  collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, presets, open-source]
+based_on: ableton-move/mono
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-monovoice/main/screenshots/page_0.png
+  alt: "Mono Voice MACHINE page on the MPC screen: amber title with a stepped waveform trace, machine selector showing SW SAW, patch selector showing Init, and three LFO destination selectors set to OFF"
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-monovoice#readme
+  first_party: true
+versions:
+  - version: v1.0.2
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-monovoice/releases/tag/v1.0.2
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.0.1
+    date: 2026-10-10
+    url: https://github.com/saustin2010/mpc-vst-monovoice/releases/tag/v1.0.1
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-monovoice/releases/tag/v1.0.0
+    notes: First release.

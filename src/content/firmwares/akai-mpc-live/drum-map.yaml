@@ -1,0 +1,59 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Drum Map
+summary: Native VST2 drum pattern generator for standalone MPCs and Force, from the Grids code, that plays kick, snare and hat notes from MPC's clock out of its own MIDI port, with map and Euclidean modes.
+description: >-
+  A port of Émilie Gillet's open-source Grids to MPC OS as a native VST2 plug-in that reports itself as a sequencer. It
+  holds a map of drum patterns: MAP X and MAP Y pick a spot on it, three FILL knobs set how busy the kick, snare and hi-hat
+  parts are, and CHAOS perturbs the pattern. In EUCLIDEAN mode the fills and three LENGTH knobs make Euclidean rhythms
+  instead. It needs no notes and makes no sound: the README says MPC OS ignores a plug-in's own MIDI output, so the plug-in
+  opens its own MIDI port, listed as [SEQ] Drum Map MIDI Out. You switch Track on for that port in Preferences > MIDI and
+  set it as the MIDI input of the drum track, and it then follows MPC's tempo and transport. The AVR code was rewritten so
+  each instance has its own state. The plug-in was called Grids until v1.1.0; the README says to re-enable the renamed MIDI
+  port after updating. It is developed in the author's vst_instruments collection, with this repository used for releases.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-drum-map
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README says GPL-3.0, while the source files state GPL-3.0-or-later, as
+  the original Grids code does. The engine is a rewrite of Emilie Gillet's Grids pattern generator with the drum maps from
+  pichenettes/eurorack unchanged, and the MPC wrapper is built on sd88me's mpc-vst-plugins.
+based_on: mutable-instruments-grids/grids-source
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SEQ-Drum-Map-<version>-mpc-armv7.zip, copy it to the unit, unzip it and run sh install.sh in its folder as root.
+  The installer stops MPC, so save your project first, backs up MPC.settings, installs the plug-in folder under Synths and
+  starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release notes say
+  stock MPC OS does not offer it. The installer refuses anything other than a 32-bit unit, and the notes call newer models
+  untested. After installing, turn Track on for the plug-in's MIDI port in Preferences > MIDI and pick it as the MIDI input
+  of the drum track. The same plug-in can instead be installed from the author's vst_instruments collection; use one route
+  or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, sequencer, drums, generative, midi, mutable-instruments-port, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-drum-map/main/screenshots/page_0.png
+  alt: Drum Map page on the MPC screen with a topographic map display, map x, map y and chaos knobs, kick, snare and hat fill knobs, drums and Euclidean mode buttons, a rhythm trace and pattern length knobs
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-drum-map#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-drum-map/releases/tag/v1.2.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.2.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-drum-map/releases/tag/v1.2.0
+  - version: v1.1.0
+    date: 2026-10-12
+    url: https://github.com/saustin2010/mpc-vst-drum-map/releases/tag/v1.1.0
+    notes: Renamed from Grids to Drum Map, with a renamed MIDI port.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-drum-map/releases/tag/v1.0.0
+    notes: First release, named Grids.

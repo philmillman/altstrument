@@ -1,0 +1,46 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: XXL STRIP
+summary: Native VST2 channel strip for the Force and 32-bit MPCs, modelled on a large-format British console strip, with drive, filters, a four-band EQ in three models, compressor, gate or expander and a VU meter.
+description: >-
+  An insert effect by L'Cronx for MPC OS that follows a 4000 E and G series console channel strip. The README lists drive,
+  filters, a four-band EQ offered in three models (E Brown, E Black and G), a compressor, a gate or expander and a VU meter,
+  with rendered knobs and keys and lamp meters on its MPC screen. The E Brown and E Black filters and equaliser are Dusk Audio's
+  FourKEQDSP code, which the README says is GPL-3.0-or-later and is the reason the whole plug-in carries that licence. The
+  compressor, gate or expander, G-mode equaliser, VU and engine are the author's own code, and the wrapper is mpc-vst-plugins.
+  It is one of four separate plug-ins in the XXL set, released together; this entry is the channel strip, version 0.1.1.
+  The author tested it on an Akai Force on 2026-11-14 and says the test suite for this plug-in has 166 checks that pass on ARM.
+  The release is an armv7 build only.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/XXL-Strips/tree/main/XXL-STRIP
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The folder README states GPL-3.0-or-later and the folder holds the GPL version 3 text; GitHub reports the repository as
+  GPL-3.0. The licence is required by the third-party Dusk Audio code (FourKEQDSP, GPL-3.0-or-later) in
+  XXL-STRIP/third_party/dusk. The wrapper is the open-mpc mpc-vst-plugins project (the README builds against sunskiefer's copy of it). Panel art is by SunsKiefer. The README says the panel
+  looks follow the original hardware; no console maker's code is mentioned.
+distribution: download
+requires_stock: A first-generation 32-bit MPC OS unit (Force, MPC Live, Live II, One, X, Key 61); newer models are untested
+install_notes: >-
+  Unzip the release zip for the plug-in, copy the folder to the unit and run its install.sh over SSH as root, as INSTALL.md in
+  the zip describes. The installer accepts first-generation 32-bit MPC OS units only (the Force, MPC Live, Live II, One, X and
+  Key 61), stops MPC, copies the plug-in folder into /sdcard/Synths, backs up MPC.settings, adds the plug-in to the plugin list and
+  restarts MPC, so save your project first. Stock MPC OS has no root shell, so a unit with SSH access is needed. A manual
+  install by editing MPC.settings is also described, and uninstall.sh removes the plug-in.
+brick_risk: false
+tags: [plug-in, fx, emulator, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/XXL-Strips/main/XXL-STRIP/docs/img/page_0.png
+  alt: XXL STRIP page with input, red drive and output knobs, a phase key, model buttons for E Brown, E Black and G, oversampling and meter source buttons, and a VU meter
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/XXL-Strips#readme
+  first_party: true
+versions:
+  - version: xxl-v0.1
+    date: 2026-11-14
+    url: https://github.com/sunskiefer/XXL-Strips/releases/tag/xxl-v0.1
+    notes: Release of the four XXL plug-ins; XXL STRIP is 0.1.1 in zip XXL-STRIP-0.1.1-mpc-armv7.zip.

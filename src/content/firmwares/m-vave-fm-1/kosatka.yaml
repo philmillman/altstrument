@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: Kosatka
+summary: >-
+  The ORCA grid language on the FM-1's keys: letters on the keys, a cursor on the knobs, 21 example songs, 14 lessons, chords, keys and tempo commands, with notes sent out over USB MIDI.
+description: >-
+  Kosatka is a re-written interpreter for the ORCA livecoding language, written from its documentation, with the FM-1's black keys typing A to J (0 to 9 on a second layer) and the white keys typing K to Z and the operator symbols. The knobs move the cursor and change the character under it, and the buttons zoom, save, copy, paste, step and start or stop. It adds commands that ORCA lacks: a chord operator, tempo, tone colour and reverb settings, a key and scale (major, minor, pentatonics, modes, whole tone), switching to another saved grid and jumping to a step. The firmware holds 21 songs with breakdowns, 14 lessons, a help entry for every character, eight colour themes plus one of your own and six slots for your own grids; an unsaved grid is lost at power-off. Notes also go out over USB MIDI on channels 0 to F. MIDI in, MIDI clock and Bluetooth are not implemented. The README is in Czech. By its own account versions 0.1 and 0.2 run on a real FM-1 (from 19 December 2026) and 0.3 has only been run in an emulator.
+status: active
+authors:
+  - name: codesfromspace
+    url: https://github.com/codesfromspace
+source: https://github.com/codesfromspace/kosatka-fm1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENSE is the MPL-2.0 text. The display font is a raster of Press Start 2P (SIL OFL 1.1). The ORCA language is by Hundred Rabbits, and the interpreter is written again from its documentation. It builds on fm1-base and felucca-bsp, both MPL-2.0.
+homepage: https://github.com/codesfromspace/kosatka-fm1
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+install_notes: >-
+  No release is published. Build with fm1-base's tools (a git submodule, with the JieLi toolchain and AC79 SDK files); a GitHub Actions workflow also builds kosatka.fwsc and runs it in an FM-1 emulator on both flash chip types, and offers it as a run artifact. Install the .fwsc with an FM-1 installer. Saved grids from versions 0.1 and 0.2 are checked to load in newer builds. The README gives no install steps or recovery notes.
+brick_risk: false
+tags: [live-coding, sequencer, synth-engine, scales, chords, midi, usb-midi, emulator]
+versions:
+  - version: main @ 42ec28b
+    date: 2026-12-19
+    url: https://github.com/codesfromspace/kosatka-fm1/commit/42ec28bd56b7ce6864381794667ca844b2baa286
+    notes: No tagged releases; this is the latest commit. The README calls it version 0.3, run so far only in an emulator.

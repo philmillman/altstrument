@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: RAVE 93
+summary: >-
+  Jungle and rave synth for the FM-1 with 160 presets in six banks (pads, stabs, analogue and bass sounds), four shared voices, a stereo delay and a two-track sequencer of up to 128 steps.
+description: >-
+  Sounds come from a four-oscillator analogue-style engine, with Reese, sub and acid bass, and from stereo sample-based pads and stabs. The sample-based sources are 20 PCM tables the author generated algorithmically; the repository states that no commercial ROM samples are used. The 160 presets sit in banks for atmospheres, rave stabs, motion pads, motion stabs, live analogue sounds and live bass sounds. Four voices are shared, with envelopes, a resonant filter, a stereo delay and modulation. The sequencer has two tracks of 16 to 128 steps in four 32-step pages, with swing, step accents, note gates, probability, per-step cutoff locks, track mutes and eight saved pattern slots. A browser page holds an emulator, an installer and a rescue tab. It is a modified version of the foma framework, which builds on Felucca, SLOOP and Dinghy. The release is described as a public beta; the author tested it on one FM-1 with the original flash chip and not on newer flash chips, and says it was written with ChatGPT's help. Settings saved by 1.2.0 cannot be read by earlier versions.
+status: active
+authors:
+- name: Ross Fader
+  url: https://github.com/RossFader93
+source: https://github.com/RossFader93/rave93
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only for the RAVE 93 code, with the upstream foma, Felucca, SLOOP, Dinghy and fm1-base notices kept; some Bluetooth and radio files are GPL-3.0-only OR MPL-2.0 or Apache-2.0, and bigscreen/ is MIT. The repository carries M-VAVE's binary SDK library (libfm1_engine.a, for FM-1 devices only) and its ota.bin under M-VAVE's own terms. No stock firmware image is committed. The README says the artwork and branding are under their own rights.
+homepage: https://rossfader93.github.io/rave93/
+based_on: m-vave-fm-1/foma
+distribution: browser-installer
+install_notes: >-
+  Install from the project page in Chrome or Edge over USB, or with the release's .fwsc in any FM-1 installer. Back up saved work first, because the installer does not back up the flash. The Rescue tab restores M-VAVE's V15 package, which you download from M-VAVE's fm1_open repository; holding OCT- at power-on enters a USB rescue mode when the installed firmware supports it. The release notes say a direct return to V15 was refused once and worked after going through Felucca 1.8.5, and that recovery from a deliberately interrupted write was not tested.
+brick_risk: false
+tags: [synth-engine, oscillator, filter, sequencer, delay, presets, samples, emulator, web, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/RossFader93/rave93/main/docs/card.png
+  alt: RAVE 93 cover art in cyan and pink with a Ross Fader logo and an FM-1 screen showing a two-track, 128-step pattern at 170 BPM.
+  credit: Ross Fader
+  source_url: https://github.com/RossFader93/rave93
+  first_party: true
+versions:
+- version: 1.2.0
+  date: 2026-12-18
+  url: https://github.com/RossFader93/rave93/releases/tag/v1.2.0
+  notes: Two-track sequencer of up to 128 steps in four pages, eight pattern slots that keep each pattern's length, and migration of 32-step patterns saved by 1.1.2. The 160 presets are unchanged. Public beta tested on one FM-1.

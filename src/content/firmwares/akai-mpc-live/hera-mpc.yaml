@@ -1,0 +1,65 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Hera for MPC
+summary: Native VST2 build of the Hera Juno-60 style polysynth for standalone MPCs and Force, made from the Schwung Hera module, with 56 presets in MPC's PRESET menu and 32 parameters on two touch pages.
+description: >-
+  A port of the Schwung Hera module, which wraps jpcima's Hera engine, to MPC OS as a native VST2 instrument. The README
+  describes a Juno-60 emulation: one oscillator per voice with saw, pulse, sub and noise, a high-pass filter, a 24 dB
+  resonant low-pass filter with envelope, LFO and keyboard tracking, an ADSR and a chorus with modes I and II. The 32
+  parameters sit on two touchscreen pages, MAIN and DCO / LFO, on a screen converted from a Google Stitch design. The 56
+  presets shipped with the engine are VST programs listed in MPC's PRESET menu, and the release folder carries them as XML
+  files next to the plug-in. The README lists changes including more exposed engine parameters, a restored VOLUME setting,
+  and, from release 1.1.2, a per-preset gain of up to 12 dB because the original build was much quieter than the author's
+  other plug-ins; the release notes tell users to lower the track fader where they had boosted it. It is developed in the
+  author's vst_instruments repository, with this repository used for releases. The release is built for 32-bit units and the
+  README says it was checked on a Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-hera
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README gives the licence as GPL-3.0, as declared in the Schwung module's
+  module.json, with no "or later" statement, so it is recorded as GPL-3.0-only (the Move entry for the module reads its NOTICE
+  as or-later). The engine and presets derive from jpcima's Hera, and the module was ported by Charles Vestal. The wrapper
+  is built on sd88me's mpc-vst-plugins, with the author's own changes. Roland and Juno are trademarks of Roland Corporation;
+  no Roland firmware or ROM is part of the release.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-Hera-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root. The
+  installer stops MPC, backs up MPC.settings, installs the plug-in folder under Synths and starts MPC again; INSTALL.md in the
+  zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. Newer
+  models are untested, according to the release notes. The same plug-in can instead be installed from the author's
+  vst_instruments collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, presets, open-source]
+based_on: ableton-move/schwung-hera
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-hera/main/screenshots/page_0.png
+  alt: Hera MAIN page on the MPC screen with a program stepper showing Strings 1, a spectrum display, chorus I and II buttons, octave, volume and HPF knobs, filter knobs and four ADSR faders
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-hera#readme
+  first_party: true
+versions:
+  - version: v1.1.2
+    date: 2026-10-24
+    url: https://github.com/saustin2010/mpc-vst-hera/releases/tag/v1.1.2
+    notes: Each preset plays up to 12 dB louder; projects using it play louder by the same amount.
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-hera/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-hera/releases/tag/v1.1.0
+    notes: Panels fill the full 1280 by 628 plug-in area.
+  - version: v1.0.1
+    date: 2026-10-10
+    url: https://github.com/saustin2010/mpc-vst-hera/releases/tag/v1.0.1
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-hera/releases/tag/v1.0.0
+    notes: First release.

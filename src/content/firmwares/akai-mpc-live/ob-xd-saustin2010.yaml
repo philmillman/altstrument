@@ -1,0 +1,54 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: OB-Xd for MPC (saustin2010)
+summary: Native VST2 build of the OB-Xd synthesizer for standalone MPCs and Force, made from the Schwung OB-Xd module, with 128 factory presets, an .fxb bank selector, 74 parameters on five touch pages and presets in MPC's PRESET menu.
+description: >-
+  A port of the Schwung OB-Xd module, itself a port of reales' OB-Xd, to MPC OS as a native VST2 instrument. It has two oscillators per
+  voice with sync, cross modulation and pulse width, a 12 or 24 dB multimode filter, filter and amplifier envelopes, an LFO
+  and voice variation controls, as the README describes. The 74 parameters sit on five touchscreen pages, MAIN, OSCILLATORS,
+  FILTER, ENVELOPES and MODULATION, and the screen was converted from a Google Stitch design. A bank selector lists every .fxb
+  bank in the plug-in's presets folder, up to 32 banks of up to 128 programs, and the programs also appear in MPC's PRESET menu.
+  Changes listed for the MPC include a fix for knobs declared in the wrong range that silenced patches. It is a separate port
+  from the 3dthc OB-Xd for MPC and is developed in the author's vst_instruments repository, with this repository used for
+  releases. The release is built for 32-bit units and was checked on a Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-obxd
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README gives the licence as GPL-3.0 as declared in the Schwung module's
+  module.json, with no "or later" statement, so it is recorded as GPL-3.0-only. The factory library is fetched at a pinned commit
+  from the module's project when building. The wrapper is built on sd88me's mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-OB-Xd-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root. The
+  installer stops MPC, backs up MPC.settings, installs the plug-in folder under Synths and starts MPC again; INSTALL.md in the zip
+  has a by-hand route. Root SSH means a modded unit, and the README says stock MPC OS does not offer it. Your own files in
+  obxd/presets are kept on update and uninstall. The same plug-in can instead be installed from the author's vst_instruments
+  collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, presets, open-source]
+based_on: ableton-move/schwung-obxd
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-obxd/main/screenshots/page_0.png
+  alt: OB-Xd MAIN page on the MPC screen, with a red dot-matrix display showing 80ties Poly, a bank display showing Factory, a waveform trace, and master, voice and glide panels
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-obxd#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-obxd/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-obxd/releases/tag/v1.1.0
+    notes: Panels fill the full 1280 by 628 plug-in area.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-obxd/releases/tag/v1.0.0
+    notes: First release.

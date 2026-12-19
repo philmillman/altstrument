@@ -2,36 +2,41 @@ device: m-vave-fm-1
 name: SLOOP FM-1 emulator for Android
 kind: tool
 summary: >-
-  Native Android port of the fm1-emu FM-1 emulator with SLOOP 2.8.5 bundled: it runs the same .fwsc packages as a real
-  FM-1 on a phone or tablet, with touch panel, USB MIDI input and audio through AAudio.
+  SLOOP 2.8.5 compiled as native code for Android, behind a drawn FM-1 panel with touch keys, USB MIDI input and audio
+  through AAudio, plus a WebAssembly build of the same core with a web editor.
 description: >-
-  The app emulates the FM-1's two processor cores, screen, keys, knobs, flash and audio, and compiles hot code to ARM64 at
-  run time so firmware runs unchanged. Keys respond to touch with velocity and aftertouch, knobs are dragged, and a USB MIDI
-  keyboard feeds the emulated MIDI IN. A menu opens other .fwsc packages, switches back to the bundled SLOOP, picks a panel
-  theme, sets the audio buffer and erases a firmware's saved flash; each package keeps its own flash, keyed by its hash. The
-  README lists what is not done yet: the SMK-37 panel, USB device mode, MIDI out, save-file import and export and background
-  audio. Emulation costs CPU, and the README quotes upstream's figure of real-time speed on a Pixel 7. The repository was
-  created on 2026-12-18 and has four commits. No APK is published, so it has to be built with the Android NDK and Rust.
+  Since 2026-12-18 the app no longer emulates the FM-1. SLOOP's own C sources are built by the NDK, with the FM-1's
+  hardware layer replaced: the screen is a framebuffer, flash is a 1 MiB file inside the app, and the second core's work
+  runs inline. Keys respond to touch with velocity, knobs are dragged, a USB MIDI keyboard feeds MIDI in, and a menu
+  covers the audio buffer, backup and restore of the flash file and erasing it. The same core also runs in a browser as
+  WebAssembly, published on GitHub Pages, where SLOOP's web editor can talk to the built-in SLOOP or to a real FM-1 over
+  USB. It can import Felucca library presets. USB MIDI out, the FM-1's USB audio and firmware update mode are not part
+  of the port, and it runs only the bundled SLOOP, not other .fwsc packages. The repository was created on 2026-12-18.
+  No APK is published, so it has to be built with the Android NDK.
 status: active
 authors:
 - name: jamesbiederbeck
   url: https://github.com/jamesbiederbeck
 source: https://github.com/jamesbiederbeck/sloop-fm1-android
 source_status: open
-license: MIT
+license: GPL-3.0-only
 license_notes: >-
-  The app's own code is MIT, and the vendored fm1-emu is MIT. The bundled SLOOP 2.8.5 package
-  (app/src/main/assets/firmware/sloop-2.8.5.fwsc, SHA-256 b0446effb840740a3aa5c386ce004e79334e4f833d48d82a9eb5edbfde92ae67)
-  is GPL-3.0-only by isod89 and is shipped beside its licence and licensing notes as a separate work; distributing the
-  APK needs the same source offer for SLOOP. It is SLOOP's own release, not M-VAVE's stock firmware.
-based_on: m-vave-fm-1/fm1-emu
+  The LICENSE file is the GPL-3.0 text, and the README says the project is GPL-3.0-only, as SLOOP is. SLOOP's own
+  licensing notes and licence texts sit in app/src/main/cpp/sloop, including the Apache-2.0 notice for its FM operator
+  code. The README says it is not affiliated with M-VAVE.
+based_on: m-vave-fm-1/sloop
+homepage: https://jamesbiederbeck.github.io/sloop-fm1-android/
 distribution: source-only
 install_notes: >-
-  Build with Android Studio or the command-line SDK, NDK 27.2.12479018, Rust with the Android targets and JDK 17 or later,
-  then run ./gradlew assembleDebug. Nothing is written to an FM-1.
+  Build with Android Studio or the command-line SDK (platform 35, NDK 25.2 or later, CMake 3.22, JDK 17 or later), or run
+  make for an arm64 debug APK and make run to install and launch it on an adb device. Nothing is written to an FM-1.
 brick_risk: false
 tags: [emulator, android, sequencer, groovebox, midi]
 versions:
+- version: main @ 5793fd3
+  date: 2026-12-19
+  url: https://github.com/jamesbiederbeck/sloop-fm1-android/commit/5793fd32800d7233162e65712aad42edec3bc957
+  notes: No tagged releases; this is the latest commit. Since the previous row the commits replace the emulator with SLOOP's own C sources built for Android, add a WebAssembly build with a web editor published on GitHub Pages and import Felucca library presets.
 - version: main @ d51cece
   date: 2026-12-18
   url: https://github.com/jamesbiederbeck/sloop-fm1-android/commit/d51cece8f60e6b32f481936b4b41ff46b73f6471

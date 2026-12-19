@@ -1,0 +1,57 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: THING4000
+summary: Native VST2 effect that plays Neural Amp Modeler (NAM A2) captures and cab IRs in an eight-block chain for the Force and first-generation MPCs. Published in the Tone3000MPC repository; no captures bundled.
+description: >-
+  THING4000 runs the NeuralAmpModelerCore engine on the 32-bit ARM of the Force in a chain of eight blocks, each holding a NAM
+  capture or an impulse response with its own level, mix, bypass and EQ, plus a global EQ, a gate, input calibration and loudness
+  normalization. A browse page lists the .nam and .wav files in the plug-in's tones folder and loads the one you pick into the
+  selected block; a pictures page shows each block as a square with a .png or .jpg of the same name beside the capture. The plug-in
+  has a tuner, 48 factory chains that fill their slots from your own captures, and unlimited user presets. The GitHub repository is
+  named Tone3000MPC because 0.1.0 was published under that name, with online TONE3000 browsing, sign-in and downloads. From 0.1.1
+  the README says the network code is compiled out and the plug-in never goes online, so nothing in it needs Wi-Fi or an account;
+  you download captures yourself, for example from tone3000.com on a PC, and copy them to the device. The zip holds no captures or
+  IRs, only a README in an empty tones folder. All three releases are pre-releases and the README says 0.1.2 is not yet tested on
+  a Force; it passes 67 offline checks under qemu, and CPU load of A2 captures is unverified.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/Tone3000MPC
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 for the author's code, free to use and not for sale (GitHub reports
+  NOASSERTION). Bundled third-party code keeps its licences: NeuralAmpModelerCore and nlohmann/json (MIT), Eigen (MPL-2.0), the
+  curl headers (curl licence) and stb_image (public domain or MIT). The README says the picture layer reuses a display method from
+  the author's VADER and XYZ (MIT), that the calibration and normalization rules follow the open-source TONE3000 plug-in (MIT),
+  and that THING4000 is not made by or connected to TONE3000. Captures you download keep their authors' terms; no amp captures
+  or IRs are in the release zip.
+distribution: download
+requires_stock: MPC OS Gen1 (ARMv7, glibc 2.31 or older), MPC OS 3.x
+install_notes: >-
+  One armv7 zip, for the Force and first-generation MPCs; there is no aarch64 build, so it does not run on the 64-bit Gen2
+  MPCs. Copy the zip to the device, unzip and run install.sh, following INSTALL.md inside; the zip also carries plugin.json for
+  MPC OS 3.10.1 and later. Copy .nam captures and .wav IRs into THING4000/tones next to the plug-in and tap REFRESH. User presets
+  are kept in the plug-in's own folders.
+brick_risk: false
+tags: [plug-in, fx, emulator, distortion, presets]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/Tone3000MPC/main/docs/img/overview.png
+  alt: THING4000 overview page, dark, with eight large tiles labelled Chain, Browse, In / Out, EQ, Tuner, Presets, Setup and Pictures and the THING4000 wordmark at the bottom
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/Tone3000MPC#readme
+  first_party: true
+versions:
+  - version: v0.1.2
+    date: 2026-11-17
+    url: https://github.com/sunskiefer/Tone3000MPC/releases/tag/v0.1.2
+    notes: Pre-release. Adds a pictures page that shows each block as a large square and fixes page-arrow stepping.
+  - version: v0.1.1
+    date: 2026-11-17
+    url: https://github.com/sunskiefer/Tone3000MPC/releases/tag/v0.1.1
+    notes: Pre-release. Renamed THING4000 and switched off online search, download and sign-in.
+  - version: v0.1.0
+    date: 2026-11-17
+    url: https://github.com/sunskiefer/Tone3000MPC/releases/tag/v0.1.0
+    notes: Pre-release. First release as Tone3000MPC, with TONE3000 browsing and on-demand downloads.

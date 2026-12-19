@@ -1,0 +1,64 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: LXRXXL BAZZLINE
+summary: Native VST2 8-track bass synth for MPC and Force built on the LXRXXL sequencer, with eight bass voices inspired by the Erica Synths Bassline DB-01, a delay, a gate/duck, a mixer and 64 sound and performance slots.
+description: >-
+  A variation of LXRXXL in which the drum voices are replaced by eight bass voices: a VCO with FM and wavetable modes, a sub
+  oscillator, noise, a swarm (BBD or unison), drive, a Polivoks-style or diode-ladder filter, accent and slide. Each of the eight
+  tracks has an LXR-02 style step sequencer of up to 64 steps and 64 patterns on MPC's tempo and transport. Three full-screen pages
+  (PANEL, MODULES, FX MIXER) hold the knobs, a delay with tap sync and hold, a gate/duck triggered by MIDI notes, and a mixer
+  with pan, delay send, mute and solo. Sound and performance presets (64 slots of each) are saved as text files in
+  /sdcard/LXRXXL BAZZLINE, and 0.2.11 adds MIDI control by CC 20-35 and NRPN. The README says the voices, delay and gate/duck
+  contain no Erica Synths code and are written from public manuals, and that the panel art is an original design that is not a copy
+  of the DB-01. The author's tests were on a Force on MPC OS 3.9.1 up to 0.2.8; 0.2.11 is marked a pre-release and has not been
+  tested on a device.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/LXRXXL-BAZZLINE
+source_status: open
+license: proprietary
+license_notes: >-
+  Every version is under the LXR02 Open-Source licence (the LICENSE file reproduces it): no selling and no commercial use, and
+  every binary must come with its complete source, which each release meets with a source zip. This is source-available, not an
+  OSI licence, so it is listed as proprietary here, and GitHub reports NOASSERTION. It descends from the LXR02Open code by
+  Brendan Clarke and the Sonic Potions LXR by Julian Schmidt. The mpc-vst-plugins wrapper is MIT and the fonts SIL OFL 1.1. The
+  README says the artwork is by Suns Kiefer. The README says the project is not affiliated with Erica Synths, Sonic Potions or Akai.
+distribution: download
+requires_stock: MPC OS 3.x
+based_on: akai-mpc-live/lxrxxl
+install_notes: >-
+  Needs root SSH access to the device (the README names MockbaMod as an example); stock MPC OS cannot install it this way. Unzip
+  the armv7 release, copy the folder to the device with scp and run install.sh, which stops MPC, copies the plug-in to
+  /sdcard/Synths, adds it to the plugin list and restarts MPC. Save the project first. uninstall.sh removes it, and presets live
+  outside the plug-in folder so updates keep them. Plug-ins installed this way are unofficial.
+brick_risk: false
+tags: [plug-in, synth-engine, bass, sequencer, delay, presets, midi]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/LXRXXL-BAZZLINE/main/docs/img/panel.png
+  alt: LXRXXL BAZZLINE front panel with a row of eight track keys, delay time dial, large drive and cutoff knobs, an amber display reading 120 and two rows of step keys on a dark circuit-pattern background
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/LXRXXL-BAZZLINE#readme
+  first_party: true
+versions:
+  - version: v0.2.11
+    date: 2026-12-17
+    url: https://github.com/sunskiefer/LXRXXL-BAZZLINE/releases/tag/v0.2.11
+    notes: Pre-release. Turns MIDI control back on, with CC 20-35 for the first panel's Q-Links and NRPN for every parameter.
+  - version: v0.2.10
+    date: 2026-10-22
+    url: https://github.com/sunskiefer/LXRXXL-BAZZLINE/releases/tag/v0.2.10
+    notes: Built on the current wrapper, so Q-Links move parameters on the automation screen; installs over 0.2.9.
+  - version: v0.2.8
+    date: 2026-10-12
+    url: https://github.com/sunskiefer/LXRXXL-BAZZLINE/releases/tag/v0.2.8
+    notes: Tested on a Force with MPC OS 3.9.1; the VOICE RESET button is moved to match the artwork.
+  - version: v0.2.0
+    date: 2026-10-11
+    url: https://github.com/sunskiefer/LXRXXL-BAZZLINE/releases/tag/v0.2.0
+    notes: Three full-screen pages, the 8-track mixer, sound and performance presets and Q-Links for every parameter.
+  - version: v0.1.0
+    date: 2026-10-11
+    url: https://github.com/sunskiefer/LXRXXL-BAZZLINE/releases/tag/v0.1.0
+    notes: First release, a bass-voice variation of LXRXXL.

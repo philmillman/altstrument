@@ -1,0 +1,40 @@
+device: elektron-tonverk
+name: tvai
+kind: tool
+summary: >-
+  Linux command-line scripts that read, check, arrange and write Tonverk project folders, build .eldrum drum sets and
+  copy samples to the card, alongside local AI sample, loop, song and stem generation.
+description: >-
+  tvai.py prepares audio for the Tonverk (48 kHz, 24-bit WAV), builds drum-set folders with an .eldrum mapping, and
+  copies samples, kits and songs to the card in USB disk mode without overwriting existing files. The scripts in tools/
+  read Tonverk projects, which are RocksDB folders in User/Projects, to print settings, routing, FX and trigs, diff two
+  copies, render them offline and repair subtrack mute flags. They can also write new projects and arrangements from a
+  TOML spec, starting from a copy of a device-made project; the README says the writer targets the OS 1.4.x format and
+  that a build in that format did not work on OS 1.5.0. Sample, loop and song generation use locally installed Stable
+  Audio 3 and ACE-Step 1.5 models, which need an NVIDIA GPU and are not included. A local web page, tvai Studio, wraps
+  the commands. The repository also holds notes on the project format and an unofficial handbook page. The README says
+  the Tonverk manual is not included and the factory catalogue is built from the user's own card.
+status: active
+authors:
+  - name: Teodor Ivanov
+    url: https://github.com/TeD0R
+source: https://github.com/TeD0R/tvai
+source_status: open
+license: MIT
+license_notes: >-
+  MIT for the repository. Third-party code and models installed under vendor/ keep their own licences, and the README
+  says Stable Audio 3 is gated on Hugging Face and the other models have their own terms.
+homepage: https://ted0r.github.io/tvai/
+distribution: source-only
+install_notes: >-
+  Clone the repository and follow its Setup steps. It is Linux only for now (the card is found with lsblk and mounted
+  with udisksctl) and needs Python 3.11 or newer, ffmpeg, rubberband and, for the AI parts, uv and an NVIDIA GPU. The
+  Tonverk must be in SETTINGS > USB DISK MODE to read or write the card. The README warns that writing to the card can
+  lose projects, so back up first and copy a built project as a new folder instead of replacing one.
+brick_risk: false
+tags: [sampler, samples, converter, editor, ai, open-source]
+versions:
+  - version: main @ def6d7f
+    date: 2026-12-19
+    url: https://github.com/TeD0R/tvai/commit/def6d7f74bc9038232bd88920813c2ec914cb08e
+    notes: No tagged releases; this is the latest commit.

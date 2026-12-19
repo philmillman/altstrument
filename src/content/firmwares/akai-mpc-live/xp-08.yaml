@@ -1,0 +1,50 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: XP-08
+summary: Native VST2 PCM synthesizer for standalone MPCs that plays Roland SR-JV80 expansion boards from your own dumps on an XP-80 style engine; it needs at least one board dump and bundles none.
+description: >-
+  XP-08 is an XP-80 style PCM synthesizer plug-in for MPC OS that reads dumps of Roland SR-JV80 expansion boards and plays their waves and
+  their own patches. Nothing from Roland is bundled: the release zips hold only a roms/README.txt, and you must supply at least one board
+  dump from a board you own. Optional dumps of a JV-1080's program and wave ROMs, or a JV-880's, add the built-in waves that many patches
+  use, and without them the tones on those waves are silent. The engine has four board slots and four patch banks, four tones per patch
+  with wave, pitch envelope, filter, amplifier, two LFOs and a modulation matrix, all 40 insert effect types with their parameters, chorus
+  and reverb, and a choice of the XP-80's 12 dB filter, a 24 dB filter or a 4-pole ladder. Touch pages show ADSR graphs and a filter
+  response, and further pages expose every patch parameter. The README lists what is missing, including rhythm sets, performance mode,
+  PCM card waves and the effect controllers, and says its tests ran on 21 boards on a computer. Its bundled install notes say it was tested
+  on MPC OS with a Force.
+status: active
+authors:
+  - name: Stéphane Schmitz (eldontyrellcorp)
+    url: https://github.com/eldontyrellcorp
+source: https://github.com/eldontyrellcorp/mpc-plugin-xp08
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file and the README give MIT, copyright eldontyrellcorp; the MPC Plugin SDK framework compiled in is MIT. The README says no
+  Roland code or data is in the project and that the board and ROM dumps are Roland's data, to be used only from units you own and never
+  shared inside a plug-in folder. The board formats were implemented from community write-ups (srscramble, a descrambling gist and the SRJV
+  tools), and the internal wave ROM layouts were worked out from the author's own dumps. The README and src/efxdefs.h say the effect
+  parameter lists and the time and rate scales were read from the JV-1080's program ROM and reduced to their rules, with no ROM data copied
+  into the plug-in. Roland and the model names are Roland's trademarks, and the README says the project is not affiliated with Roland.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support switched on
+install_notes: >-
+  Download the zip for your unit (armv7 for 32-bit models including the Force, aarch64 for 64-bit ones, or the generic zip that holds both),
+  unzip it and put your dumps in the roms folder inside the plug-in folder Stephane Schmitz - VST - XP-08. At least one SR-JV80 board dump
+  is required; the JV-1080 set of five files and the JV-880 set of three files are optional. Copy the folder into a folder named VST2
+  Plugins at the root of an MPC drive, switch on Enable Enhancements and External Plugin Support under Preferences, Enhancements (Beta),
+  restart the MPC and load XP-08 on a track as an instrument. The boards load in the background a second or two after the plug-in opens. Never
+  share a plug-in folder that contains dumps. To update, replace the VST and Plugin Skins folders and keep roms.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, sampler, fx, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/eldontyrellcorp/mpc-plugin-xp08/main/preview/01_PLAY.png
+  alt: XP-08's PLAY page with a green LCD showing bank EXP-A Orchestral and patch 001 Fat Strings, knobs for bank, patch, octave and volume, and four tone switches
+  credit: Stéphane Schmitz
+  source_url: https://github.com/eldontyrellcorp/mpc-plugin-xp08#readme
+  first_party: true
+versions:
+  - version: v1.0.0
+    date: 2026-11-18
+    url: https://github.com/eldontyrellcorp/mpc-plugin-xp08/releases/tag/v1.0.0
+    notes: First release.

@@ -1,0 +1,38 @@
+device: akai-force
+name: P1FORCE
+kind: tool
+summary: MockbaMod add-on that uses a Nektar Panorama P1 as extra Q-Link controls on the Force, showing the Q-Link names and positions on the P1 and sending its encoders and buttons back. No firmware changes.
+description: >-
+  A small ARMv7 program by L'Cronx that runs on the Force next to MPC as a MockbaMod add-on and starts at every boot. The README
+  says it reads the Force's eight Q-Link screens from the panel's USB traffic, read-only, shows the names on the P1's screen and the
+  values on its knob drawings, and turns the P1's encoders and buttons into Force panel messages. In version 0.1.4 the encoders
+  1 to 8 turn the Q-Links, Patch - and Patch + step the Q-Link page, Play, Stop and Rec drive the transport, and the eight
+  buttons under the faders mute, with Toggle/Mute switching them to solo. Other P1 buttons can be mapped to Force keys in a text
+  file, p1force.map. The README lists what is not done: always-on track volume, pan and master from the faders, which are off by
+  default. The checklist in the add-on says some key numbers, such as Track -/+ as cursor left and right and the mute button
+  numbers, are guesses that still need testing. The installer is a Windows batch file that copies the add-on to the Mockba drive over SSH
+  with the Force's password. It does not replace or patch the firmware.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/MIDICONTROLMPCOS
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 (GitHub reports NOASSERTION). The C source is in the repository and the
+  build command is in the README. The add-on needs MockbaMod, which is a separate project.
+distribution: download
+requires_stock: A Force with MockbaMod installed and a Nektar Panorama P1 on its USB port
+install_notes: >-
+  Needs the Force on, the P1 plugged into the Force's USB port, MockbaMod on the Force and a Windows PC on the same network.
+  Open the P1FORCE-0.1.4-MockbaAddOn folder, run P1FORCE-install.bat, and enter the Force's IP address and password. It adds
+  one folder (AddOns/P1FORCE) and one file (AddOns/run_p1force.sh) on the Mockba drive, and P1FORCE-uninstall.bat removes
+  them. P1FORCE-log.bat shows the log.
+brick_risk: false
+tags: [tool, controller, midi, utility]
+versions:
+  - version: main @ f190230
+    date: 2026-11-30
+    url: https://github.com/sunskiefer/MIDICONTROLMPCOS/commit/f190230
+    notes: P1FORCE add-on 0.1.4, committed as a finished build; the repository has no release.

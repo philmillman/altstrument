@@ -1,0 +1,44 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: NOTES
+summary: Native VST2 MIDI-only chord, drone, pad and motif generator for MPC OS and Force with patterns, rhythms, a chord sequencer and a mod matrix, inspired by the NDLR. It makes no sound itself and plays other tracks over its own MIDI ports.
+description: >-
+  NOTES generates MIDI and no audio. It has a key, 14 modes, nine chord types, a degree and a rotator, and chords can be picked
+  from the Force pads, from a keyboard in four modes or from a chord sequencer with eight sequences. A pad, a drone and two motifs
+  each get their own channel and output port, OUT 1 to OUT 6, and POLY CHAIN spreads the pad's notes over two to four channels.
+  The motifs run a pattern through a rhythm from 40 slots each, 20 fixed and 20 editable, or through a euclid rhythm. A Perlin
+  generator, three LFOs, five built-in modulators and an 8-slot mod matrix with a meter per slot move the settings, and PADS PLAY
+  lets a held pad choose the chord for everything switched on. MPC OS ignores MIDI sent out by a plug-in, so NOTES opens its own
+  MIDI ports, which are enabled under Preferences, MIDI and chosen as the input of the tracks to play, and a clock port feeds a CV
+  and gate track. TEMPO FROM follows the Force or runs on a tempo knob. It ships 160 factory presets and uses MPC's own preset
+  saving. The author tested 0.2.2 on a Force with MPC OS 3.9.1 and says it was tested on no other device.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/NOTES
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 (GitHub reports NOASSERTION). The README says the wrapper it links with
+  belongs to its authors under its own licence; the zip's licenses folder holds only the PolyForm text. The README says it is inspired
+  by the NDLR; nothing in the README or LICENSE says it contains NDLR code.
+distribution: download
+requires_stock: MPC OS 3.x on a Force (tested on 3.9.1), with root shell access
+install_notes: >-
+  Download NOTES-<version>-mpc-armv7.zip, unzip it and follow INSTALL.md inside, which needs root shell access. In MPC open
+  Preferences, MIDI, enable Track on the OUT 1 to OUT 6 and CLOCK CV ports you use, then choose them as the input of the tracks you
+  want to play. The user guide is in the docs folder of the zip.
+brick_risk: false
+tags: [plug-in, midi, generative, chords, sequencer, presets]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/NOTES/main/docs/images/page_00_ov.png
+  alt: NOTES overview page with tiles for CHORDS, PAD, DRONE, MOTIF 1, MOTIF 2, CHORD SEQ, PERLIN / LFO, MOD MATRIX, CLOCK / OUT, SETTINGS, PATTERNS and RHYTHMS
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/NOTES#readme
+  first_party: true
+versions:
+  - version: v0.2.2
+    date: 2026-12-05
+    url: https://github.com/sunskiefer/NOTES/releases/tag/v0.2.2
+    notes: Adds TEMPO FROM, so NOTES can run on its own tempo knob while the Force play button still starts and stops it.

@@ -1,0 +1,51 @@
+device: native-instruments-maschine-plus
+name: DEXED for Maschine+
+summary: Linux VST3 port of the Dexed DX7 FM engine for Maschine+, with 33 bundled cartridges, 128 controls and operator pages across the two displays; it needs no firmware dump.
+description: >-
+  A Maschine+ port of sd88me's Dexed for MPC. The engine is the Dexed and MSFA six-operator FM core, taken through charlesvestal's
+  schwung-dx7, with 32 algorithms and 16 voices. Touching encoder 1 or 2 on the PLAY page lists the 33 bundled cartridges and
+  their 1,056 programs by name. Buttons 3 to 8 open one operator each, with output, frequency, tuning, rate scaling,
+  sensitivity and the envelope. Your own DX7 SysEx banks go into the plug-in's carts folder and are read as 4,104-byte
+  bulk dumps or concatenated banks. The author lists the MPC touchscreen editor, favourites, cart writer and voice generator as
+  not included, calls this a preview release and says the Lua controls were tested by simulation.
+status: active
+authors:
+  - name: photogeen
+    url: https://github.com/photogeen
+source: https://github.com/photogeen/maschine-vst-dexed
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README states GPL-3.0 with no "or later" grant, as the MPC original does.
+  The bundled carts are Dexed's default cart and 32 SynprezFM banks, the same set as the MPC original; the README credits
+  SynprezFM for the collection and no Yamaha factory data is named. DSP provenance is recorded in upstream/VENDORED.md and the
+  MSFA files keep their Apache-2.0 notices. The panel integration builds on Native Instruments' MIT example panel, whose licence
+  excludes Native Instruments' own host files; those come from the user's own export. The browser illustration is AI-generated.
+distribution: download
+requires_stock: Maschine+ firmware 2.4 (NativeOS 2.4) with Maschine 3.7.3
+install_notes: >-
+  Unzip the release and merge its Native Instruments folder into the root of the SD card, keeping existing folders, after saving
+  your project and backing up the card. On Maschine+ switch on Settings, System, Advanced, Custom VSTs, press RESCAN and pick the
+  plug-in under Instrument, VST3, CreativeCave, DEXED. The interactive PANEL page needs a second step: export Custom Resources on
+  the device, open the release's Setup.html offline in a desktop browser, select the exported Built-in/3.7.3 folder and merge the
+  generated ZIP onto the card, then reload Custom Resources. The README says to keep the generated files private. Extra .syx banks
+  go in DEXED.vst3/Contents/Resources/carts; save and restart after changing them, and keep the same files in the same order
+  because automation refers to positions. A faulty plug-in is removed by deleting its bundle from Native Instruments/VST.
+brick_risk: false
+tags: [plug-in, synth-engine, fm, emulator, presets]
+based_on: akai-mpc-live/dexed-dx7
+image:
+  url: https://raw.githubusercontent.com/photogeen/maschine-vst-dexed/main/screens/preview-1.png
+  alt: DEXED PLAY page across both Maschine+ displays, with bank Dexed 01, preset Say Again, master 65, a random switch, an algorithm 32 diagram, feedback 7, key sync on and transpose +0
+  credit: photogeen
+  source_url: https://github.com/photogeen/maschine-vst-dexed#readme
+  first_party: true
+versions:
+  - version: v0.1.1
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-dexed/releases/tag/v0.1.1
+    notes: Pre-release. Fixes a crash when the Linux plug-in is unloaded after scanning.
+  - version: v0.1.0
+    date: 2026-12-17
+    url: https://github.com/photogeen/maschine-vst-dexed/releases/tag/v0.1.0
+    notes: Pre-release. First release, with 32 routing diagrams, 16 voices and 1,056 programs in 33 cartridges.

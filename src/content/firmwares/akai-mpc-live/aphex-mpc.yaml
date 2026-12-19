@@ -1,0 +1,55 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Aphex for MPC
+summary: Native VST2 build of the Aphex mono synth (MS-10/MS-20 style) for standalone MPCs and Force, made from the Schwung Aphex module, with 41 presets in MPC's PRESET menu and 83 parameters on seven touch pages.
+description: >-
+  A port of the Schwung Aphex module by Filliformes to MPC OS as a native VST2 instrument. The README describes a
+  semi-modular mono synth in the style of the Korg MS-10 and MS-20: two oscillators with footage switches, two selectable
+  filter circuits, two envelopes, a mixer, a patch bay for routing modulation and an External Signal Processor (envelope
+  follower and pitch tracking) so the synth can follow another sound. A MODERN page adds trims the original did not have.
+  The 83 parameters sit on seven touchscreen pages, MAIN, VCO, MIXER, ENVELOPES, ESP, PATCHBAY and MODERN, on a screen
+  converted from a Google Stitch design. The 41 presets appear in MPC's PRESET menu, and RANDOM, MUTATE and RESET buttons
+  are included. The README says the early filter circuit's label was changed on screen so no other company's name appears,
+  and that the sound is unchanged. It is developed in the author's vst_instruments repository, with this repository used for
+  releases. The release is built for 32-bit units and the README says it was checked on a Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-aphex
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with the copyright line of the Schwung module's author, Filliformes. The engine source is
+  vendored from that author's aphex-move repository at a pinned commit, with the port's few local changes listed in the
+  repository. The wrapper is built on sd88me's mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-Aphex-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root. The
+  installer stops MPC, backs up MPC.settings, installs the plug-in folder under Synths and starts MPC again; INSTALL.md in the
+  zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. Newer
+  models are untested, according to the release notes. The same plug-in can instead be installed from the author's
+  vst_instruments collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, filter, presets, open-source]
+based_on: ableton-move/aphex
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-aphex/main/screenshots/page_0.png
+  alt: Aphex MAIN page on the MPC screen, with a patch preset selector showing INIT, patch action buttons, filter cutoff and peak knobs, voice knobs and modulation knobs
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-aphex#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-aphex/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-aphex/releases/tag/v1.1.0
+    notes: Panels fill the full 1280 by 628 plug-in area.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-aphex/releases/tag/v1.0.0
+    notes: First release.

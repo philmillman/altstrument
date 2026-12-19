@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: Hapax Companion
+summary: >-
+  Felucca-derived sound module for the FM-1 that plays six voices from a Squarp Hapax on MIDI channels 1 to 6, with every Felucca engine selectable per voice, three shared effects and Hapax instrument definition files.
+description: >-
+  It has no sequencer: the Hapax sequences and the FM-1 makes the sound. Six voices answer MIDI channels 1 to 6 over USB, TRS MIDI in and Bluetooth, with twelve notes shared between them. Any voice can run any engine (analog, FM, drums, PHASE, LOFI, SAMPLE, VOICE, TRIO, WHEEL, GRAIN, PHYS, NOISE or ADPCM), picked with Bank Select and Program Change. Each voice has glide, level, pan, mute, a voice mode (poly, mono, legato or unison), envelope times, filter and resonance, and eight engine parameters on CC 20 to 27. Delay, reverb and chorus have a send per voice and shared settings on an effects screen that NRPN also controls. The repository holds Hapax instrument definition files, generated from the firmware's sound lists, that name every sound and parameter. Voices and effects are saved and restored at power-on. Felucca's settings menu, web editor, projects, user presets, song chain and sequencer UI are removed. The README says delay tempo sync, CPU load with six busy voices and each engine through the new bank selection were not yet verified on hardware.
+status: active
+authors:
+  - name: Matt Ballantine
+    url: https://github.com/ballantine70
+source: https://github.com/ballantine70/hapaxcompanion
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and LICENSE is the GPL-3.0 text. The engines and hardware layer keep their own licences, listed in CREDITS.md and LICENSING.md (MIT engines, MPL-2.0 felucca-bsp, Apache-2.0 msfa and JieLi files, LGPL-2.1 SPC player, SIL OFL fonts). The repository holds the Hügelton Sample Pack, labelled CC0 1.0, as WAV files.
+homepage: https://github.com/ballantine70/hapaxcompanion
+based_on: m-vave-fm-1/felucca
+distribution: source-only
+install_notes: >-
+  No release is published. Build with ./build-hapax.sh (the JieLi toolchain and three AC79 SDK files, through Docker on macOS) and install the .fwsc with an FM-1 installer. The README says holding OCT- and OCT+ for five seconds enters update mode, which the build keeps from Felucca, and gives no other recovery notes.
+brick_risk: false
+tags: [synth-engine, midi, usb-midi, ble-midi, fx, drums, fm]
+versions:
+  - version: main @ 77808f9
+    date: 2026-12-18
+    url: https://github.com/ballantine70/hapaxcompanion/commit/77808f9f6d9c9c24391fee738039debbd0001e34
+    notes: No tagged releases; this is the latest commit. It starts as an import of Felucca 1.8.5 and raises the voice budget from 8 to 12.

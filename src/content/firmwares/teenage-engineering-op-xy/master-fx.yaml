@@ -1,0 +1,35 @@
+device: teenage-engineering-op-xy
+name: Master FX and OTT
+summary: Open-XY extension for OP-XY OS 1.2.1 with a Press compressor, stereo widening and OTT modes on the Mix, a Track OTT insert for up to four instrument tracks and an OTT send effect.
+description: >-
+  Master FX works on the whole mix, opened with M2 from the MIX page's EQ. Its default Press is a three-band compressor with Squash, Speed, Sizzle, Loudness, Wide, Pump, Low Protect and Calm controls, a
+  Clean and a Tape stage, a Match option that keeps the level of the incoming mix, and Mid, Side and Mono focus. Three OTT modes, OTT, OTT Drum and OTT Pad, are alternatives. Track OTT puts the same
+  three-band upward and downward compression on up to four instrument tracks, and OTT Send runs it as an FX I or FX II send. The compressor is a fixed-point port of David Braun's co.xfer_ott model from
+  the Faust Libraries. The README says this packaging has not been run on a device, the author runs the same code on their own OP-XY, the current Press CPU use is not measured and a busy project with
+  the send can drop audio. It builds against the Open-XY SDK 0.0.8 with an included patch and can be combined with the author's shaper-ott-opxy build.
+status: active
+authors:
+  - name: pluto777111
+    url: https://github.com/pluto777111
+source: https://github.com/pluto777111/master-fx
+source_status: open
+license: MIT
+license_notes: >-
+  The README says MIT and points to ottsend/LICENSE, which is MIT, copyright Open-XY contributors; there is no LICENSE file at the top level. The SDK patch includes Open-XY code under LICENSE-OPEN-XY.
+  The compressor derives from the MIT-licensed co.xfer_ott in the Faust Libraries. The author says it is not affiliated with teenage engineering or Xfer Records, and the repository holds no OP-XY OS
+  file.
+homepage: https://github.com/pluto777111/master-fx#readme
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Needs the user's own stock OS 1.2.1 os.ldr and Python 3.11 or later. Clone the pinned Open-XY 0.0.8 SDK at commit 234a769, apply the repository's patch, fetch the toolchain and run sdk.py build with
+  the extension folder and the stock os.ldr, as the README lists; Apple-silicon Macs need one extra file from the Windows toolchain. The earlier OTT Send, Master FX and Track OTT packages instead use
+  two patches against Open-XY commit 1059d7ae and a build collection. Follow the Open-XY build guide for installing the generated candidate folder and keep the stock image for recovery, since Open-XY's
+  authors say a faulty image may not be recoverable.
+brick_risk: true
+tags: [sdk, fx, compressor, master-fx, patch]
+versions:
+  - version: main @ 7f8391c
+    date: 2026-12-16
+    url: https://github.com/pluto777111/master-fx/commit/7f8391c6a5b74701c335fbda7c99835ab59782c4
+    notes: No tagged releases; this is the latest commit.

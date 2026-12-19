@@ -1,0 +1,53 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: MonkSynth for MPC
+summary: Native VST2 build of the MonkSynth formant singing synth for standalone MPCs and Force, made from the Schwung MonkSynth module, with 12 singer presets in MPC's PRESET menu and 25 parameters on two touch pages.
+description: >-
+  A port of the Schwung MonkSynth module to MPC OS as a native VST2 instrument. The README describes a vocal synthesiser
+  built on FOF formant synthesis that sings vowels, with 12 singers as presets. The SINGER page has VOWEL, HEAD SIZE, BREATH,
+  glide, vibrato and an ADSR. A CHOIR section stacks unison voices with detune and spread, adds an echo, and routes pressure
+  to the vowel, the pitch or both. The 25 parameters sit on two touchscreen pages on a screen converted from a Google Stitch
+  design, and the 12 singers are VST programs listed in MPC's PRESET menu. The DSP is credited to Jonathan Taylor and the
+  Schwung port to Charles Vestal. It is developed in the author's vst_instruments repository, with this repository used for
+  releases. The release is built for 32-bit units and the README says it was checked on a Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-monksynth
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with the copyright line of Jonathan Taylor, who wrote the DSP, and a NOTICE file is
+  included. The engine source is vendored from Charles Vestal's schwung-monksynth repository at a pinned commit. The wrapper is
+  built on sd88me's mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-MonkSynth-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root. The
+  installer stops MPC, backs up MPC.settings, installs the plug-in folder under Synths and starts MPC again; INSTALL.md in the
+  zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. Newer
+  models are untested, according to the release notes. The same plug-in can instead be installed from the author's
+  vst_instruments collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, presets, open-source]
+based_on: ableton-move/schwung-monksynth
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-monksynth/main/screenshots/page_0.png
+  alt: MonkSynth on the MPC screen with a singer stepper showing Monk, a formant spectrum display, vowel, head size, breath and level knobs, an ADSR section and glide, vibrato and vibrato rate knobs
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-monksynth#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-monksynth/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-monksynth/releases/tag/v1.1.0
+    notes: Panels fill the full 1280 by 628 plug-in area.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-monksynth/releases/tag/v1.0.0
+    notes: First release.

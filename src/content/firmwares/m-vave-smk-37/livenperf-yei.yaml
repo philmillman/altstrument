@@ -1,0 +1,38 @@
+device: m-vave-smk-37
+name: LIVEnPERF Yei Edition
+summary: >-
+  Five classic-inspired synths in one firmware for the SMK-37 Pro and Elite, built on Jr-106: a Juno-style polysynth, a three-oscillator mono, a poly-mod polysynth, an eight-voice dual-layer polysynth and a combo organ, all played from the same panel layout.
+description: >-
+  The firmware starts from Jr-106 and keeps its six-voice J-106 voice and chorus, then adds J-MINI (three oscillators and a ladder filter), J-PRO (two oscillators per voice with sync and poly-mod), J-C80 (two layers per voice with high-pass and resonant low-pass filters and channel pressure) and J-FISA (a transistor combo organ with eight registrations, vibrato, percussion and rotary). Loading a preset from another group switches the synth, and the screen, knobs and pads change with it. Eight knobs in three pages are always shown as bars, the pads are the synth's switches, the faders are the ADSR with pick-up, and there is no sequencer. Each synth has an arpeggiator and hold, and the FX page has reverb, delay, drive and insert effects. Edits to any preset, 32 user slots and a custom preset order are kept in a flash area the stock firmware does not use. A browser emulator, a web installer and a web preset editor are published with it. The README still says it is untested on hardware, but the v0.2 release notes say it was tested on an SMK-37 Elite, including an install cut by power loss, and that the Pro build has not been tried. The newest notes are followed here.
+status: active
+authors:
+- name: Jimmhy Araya
+  url: https://github.com/jimmhyaraya
+source: https://github.com/jimmhyaraya/livenperf-yei
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL v3 text and LICENSING.md names GPL-3.0-only for the Yei Edition's own files. It is a modified version of Jr-106 (GPL-3.0-only), which builds on Felucca and the SMK-37 port by genkigenki and on Ultramaster KR-106 (GPL-3.0). The WHEEL engine file is MIT code from Felucca-Engines with GPL additions, distributed as GPL-3.0-only. Fonts are SIL OFL, and the repository holds CC0 sample files. The releases are packaged from M-VAVE's SMK-37 stock V016 image, which smk37_open's THIRD_PARTY.md permits redistributing for SMK-37 Pro and Elite devices; the repository holds no stock firmware.
+homepage: https://livenperf.jimmhy.band/
+based_on: m-vave-smk-37/jr-106
+distribution: browser-installer
+requires_stock: M-VAVE SMK-37 Pro or Elite firmware V016 (the Elite uses its own V016 package), installed first and kept as the way back
+install_notes: >-
+  Update the keyboard to M-VAVE's V016 with M-UPGRADE, keep that package, back up the flash, then use the web installer (Chrome or Edge with Web MIDI) with the package for your model, livenperf-yei-smk37-pro or livenperf-yei-smk37-elite .fwsc, and keep the USB cable connected until restart. From 0.2 an install cut by power loss leaves the keyboard starting its previous firmware or returning to update mode, so the install can be repeated; updating from 0.1 to 0.2 is not protected. The first start clears the stock firmware's settings in the shared data area. Going back is done with M-UPGRADE and the model's own stock V016 package, which the notes say has not yet been tried with this firmware.
+brick_risk: false
+tags: [synth-engine, polyphonic, virtual-analog, organ, arpeggiator, presets, emulator, web-ui, fork]
+image:
+  url: https://raw.githubusercontent.com/jimmhyaraya/livenperf-yei/main/docs/fmhub.png
+  alt: Pixel-art stage with a guitar and amplifier, a lamp on a stand and a keyboard on an X stand, with the text LIVEnPERF Yei Edition v0.2 below
+  credit: Jimmhy Araya
+  source_url: https://github.com/jimmhyaraya/livenperf-yei
+  first_party: true
+versions:
+- version: v0.2
+  date: 2026-12-19
+  url: https://github.com/jimmhyaraya/livenperf-yei/releases/tag/v0.2
+  notes: Pre-release. Removes clicks on live changes, makes hold work as on the 106, adds synth jump, per-synth velocity settings and install-cut protection, renames the synths J-MINI, J-PRO, J-C80 and J-FISA and redraws the synth screen.
+- version: v0.1
+  date: 2026-12-18
+  url: https://github.com/jimmhyaraya/livenperf-yei/releases/tag/v0.1
+  notes: Pre-release. First release with the five synths, preset storage, arpeggiator, browser emulator and web installer; carries Pro and Elite packages.

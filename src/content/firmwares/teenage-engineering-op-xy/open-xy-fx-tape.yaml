@@ -1,0 +1,34 @@
+device: teenage-engineering-op-xy
+name: fx+tape
+summary: Open-XY extension that splits the OP-XY keyboard on the Tape page, with Punch-in FX on one side and Tape on the other, plus per-slot track routing, extra FX slots and an Omnifilter Relative module.
+description: >-
+  On the Tape page, Shift and plus toggle a split of 12 FX keys and 12 Tape keys or 19 and 5, so one hand plays Punch-in effects and the other plays Tape. Shift with M1 or M2 steps through 12 saved FX
+  pages, AUX with the piano keys jumps between scenes, and Tape locks can be saved and cleared. A picker assigns one of 49 effects to a key, where slots 1 to 24 are stock and 25 to 49 are custom, such
+  as Step Loop, Stereo Bounce, Filter Throw and Omni Sweep, and it sets which of the eight tracks each slot hits and whether each track counts as drums or tonal. The repository also holds Omnifilter
+  Relative, which adds signed cutoff, resonance, attack and release offsets to selected tracks and builds on its own. The README says device testing of the standalone package and Windows validation are
+  pending.
+status: active
+authors:
+  - name: pluto777111
+    url: https://github.com/pluto777111
+source: https://github.com/pluto777111/open-xy-fx-tape
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is MIT, copyright Open-XY contributors, and the README says MIT; omnifilter-relative has its own MIT LICENSE. The repository holds no OP-XY OS file. The README says the custom effects build on
+  a second-bank draft by michinger in the Open-XY project.
+homepage: https://github.com/pluto777111/open-xy-fx-tape#readme
+distribution: source-only
+requires_stock: "1.2.1"
+install_notes: >-
+  Needs the user's own stock OS 1.2.1 os.ldr and Python 3.11 or later. Clone the pinned Open-XY 0.0.8 SDK at commit 234a769, apply the repository's patch, fetch the toolchain and run sdk.py build with
+  the extension folder and the stock os.ldr, as the README lists; Apple-silicon Macs need one extra file from the Windows toolchain. The extension is extension/tape_punch_split; add omnifilter-relative
+  as a machine to include Omnifilter Relative. Follow the Open-XY build guide for installing the generated candidate folder and keep the stock image for recovery, since Open-XY's authors say a faulty
+  image may not be recoverable.
+brick_risk: true
+tags: [sdk, fx, tape, performance, keyboard, patch]
+versions:
+  - version: main @ 5764309
+    date: 2026-12-16
+    url: https://github.com/pluto777111/open-xy-fx-tape/commit/5764309080413d4c685b1f6a94c17430ddd7ae16
+    notes: No tagged releases; this is the latest commit.

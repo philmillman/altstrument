@@ -1,0 +1,51 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Eucalypso for MPC
+summary: Native VST2 build of the Eucalypso Euclidean sequencer for standalone MPCs and Force, made from the Schwung module. Four lanes turn held notes into rhythms and play other tracks through their own MIDI port.
+description: >-
+  A port of the Schwung Eucalypso module by handcraftedcc to MPC OS as a native VST2 plug-in. Hold a note or a chord on its
+  track and four lanes play it as Euclidean rhythms, each with its own steps, pulses, rotation, drop chance, note, octave,
+  velocity and gate, in time with MPC's tempo, as the README describes. Notes come from what is held, from a scale or as drum
+  pad notes, and swing, velocity and gate randomisation have seeds so random choices repeat. The 82 parameters sit on six
+  touchscreen pages, MAIN, LANE 1 to LANE 4 and NOTES, on a screen converted from a Google Stitch design. It makes no sound.
+  MPC OS ignores a plug-in's own MIDI output, so the plug-in opens a MIDI port named after itself, which is switched on under
+  Preferences, MIDI and picked as the MIDI input port of the tracks that should play. It is developed in the author's
+  vst_instruments repository, with this repository used for releases. The release notes say it was tested on a Force and
+  the README says it was checked on an MPC Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-eucalypso
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, copyright Handcrafted Media, carried over from the upstream Eucalypso module, which the
+  README says is vendored at a pinned commit. The MPC wrapper is built on sd88me's mpc-vst-plugins, with the author's own
+  changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SEQ-Eucalypso-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root. The
+  installer stops MPC, backs up MPC.settings, installs one plug-in folder under Synths and starts MPC again; INSTALL.md in the
+  zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. Newer MPC
+  models are untested. The same plug-in can instead be installed from the author's vst_instruments collection; use one route
+  or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, sequencer, generative, midi, open-source]
+based_on: ableton-move/eucalypso
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-eucalypso/main/screenshots/page_0.png
+  alt: Eucalypso MAIN page on a dark green screen, with a ring display of four concentric lanes of green dots, clock and transport controls, play mode switches and velocity and gate knobs
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-eucalypso#readme
+  first_party: true
+versions:
+  - version: v1.0.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-eucalypso/releases/tag/v1.0.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.0.0
+    date: 2026-10-09
+    url: https://github.com/saustin2010/mpc-vst-eucalypso/releases/tag/v1.0.0
+    notes: First release.

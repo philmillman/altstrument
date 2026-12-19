@@ -3,15 +3,16 @@ name: FM1 Studio (mikaelmoran)
 kind: tool
 summary: >-
   Mac app built on the fm1-emu FM-1 emulator, with a firmware picker, MIDI file playback, keyboard and MIDI control,
-  WAV recording and a library of community firmware packages. Built for Intel Macs; Apple silicon runs it through Rosetta.
+  WAV recording and a library of community firmware packages. Universal build for Apple silicon and Intel Macs from v1.2; v1.0 and v1.1 were Intel-only.
 description: >-
-  Rights warning: the v1.0 release bundles 697 FM-1 firmware packages by other authors, each under its own licence, and
-  the contents of that bundle, including whether it carries any unlicensed M-VAVE stock image, have not been verified.
+  Rights warning: the v1.0 release bundled 697 FM-1 firmware packages by other authors, each under its own licence, and
+  the contents of that bundle, including whether it carried any unlicensed M-VAVE stock image, have not been verified. From
+  v1.1 only M-VAVE's stock V15 (Apache-2.0) ships inside the app and the other packages download from their source on demand.
 
 
   The repository is a local development of Joakim Eriksson's fm1-emu rather than a GitHub fork. It adds a Swift macOS
   app around the fm1-live engine, a firmware library with a link to each package's source, an extended instruction
-  decoder checked against recorded hardware values, MIDI file playback and a Swedish menu bar. The app is not signed
+  decoder checked against recorded hardware values, MIDI file playback and, from v1.1, English menus (v1.0 was in Swedish). The app is not signed
   with an Apple developer account, so macOS asks for confirmation on first launch. Each firmware has its own save file.
 status: active
 authors:
@@ -34,6 +35,14 @@ install_notes: >-
 brick_risk: false
 tags: [emulator, macos, desktop, midi]
 versions:
+- version: v1.2
+  date: 2026-12-19
+  url: https://github.com/mikaelmoran/fm1-studio/releases/tag/v1.2
+  notes: "Universal app that runs natively on Apple silicon. The firmware library is fetched at start, so new packages and versions appear without a new app (143 packages updated, each boot-tested in the emulator). Adds update and remove for downloaded firmware and Licence and Source buttons in the library."
+- version: v1.1
+  date: 2026-12-18
+  url: https://github.com/mikaelmoran/fm1-studio/releases/tag/v1.1
+  notes: "English interface. Firmware is downloaded on demand instead of bundled, with a SHA-256 check against the boot-tested version, which cut the app from about 440 MB to 18 MB; packages with no stated licence or no published source were removed. Merges fm1-emu 0.6.0."
 - version: v1.0
   date: 2026-12-14
   url: https://github.com/mikaelmoran/fm1-studio/releases/tag/v1.0

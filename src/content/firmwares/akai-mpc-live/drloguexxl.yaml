@@ -1,0 +1,55 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: DrLogueXXL
+summary: Hybrid drum machine instrument (VST2) for the Force and first-generation MPCs, laid out like Korg's drumlogue with eleven parts, hosted logue SDK synth units, send effects and a mixer.
+description: >-
+  An instrument by L'Cronx for MPC OS built like the Korg drumlogue: four analogue-style drum models (bass drum, snare, two toms),
+  six sample parts (closed and open hat, rimshot, clap, two sample parts) and a MULTI synth part, with a send delay, a send reverb and a
+  master effect with sidechain. The README says it is not a port of Korg's firmware and carries no Korg samples: the drum models are
+  written for it and its 192 factory samples are synthesised when it opens, with a USER bank for your own wav files. The MULTI part
+  offers a VPM voice, a noise voice and six hosted units, namely EffeESP32 FM drums, Korg's Pluck and Waves, Elementish, Drupiter and
+  Maxisynth. There are three pages, PERFORM with the kit knobs, a screen and 16 part keys, MIXER, and a large SCREEN page with four
+  macros. The author played the 0.1.0 sound engine on a Force; the README says the 0.2 panel passes offline tests and has not been tried
+  on the device, and CPU use on the device is still unmeasured.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/DrLogueXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0 or later and LICENSE is the GPL version 3 text. Korg material is limited to the BSD-3-Clause logue SDK:
+  the drumlogue unit API headers and the NTS-1 mkII Pluck and Waves units, unchanged apart from small build edits; the README says
+  the wavetables Waves plays were made for this plug-in and the hardware's tables are not included, and no Korg firmware or samples
+  are bundled. Other hosted units: EffeESP32 from Copych's ESP32-S3 FM Drum Synth (MIT), Elementish, Drupiter and the Clouds reverb
+  from cldmnky's drumlogue-units (Apache-2.0 or MIT, with Mutable Instruments code under MIT; Drupiter's DSP is after Bristol, GPL),
+  and Maxisynth by boochow with the Maximilian library (MIT). The author's notes say units without a clear licence or with ROM data
+  were left out. The tribe, cassette, labyrinth, halo and omni effects are written after descriptions only. Also bundled are sd88me's
+  mpc-vst-plugins wrapper (MIT), the author's own limiter (GPL-3.0-or-later) and the Barlow Semi Condensed and Titillium Web fonts
+  (SIL OFL 1.1). The README credits the panel artwork to Suns Kiefer. drumlogue is a Korg trademark.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation (32-bit ARM) unit
+install_notes: >-
+  The README asks for a first-generation Force, saying other first-generation units (Live, Live II, One, X, Key 61) should work but
+  are untested, plus root SSH access (for example through MockbaMod), since stock MPC OS cannot install third-party plug-ins. Unzip
+  DrLogueXXL-0.2.1-mpc-armv7.zip, copy the folder to the device and run install.sh as root, or follow INSTALL.md. The installer asks
+  for confirmation, stops MPC (save your project first), copies the plug-in to /sdcard/Synths, backs up and edits MPC.settings and
+  restarts MPC. uninstall.sh removes it. Your own samples go in the plug-in's Samples folder.
+brick_risk: false
+tags: [plug-in, drums, synth-engine, sampler, fx, delay, reverb, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/DrLogueXXL/engine-0.1.0/docs/img/perform.png
+  alt: DrLogueXXL PERFORM page, a dark panel with kit knobs for bass drum, snare, toms, hats and samples, a screen showing the bass drum sweep page and 16 part keys
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/DrLogueXXL#readme
+  first_party: true
+versions:
+  - version: v0.2.1
+    date: 2026-10-23
+    url: https://github.com/sunskiefer/DrLogueXXL/releases/tag/v0.2.1
+    notes: Shows note names as MPC does and adds the full README and a user guide.
+  - version: v0.2.0
+    date: 2026-10-23
+    url: https://github.com/sunskiefer/DrLogueXXL/releases/tag/v0.2.0
+    notes: Adds the three-page panel, screen pages, macros and the parameter pop-up on top of the 0.1.0 engine.

@@ -1,0 +1,49 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Maze Lite
+summary: Native VST2 dual generative MIDI sequencer for 32-bit MPC and Force units, from the sequencer half of sd88me's Schwung Maze, with two 8-step sequencers, scales and its own MIDI port. Lives in the saustin2010 collection.
+description: >-
+  A port of sd88me's Schwung Maze Lite module to MPC OS as a native VST2 plug-in that makes no sound of its own. The README
+  describes two clock-synced 8-step generative sequencers in the style of the Moog Labyrinth: each loops a short pattern of
+  bits that becomes notes in the chosen scale around a root, and CORRUPT mutates it. Each sequencer has range, length (1 to 8
+  steps), BIT FLIP and ADVANCE buttons and a reset every 1 to 8 bars, with TRIG MIX, note rate and note length shaping the output.
+  It follows MPC's transport, a note played on its track sets the key, and it plays out of its own MIDI port,
+  "[SEQ] Maze Lite MIDI Out", which other tracks take as their MIDI input. The 23 parameters sit on one page. The collection's
+  list marks its screen as not yet checked on the MPC, though the collection says sequencer routing was confirmed on a
+  Live II and a Force. The plug-in has no releases of its own; the folder's deploy/ directory holds the
+  finished 32-bit build. How it differs from the other Maze entries: Maze for MPC OS, by sd88me, is a pair of plug-ins with a
+  voice and a sequencer; this is only the sequencer, built from the Move module by a different porter. The Move entry holds the
+  Schwung modules.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/vst_instruments/tree/main/schwung/sequencers/mazelite
+source_status: open
+license: MIT
+license_notes: >-
+  The folder's LICENSE is the MIT text, copyright 2026 sd88me, who wrote the engine. The MIDI adapter and wrapper come from
+  sd88me's mpc-vst-plugins. The separate Maze for MPC OS entry lists GPL-3.0-or-later for sd88me's own MPC port.
+based_on: ableton-move/maze
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  There is no release zip. Clone or download the vst_instruments repository and run ./install.sh <mpc-address> mazelite from
+  its top folder on a Mac or Linux computer; the installer connects as root over SSH, checks every copied file against its
+  SHA-256 and, on older MPC OS versions, edits MPC.settings after backing it up, which restarts MPC once. On MPC OS 3.10.1 and
+  later it installs into a VST2 Plugins folder instead. Root SSH means a modded unit; the collection documents a route and
+  says stock MPC OS has none, and that an official Akai update removes it again. To hear it, switch Track on for the port in
+  Preferences, MIDI, then set the playing tracks' MIDI Input Port to it with Monitor on In, not on Maze Lite's own track.
+brick_risk: false
+tags: [plug-in, sequencer, generative, midi]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/vst_instruments/main/schwung/sequencers/mazelite/screenshots/page_0.png
+  alt: Maze Lite page with scale and note menus, two rows of 16 bit cells for registers S1 and S2, flip and step buttons, two sequencer output panels and eight corrupt, range, length and trig mix knobs
+  credit: Steve A
+  source_url: https://github.com/saustin2010/vst_instruments/tree/main/schwung/sequencers/mazelite#readme
+  first_party: true
+versions:
+  - version: main @ ef757a5
+    date: 2026-10-24
+    url: https://github.com/saustin2010/vst_instruments/commit/ef757a52d2d22de8d8e3b926147f7aecc32bb516
+    notes: No tagged releases; this is the latest commit to the plug-in's folder.

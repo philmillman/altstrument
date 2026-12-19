@@ -1,0 +1,62 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: SurgeXXL
+summary: Native VST2 port of the Surge XT 1.3.4 synth engine for the Force and first-generation MPCs, with eight touch pages, Q-Links, 3008 Surge patches, 761 wavetables and all Surge effects except Spring Reverb.
+description: >-
+  Surge XT's sound engine, built headless for 32-bit ARM, as an MPC OS instrument. It keeps two scenes with three oscillators each,
+  two filters per voice, the waveshaper, amp and filter envelopes, voice and scene LFOs, the modulation matrix, 16 effect slots and
+  eight macros. Eight touch pages (oscillators, mixer, filter, envelopes and LFOs, step sequencer, modulation, effects, patch) carry
+  every control on Q-Links, and the oscillator page draws the selected wavetable. The package holds Surge's factory and third-party
+  patches and wavetables, which the plug-in browses by category; you can save your own patches and add your own wavetables in a
+  SurgeXXL folder next to the Synths folder. Spring Reverb is left out because Surge flags it as not working on 32-bit Linux, so
+  the 16 patches that use it load with that slot off. The package is about 450 MB unpacked, and the release notes ask you to install
+  it on its own. The README says 0.1.0 to 0.1.3 could not create an instance on a Force because MPC runs plug-ins with no HOME, and
+  that 0.2.0 fixes it. The repository's tested.json records 0.2.0 on a Force with MPC OS 3.9.1; the README still says the polyphony
+  a Force can carry is to be measured.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/SurgeXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 3 text, and the README states GPL-3.0-or-later for the plug-in layer, the pages and the
+  tools; GitHub reports GPL-3.0. The engine is Surge XT 1.3.4 by the Surge Synth Team, originally by Claes Johanson (Vember Audio),
+  GPL-3.0-or-later, vendored under third_party/surge with its own libraries (sst libraries, LuaJIT, SIMDe, fmt, PEGTL, Mutable
+  Instruments eurorack code, libsamplerate, pffft, tuning-library, sqlite and JUCE 7 modules) under their licences. The zip's
+  data folder carries Surge's factory and third-party patch folders by many named authors and the wavetables, which the README says
+  are Surge's, by their authors, distributed with Surge under its licence; the zip has no separate licence file for them.
+  Artwork comes from Valley Audio (GPL-3.0-or-later, with Rogan knobs that are CC BY-NC 4.0) and VCV's CKSS switch (CC BY-NC 4.0),
+  so the README says SurgeXXL is free and must not be sold. The wrapper is sd88me's mpc-vst-plugins. The README says it is not
+  affiliated with or endorsed by the Surge Synth Team or Akai.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation (32-bit ARM) unit
+install_notes: >-
+  One armv7 zip, about 309 MB, for the Force and the other first-generation units (MPC Live, Live II, One, X, Key 61), per the
+  release notes. It needs root shell access, which the release notes call unofficial; they advise backing up first. Install it
+  alone, with about 450 MB free on /sdcard: unzip, copy the folder to the card with scp, run install.sh over SSH, then delete the
+  copied folder. The installer stops MPC, copies the plug-in folder into /sdcard/Synths, backs up MPC.settings, adds the plug-in to
+  MPC's list and restarts MPC; uninstall.sh removes it. Your own patches and wavetables in /sdcard/SurgeXXL are never touched. From
+  0.1.2 or older, run that version's uninstall.sh first.
+brick_risk: false
+tags: [plug-in, synth-engine, wavetable, modulation, fx, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/SurgeXXL/main/docs/img/pages.png
+  alt: Montage of SurgeXXL's eight dark pages with orange controls for oscillators, mixer, filters, envelopes and LFOs, step sequencer, modulation, effect slots and patch browser
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/SurgeXXL#readme
+  first_party: true
+versions:
+  - version: v0.2.0
+    date: 2026-10-24
+    url: https://github.com/sunskiefer/SurgeXXL/releases/tag/v0.2.0
+    notes: Fixes the start-up failure of 0.1.x on a Force, where the missing HOME variable stopped any instance from being created.
+  - version: v0.1.3
+    date: 2026-10-16
+    url: https://github.com/sunskiefer/SurgeXXL/releases/tag/v0.1.3
+    notes: Repacked under the L'Cronx plug-in folder name; nothing else changed from 0.1.2.
+  - version: v0.1.0
+    date: 2026-10-13
+    url: https://github.com/sunskiefer/SurgeXXL/releases/tag/v0.1.0
+    notes: First release, tested offline only.

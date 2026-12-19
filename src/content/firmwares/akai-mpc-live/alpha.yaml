@@ -1,0 +1,57 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: ALPHA
+summary: Granular vocal transformer effect (VST2) for the Force and first-generation MPCs, with separate pitch and formant, a harmonic shifter, a TUNE scale corrector, four modulation slots and 492 factory presets.
+description: >-
+  An effect plug-in by L'Cronx and DreamX Wilson, as the README credits them, for MPC OS. It goes on a track's input or an audio track's
+  insert, and a sung or played voice through it is rebuilt from pitch-synchronous grains. Pitch (plus or minus 24 semitones) and
+  formant (plus or minus 12) move separately, and gender moves both. A harmonic shifter, an alternator, smear, detune, stereo spread,
+  freeze, reverse and grain jitter, window and density shape the sound, and a MIDI mode plays the voice from notes in mono, poly or gated
+  forms. Four modulation slots take a meta knob, MIDI, a 16-step sequencer, an input follower, an ADSR or an LFO, and aim them at 16
+  targets. 1.2.0 added TUNE, which pulls the voice to a chosen key and one of 22 scales, and ALIGN, which delays the dry path to match
+  the wet one; there are 492 factory presets, 60 of them for TUNE, plus user presets 1 to 9999 saved as plain text. The README says the
+  plug-in is clean-room: its controls follow what a publicly documented plug-in of this kind offers, and the DSP, presets and artwork
+  are original. The author tried 1.2.1 on a Force running MPC OS 3.9.1 and says TUNE, ALIGN and the skin work, while CPU use and
+  behaviour on other MPC OS versions are unmeasured.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+  - name: DreamX Wilson
+source: https://github.com/sunskiefer/ALPHA
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README, LICENSE and NOTICE give PolyForm Noncommercial 1.0.0 (GitHub reports NOASSERTION); the release notes say free to use,
+  not for sale. Third-party parts: sd88me's mpc-vst-plugins VST2 wrapper (MIT), the brickwall limiter and denormal guard (the author's
+  own code, also GPL-3.0-or-later in RMXXXL and PlateauXXL) and Titillium Web (SIL OFL 1.1). The pitch detection, frequency shifter and
+  TD-PSOLA grains are published algorithms re-implemented by the author with no code copied, per NOTICE. The repo's tagline compares it
+  to two commercial products by name; the README says no code, sample, preset or name of another product is in it.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation (32-bit ARM) unit
+install_notes: >-
+  Needs a first-generation MPC OS unit (Force, MPC Live, Live II, One, X, Key 61) running MPC OS 3.x and root SSH access; the README
+  calls installing plug-ins this way unofficial and says to back up first. Unzip ALPHA-1.2.1-mpc-armv7.zip, copy the folder to the device
+  and run sh install.sh as root. The script stops and restarts MPC (save your project first) and backs up MPC.settings; uninstall.sh
+  removes it. Add ALPHA on a track from the plug-in browser as an insert effect.
+brick_risk: false
+tags: [plug-in, fx, granular, modulation, presets]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/ALPHA/main/docs/screens/ALPHA_page_01_Pitch.png
+  alt: ALPHA Pitch page, light panel with ring knobs for pitch, smooth, formant and gender, a TUNE on/off switch and scale, key, speed and amount knobs
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/ALPHA#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-11-11
+    url: https://github.com/sunskiefer/ALPHA/releases/tag/v1.2.1
+    notes: Attack and release knobs of the gated MIDI modes now show only on the MIDI page.
+  - version: v1.2.0
+    date: 2026-11-11
+    url: https://github.com/sunskiefer/ALPHA/releases/tag/v1.2.0
+    notes: Adds TUNE, ALIGN, 60 TUNE presets and a new white skin.
+  - version: v1.1.0
+    date: 2026-11-09
+    url: https://github.com/sunskiefer/ALPHA/releases/tag/v1.1.0
+    notes: First release, offline-tested only, with an LFO source, a START page and 432 factory presets.

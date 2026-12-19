@@ -1,0 +1,47 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: 303MPC
+summary: Roland TB-303 emulation plug-in (VST2) for the Force and MPCs, a port of the Lemus emulation core; bring your own ROM. Pre-release, and the author reports noise and 100% CPU on a Force.
+description: >-
+  A port by L'Cronx of the TB-303 emulation from the Lemus project by lemus-dev; the README says all emulation work is theirs and
+  the repo only wraps the cores as Force plug-ins. It is one page over the author's own panel picture, with 10 knobs, the waveform
+  switch, 13 note keys and the sequencer buttons all touchable. No ROM is shipped: you supply the TB-303 ROM d650c-133 (2048 bytes)
+  in the plug-in's roms folder, where it is found by SHA-1. Without it the plug-in runs in voice mode, where MIDI notes play the
+  emulated voice and the knobs and waveform switch work but the panel buttons and sequencer do nothing. The release is marked a
+  pre-release. The author's own first Force test of 0.2.1 found the voice plays with some noise and the CPU meter at 100%, which the
+  notes put down to the transistor-level model, solved at about four times the sample rate, being too heavy for the Force; the cause
+  is unfixed. A tester on MPC OS 3.9.1 saw another plug-in's skin load with 0.2.0. The repo also holds unreleased SHMPC, 808MPC, 909MPC
+  and QVRBGT MPC work.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/EMU
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The README and LICENSE give AGPL-3.0 with no "or later" statement, the same as Lemus; the Lemus cores are vendored unchanged under
+  vendor/lemus. The zip holds no ROM (it contains the plug-in, skin and docs only); the TB-303 ROM is the user's to supply. The 303
+  panel picture was supplied by the author, with the socket labels removed. Roland and TB-303 are Roland trademarks, and the repo
+  is not endorsed by Roland.
+distribution: download
+requires_stock: MPC OS 3.x; MPC OS 3.10.1 or later for the sdk zip
+install_notes: >-
+  Three zips. 303MPC-0.2.1-mpc-armv7.zip is for the Force and Gen1 MPCs on MPC OS 3.x and 303MPC-0.2.1-mpc-aarch64.zip for the
+  64-bit MPCs; unzip, copy to the device and run sh install.sh as root, which stops MPC, backs up MPC.settings, registers the plug-in
+  and restarts MPC, and sh uninstall.sh removes it. The sdk zip is for any MPC on MPC OS 3.10.1 or later: turn on External Plugin
+  Support in Preferences, Enhancements and copy the folder into VST2 Plugins on a drive. Put your TB-303 ROM in the roms folder or
+  use voice mode.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, bass, sequencer, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/EMU/main/303MPC/build/preview/p0.png
+  alt: 303MPC panel in grey with six small knobs from tuning to accent, tempo, pattern group, mode and volume knobs, and a row of note keys with pitch mode, function and run/stop buttons
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/EMU
+  first_party: true
+versions:
+  - version: v0.2.1
+    date: 2026-11-17
+    url: https://github.com/sunskiefer/EMU/releases/tag/303mpc-v0.2.1
+    notes: Pre-release. The panel is now the author's own art; the sound is as in 0.2.0.

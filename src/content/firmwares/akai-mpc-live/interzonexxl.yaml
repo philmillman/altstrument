@@ -1,0 +1,61 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: InterzoneXXL
+summary: Native VST2 port of Valley Audio's Interzone monosynth voice from VCV Rack for MPC and Force, with mono or 16-voice poly play and every input jack fed by internal LFOs, random sources and sequencers.
+description: >-
+  A plug-in by L'Cronx that ports Interzone, Dale Johnson's monosynth voice for VCV Rack: a VCO with glide, pitch and pulse-width
+  modulation and a sub wave, a mixer with noise, a resonant 2- or 4-pole OTA filter with a high-pass, an LFO with seven waves, a
+  looping envelope and a VCA. The pages follow the module's panel, with sliders, knobs and switches where the module has them. A
+  Force has no cables, so each input jack picks a source on the CV IN page: four Bogaudio LFOs, Tidal Modulator 2 (Mutable
+  Instruments Tides 2), a Random Sampler (Marbles), two 16-step CV sequencers and two 16-step gate sequencers, locked to MPC's tempo
+  if wanted. The voice plays mono with legato or retrigger, or poly with 1 to 16 voices, and a gate sequencer can play it with no key
+  held. A VOICE page holds bend range, a brickwall limiter and a Panic key, and there are 16 user preset slots. The README says the
+  output was compared sample for sample with Valley's own module code offline, and that 0.1.1 was tested on a Force on MPC OS 3.9.1;
+  later releases only rebuild it.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/InterzoneXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later, as the Valley and VCV Rack code it includes, and the LICENSE file is the GPL version 3 text.
+  Interzone and its DSP are by Dale Johnson (Valley Audio, ValleyRackFree, GPL-3.0-or-later), vendored with one local change.
+  VCV Rack's SIMD and DSP headers are GPL-3.0-or-later, the Bogaudio LFO is GPL-3.0-or-later, Tides 2 and Marbles by Emilie Gillet
+  are MIT, SIMDe is MIT and the wrapper is MIT. The artwork includes VCV Component Library graphics under CC BY-NC 4.0 and Bogaudio
+  knobs under CC BY-SA 4.0, so the README says the plug-in is free and must not be sold. That non-commercial term on the art sits
+  beside the GPL on the code. The README says it is not affiliated with Valley Audio, Bogaudio, Mutable Instruments, VCV or Akai.
+distribution: download
+requires_stock: MPC OS 3.x
+install_notes: >-
+  Needs root SSH access to the device (the README names MockbaMod as an example); stock MPC OS cannot install third-party plug-ins
+  this way. Unzip the armv7 release, copy the folder to the device with scp and run install.sh, which asks for confirmation, stops
+  MPC, copies the plug-in to /sdcard/Synths, edits MPC.settings and restarts MPC. Save the project first. uninstall.sh removes it.
+  Presets are kept in /sdcard/InterzoneXXL Presets, outside the plug-in folder. Other first-generation MPCs are described as
+  expected to work but untested.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, modulation, sequencer, filter, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/InterzoneXXL/main/docs/img/vco.png
+  alt: InterzoneXXL VCO page on a dark panel with glide and mod sliders, an octave knob from 32' to 2', coarse and fine knobs and width and PWM sliders with orange caps
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/InterzoneXXL#readme
+  first_party: true
+versions:
+  - version: v0.1.3
+    date: 2026-10-22
+    url: https://github.com/sunskiefer/InterzoneXXL/releases/tag/v0.1.3
+    notes: Q-Links move parameters on the track's automation screen; installs over 0.1.2.
+  - version: v0.1.2
+    date: 2026-10-16
+    url: https://github.com/sunskiefer/InterzoneXXL/releases/tag/v0.1.2
+    notes: Repackaged under the L'Cronx plugin folder name; uninstall 0.1.1 first.
+  - version: v0.1.1
+    date: 2026-10-09
+    url: https://github.com/sunskiefer/InterzoneXXL/releases/tag/v0.1.1
+    notes: Tested on a Force.
+  - version: v0.1.0
+    date: 2026-10-09
+    url: https://github.com/sunskiefer/InterzoneXXL/releases/tag/v0.1.0
+    notes: First release.

@@ -1,0 +1,60 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Loop-SaboteurXXL
+summary: Native VST2 insert effect for MPC and Force, a port of clickysteve's open-source Loop Saboteur glitch and beat-slicing effect, with eight Acts, a 64-step sequencer, MODs, 19 presets and 16 banks.
+description: >-
+  A port of Loop Saboteur 1.0.0, the destructive audio effect by Stephen McLeod Blythe (clickysteve), to MPC OS by L'Cronx. The effect
+  keeps a rolling recording of the last bars going through it and, on MPC's tempo, adds retriggered, pitched, reversed, stretched and
+  crushed slices, so it acts only while MPC plays. Eight Acts (A to H) are complete sound snapshots with four MODs each, and they can be
+  played freely or stamped onto a 64-step sequencer with trig conditions, ratchets, freezes, mutes and per-step parameter locks. Pages
+  cover SLICE, PLAY, COLOUR, CRUNCH and SPACE controls, an ENGINE page with eleven output stages and a CHARACTER page, and a readout box
+  names the last control touched. There are 19 factory presets, 16 on-device banks and a Q-Link for every control. The README says the
+  sound engine is the original's own code and that this port adds the MPC screens, Q-Links, project saving and banks. It is built and
+  tested offline (x86 and ARM under QEMU) and the README says it has not yet been tested on a Force.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/Loop-SaboteurXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later, as the Loop Saboteur code it includes, and the LICENSE file is the GPL version 3 text. The
+  upstream project is clickysteve/Loop-Saboteur by Stephen McLeod Blythe (AMFAS), GPL-3.0 on GitHub, vendored in
+  third_party/loop-saboteur with the commit and local changes recorded. The README credits the engine, effects, presets and interface
+  design to the original author. The skin artwork is drawn by code after the original's colours and layout. The mpc-vst-plugins wrapper
+  is MIT and the fonts Anton and Titillium Web are SIL OFL 1.1. The README says it is an unofficial port, not affiliated with the
+  original author or Akai.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation Force or MPC
+install_notes: >-
+  Needs root SSH access to the device (the README names MockbaMod as an example); stock MPC OS cannot install third-party plug-ins.
+  Unzip the armv7 release, copy the folder to the device with scp and run install.sh, which asks for confirmation, stops MPC (save the
+  project first), copies the plug-in to /sdcard/Synths, backs up and edits MPC.settings and restarts MPC. uninstall.sh removes it.
+  Banks are kept in /sdcard/Loop-SaboteurXXL Banks, outside the plug-in folder. Other first-generation MPCs are described as expected
+  to work but untested.
+brick_risk: false
+tags: [plug-in, fx, sequencer, modulation, distortion, performance, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/Loop-SaboteurXXL/main/docs/img/1-slice-play.png
+  alt: Loop-SaboteurXXL SLICE and PLAY page with Act buttons A to H, orange-ringed knobs for lookback, division, rate, stretch, stutter, decay, pitch, slide, reverse and judder, and a black readout box
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/Loop-SaboteurXXL#readme
+  first_party: true
+versions:
+  - version: v0.1.3
+    date: 2026-10-22
+    url: https://github.com/sunskiefer/Loop-SaboteurXXL/releases/tag/v0.1.3
+    notes: Q-Links move parameters on the track's automation screen; installs over 0.1.2.
+  - version: v0.1.2
+    date: 2026-10-16
+    url: https://github.com/sunskiefer/Loop-SaboteurXXL/releases/tag/v0.1.2
+    notes: Repackaged under the L'Cronx plugin folder name; uninstall 0.1.1 first.
+  - version: v0.1.1
+    date: 2026-10-14
+    url: https://github.com/sunskiefer/Loop-SaboteurXXL/releases/tag/v0.1.1
+    notes: Button Q-Links fire once per turn to the right and option lists step more slowly.
+  - version: v0.1.0
+    date: 2026-10-14
+    url: https://github.com/sunskiefer/Loop-SaboteurXXL/releases/tag/v0.1.0
+    notes: First release.

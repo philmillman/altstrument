@@ -1,0 +1,54 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Pixel Walkers for MPC
+summary: Native VST2 build of the Pixel Walkers generative sequencer for standalone MPCs and Force, made from the Schwung module. Each note played becomes a bouncing walker that retriggers its note, sent to other tracks through its own MIDI port.
+description: >-
+  A port of the Schwung Pixel Walkers module by mestela to MPC OS as a native VST2 plug-in. Every note played on its track
+  becomes a walker that falls, bounces and retriggers its note each time it lands, so a few notes turn into a bouncing, decaying
+  pattern, as the README describes. BOUNCE and HARDNESS set how lively the walkers are, HIT LEVEL and HIT DECAY how loud the
+  retriggers stay, and BIRTH NOTE whether the note also plays when the walker is born. RANDOMIZE, TOMBOLA and KILL ALL shake
+  things up or clear the screen. The README lists 9 parameters on one touchscreen page, on a screen converted from a Google
+  Stitch design. It makes no sound. MPC OS ignores a plug-in's own MIDI output, so it opens a MIDI port named after itself,
+  which is switched on under Preferences, MIDI and picked as the MIDI input port of the tracks that should play. It is developed
+  in the author's vst_instruments repository, with this repository used for releases. The release notes say it was tested on a
+  Force and the README says it was checked on an MPC Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-pixelwalkers
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, with the upstream Pixel Walkers module's copyright holder named in it (the README names
+  Schwung module v0.2.0 by mestela). The MPC wrapper is built on sd88me's mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SEQ-Pixel-Walkers-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root.
+  The installer stops MPC, backs up MPC.settings, installs one plug-in folder under Synths and starts MPC again; INSTALL.md in
+  the zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. Newer
+  MPC models are untested. The same plug-in can instead be installed from the author's vst_instruments collection; use one
+  route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, sequencer, generative, midi, open-source]
+based_on: ableton-move/schwung-pixel-walkers
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-pixelwalkers/main/screenshots/page_0.png
+  alt: Pixel Walkers page in pink on dark purple, with a sandbox of glowing walkers above labelled platforms, a table of MIDI notes sent, bounce, hardness and tombola knobs, RANDOMIZE and KILL ALL buttons
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-pixelwalkers#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-pixelwalkers/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-pixelwalkers/releases/tag/v1.1.0
+    notes: Panels fill the full 1280 by 628 plug-in area.
+  - version: v1.0.0
+    date: 2026-10-09
+    url: https://github.com/saustin2010/mpc-vst-pixelwalkers/releases/tag/v1.0.0
+    notes: First release.

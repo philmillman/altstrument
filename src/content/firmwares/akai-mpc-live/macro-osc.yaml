@@ -1,0 +1,58 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Macro Osc
+summary: Native VST2 macro oscillator for standalone MPCs and Force, built on Mutable Instruments Braids code through the Schwung Braids module, with 47 synthesis models, a filter, envelopes and 10 presets.
+description: >-
+  A port of the Schwung Braids module, itself a port of Émilie Gillet's open-source Mutable Instruments Braids code, to MPC OS
+  as a native VST2 instrument. It was released as Braids and renamed Macro Osc in release 1.1.0, because the README says
+  Mutable Instruments asks that its name and module names not be used on derivative works. One control picks among 47 models
+  and TIMBRE and COLOR shape the chosen one. The README says the port adds a filter, an amp envelope, a filter envelope and
+  modulation around the oscillator so it plays as a complete synth. Ten preset files ship in the release folder and are listed
+  in MPC's PRESET menu. The screen was converted from a Google Stitch design. The README notes a pitch clamp added so high
+  notes on one model cannot read past a table. It is developed in the author's vst_instruments repository, with this
+  repository used for releases. The release is built for 32-bit units and the README says it was checked on a Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-macro-osc
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with two copyright lines: Émilie Gillet (Mutable Instruments) for the original DSP code and
+  Charles Vestal for the Move port. GitHub reports it as NOASSERTION only because of that two-line header. The wrapper is
+  built on sd88me's mpc-vst-plugins, with the author's own changes. The plug-in's files are still named braids.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-Macro-Osc-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root. The
+  installer stops MPC, backs up MPC.settings, installs the plug-in folder under Synths and starts MPC again; INSTALL.md in the
+  zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS does not offer it. Newer
+  models are untested, according to the release notes. The same plug-in can instead be installed from the author's
+  vst_instruments collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, wavetable, granular, fm, presets, mutable-instruments-port, open-source]
+based_on: ableton-move/schwung-braids
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-macro-osc/main/screenshots/page_0.png
+  alt: Macro Osc on the MPC screen with a preset stepper showing Init, a sawtooth trace, an algorithm selector showing CSAW, timbre and color knobs, filter, FM, octave and volume knobs
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-macro-osc#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-macro-osc/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-12
+    url: https://github.com/saustin2010/mpc-vst-macro-osc/releases/tag/v1.1.0
+    notes: Renamed from Braids to Macro Osc, with no other company's name on the screen.
+  - version: v1.0.1
+    date: 2026-10-10
+    url: https://github.com/saustin2010/mpc-vst-macro-osc/releases/tag/v1.0.1
+    notes: Released as Braids.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-macro-osc/releases/tag/v1.0.0
+    notes: First release, named Braids.

@@ -1,0 +1,52 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Helm for MPC
+summary: Native VST2 build of Matt Tytel's Helm polysynth for 32-bit MPC and Force units, made from the Schwung Helm module, with 164 parameters on twelve touch pages and 275 patches in MPC's PRESET menu. Lives in the saustin2010 collection.
+description: >-
+  A port of the Schwung Helm module, itself a port of Matt Tytel's Helm, to MPC OS as a native VST2 instrument. The README
+  describes a polyphonic subtractive synth with two oscillators with unison and cross-modulation, a sub oscillator and noise, a
+  multimode filter with a formant section, filter and modulation envelopes, mono and poly LFOs, a 32-step sequencer, an
+  arpeggiator, distortion, delay, reverb and a stutter effect. The port runs Helm's own DSP engine headless. The 164 parameters
+  sit on twelve touchscreen pages (MAIN, OSC, OSC MIX, FILTER, MOD ENV, MONO LFO, STEP SEQ, STEPS, DISTORTION, REVERB, PLAYING
+  and MOD AMOUNTS) and can be automated; steps 17 to 32 of the step sequencer are automatable but not on a page. It comes with
+  Helm's 274 factory patches plus the Schwung port's Move Organ, listed in MPC's PRESET menu. The README lists local fixes to
+  Helm's mopo library found by an offline test, and a screen converted from a Google Stitch design. It is a separate port from
+  the Schwung module for Move. The plug-in is one of many in the author's vst_instruments collection and has no releases of its
+  own; the folder's deploy/ directory holds the finished 32-bit build. The collection says it was developed and tested on an MPC
+  Live II running MPC OS 3.9.1.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/helm
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The folder's LICENSE is the GPL version 3 text and the README gives the licence as GPL-3.0, with no "or later" statement,
+  so it is recorded as GPL-3.0-only. The README says the 274 factory patches are CC BY 4.0, by Matt Tytel and contributors.
+  The folder holds Helm's vendored source, including a copy of JUCE, trimmed by the author; Steinberg's VST3 SDK is not kept.
+  The wrapper is built on sd88me's mpc-vst-plugins.
+based_on: ableton-move/helm
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  There is no release zip. Clone or download the vst_instruments repository and run ./install.sh <mpc-address> helm from its
+  top folder on a Mac or Linux computer; the installer connects as root over SSH, fetches the patch files from their original
+  project (internet access and Python 3 needed), checks every copied file against its SHA-256 and, on older MPC OS versions,
+  edits MPC.settings after backing it up, which restarts MPC once. On MPC OS 3.10.1 and later it installs into a VST2 Plugins
+  folder instead. Root SSH means a modded unit; the collection documents a route and says stock MPC OS has none, and that an
+  official Akai update removes it again. INSTALL.md describes an install by hand. Same plug-in ID as other copies of this
+  port, so use one route.
+brick_risk: false
+tags: [plug-in, synth-engine, presets, arpeggiator, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/vst_instruments/main/schwung/instruments/helm/screenshots/page_0.png
+  alt: Helm MAIN page on the MPC screen, with a patch selector showing Move Organ, voice knobs for volume, polyphony and octave, filter knobs and four amp envelope knobs
+  credit: Steve A
+  source_url: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/helm#readme
+  first_party: true
+versions:
+  - version: main @ 45b176e
+    date: 2026-10-23
+    url: https://github.com/saustin2010/vst_instruments/commit/45b176e8005b69edc6e15c1ee21a106bc65b0b24
+    notes: No tagged releases; this is the latest commit to the plug-in's folder.

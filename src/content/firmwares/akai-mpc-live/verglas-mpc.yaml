@@ -1,0 +1,61 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Verglas for MPC
+summary: Native VST2 audio effect build of the Verglas granular processor for standalone MPCs and Force, made from the Move module, with 12 presets and 20 parameters on two touch pages.
+description: >-
+  A port of the Schwung Verglas module, itself built on Émilie Gillet's open-source Clouds code, to MPC OS as a native
+  VST2 audio effect. It records the track's audio into a buffer and plays it back as grains, with POSITION, SIZE, PITCH,
+  DENSITY and TEXTURE shaping the cloud, FREEZE holding the buffer and MODE switching between granular, stretch, looper
+  and spectral processing. DRY/WET, SPREAD, FEEDBACK and REVERB blend it, a QUALITY switch adds a lo-fi colour, and a
+  TONE page adds high-pass and low-pass filters, a low boost and a limiter. The port adds 12 presets, available in MPC's
+  PRESET menu. The collection's README says it works in a track's insert effect slots on an MPC Live II (2026-10-04),
+  although this repository's own README still calls that untried. It is developed in the author's vst_instruments
+  collection, with this repository used for releases.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-verglas
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text and lists Émilie Gillet's copyright for the Clouds code (2014) and the stmlib library
+  (2012 to 2016), plus a 2026 copyright for the Move port and wrapper held by fillioning. GitHub shows no licence for the
+  repository because the file has a custom header. The code is vendored from filliformes/verglas-move at a pinned commit,
+  with small patches to Mutable's grain code and its interpolation helper listed in upstream-changes.diff. The MPC wrapper is
+  built on sd88me's mpc-vst-plugins.
+based_on: ableton-move/verglas
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download FX-Verglas-<version>-mpc-armv7.zip, copy it to the unit, unzip it and run sh install.sh in its folder as root.
+  The installer stops MPC, so save your project first, backs up MPC.settings, installs the plug-in folder under Synths and
+  starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release notes say
+  stock MPC OS does not offer it. The installer refuses anything other than a 32-bit unit, and the notes call newer models
+  untested. If you used the v1.0.0 build, delete its old Mutable Instruments folder from /sdcard/Synths after updating. The
+  same plug-in can instead be installed from the author's vst_instruments collection; use one route or the other, since
+  both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, fx, granular, reverb, mutable-instruments-port, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-verglas/main/screenshots/page_0.png
+  alt: Verglas page on the MPC screen with a grain display, position, size, pitch, density and texture knobs, granular, stretch, looper and spectral buttons, and dry/wet, feedback, reverb and spread knobs
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-verglas#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-verglas/releases/tag/v1.2.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.2.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-verglas/releases/tag/v1.2.0
+  - version: v1.1.0
+    date: 2026-10-12
+    url: https://github.com/saustin2010/mpc-vst-verglas/releases/tag/v1.1.0
+    notes: The maker shown in MPC changes from Mutable Instruments to Émilie Gillet, and POSITION is no longer disturbed by MPC's STOP.
+  - version: v1.0.0
+    date: 2026-10-09
+    url: https://github.com/saustin2010/mpc-vst-verglas/releases/tag/v1.0.0
+    notes: First release.

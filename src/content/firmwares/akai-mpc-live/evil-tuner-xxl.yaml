@@ -1,0 +1,61 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Evil Tuner XXL
+summary: Native VST2 instrument for MPC and Force that brings internet radio, Android phone audio over Roc and AirPlay into a track, then runs it through granular, filter, delay, reverb, gate, looper and LFO stages.
+description: >-
+  A plug-in by L'Cronx with three sources: RADIO, which lists more than 30,000 stations from the Radio Browser directory by genre,
+  country, popularity and bitrate or by search; PHONE, which receives sound from an Android phone over Wi-Fi with the Roc Droid app;
+  and AIRPLAY, which receives from an iPhone, iPad or Mac. The sound then passes through a granular engine (including a Mutable
+  Instruments Clouds mode), a filter, the eleven output stages from Loop Saboteur, a saturator, an Erica Synths style delay, plate,
+  reverse and room reverb, a 16-step trance gate, a stutter, a MIDI duck, a tempo-synced looper on a rolling three-minute tape and
+  three LFOs. Seven pages carry the controls and the track can be recorded or resampled like any other. It needs a network, and
+  the decoders (FFmpeg) and the Roc and AirPlay receivers ship as separate helper programs inside the plug-in folder. The README says
+  the idea follows the Endorphin.es Evil Pet but that none of its code is used and it is not a model of the hardware. 0.2.0 was
+  tested on a Force on MPC OS 3.9.1; 0.3.0, a pre-release, adds a 64-bit build and an SDK zip and has been checked offline only.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/Evil-Tuner-XXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and the LICENSE file is the GPL version 3 text. It includes Loop Saboteur output stages by
+  Stephen McLeod Blythe (GPL-3.0), Dragonfly Reverb plate and room by Michael Willis with freeverb3 (GPL), and Clouds and Parasites
+  by Emilie Gillet and Matthias Puech (MIT). The helper programs are separate: FFmpeg 7.1.2 (LGPL-2.1+, decoders only), roc-toolkit
+  0.3.0 (MPL-2.0, with libuv MIT and OpenFEC CeCILL-C) and shairport-sync 4.3.7 (MIT). The mpc-vst-plugins wrapper is MIT and the fonts
+  SIL OFL 1.1. Stations come from the community Radio Browser directory and each stream belongs to its owner. Nothing is bundled
+  from any broadcaster.
+distribution: download
+requires_stock: MPC OS 3.x; MPC OS 3.10.1 or later for the SDK zip
+install_notes: >-
+  Three zips per release: armv7 for the Force and 32-bit MPCs, aarch64 for the 64-bit MPCs (Live III, XL, One G2, Key G2), and an
+  SDK zip for MPC OS 3.10.1 or later whose one folder is copied into VST2 Plugins with External Plugin Support turned on. The armv7
+  and aarch64 zips need root SSH access (the README names MockbaMod): unzip, copy with scp and run install.sh, which stops MPC,
+  backs up MPC.settings and restarts it. Save the project first. uninstall.sh removes it. The README also describes installing
+  through the Open MPC Plugin Manager. RADIO needs internet, and PHONE and AIRPLAY need the phone on the same network as the unit.
+brick_risk: false
+tags: [plug-in, granular, delay, reverb, looper, modulation, fx, performance, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/Evil-Tuner-XXL/main/docs/img/RADIO.png
+  alt: Evil Tuner XXL RADIO page with an amber station window reading JAZZ FM 91, a list of eight stations, genre and country knobs and PREV, PLAY, STOP, NEXT and SYNC buttons on a walnut-framed panel
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/Evil-Tuner-XXL#readme
+  first_party: true
+versions:
+  - version: v0.3.0
+    date: 2026-11-16
+    url: https://github.com/sunskiefer/Evil-Tuner-XXL/releases/tag/v0.3.0
+    notes: Pre-release. Adds a 64-bit build and an SDK zip for MPC OS 3.10.1; the author says it was checked offline only.
+  - version: v0.2.0
+    date: 2026-10-22
+    url: https://github.com/sunskiefer/Evil-Tuner-XXL/releases/tag/v0.2.0
+    notes: Adds a Clouds grain mode, scale snapping, a looper that records up to 3 minutes and an AirPlay connection fix; tested on a Force.
+  - version: v0.1.1
+    date: 2026-10-16
+    url: https://github.com/sunskiefer/Evil-Tuner-XXL/releases/tag/v0.1.1
+    notes: Repackaged under the L'Cronx plugin folder name; uninstall 0.1.0 first.
+  - version: v0.1.0
+    date: 2026-10-14
+    url: https://github.com/sunskiefer/Evil-Tuner-XXL/releases/tag/v0.1.0
+    notes: First release with RADIO, PHONE and AIRPLAY sources.

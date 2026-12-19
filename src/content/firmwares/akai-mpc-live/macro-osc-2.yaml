@@ -1,0 +1,48 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Macro Osc 2
+summary: Native VST2 build of the Plaits macro oscillator for 32-bit MPC and Force units, renamed Macro Osc 2, with 24 synthesis models, a low-pass gate, 19 parameters on two touch pages and 24 presets. Lives in the saustin2010 collection.
+description: >-
+  A port of the Schwung Plaits module, which uses Emilie Gillet's open-source Plaits code, to MPC OS as a native VST2
+  instrument. The collection renamed it from Plaits to Macro Osc 2 on 2026-10-12 because, it says, Mutable Instruments asks
+  that its names not be used on derivative works. It has 24 synthesis models: the original sixteen (virtual analog, waveshaping,
+  FM, grains, additive, wavetables, chords, speech, swarms, noise, modal and string models, three drums) plus eight from the
+  later firmware. HARMONICS, TIMBRE and MORPH shape every model and a built-in low-pass gate gives short decays. For the six
+  operator FM models an FM PATCH control steps through the bank. The README says upstream ships no presets for the synth alone,
+  so the port brings 24 of its own into MPC's PRESET menu, with a VOLUME control to level them. The README lists fixes for
+  crashes found with random parameter and MIDI stress tests, such as in the wavetable and speech models. There are 19
+  automatable parameters on two pages. The plug-in has no releases of its own; the folder's deploy/ directory holds the
+  finished 32-bit build, and the collection says it was developed and tested on an MPC Live II with MPC OS 3.9.1.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/plaits
+source_status: open
+license: MIT
+license_notes: >-
+  The folder's LICENSE is the MIT text, copyright Emilie Gillet for the original Plaits DSP and charlesvestal for the Move
+  Anything port; THIRD_PARTY_LICENSES is also present. The 24 presets are the port's own. The wrapper is built on sd88me's
+  mpc-vst-plugins. The same collection also holds MPC Plaits and Mutable Vibe, which are other authors' plug-ins.
+based_on: ableton-move/plaits
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  There is no release zip. Clone or download the vst_instruments repository and run ./install.sh <mpc-address> plaits from its
+  top folder on a Mac or Linux computer; the installer connects as root over SSH, checks every copied file against its SHA-256
+  and, on older MPC OS versions, edits MPC.settings after backing it up, which restarts MPC once. On MPC OS 3.10.1 and later it
+  installs into a VST2 Plugins folder instead. Root SSH means a modded unit; the collection documents a route and says stock
+  MPC OS has none, and that an official Akai update removes it again. INSTALL.md describes an install by hand.
+brick_risk: false
+tags: [plug-in, synth-engine, presets, wavetable, fm, mutable-instruments-port, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/vst_instruments/main/schwung/instruments/plaits/screenshots/page_0.png
+  alt: Macro Osc 2 page with a model selector showing VA VCF, an octave knob, HARMONICS, TIMBRE and MORPH knobs, low pass gate knobs and modulation knobs in light green on dark panels
+  credit: Steve A
+  source_url: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/plaits#readme
+  first_party: true
+versions:
+  - version: main @ 45b176e
+    date: 2026-10-23
+    url: https://github.com/saustin2010/vst_instruments/commit/45b176e8005b69edc6e15c1ee21a106bc65b0b24
+    notes: No tagged releases; this is the latest commit to the plug-in's folder.

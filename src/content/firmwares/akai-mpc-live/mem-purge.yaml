@@ -1,0 +1,50 @@
+device: akai-mpc-live
+name: Mem Purge
+summary: Utility plug-in for standalone MPCs on MPC OS 3.10.1 that deletes leftover plugin skin images from the RAM disk and raises the running MPC app's memory limit by the amount freed; audio passes through.
+description: >-
+  A utility VST2 for second-generation (64-bit) MPCs on MPC OS 3.10.1. The README says that at every app start, and when a
+  project loads plugins, the app decodes the skins of all installed plugins into temp_*.img files in /var/volatile/tmp/filmstrips on a RAM
+  disk and never deletes them, which on its test Key 37 left about 218 MB per restart and showed up as Low Memory! with few
+  tracks and later as a std::bad_alloc crash. Load Mem Purge on any track and it removes those regular files that are older
+  than the running app and are not open or mapped by any process, then raises the running MPC process's soft data limit
+  (RLIMIT_DATA) by the bytes freed, capped at the value the app's own start rule would now give and at the hard limit. It never
+  lowers a limit, never touches the running app's own files or anything outside that folder, and works on its own thread,
+  not the audio thread. The display shows files removed, MB freed, the limit before and after, and RAM disk use. AUTO purges once on
+  load and PURGE purges again. The README says it deleted 162 files on an MPC Key 37 and raised the limit from 2.99 to 3.36 GB,
+  and that the first-generation armv7 build only shows NOTHING TO DO on an MPC Live II because that hardware leaves no such
+  files. It names the risks itself: deleting files the MPC app created goes beyond what a plugin normally does, it was tested
+  only on MPC OS 3.10.1 so a later OS may change the folder, and the 380 MB figure in the limit rule comes from three app
+  starts on one unit.
+status: active
+authors:
+  - name: lichthaus
+    url: https://github.com/lichthaus
+source: https://github.com/lichthaus/mpc-vst-mem-purge
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License with copyright held by Lichthaus, and the README says it is original code with no
+  third-party code. It is built with the MIT-licensed MPC Plugin Builder SDK from inMusic Brands. The README says the project is not
+  affiliated with Akai Professional or inMusic.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support switched on
+install_notes: >-
+  Use the aarch64 zip on second-generation (64-bit) MPCs such as the Key 37, where the leak happens. The armv7 zip is for
+  first-generation units and does nothing but show NOTHING TO DO. Unzip the folder Lichthaus - VST - Mem Purge into a folder named
+  VST2 Plugins on a drive the MPC uses, turn on Preferences, Enhancements (Beta), Enable Enhancements and External
+  Plugin Support, restart, and add it as an effect on any track. The plug-in runs on the stock OS and writes nothing to
+  firmware; a reboot is what clears all of the RAM disk. For an MPC with SSH access, the repository has mpc_purge.py, which lists the
+  same files over SSH and deletes them with --yes but cannot raise the running app's limit. Save your project first.
+brick_risk: false
+tags: [plug-in, utility, open-source]
+image:
+  url: https://raw.githubusercontent.com/lichthaus/mpc-vst-mem-purge/main/docs/screenshot.png
+  alt: Mem Purge panel with an amber four-line display reading REMOVED 1029 FILES, FREED 1958 MB, LIMIT 1552>3443M and DISK 218M FREE 2.4G, a PURGE key and an AUTO switch
+  credit: lichthaus
+  source_url: https://github.com/lichthaus/mpc-vst-mem-purge#readme
+  first_party: true
+versions:
+  - version: v0.1.0
+    date: 2026-11-28
+    url: https://github.com/lichthaus/mpc-vst-mem-purge/releases/tag/v0.1.0
+    notes: First release, tested on an MPC Key 37 and an MPC Live II, where the armv7 build shows NOTHING TO DO.

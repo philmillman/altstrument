@@ -1,0 +1,69 @@
+device: akai-force
+also_devices: [akai-mpc-live]
+name: PlateauXXL
+summary: Native VST2 insert effect for the Force and MPCs porting Valley's Plateau plate reverb, with every CV input fed by built-in Bogaudio LFOs, Tides 2, Marbles and sequencers. Tried on a Force up to 0.4.1; 0.5.0 adds 64-bit builds.
+description: >-
+  A port of Dale Johnson's Plateau reverb for VCV Rack, which uses Jon Dattorro's 1997 plate algorithm, as an insert on
+  a track, submix or master. It has Size, Diffusion, Decay, input and tank filters, pre-delay up to 500 ms, Hold to
+  freeze the tank, Clear to empty it, a Tuned mode and the module's output saturation. Because an MPC has no cables,
+  each of the 15 CV inputs picks a source and has its own attenuverter on a CV IN page. The sources run inside the
+  plug-in: four Bogaudio LFOs, Tidal Modulator 2 (Mutable Instruments Tides 2), Random Sampler (Marbles), two 16-step CV
+  sequencers and two 16-step gate sequencers, all able to follow the MPC tempo. A look-ahead limiter, a Panic button and
+  16 user presets come from the author's RMXXXL, and every control is on a Q-Link. The README says only the Force has
+  been tried, and the last version tried on a device is 0.4.1, on a Force with MPC OS 3.9.1 and MockbaMod. It says
+  0.5.0, a pre-release that adds aarch64 and MPC OS 3.10.1 plugin-folder builds with the same code, was checked offline
+  only.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/PlateauXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README states GPL-3.0-or-later, as the Plateau and Bogaudio code it includes.
+  Vendored DSP keeps its own licences: Valley's Plateau (GPL-3.0-or-later), Bogaudio's LFO library (GPL-3.0-or-later) and Mutable
+  Instruments Tides 2 and Marbles code (MIT), with the module glue following VCV's Audible Instruments port. The wrapper is sd88me's
+  mpc-vst-plugins (MIT) and the font is Titillium Web under the SIL OFL 1.1. The README says the knob artwork includes VCV Component
+  Library graphics under CC BY-NC 4.0 and Bogaudio's under CC BY-SA 4.0, and that PlateauXXL is therefore free and must not be sold;
+  that non-commercial term sits beside the GPL grant. Neither the README, CHANGELOG nor release notes record an earlier licence, and
+  the repository has only a main branch, so no licence history was found. The README says it is not affiliated with Valley Audio,
+  Bogaudio, Mutable Instruments, VCV or Akai Professional.
+distribution: download
+requires_stock: MPC OS 3.x; first-generation 32-bit MPCs and Force use the armv7 zip, Gen2 MPCs the aarch64 zip, MPC OS 3.10.1 or later the sdk zip
+install_notes: >-
+  The newest stable releases ship PlateauXXL-<version>-mpc-armv7.zip for the Force and 32-bit MPCs; unzip it and run install.sh
+  with root SSH access, for example through MockbaMod. The installer stops MPC, so save your project first, and the README says
+  uninstall.sh removes it. Presets are saved in /sdcard/PlateauXXL Presets, outside the plug-in folder, so they survive updates.
+  The 0.5.0 pre-release adds PlateauXXL-0.5.0-mpc-aarch64.zip for 64-bit MPCs (Live III, XL, One G2, Key G2), and an
+  mpc-sdk zip for MPC OS 3.10.1 or later, which needs no root access: copy its folder into VST2 Plugins. Versions before 0.4.1
+  installed as Plateau; the README says to remove those with the old uninstaller first.
+brick_risk: false
+tags: [plug-in, fx, reverb, modulation, sequencer, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/PlateauXXL/main/docs/img/plateau.png
+  alt: PlateauXXL PLATEAU page with blue Size, Diffusion and Decay knobs, Hold, Clear, Tuned, Diffuse In and Panic buttons, teal filter knobs and pink Rate, Shape and Depth modulation knobs
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/PlateauXXL#readme
+  first_party: true
+versions:
+  - version: v0.5.0
+    date: 2026-11-22
+    url: https://github.com/sunskiefer/PlateauXXL/releases/tag/v0.5.0
+    notes: Pre-release. Adds a 64-bit build and a zip in the plugin folder format of MPC OS 3.10.1; same sound and pages as 0.4.3, checked offline only.
+  - version: v0.4.3
+    date: 2026-10-22
+    url: https://github.com/sunskiefer/PlateauXXL/releases/tag/v0.4.3
+    notes: Built on a newer wrapper so Q-Links move parameters on the automation screen.
+  - version: v0.4.2
+    date: 2026-10-16
+    url: https://github.com/sunskiefer/PlateauXXL/releases/tag/v0.4.2
+    notes: Repackaged under the L'Cronx plug-in folder name; nothing else changed.
+  - version: v0.4.1
+    date: 2026-10-09
+    url: https://github.com/sunskiefer/PlateauXXL/releases/tag/v0.4.1
+    notes: The plug-in is named PlateauXXL on the device as well.
+  - version: v0.4.0
+    date: 2026-10-09
+    url: https://github.com/sunskiefer/PlateauXXL/releases/tag/v0.4.0
+    notes: Every control on a Q-Link, Panic, 16 user presets and an IN / OUT page with the limiter.

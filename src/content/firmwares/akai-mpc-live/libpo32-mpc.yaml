@@ -1,0 +1,47 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Libpo32 for MPC
+summary: Native VST2 PO-32-style drum synth for 32-bit MPC and Force units, made from the Schwung Libpo32 module, with 16 synthesised sounds on pads 36 to 51, three kits, a per-pad editor and 210 parameters. Lives in the saustin2010 collection.
+description: >-
+  A port of mestela's Schwung Libpo32 module to MPC OS as a native VST2 instrument. The README describes a drum synthesiser in
+  the spirit of the Teenage Engineering PO-32 Tonic, where each sound is synthesised from an oscillator, pitch and noise
+  envelopes and modulation, with 16 sounds on MIDI notes 36 to 51 so the pads play it directly. Three kits ship with it, named
+  tonic, tape and acid; the bundled kits fill pads 1 to 8 (tonic) or 1 to 4 (tape, acid). The touch pages are KIT, with a kit
+  browser, a RANDOM KIT button and SAVE KIT, EDIT, a per-pad sound editor, and TUNE for pitch and decay per pad. Saved kits
+  follow the shipped ones in MPC's PRESET menu, up to 64 kits. All 195 original per-pad parameters remain for automation among
+  210 in total. The plug-in has no releases of its own; the folder's deploy/ directory holds the finished 32-bit build, and the
+  collection says it was developed and tested on an MPC Live II with MPC OS 3.9.1.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/libpo32
+source_status: open
+license: unspecified
+license_notes: >-
+  The folder has no LICENSE file, and its README says "Licence: not stated upstream. The source is included as published by
+  its author; ask them before reusing it elsewhere." The module it ports is mestela's, which
+  has no licence statement either. The wrapper is built on sd88me's mpc-vst-plugins. The kits are synthesised, not recordings.
+based_on: ableton-move/schwung-libpo32
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  There is no release zip. Clone or download the vst_instruments repository and run ./install.sh <mpc-address> libpo32 from its
+  top folder on a Mac or Linux computer; the installer connects as root over SSH, fetches the kit files from their original
+  project (internet access and Python 3 needed), checks every copied file against its SHA-256 and, on older MPC OS versions,
+  edits MPC.settings after backing it up, which restarts MPC once. On MPC OS 3.10.1 and later it installs into a VST2 Plugins
+  folder instead. Root SSH means a modded unit; the collection documents a route and says stock MPC OS has none, and that an
+  official Akai update removes it again. Reinstalling or uninstalling keeps saved kits. INSTALL.md describes an install by hand.
+brick_risk: false
+tags: [plug-in, drums, synth-engine, presets]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/vst_instruments/main/schwung/instruments/libpo32/screenshots/page_0.png
+  alt: Libpo32 KIT page in dark green and yellow, with a kit selector showing tonic, RANDOM KIT and SAVE KIT buttons, level and decay scale knobs, and eight pad level faders from kick to noise
+  credit: Steve A
+  source_url: https://github.com/saustin2010/vst_instruments/tree/main/schwung/instruments/libpo32#readme
+  first_party: true
+versions:
+  - version: main @ 45b176e
+    date: 2026-10-23
+    url: https://github.com/saustin2010/vst_instruments/commit/45b176e8005b69edc6e15c1ee21a106bc65b0b24
+    notes: No tagged releases; this is the latest commit to the plug-in's folder.

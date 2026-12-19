@@ -1,0 +1,44 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: VARIANT
+summary: Native VST2 dual generative 8-step MIDI sequencer for MPC OS and Force with a bit pattern per step, a seeded randomizer with undo, 16 scales, chain mode and 128 factory presets.
+description: >-
+  A MIDI-only sequencer with no sound of its own: it sends notes to other tracks over its own MIDI port. It runs two 8-step
+  sequences, each step with a bit pattern, and a corrupt control that mutates a sequence each time it wraps. The sequencer page
+  has tempo, range, an envelope mix for velocity, run, trigger, chain (sequence 1 then 2 as one 16-step line), a pattern buffer,
+  reset and a manual advance. The randomizer page works on bits, notes, velocities or everything, with density, spread, seeds,
+  locks, undo and redo and an evolve option that re-randomizes every so many bars. A third page covers probability, ratchet, swing,
+  humanize, gate, 16 scales and 12 roots, plus channel, mute and rate per sequence. A note played into the track transposes both
+  sequences. The README says it was built with a Max for Live device, Labyrinth, as the model and that the panel is the author's own
+  drawing. The author tested 0.1.2 on a Force with MPC OS 3.9.1; the aarch64 build for Gen2 MPCs has not been run on a device.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/VARIANT
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0, free to use and not for sale (GitHub reports NOASSERTION). The README
+  says the plug-in wrapper from open-mpc/mpc-vst-plugins belongs to its authors under their own licence, and names none. The
+  README does not state what, if anything, was taken from the Max for Live device it was modelled on.
+distribution: download
+requires_stock: MPC OS 3.x
+install_notes: >-
+  Two zips. The armv7 zip is for the Force and the other first-generation MPCs and the aarch64 zip for Gen2 MPCs such as the
+  Live III. Unzip and follow INSTALL.md inside; the installer needs root shell access to the device. MPC OS ignores MIDI sent by a
+  plug-in, so open Preferences, MIDI, enable Track on the VARIANT / MIDI Out port and choose it as the input of the tracks you want
+  to play. Your own presets use MPC's normal preset saving.
+brick_risk: false
+tags: [plug-in, sequencer, midi, generative, presets]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/VARIANT/main/docs/img/page1_sequencer.png
+  alt: VARIANT sequencer page with six knobs for tempo, corrupt 1 and 2, range 1 and 2 and EG mix, buttons for run, chain, reset, trigger, buffer and advance, and two rows of eight step buttons
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/VARIANT#readme
+  first_party: true
+versions:
+  - version: v0.1.2
+    date: 2026-11-22
+    url: https://github.com/sunskiefer/VARIANT/releases/tag/v0.1.2
+    notes: Adds an aarch64 build for Gen2 MPCs and lets ADVANCE play the next step while stopped; the armv7 build was tested on a Force.

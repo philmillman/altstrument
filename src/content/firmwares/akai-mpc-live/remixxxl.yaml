@@ -1,0 +1,71 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: reMixXXL
+summary: Native VST2 four-deck DJ instrument for MPC OS and Force modelled on Mixxx, with Mixxx controller mapping support, touch wheels and a cue (PFL) to the headphones through a companion effect, reMixXXL CUE.
+description: >-
+  A four-deck DJ player that follows Mixxx: its control names, deck model (cue, hot cues, beat loops, beat jump, slip,
+  keylock, sync, vinyl mode), mixer, two effect units and controller mappings, which run in an embedded QuickJS with
+  Mixxx's script API. The README says the audio engine, decoding, analysis, screen and touch handling are the author's
+  own C and that it is not Mixxx's code, while the GitHub description calls it a port of Mixxx. Pages cover the selected
+  deck, a track browser, the mixer, effects, and one or two jog wheels with a platter that turns under a finger. Tracks
+  in WAV, FLAC or MP3 are loaded from a Tracks folder or any folder picked in the browser. A Denon MC3000 mapping ships
+  with the plug-in, MIDI learn is built in, and a small web server in the plug-in serves a companion page and a map
+  builder. The cue is heard on outputs 3 and 4 through the companion effect reMixXXL CUE, which sits on an audio track
+  routed there, and decks 1 and 3 sit left and 2 and 4 right. The author tested 0.1.25 on a Force with MPC OS 3.9.1. The
+  0.2.0 pre-release adds 64-bit MPC and MPC OS 3.10.1 builds with the same code and was checked offline only.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/reMixXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 3 text and the README states GPL-3.0-or-later. The README lists third-party parts: Mixxx
+  designs, control names, controller mappings and scripts (GPL-2.0-or-later), qm-dsp (GPL, Queen Mary University of London),
+  QuickJS (MIT), dr_libs (public domain or MIT-0), minimp3 (CC0), stb (public domain or MIT), Titillium Web (SIL OFL 1.1) and
+  sd88me's mpc-vst-plugins (MIT). The README says the CDJ photo and panel texture in art/ are the user's own material used as
+  supplied, and that the platter centre still shows a label from the photo; the photographed device is not named there. No audio
+  tracks are bundled; the user supplies their own.
+distribution: download
+requires_stock: MPC OS 3.x; root shell access for the armv7 and aarch64 zips, none on MPC OS 3.10.1 or later with the sdk zip
+install_notes: >-
+  Each release has reMixXXL and reMixXXL CUE zips. For 0.1.25 and earlier there is only an armv7 zip, for the Force and 32-bit
+  MPCs. The 0.2.0 pre-release adds aarch64 zips for the 64-bit MPCs (Live III, XL, One G2, Key G2) and sdk zips for MPC OS 3.10.1 or
+  later, where the one folder is copied into VST2 Plugins with External Plugin Support on. Otherwise unzip and run install.sh as root;
+  it restarts MPC, so save first. For the cue, put reMixXXL on an instrument track, reMixXXL CUE on a separate audio track routed to
+  outputs 3/4, and set the headphone output to 3/4; both plug-ins must be running. The README also describes installing from the
+  Open MPC plugin manager.
+brick_risk: false
+tags: [plug-in, performance, utility, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/reMixXXL/main/docs/img/deck.png
+  alt: reMixXXL DECK page with deck buttons 1 to 4, track name, BPM and time readouts, rows of PLAY, CUE, SYNC, hot cue and loop buttons, and tempo, filter, gain and EQ values along the bottom
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/reMixXXL#readme
+  first_party: true
+versions:
+  - version: v0.2.0
+    date: 2026-11-17
+    url: https://github.com/sunskiefer/reMixXXL/releases/tag/v0.2.0
+    notes: Pre-release. The 0.1.25 code built for the 64-bit MPCs and as a zip for MPC OS 3.10.1 as well as armv7; tested offline only.
+  - version: v0.1.25
+    date: 2026-11-08
+    url: https://github.com/sunskiefer/reMixXXL/releases/tag/v0.1.25
+    notes: Adds a cue (PFL) on outputs 3/4 through the new companion effect reMixXXL CUE 0.1.3.
+  - version: v0.1.22
+    date: 2026-11-08
+    url: https://github.com/sunskiefer/reMixXXL/releases/tag/v0.1.22
+    notes: Endless jog wheels and a VINYL / CDJ button that switches the vinyl mode.
+  - version: v0.1.15
+    date: 2026-11-05
+    url: https://github.com/sunskiefer/reMixXXL/releases/tag/v0.1.15
+    notes: Adds the MAPS page and a map builder for controller mappings.
+  - version: v0.1.12
+    date: 2026-11-04
+    url: https://github.com/sunskiefer/reMixXXL/releases/tag/v0.1.12
+    notes: Touch boxes match the rebuilt WHEEL layout.
+  - version: v0.1.10
+    date: 2026-11-04
+    url: https://github.com/sunskiefer/reMixXXL/releases/tag/v0.1.10
+    notes: Turning the wheel on a stopped or paused track moves the playhead.

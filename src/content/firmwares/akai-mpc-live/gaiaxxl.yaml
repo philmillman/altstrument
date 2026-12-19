@@ -1,0 +1,58 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: GAIAXXL
+summary: Native VST2 three-tone virtual-analog synth for MPC and Force, modelled on the Roland GAIA SH-01, with eight voices, the GAIA's effects chain, an arpeggiator, two touch beams and 64 patches.
+description: >-
+  A plug-in by L'Cronx for MPC OS with the parameters of the GAIA SH-01's editor laid out on six full-screen pages. Each of the
+  eight voices has three tones, each with an oscillator of seven waves in three variations, a pitch envelope, a filter (low-pass,
+  high-pass, band-pass, peaking or bypass at 12 or 24 dB) with envelope, an amp with envelope and an LFO, plus sync and ring
+  between tones 1 and 2, mono and portamento. The effects chain has distortion, low boost, flanger, phaser or pitch shift, delay and
+  reverb, and an arpeggiator runs on MPC's tempo and grid. Two touch strips stand in for the D-Beam and any of its 30
+  destinations, and a randomizer picks a type such as pad, lead or bass. The 64 factory patches are listed in the user guide and
+  appear in MPC's preset menu. The README says every voice was played on the original and rebuilt in new code, with band-limited
+  tables and wave banks from Korg's logue-sdk. It is tested offline only and has not been played on a Force; the README reports
+  146 microseconds per 128-frame block in the worst x86 case.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/GAIAXXL
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and the LICENSE file is the GPL version 3 text; GitHub reports NOASSERTION. Korg's band-limited
+  tables, wave banks A to C and pink-noise filter from logue-sdk are BSD-3-Clause and sit in src/korg. The mpc-vst-plugins wrapper
+  is MIT and the font is Bitstream Vera. The synth code is new and no Roland code or ROM is in the zip, which holds the plug-in,
+  one default preset and install scripts. GAIA and Roland are trademarks of Roland Corporation, and the README says the project
+  is not affiliated with or endorsed by Roland.
+distribution: download
+requires_stock: MPC OS 3.x
+install_notes: >-
+  Copy the armv7 zip to the device, unzip it and run install.sh as root, which stops and restarts MPC, or follow INSTALL.md inside
+  the zip (the release notes give this route). Root access means a modded unit. Save the project first. uninstall.sh removes it.
+  0.1.3 installs over 0.1.2 in place.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, arpeggiator, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/GAIAXXL/main/docs/img/tone.png
+  alt: GAIAXXL TONE 1 page with LFO, OSC, FILTER and AMP sections of knobs, wave selectors and vertical faders, a patch bar reading INIT and a left column of mono, portamento, octave and effects keys
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/GAIAXXL#readme
+  first_party: true
+versions:
+  - version: v0.1.3
+    date: 2026-10-22
+    url: https://github.com/sunskiefer/GAIAXXL/releases/tag/v0.1.3
+    notes: Q-Links move parameters on the track's automation screen; installs over 0.1.2.
+  - version: v0.1.2
+    date: 2026-10-17
+    url: https://github.com/sunskiefer/GAIAXXL/releases/tag/v0.1.2
+    notes: The PKG filter becomes a real peaking filter, so patches using it sound stronger.
+  - version: v0.1.1
+    date: 2026-10-16
+    url: https://github.com/sunskiefer/GAIAXXL/releases/tag/v0.1.1
+    notes: Repackaged under the L'Cronx plugin folder name; uninstall 0.1.0 first.
+  - version: v0.1.0
+    date: 2026-10-16
+    url: https://github.com/sunskiefer/GAIAXXL/releases/tag/v0.1.0
+    notes: First release, tested offline only.

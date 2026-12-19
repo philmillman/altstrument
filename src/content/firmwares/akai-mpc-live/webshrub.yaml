@@ -1,0 +1,49 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: WEBSHRUB
+summary: Plug-in that runs an Electron browser locked to Xfer Records' online SHRUB synth page, shown as a touch screen with its sound, MIDI and 16 Q-Links wired to the track. Needs Wi-Fi; experimental, 0.1.8 not yet run on a device.
+description: >-
+  WEBSHRUB is a custom web browser, built on Electron and Chromium, that opens one page, Xfer Records' freely available SHRUB
+  web synth at shrub.audio/editor, and blocks every other address. The page appears as a touch screen on the plug-in page with
+  zoom tiles of 100, 150 and 200 percent, a data wheel scroll mode and a reload button. SHRUB's audio goes onto the track, the
+  track's MIDI plays it, tempo and play follow the MPC, and the 16 Q-Links turn the knobs on screen in reading order. A large-text
+  folder browser loads .shrub, .fxp and .vital preset files from your drives. SHRUB is Xfer's, not part of this project: the page
+  is loaded from Xfer's site each time, so the MPC needs Wi-Fi and the plug-in depends on that site staying available and
+  unchanged. The repository and zips hold no SHRUB code, wavetables or presets; the browser's own app code is a few small scripts,
+  and the preset folder has only a README. The README calls it experimental, says the picture lags behind fingers and Q-Links, and
+  says it should run best on the Gen2 MPCs. It says earlier builds ran on a Force with MPC OS 3.9.1 and that 0.1.8 has not been run
+  on a device, while the changelog calls 0.1.8 the first public release and tested.json is empty.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/WEBSHRUB
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 for WEBSHRUB's own code (GitHub reports NOASSERTION). The zips bundle
+  third-party runtime parts listed in THIRD-PARTY.txt: Electron 39.8.10 with Chromium (MIT and others), glibc 2.39 (LGPL-2.1-or-later),
+  GCC runtime libraries (GPL-3.0 with the runtime exception), GLib, NSS, NSPR, D-Bus, libffi, PCRE2, zlib, expat, SQLite and
+  DejaVu and Titillium Web fonts, each under its own licence, plus empty stand-in libraries written by the author. SHRUB belongs
+  to Xfer Records and is not included; it is loaded from shrub.audio. The README does not say whether Xfer permits this use.
+distribution: download
+requires_stock: Force with MPC OS 3.9.1 and a MockbaMod drive (newer MPC OS also named); Gen2 MPCs on MPC OS 3.x; MPC OS 3.10.1 or later for the SDK zip
+install_notes: >-
+  Three zips, 115 to 242 MB. The armv7 zip is for the Force and needs the MockbaMod drive plugged in: unzip, run install.sh as root,
+  and the plug-in goes into /sdcard/Synths while the browser, about 250 MB, goes onto the drive. The aarch64 zip is for Gen2 MPCs
+  (Live III, XL, One G2, Key 37 G2): run install.sh as root and the plug-in and its browser, about 330 MB, go into /nvme/Synths.
+  The SDK zip, about 560 MB unzipped with both builds, is copied into a Synths or VST2 Plugins folder on MPC OS 3.10.1 or later with
+  no script. Put the MPC on Wi-Fi first; the first start takes a while while the browser builds its cache. uninstall.sh removes it.
+brick_risk: false
+tags: [plug-in, synth-engine, wavetable, presets, utility]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/WEBSHRUB/main/docs/media/folder_browser.png
+  alt: WEBSHRUB's folder browser on a dark screen showing the path /media/SSD/WEBSHRUB/Presets, folders Basses, Leads and Pads, three preset files and Cancel, Open and Load All Here buttons
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/WEBSHRUB#readme
+  first_party: true
+versions:
+  - version: v0.1.8
+    date: 2026-12-10
+    url: https://github.com/sunskiefer/WEBSHRUB/releases/tag/v0.1.8
+    notes: First public release, with armv7, aarch64 and SDK zips; marked experimental by the author.

@@ -1,0 +1,51 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Mix Strip
+summary: Three native VST2 insert effects for 32-bit MPC and Force units that turn a USB MIDI controller into a 16-track mixer, Mix Strip per track, Mix Bus for cue and FX returns and Mix Desk for column assignment, from the saustin2010 collection.
+description: >-
+  Three utility plug-ins written for the author's collection and meant to be installed together. Mix Strip goes last in a
+  track's inserts and gives that track a column on a MIDI controller: knobs for SEND A and SEND B and for a filter, a bit
+  crusher or both, a LEVEL fader, a MUTE button and a second button that is either CUE (pre-fader listen) or KILL. Eight tracks
+  fill a page of columns, and tracks 9 to 16 are a second page on the next MIDI channel. The README says the controller is read
+  directly from its USB port, so no MPC MIDI track or MIDI learn is needed, and the moves are meant to record as automation
+  (it says this was not yet checked on the device). Mix Bus goes on an empty audio track and plays one bus of every strip: the
+  CUE for headphones, or FX A or FX B into an effect that follows it. Mix Desk goes on the master and assigns which MPC track
+  each of the sixteen columns plays; it can also drive MPC's own track faders and Track Mutes through its own MIDI port, learned
+  once in a template project. The strips share memory, so they are installed together. The README says offline tests passed
+  and that the set is installed and in use on a Live II. There are no releases; each folder's deploy/ directory holds the
+  finished 32-bit build.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/vst_instruments/tree/main/originals/mixstrip
+source_status: open
+license: MIT
+license_notes: >-
+  Each of the three folders has its own LICENSE, all the MIT text, copyright 2026 Steve A. The README says Mix Strip, Mix Bus
+  and Mix Desk are the owner's and are not in sd88me's catalogue, so they are installed from this repository only. Mix Bus
+  and Mix Desk are subfolders, at originals/mixstrip/mixbus and originals/mixstrip/mixdesk. The version row is the latest
+  commit touching originals/mixstrip.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access, and a USB MIDI controller
+install_notes: >-
+  There is no release zip. Clone or download the vst_instruments repository and run
+  ./install.sh <mpc-address> mixstrip mixbus mixdesk from its top folder on a Mac or Linux computer; the installer connects as
+  root over SSH, checks every copied file against its SHA-256 and, on older MPC OS versions, edits MPC.settings after backing
+  it up, which restarts MPC once. On MPC OS 3.10.1 and later it installs into a VST2 Plugins folder instead. Root SSH means a
+  modded unit; the collection documents a route and says stock MPC OS has none, and that an official Akai update removes it
+  again. Put Mix Strip last in each track's inserts and set your controller's CCs as in the README's chart. Keep MPC tracks
+  from listening to the controller on those channels, since CC 20 to 35 also move other plug-ins' Q-Links.
+brick_risk: false
+tags: [plug-in, utility, performance, filter, midi]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/vst_instruments/main/originals/mixstrip/screenshots/page_0.png
+  alt: Mix Strip page in teal on dark panels with TRACK and MIDI CH steppers, three knobs for SEND A, SEND B and FILTER, KNOB 3, BUTTON 2 and KILL CUTS options, a LEVEL fader and MUTE and CUE buttons
+  credit: Steve A
+  source_url: https://github.com/saustin2010/vst_instruments/tree/main/originals/mixstrip#readme
+  first_party: true
+versions:
+  - version: main @ 443d01c
+    date: 2026-12-13
+    url: https://github.com/saustin2010/vst_instruments/commit/443d01ca6d60616127f45dff46e8428c2bdba744
+    notes: No tagged releases; this is the latest commit to the plug-in's folder.

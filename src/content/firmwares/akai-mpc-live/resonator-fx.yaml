@@ -1,0 +1,63 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Resonator FX
+summary: Native VST2 audio effect build of the Rings resonator for standalone MPCs and Force, where the track's audio excites the resonator, with 12 presets and a 12-parameter touch page.
+description: >-
+  A port of Émilie Gillet's open-source Rings code to MPC OS as a native VST2 audio effect. The track's audio becomes
+  the exciter and Rings' own onset detector strums the resonator, tuned with NOTE and FINE. The README says drums turn
+  into tuned metallic hits and voices or loops pick up sympathetic string tails. It keeps Rings' MODEL, POLYPHONY,
+  STRUCTURE, BRIGHTNESS, DAMPING and POSITION controls and adds INPUT gain and a dry/wet MIX. The Eurorack module has no
+  presets, so the port adds 12, available in MPC's PRESET menu. The README says it processes 128-sample blocks, about 3
+  ms of latency. The collection's README says it works in a track's insert effect slots on an MPC Live II (2026-10-04),
+  although this repository's own README still calls that untried. It was called Rings FX until v1.1.0 and is developed
+  in the author's vst_instruments collection, with this repository used for releases.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-resonator-fx
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with Émilie Gillet's copyright and applies to the Rings and stmlib code and to the MPC
+  engine wrapper, which the file says is new MIT code for this port. GitHub shows no licence for the repository because the
+  file has a custom header. The code is vendored from pichenettes/eurorack at a pinned 2023 commit, with a small patch
+  listed in upstream-changes.diff, and the wrapper is built on sd88me's mpc-vst-plugins.
+based_on: mutable-instruments-rings/rings-source
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download FX-Resonator-FX-<version>-mpc-armv7.zip, copy it to the unit, unzip it and run sh install.sh in its folder as
+  root. The installer stops MPC, so save your project first, backs up MPC.settings, installs the plug-in folder under
+  Synths and starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release
+  notes say stock MPC OS does not offer it. The installer refuses anything other than a 32-bit unit, and the notes call
+  newer models untested. If you used the old Rings FX build, delete its old folder from /sdcard/Synths after updating. The
+  same plug-in can instead be installed from the author's vst_instruments collection; use one route or the other, since
+  both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, fx, mutable-instruments-port, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-resonator-fx/main/screenshots/page_0.png
+  alt: Resonator FX page on the MPC screen with a model selector and dispersion display, knobs for structure, brightness, damping and position, note and fine tuning, and input, mix, width and volume knobs
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-resonator-fx#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-resonator-fx/releases/tag/v1.2.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.2.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-resonator-fx/releases/tag/v1.2.0
+  - version: v1.1.0
+    date: 2026-10-12
+    url: https://github.com/saustin2010/mpc-vst-resonator-fx/releases/tag/v1.1.0
+    notes: Renamed from Rings FX to Resonator FX; parameters are unchanged, so projects saved with Rings FX still open.
+  - version: v1.0.1
+    date: 2026-10-10
+    url: https://github.com/saustin2010/mpc-vst-resonator-fx/releases/tag/v1.0.1
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-resonator-fx/releases/tag/v1.0.0
+    notes: First release, named Rings FX.

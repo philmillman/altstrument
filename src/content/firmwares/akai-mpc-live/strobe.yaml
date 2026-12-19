@@ -1,0 +1,45 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: STROBE
+summary: Native VST2 MIDI-only sequencer for MPC OS and Force that plays notes lit on a hexagon spiral of 84 notes, with chords, arpeggios, a rate per turn for polyrhythm, recording and 312 factory presets.
+description: >-
+  A sequencer with no sound engine: it sends notes over its own MIDI port to other tracks. The notes sit on a hexagon spiral of
+  twelve per turn over seven turns, each note in its own colour, and the clock plays the hexagons that are lit. You can zoom into
+  one of six parts, choose a key, one of 15 scales and modes, mirror the pattern across an axis and move it by fifths. A chords
+  page adds quick chords, diatonic chords and a chord on every played note, with hands, arpeggio, block and boomerang play styles.
+  Each turn can run at its own rate, so two turns at different rates make a polyrhythm. It can record a loop of one to eight bars
+  with quantize, randomize with an amount control, and be played and transposed from pads or keys. The README says the spiral, the
+  mirror axis and the tools follow The Secret Pattern of Music's Research Lab Beta, and that the code and panel are the author's own.
+  MPC OS ignores MIDI sent by a plug-in, so you enable Track on the port "STROBE / MIDI Out" in Preferences, MIDI. The author tested
+  0.6.0 on a Force with MPC OS 3.9.1; the aarch64 build for Gen2 MPCs has not been run on a device.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/STROBE
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0, free to use and not for sale (GitHub reports NOASSERTION). The README
+  says the VST2 wrapper from open-mpc/mpc-vst-plugins that it links against belongs to its authors under their own licence, and
+  names none.
+distribution: download
+requires_stock: MPC OS 3.x
+install_notes: >-
+  Two zips. The armv7 zip is for the Force and the other first-generation MPCs and the aarch64 zip for the 64-bit Gen2 MPCs. Unzip
+  and follow INSTALL.md inside; the installer needs root shell access to the device. Both zips use the plug-in folder layout with
+  plugin.json that MPC OS 3.10.1 and later list plug-ins from. After installing, enable Track on the STROBE / MIDI Out port and pick
+  it as the input of the tracks you want to play.
+brick_risk: false
+tags: [plug-in, sequencer, midi, chords, arpeggiator, generative, presets]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/STROBE/main/docs/img/hex_overview.png
+  alt: STROBE hex page with a spiral of hexagons labelled with note names, some lit in colour, a row of twelve note lamps and buttons for run, record, enter, zoom, mirror and undo
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/STROBE#readme
+  first_party: true
+versions:
+  - version: v0.6.0
+    date: 2026-11-29
+    url: https://github.com/sunskiefer/STROBE/releases/tag/v0.6.0
+    notes: First public release, tested on a Force with MPC OS 3.9.1; armv7 and aarch64 zips.

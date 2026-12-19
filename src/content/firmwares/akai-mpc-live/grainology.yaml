@@ -1,0 +1,57 @@
+device: akai-mpc-live
+name: Grainology
+summary: Native VST2 granular synthesizer for standalone MPCs, the Mini-Grain engine with two granular parts, a drone, a pad, 66 programs and 31 bundled samples; the README says it has not yet run on an MPC.
+description: >-
+  Grainology brings the sound engine of the author's Mini-Grain firmware for the M-Vave FM-1 to MPC OS as a VST2 instrument. It has two
+  granular parts, a wavetable drone and a wavetable pad, each with its own filter and two LFOs, and a shared ping-pong delay and plate reverb.
+  A granular part plays one of eleven generators or a WAV file, either the bundled samples or your own from a folder named Grainology Samples
+  on the drive. A grain view at the top of the granular pages shows where the sound is read and the grains that are playing. There are 66
+  factory programs, 64 user programs saved with the project and a Random Patch button, and every part has its own MIDI channel setting. The
+  README says the engine files are Mini-Grain's own, with the sequencer, screens and USB sample transfer left out, and that the code matches the
+  firmware's output bit for bit in its PC test. The README also says it was checked only on a computer and not yet on an MPC, while the
+  1.1.1 release notes say it was installed on an MPC Live III (Gen2) with MPC OS 3.10.1.12 without judging the samples by ear. CPU load on an
+  MPC is not measured.
+status: active
+authors:
+  - name: Stéphane Schmitz (eldontyrellcorp)
+    url: https://github.com/eldontyrellcorp
+source: https://github.com/eldontyrellcorp/mpc-plugin-grainology
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file and the README give MIT, copyright eldontyrellcorp; the 1.0.1 release only changed the licence type. The README says the engine
+  files taken from Mini-Grain are the author's own and are used here under MIT, and that no platform code from Felucca or Mini-Tone is included.
+  Mini-Grain itself is GPL-3.0-only and its engine is a rewrite of a third-party ESP32-S3 granular synth. The MPC Plugin SDK framework is MIT and the
+  panel lettering is Inter Tight (OFL, no font file shipped). The 31 bundled samples come with a CREDITS.txt: eight choir and voice
+  stretches and three string quartet stretches from Wikimedia Commons recordings marked public domain or CC0, ten Iowa instrument samples
+  that the file describes as free for any project, and ten Versilian Community Sample Library files under CC0. The README says the Drone and
+  Pad layout follows a Sonicware synth's manual and uses that manual's 32 wave names, and suggests checking the names before publishing.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support switched on
+install_notes: >-
+  Download the zip for your unit, armv7 for 32-bit models or aarch64 for 64-bit ones (1.1.1 has no generic zip), unzip it and copy the
+  folder Stephane Schmitz - VST - Grainology into a folder named VST2 Plugins at the root of a drive such as the internal drive, an SD card or a
+  USB drive. In Preferences, Enhancements (Beta) switch on Enable Enhancements and External Plugin Support; the plug-in then appears under
+  External Plugins. Restart the MPC after replacing the folder so the skin reloads. The zips are about 20 MB because of the bundled samples.
+brick_risk: false
+tags: [plug-in, synth-engine, granular, wavetable, sampler, fx, presets, open-source]
+based_on: m-vave-fm-1/mini-grain
+image:
+  url: https://raw.githubusercontent.com/eldontyrellcorp/mpc-plugin-grainology/main/preview/01_GRAIN_1.png
+  alt: Grainology GRAIN 1 page in dark purple with a grain view strip at the top and four columns of sand-coloured dotted knobs for grain, motion, voice and mix, plus a MIDI channel box set to Omni
+  credit: Stéphane Schmitz
+  source_url: https://github.com/eldontyrellcorp/mpc-plugin-grainology#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-12-14
+    url: https://github.com/eldontyrellcorp/mpc-plugin-grainology/releases/tag/v1.1.1
+    notes: Bundles 31 free samples as sources for the granular parts; engine and programs unchanged.
+  - version: v1.1.0
+    date: 2026-12-14
+    url: https://github.com/eldontyrellcorp/mpc-plugin-grainology/releases/tag/v1.1.0
+    notes: Adds 50 programs, a Random Patch button, 64 user programs and one function key per voice.
+  - version: v1.0.1
+    date: 2026-11-14
+    url: https://github.com/eldontyrellcorp/mpc-plugin-grainology/releases/tag/v1.0.1
+    notes: Changes the licence type.

@@ -1,0 +1,63 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Dual Slope
+summary: Native VST2 dual function generator for standalone MPCs and Force, based on the VCV Rack code for Befaco's Rampage, that sends envelopes, LFOs and slew as MIDI CCs to other tracks, with 27 parameters on two touch pages.
+description: >-
+  A port of the VCV Rack code for Befaco's Rampage module to MPC OS as a native VST2 plug-in that reports itself as a
+  sequencer. It has two channels that each make a rise and a fall with adjustable times, shapes and range. Triggered they
+  act as envelopes, gated they hold, and cycling they run as LFOs, while BALANCE and the MIN and MAX outputs combine both
+  channels. Notes on its track trigger or gate each channel, and OUT A, OUT B, MIN and MAX go out of the plug-in's own MIDI
+  port as CCs for another track, with end-of-cycle events sent as notes. The README says MPC OS ignores a plug-in's own MIDI
+  output, so you turn Track on for that port in Preferences > MIDI and set it as the MIDI input of the track to modulate.
+  Turning AUDIO on plays the outputs as sound. The README advises against learning its CCs with MPC's MIDI Learn, because a
+  stream of CCs froze MPC once. The module code is used through a small stand-in for the Rack API, and the plug-in was
+  called Rampage until v1.1.0. It is developed in the author's vst_instruments collection, with this repository used for
+  releases.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-dual-slope
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The LICENSE and LICENSE-GPLv3.txt files are the GPL version 3 text and the README gives the licence as GPL-3.0. The
+  LICENSE.md file taken from the Befaco plug-in says its source code, copyright VCV and contributors, is GPL version 3 or,
+  at your option, any later version, so it is recorded as GPL-3.0-or-later. The same file says Befaco's panel graphics are
+  Befaco's and used with permission, and that VCV's component graphics are CC BY-NC 4.0; the tree and the release zip hold
+  no such image files, since the touch screen is the author's own design. The module code is vendored from VCVRack/Befaco
+  at a pinned commit, and the MPC wrapper is built on sd88me's mpc-vst-plugins.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SEQ-Dual-Slope-<version>-mpc-armv7.zip, copy it to the unit, unzip it and run sh install.sh in its folder as
+  root. The installer stops MPC, so save your project first, backs up MPC.settings, installs the plug-in folder under
+  Synths and starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release
+  notes say stock MPC OS does not offer it. The installer refuses anything other than a 32-bit unit, and the notes call
+  newer models untested. After installing, turn Track on for the plug-in's MIDI port in Preferences > MIDI and pick it as
+  the MIDI input of the track to modulate. The same plug-in can instead be installed from the author's vst_instruments
+  collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, modulation, midi, utility, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-dual-slope/main/screenshots/page_0.png
+  alt: Dual Slope page on the MPC screen with channel A and B panels, each with a slope display and rise, fall and shape knobs, trigger and cycle controls, a balance knob and an audio switch
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-dual-slope#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-dual-slope/releases/tag/v1.2.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.2.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-dual-slope/releases/tag/v1.2.0
+  - version: v1.1.0
+    date: 2026-10-13
+    url: https://github.com/saustin2010/mpc-vst-dual-slope/releases/tag/v1.1.0
+    notes: Renamed from Rampage to Dual Slope, with a renamed MIDI port.
+  - version: v1.0.0
+    date: 2026-10-09
+    url: https://github.com/saustin2010/mpc-vst-dual-slope/releases/tag/v1.0.0
+    notes: First release, named Rampage.

@@ -1,0 +1,57 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Tablor for MPC
+summary: Native VST2 build of the Tablor module for standalone MPCs and Force, a two-oscillator wavetable synth with a bundled wavetable library, 9 factory presets and 69 parameters on six touch pages.
+description: >-
+  A port of the Tablor Schwung module, which is after Roland Rabien's Wavetable, to MPC OS as a native VST2 instrument. The
+  README describes two wavetable oscillators that each scan their own table, with unison and shape controls, a sub and noise, a
+  filter, amp and filter envelopes, two modulation envelopes and a voice section. The release ships 115 wavetables, 65 from
+  Adventure Kid and 50 from Neu KatalYst, in a folder next to the plug-in, and your own tables can be added to the wavetables
+  folder. The 9 factory presets appear in MPC's PRESET menu and on the VOICE page. The port reads the wavetables from the plug-in's
+  data folder and fixes a use-after-free in the loader thread that the README found with an offline test. It is developed in the
+  author's vst_instruments repository, with this repository used for releases. The release is built for 32-bit units; the
+  README says it was checked on an MPC Live II and the release notes say it was tested on a Force.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-tablor
+source_status: open
+license: BSD-3-Clause
+license_notes: >-
+  GitHub reports no licence for this repository, but the LICENSE file is the BSD 3-Clause text, naming athousanddetails and
+  portions by Roland Rabien (Wavetable, gin), Michael Massberg (AudioFilter), Thomas Merchant (pink noise, MIT) and dr_flac
+  (public domain or MIT-0). The README gives BSD-3-Clause too. The bundled wavetable packs keep their own terms: the LICENSE
+  lists Adventure Kid (Kristoffer Ekstrand) as public domain and Neu KatalYst as free to use per the pack's readme, which is
+  not a named licence. The wrapper is built on sd88me's mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-Tablor-<version>-mpc-armv7.zip (about 21 MB), copy it to the MPC, unzip it and run sh install.sh in its folder as
+  root. The installer stops MPC, backs up MPC.settings, installs the plug-in folder with its library under Synths and starts
+  MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC OS
+  does not offer it. The release notes say newer models are untested. Your own files in tablor/wavetables are kept on update
+  and uninstall. The same plug-in can instead be installed from the author's vst_instruments collection; use one route or the
+  other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, wavetable, presets, open-source]
+based_on: ableton-move/tablor
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-tablor/main/screenshots/page_0.png
+  alt: Tablor MAIN page on the MPC screen in teal on dark, with two stacked oscillator panels, each with a wavetable selector, a waveform display and position, level, tune and unison knobs
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-tablor#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-tablor/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-tablor/releases/tag/v1.1.0
+    notes: Panels fill the full 1280 by 628 plug-in area.
+  - version: v1.0.0
+    date: 2026-10-09
+    url: https://github.com/saustin2010/mpc-vst-tablor/releases/tag/v1.0.0
+    notes: First release.

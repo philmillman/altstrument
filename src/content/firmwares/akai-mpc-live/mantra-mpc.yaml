@@ -1,0 +1,42 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: MANTRA for MPC
+summary: Native VST2 rhythmic multi-effect for MPC OS and Force with two layers of six effects, eight 32-step modulators, a 24-slot matrix, 419 factory presets and tempo lock to the host. Built offline, not yet run on a unit.
+description: >-
+  Rights warning: the changelog says 312 of the 419 factory presets are built on gate and sequence curves read from the DS Audio
+  Tantra 2 factory presets, and the repository holds the extracted pattern library, so the terms for those curves are unclear.
+  MANTRA is an insert effect where drawn patterns chop, filter, crush, delay and glitch the signal in time with the song. Two
+  layers, A and B, each hold six effects (filter, distortion, delay, lo-fi, flanger, glitch) in a chosen order, and run in series
+  or in parallel. Eight modulators are 32-step sequencers that play as stepped levels or smooth curves, and a 24-slot matrix routes
+  them to 84 destinations. A master section adds a 3-band EQ, reverb and a soft clipper. With Host Sync on, the modulators follow
+  the song position and tempo the host reports; with the transport stopped they run at the BPM control. The preset page has ten
+  styles, user presets saved as files, and a randomiser on each modulator, steps and matrix page. The README and release notes say
+  0.2.0 was checked offline only and has not been run on a real Force, and that the step-fader touch and the data wheel on the
+  preset list need a device test. The README says MANTRA is an independent design and not derived from DS Audio products.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/MANTRA
+source_status: open
+license: PolyForm-Noncommercial-1.0.0
+license_notes: >-
+  The README and LICENSE give PolyForm Noncommercial 1.0.0 for MANTRA's own code and art (GitHub reports NOASSERTION). The
+  wrapper and skin tools are sd88me's mpc-vst-plugins (MIT) and the Titillium Web font is under the SIL OFL 1.1. The changelog
+  says 312 factory presets reuse the modulator patterns of DS Audio's Tantra 2 factory presets, read with tools/t2_extract.py into
+  the committed tools/t2_patterns.json, while the README states MANTRA is not made by, endorsed by or derived from DS Audio; the
+  repository does not say whether DS Audio permits this reuse. The Tantra files themselves are not in the repository or the zip.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root shell access
+install_notes: >-
+  Download MANTRA-<version>-mpc-armv7.zip, unzip it, copy the folder to the device and run install.sh as the release notes say;
+  INSTALL.md in the zip has the steps, and uninstall.sh removes it. Save your project first, since the installer restarts MPC.
+  The armv7 build is for the Force and first-generation MPCs; there is no 64-bit build. Projects saved with 0.1.x may not restore
+  in 0.2.0, because the parameter list was re-ordered once; the changelog says it is append-only from 0.2.0.
+brick_risk: false
+tags: [plug-in, fx, modulation, sequencer, distortion, delay, presets]
+versions:
+  - version: v0.2.0
+    date: 2026-11-14
+    url: https://github.com/sunskiefer/MANTRA/releases/tag/v0.2.0
+    notes: Flat panel, step faders that jump to the touch, per-page randomiser and a preset manager with 419 factory presets; checked offline only.

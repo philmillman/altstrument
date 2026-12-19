@@ -1,0 +1,61 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Modal Voice
+summary: Native VST2 build of the Elements modal synthesis voice for standalone MPCs and Force, with bow, blow and strike exciters, a modal resonator and reverb, 12 presets and 22 parameters on two touch pages.
+description: >-
+  A port of Émilie Gillet's open-source Elements code to MPC OS as a native VST2 instrument. The exciter section bows,
+  blows through a tube of noise or strikes with mallets, plectrums and particles, and the resonator is a bank of modes that
+  rings like a string, a plate, a bar or a bell, shaped by GEOMETRY, BRIGHTNESS, DAMPING and POSITION and followed by a stereo
+  reverb space. MIDI notes become the module's gate, pitch and strike strength from velocity, and LEGATO lets a held note
+  glide without re-striking. The fourth MODEL entry is the module's hidden voice. The first page follows the layout of
+  the module's panel and the second holds the playing controls. The Eurorack module has no presets, so the port adds 12,
+  available in MPC's PRESET menu. It was called Elements until v1.1.0 and is developed in the author's vst_instruments
+  collection, with this repository used for releases. The release is built for 32-bit units; the README says it was checked
+  on an MPC Live II and the release notes say tested with a Force.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-modal-voice
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with Émilie Gillet's copyright and covers the Elements and stmlib code and the MPC engine
+  wrapper. GitHub shows no licence for the repository because the file has a custom header. The code is vendored from
+  pichenettes/eurorack at a pinned 2023 commit, with a small patch listed in upstream-changes.diff, and the wrapper is built
+  on sd88me's mpc-vst-plugins.
+based_on: mutable-instruments-elements/elements-source
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SYN-Modal-Voice-<version>-mpc-armv7.zip, copy it to the unit, unzip it and run sh install.sh in its folder as
+  root. The installer stops MPC, so save your project first, backs up MPC.settings, installs the plug-in folder under
+  Synths and starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release
+  notes say stock MPC OS does not offer it. The installer refuses anything other than a 32-bit unit, and the notes call
+  newer models untested. If you used the old Elements build, delete its old folder from /sdcard/Synths after updating. The
+  same plug-in can instead be installed from the author's vst_instruments collection; use one route or the other, since
+  both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, synth-engine, mutable-instruments-port, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-modal-voice/main/screenshots/page_0.png
+  alt: Modal Voice page on the MPC screen with bow, blow and strike exciter panels, a contour knob, a modal, string, strings and ominous model list, resonator knobs and a space knob
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-modal-voice#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-modal-voice/releases/tag/v1.2.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.2.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-modal-voice/releases/tag/v1.2.0
+  - version: v1.1.0
+    date: 2026-10-12
+    url: https://github.com/saustin2010/mpc-vst-modal-voice/releases/tag/v1.1.0
+    notes: Renamed from Elements to Modal Voice, and CONTOUR is no longer disturbed by MPC's STOP.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-modal-voice/releases/tag/v1.0.0
+    notes: First release, named Elements.

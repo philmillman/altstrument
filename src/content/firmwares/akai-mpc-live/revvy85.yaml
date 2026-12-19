@@ -1,0 +1,48 @@
+device: akai-mpc-live
+name: Revvy85
+summary: Native VST2 reverb for second-generation MPCs that emulates the Yamaha REV7 hardware and runs your own V1.0 program EPROM dump; nothing is bundled, and without the file it passes audio through.
+description: >-
+  An effect plug-in for 64-bit second-generation MPCs that emulates the hardware of the 1985 Yamaha REV7 digital reverb: the
+  HD6303R host CPU, two YM3804 DSPs and the YM3807 modulation chip, at the unit's 31.25 kHz, and runs the firmware's own
+  programs, display and keys. No firmware is included in the repository or any release. You supply a dump of the 32 KB V1.0
+  program EPROM of your own unit, named rev7_v1.0.bin, in the plug-in's Content/roms folder. Without it the plug-in passes
+  audio through and the display says Firmware missing. Only V1.0 (CRC-32 43e5df55) was tested; another dump runs but shows
+  Unknown EPROM and some programs may sound wrong. The PANEL page copies the front panel with a 2 x 16 display, memory digits,
+  an input meter and all keys and LEDs, and a LEVELS page selects memories 1 to 90. The unit's input EQ is replaced by high-pass,
+  low-pass and SEM-style filters. The README says the analogue path and modulation chip are fitted to measurements of one unit,
+  that TREMOLO and SYMPHONIC are open, and that it uses about 6 percent of one core on an MPC Key 37, the unit it was tested
+  on (MPC OS 3.10.1.12).
+status: active
+authors:
+  - name: lichthaus
+    url: https://github.com/lichthaus
+source: https://github.com/lichthaus/mpc-vst-revvy85
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License with copyright held by Lichthaus, and the MPC Plugin Builder SDK it builds with is MIT
+  from inMusic Brands. No Yamaha firmware is in the repository or the zip, whose Content/roms folder holds only a README, and
+  the repository ignores *.bin files. You need your own unit and an EPROM reader to get the file. The README says the project
+  is not affiliated with or endorsed by Yamaha and that REV7 only names the unit whose firmware it runs.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support switched on, on a second-generation (64-bit) MPC
+install_notes: >-
+  The release has one zip, aarch64, so it is for second-generation (64-bit) models only; first-generation units and the Force
+  are not covered. Copy the folder Lichthaus - VST - Revvy85 into a VST2 Plugins folder on a drive the MPC uses, or use the
+  Open MPC installer. Read the program EPROM (a 27256) of your own unit more than once and compare the reads, name the file
+  rev7_v1.0.bin and put it in Content/roms inside the plug-in folder, or add it in the installer's Your ROMs and files step.
+  On load the plug-in boots the firmware for about 5 seconds. Without the file it passes audio through and shows
+  Firmware missing.
+brick_risk: false
+tags: [plug-in, fx, reverb, emulator, open-source]
+image:
+  url: https://raw.githubusercontent.com/lichthaus/mpc-vst-revvy85/main/docs/screenshot.png
+  alt: Revvy85 panel with a yellow LCD reading LARGE HALL and REV TIME = 2.6s, red seven-segment memory digits, an input meter, filter and mixing knobs, and REV, F, keypad and MUTE keys
+  credit: lichthaus
+  source_url: https://github.com/lichthaus/mpc-vst-revvy85#readme
+  first_party: true
+versions:
+  - version: v0.4.0
+    date: 2026-11-26
+    url: https://github.com/lichthaus/mpc-vst-revvy85/releases/tag/v0.4.0
+    notes: First public release, for second-generation MPCs only, tested on an MPC Key 37.

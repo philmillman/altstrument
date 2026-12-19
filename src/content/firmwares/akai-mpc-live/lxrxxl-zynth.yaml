@@ -1,0 +1,61 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: LXRXXL ZYNTH
+summary: Native VST2 experimental 8-track synth for MPC and Force with 19 coded voices, an LXR-02 style sequencer, a Lorenz-attractor CHAOS, a frequency SHIFTer, a delay and 152 starter sounds.
+description: >-
+  A variation of LXRXXL BAZZLINE that swaps the bass voices for 19 voices on unconventional maths. Each of the eight tracks is a
+  monophonic synth with its own step sequence of up to 64 steps and 64 patterns, and picks one voice with 20 controls of its own
+  and 8 starter sounds. Voices are coded after the DX7 (FM6), the Casio CZ (PHASE), the Minimoog (TRIO), Hammond tonewheels, NES
+  and console chips, the LXR-02 drum voices and the DB-01 bass, plus MACRO, WAVE and PHYS from Mutable Instruments Braids and
+  Plaits and others such as GRAIN, DRONE and TEXTURE. CHAOS moves every track's pitch, cutoff, timbre or pan from a Lorenz
+  attractor, SHIFT is a frequency shifter or ring modulator on a send bus, and STEP RANDOM and SOUND RANDOM write parts and sounds.
+  There is a tape or digital delay, an 8-track mixer and sound and performance presets saved on the device. The README says no code
+  from the FM-1 firmwares or the Dirtywave M8 is used and that none of the named machines' factory sounds are included. The tests
+  on a Force on MPC OS 3.9.1 were of 0.1.0 and 0.2.2, and the 0.2.3 pre-release is untested on a device. ZYNTH2 is a later separate
+  plug-in built from this one.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/LXRXXL-ZYNTH
+source_status: open
+license: proprietary
+license_notes: >-
+  Every version is under the LXR02 Open-Source licence (the LICENSE file reproduces it): no selling and no commercial use, and
+  each binary comes with its complete source, which releases meet with a source zip. This is source-available, not an OSI
+  licence, so it is listed as proprietary here, and GitHub reports NOASSERTION. Braids, Plaits and stmlib by Emilie Gillet
+  (Mutable Instruments) are MIT, the DX7 algorithm table in src/eng_fm.c comes from Google's music-synthesizer-for-android
+  (Apache-2.0), the mpc-vst-plugins wrapper is MIT and the fonts are SIL OFL 1.1. The README says the artwork is by Suns Kiefer
+  and to ask before reusing it. It names the Yamaha, Casio, Roland and Erica Synths machines only as models for voices.
+distribution: download
+requires_stock: MPC OS 3.x
+based_on: akai-mpc-live/lxrxxl-bazzline
+install_notes: >-
+  Needs root SSH access to the device (the README names MockbaMod as an example). Unzip the armv7 release, copy the folder to the
+  device with scp and run install.sh, which stops MPC, copies the plug-in to /sdcard/Synths, adds it to the plugin list and
+  restarts MPC. Save the project first. uninstall.sh removes it. Plug-ins installed this way are unofficial.
+brick_risk: false
+tags: [plug-in, synth-engine, sequencer, generative, fm, delay, presets, midi]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/LXRXXL-ZYNTH/main/docs/img/panel.png
+  alt: LXRXXL ZYNTH front panel in blue, with eight track keys, delay time dial, drive, timbre, morph, chaos, shift and cutoff knobs, a blue display reading 120 and two rows of step keys
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/LXRXXL-ZYNTH#readme
+  first_party: true
+versions:
+  - version: v0.2.3
+    date: 2026-12-17
+    url: https://github.com/sunskiefer/LXRXXL-ZYNTH/releases/tag/v0.2.3
+    notes: Pre-release. Turns MIDI control back on, with CC 20-35 for the first panel's Q-Links and NRPN for every parameter.
+  - version: v0.2.2
+    date: 2026-10-22
+    url: https://github.com/sunskiefer/LXRXXL-ZYNTH/releases/tag/v0.2.2
+    notes: Built on the current wrapper so Q-Links move parameters on the automation screen; the author lists it as tested on a Force.
+  - version: v0.2.0
+    date: 2026-10-13
+    url: https://github.com/sunskiefer/LXRXXL-ZYNTH/releases/tag/v0.2.0
+    notes: The 19-voice version with CHAOS, SHIFT, 20 controls per voice and four pages; the gate/duck is removed.
+  - version: v0.1.0
+    date: 2026-10-13
+    url: https://github.com/sunskiefer/LXRXXL-ZYNTH/releases/tag/v0.1.0
+    notes: First release, tested on a Force.

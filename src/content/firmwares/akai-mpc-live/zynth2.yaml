@@ -1,0 +1,54 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: ZYNTH2
+summary: Native VST2 chip synth for MPC and Force with 23 retro sound chips as voices (AY, SID, OPL, OPN2, NES, Game Boy and more), LXRXXL ZYNTH's 8-track sequencer and effects, and a LAB page of tables and circuit bending.
+description: >-
+  The second ZYNTH by L'Cronx, built from LXRXXL ZYNTH with every voice replaced by a sound chip of the home computers and
+  consoles. The 23 voices include the AY and its buzzer, SN76489, SAA1099, POKEY, both SIDs, the Konami SCC, OPLL, VRC7, Y8950,
+  OPL2, OPL3, OPN2, OPM, Paula, the Atari STe DMA sound, a beeper, the NES and the Game Boy, each with 20 controls and 8
+  starter sounds. Twelve voices run on vendored chip cores and eleven are models written for the plug-in. Each of the eight tracks
+  keeps the step sequencer of up to 64 steps, the filter chain, delay, CHAOS and SHIFT, mixer and sound and performance presets of
+  ZYNTH. The LAB page in 0.2.0 adds instrument tables of up to 16 frames, an eight-slot wave sequence and a circuit-bending page with
+  glitch, bit error, stuck registers, clock and sag. Builds exist for the 32-bit armv7 units and the 64-bit aarch64 MPCs plus an SDK
+  zip for MPC OS 3.10.1 and later. The tested.json lists 0.2.0 on a Force on MPC OS 3.9.1; the aarch64 build has not been run on a
+  device, and 0.2.1 is marked a pre-release.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+source: https://github.com/sunskiefer/ZYNTH2
+source_status: open
+license: proprietary
+license_notes: >-
+  ZYNTH2's own code is under the LXR02 Open-Source licence (no selling, no commercial use, complete source with every binary),
+  inherited from LXRXXL ZYNTH, so it is listed as proprietary here, and GitHub reports NOASSERTION. Vendored chip cores keep their
+  licences: emu2149, emu76489, emu2212 and emu2413 by Mitsutaka Okazaki are MIT and ymfm by Aaron Giles is BSD-3-Clause. The
+  CREDITS file says no GPL code is used, which is why the SID voices are own models and not reSID. The wrapper is MIT and the fonts
+  SIL OFL 1.1. Chip, console and computer names in the voice list are trademarks of their owners and the README says the project
+  is not affiliated with them. No ROM dumps or samples from any machine are in the zips.
+distribution: download
+requires_stock: MPC OS 3.x; MPC OS 3.10.1 or later for the SDK zip
+based_on: akai-mpc-live/lxrxxl-zynth
+install_notes: >-
+  Pick the zip: armv7 for the Force and 32-bit MPCs, aarch64 for the 64-bit MPCs (Live III, XL, One G2, Key 37 G2), or the SDK
+  zip on MPC OS 3.10.1 or later, whose one folder holds both builds and is copied into a VST2 Plugins folder with no script. The
+  armv7 and aarch64 zips need root SSH access (the README names MockbaMod): unzip, copy with scp and run install.sh, which stops
+  MPC and restarts it. Save the project first. uninstall.sh removes it. On a 64-bit MPC the presets are kept in a ZYNTH2 Data
+  folder inside the plug-in folder.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, sequencer, generative, fm, bass, delay, presets, midi]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/ZYNTH2/main/docs/img/panel.png
+  alt: ZYNTH2 front panel in green, with eight track keys, delay time dial, drive, timbre, morph, chaos, shift and cutoff knobs, a green display reading 120 and two rows of step keys
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/ZYNTH2#readme
+  first_party: true
+versions:
+  - version: v0.2.1
+    date: 2026-12-17
+    url: https://github.com/sunskiefer/ZYNTH2/releases/tag/v0.2.1
+    notes: Pre-release. Turns MIDI control back on, with CC 20-35 for the first panel's Q-Links and NRPN for every parameter.
+  - version: v0.2.0
+    date: 2026-12-04
+    url: https://github.com/sunskiefer/ZYNTH2/releases/tag/v0.2.0
+    notes: Adds the LAB page and the aarch64 and SDK builds; the author lists it as tested on a Force.

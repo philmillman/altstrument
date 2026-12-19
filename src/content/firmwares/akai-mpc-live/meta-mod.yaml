@@ -1,0 +1,60 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Meta Mod
+summary: Native VST2 audio effect build of the Warps meta-modulator for standalone MPCs and Force, with ring mod, fold, XOR, vocoder and a frequency shifter, 12 presets and a 12-parameter touch page.
+description: >-
+  A port of Émilie Gillet's open-source Warps code to MPC OS as a native VST2 audio effect. It crosses two signals, an
+  internal carrier oscillator (sine, triangle or saw at NOTE) and the track's audio, or the left and right input
+  channels in EXTERNAL mode. ALGORITHM moves through crossfading, folding, analog and digital ring modulation, XOR,
+  comparison, spectral morphing and a vocoder, TIMBRE adds the character of each, and the second MODE entry is the
+  module's hidden frequency shifter. MIX blends the dry sound back. The Eurorack module has no presets, so the port adds
+  12, available in MPC's PRESET menu. The collection's README says it works in a track's insert effect slots on an MPC
+  Live II (2026-10-04), although this repository's own README still calls that untried. It was called Warps until v1.1.0
+  and is developed in the author's vst_instruments collection, with this repository used for releases.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-meta-mod
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with Émilie Gillet's copyright and covers the Warps and stmlib code and the MPC engine
+  wrapper. GitHub shows no licence for the repository because the file has a custom header. The code is vendored from
+  pichenettes/eurorack at a pinned 2023 commit, with a small patch listed in upstream-changes.diff, and the wrapper is built
+  on sd88me's mpc-vst-plugins.
+based_on: mutable-instruments-warps/warps-source
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download FX-Meta-Mod-<version>-mpc-armv7.zip, copy it to the unit, unzip it and run sh install.sh in its folder as root.
+  The installer stops MPC, so save your project first, backs up MPC.settings, installs the plug-in folder under Synths and
+  starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release notes say
+  stock MPC OS does not offer it. The installer refuses anything other than a 32-bit unit, and the notes call newer models
+  untested. If you used the old Warps build, delete its old folder from /sdcard/Synths after updating. The same plug-in can
+  instead be installed from the author's vst_instruments collection; use one route or the other, since both register the
+  same plug-in ID.
+brick_risk: false
+tags: [plug-in, fx, modulation, distortion, mutable-instruments-port, presets, open-source]
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-meta-mod/main/screenshots/page_0.png
+  alt: Meta Mod page on the MPC screen with a modulation panel with algorithm, timbre and shift knobs, a carrier panel with note and level knobs, a phase display, a spectrum display and mix and volume knobs
+  credit: saustin2010
+  source_url: https://github.com/saustin2010/mpc-vst-meta-mod#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-meta-mod/releases/tag/v1.2.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.2.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-meta-mod/releases/tag/v1.2.0
+  - version: v1.1.0
+    date: 2026-10-12
+    url: https://github.com/saustin2010/mpc-vst-meta-mod/releases/tag/v1.1.0
+    notes: Renamed from Warps to Meta Mod, and MODE is no longer disturbed by MPC's STOP.
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-meta-mod/releases/tag/v1.0.0
+    notes: First release, named Warps.

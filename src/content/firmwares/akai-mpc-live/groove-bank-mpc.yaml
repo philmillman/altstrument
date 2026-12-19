@@ -1,0 +1,58 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: Groove Bank for MPC
+summary: Native VST2 build of the Groove Bank chord sequencer for standalone MPCs and Force, made from the Schwung module. Replays a held chord in genre grooves with swing, gate, strum and accent, and plays other tracks through its own MIDI port.
+description: >-
+  A port of the Schwung Groove Bank module by Mission Minnow to MPC OS as a native VST2 plug-in. Hold a chord on its track and
+  it replays the chord in a rhythm template from a library of genre grooves, each with variants, with swing, gate length, strum
+  and accent controls; LATCH keeps it going after the keys are released. The README lists 10 parameters on one touchscreen page,
+  with a groove picker and a chord and note monitor, on a screen converted from a Google Stitch design. The groove library ships
+  in the zip as .groove files, which the build fetches from the module's project at a pinned commit. It makes no sound.
+  MPC OS ignores a plug-in's own MIDI output, so it opens a MIDI port named after itself, which is switched on under
+  Preferences, MIDI and picked as the MIDI input port of the tracks that should play. It is developed in the author's
+  vst_instruments repository, with this repository used for releases. The release notes say it was tested on a Force and the
+  README says it was checked on an MPC Live II.
+status: active
+authors:
+  - name: Steve A
+    url: https://github.com/saustin2010
+source: https://github.com/saustin2010/mpc-vst-groovebank
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text, copyright mission-minnow, carried over from the upstream Groove Bank module (the README
+  names Schwung module v0.1.16 by Mission Minnow). The groove library is fetched at a pinned commit from the module's project
+  when building. The MPC wrapper is built on sd88me's mpc-vst-plugins, with the author's own changes.
+distribution: download
+requires_stock: MPC OS 3.x on a first-generation 32-bit MPC or Force, with root SSH access
+install_notes: >-
+  Download SEQ-Groove-Bank-<version>-mpc-armv7.zip, copy it to the MPC, unzip it and run sh install.sh in its folder as root.
+  The installer stops MPC, backs up MPC.settings, installs one plug-in folder under Synths, with the groove library inside, and
+  starts MPC again; INSTALL.md in the zip has a by-hand route. Root SSH means a modded unit, and the release notes say stock MPC
+  OS does not offer it. Newer MPC models are untested. The same plug-in can instead be installed from the author's
+  vst_instruments collection; use one route or the other, since both register the same plug-in ID.
+brick_risk: false
+tags: [plug-in, sequencer, chords, midi, presets, open-source]
+based_on: ableton-move/groovebank
+image:
+  url: https://raw.githubusercontent.com/saustin2010/mpc-vst-groovebank/main/screenshots/page_0.png
+  alt: Groove Bank page in amber on black, with a pattern selector reading Four Floor HOUSE, microtiming bars, a chord monitor, a dynamics curve and knobs for variant, swing, gate, strum and accent
+  credit: Steve A
+  source_url: https://github.com/saustin2010/mpc-vst-groovebank#readme
+  first_party: true
+versions:
+  - version: v1.1.1
+    date: 2026-10-23
+    url: https://github.com/saustin2010/mpc-vst-groovebank/releases/tag/v1.1.1
+    notes: Built on a fixed wrapper so the physical Q-Links move the plug-in's parameters in automation again.
+  - version: v1.1.0
+    date: 2026-10-18
+    url: https://github.com/saustin2010/mpc-vst-groovebank/releases/tag/v1.1.0
+    notes: Panels fill the full 1280 by 628 plug-in area.
+  - version: v1.0.1
+    date: 2026-10-10
+    url: https://github.com/saustin2010/mpc-vst-groovebank/releases/tag/v1.0.1
+  - version: v1.0.0
+    date: 2026-10-08
+    url: https://github.com/saustin2010/mpc-vst-groovebank/releases/tag/v1.0.0
+    notes: First release.

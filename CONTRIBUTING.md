@@ -9,6 +9,7 @@ Not writing YAML? Use the [request form](https://altstrument.org/request), which
 1. Create `src/content/devices/<slug>.yaml`.
 2. The slug is lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), built as `manufacturer-device`, for example `elektron-digitakt`.
 3. Fill in the template below. A device with no firmware entries needs a `notes` value explaining why.
+4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://github.com/ifw-working-group/ifw-core/tree/main/registry) has no record of it. `pnpm exec ifw hardware <name>` searches the registry.
 
 ## Adding a firmware
 

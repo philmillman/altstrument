@@ -300,6 +300,30 @@ export const firmwareImageSchema = z.object({
   first_party: z.boolean().default(false),
 });
 
+const ifwProblemSchema = z.object({
+  /** JSON pointer into the author's resolved entry. */
+  pointer: z.string(),
+  reason: z.string(),
+});
+
+/** Where an entry's author facts came from, and what of the author's file was not used. */
+export const ifwProvenanceSchema = z.object({
+  /** The entry's `ent_` id (pinned in the file, or computed from the repo). */
+  id: z.string().regex(/^ent_[0-9A-HJKMNP-TV-Z]{26}$/),
+  /** The info.yaml on the forge, at the ref that was read. */
+  file: url,
+  /** The version the entry was resolved for, if it has releases. */
+  version: z.string().optional(),
+  /** The author's own readiness label (x-altstrument.maturity). */
+  maturity: z.enum(['experimental', 'beta', 'stable']).optional(),
+  /** altstrument fields the author's facts replaced. */
+  fields: z.array(z.string()).default([]),
+  /** Values ifw's rules dropped from the file, and why (spec: consumer behaviour on errors). */
+  dropped: z.array(ifwProblemSchema).default([]),
+  /** Author values altstrument could not use, and why (no device page for a registry id, a licence it doesn't list…). */
+  unused: z.array(ifwProblemSchema).default([]),
+});
+
 export const firmwareBaseSchema = z.object({
   /**
    * Other devices this same entry targets (device slugs). The file stays under
@@ -371,6 +395,13 @@ export const firmwareBaseSchema = z.object({
    * in this repo; fix them upstream instead.
    */
   generated_from: url.optional(),
+  /**
+   * Set by the info.yaml loader (src/loaders/info-yaml.ts) when the entry's
+   * `source` repo holds a valid ifw info.yaml for it: the entry is claimed, and
+   * the author's core facts replaced the hand-written ones listed in `fields`.
+   * Never written by hand.
+   */
+  ifw: ifwProvenanceSchema.optional(),
 });
 
 /**

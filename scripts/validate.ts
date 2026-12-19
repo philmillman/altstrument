@@ -19,6 +19,9 @@
  *   - file names must be kebab-case slugs
  *   - a video's `version` is in `versions`, and `video` + `videos` follow
  *     the versions order, newest first (warnings)
+ *   - every device slug is a hardware registry id or alias (the pinned
+ *     `instrument-firmware` package), a row in src/data/registry-map.yaml, or
+ *     listed there as unmapped; rows must point at records the registry has
  *   - `based_on` entry refs exist, are not the entry itself, and form no cycle
  *   - GitHub sources missing from the metrics snapshot, and a snapshot older
  *     than 30 days (warnings; `pnpm metrics:fetch --missing` / `--full` fix them)
@@ -51,6 +54,7 @@ import { makeUrlMatcher } from '../src/lib/url-match';
 import { EXCLUSIONS_FILE, loadExclusions, type Exclusion } from '../src/lib/exclusions';
 import { politeFetch, SkippedError } from '../src/lib/polite-fetch';
 import { assetPublished, LOCK_FILE, loadSnapshotForLock, parseGithubSource, readLock, METRICS_TAG, type MetricsSnapshot } from '../src/lib/repo-metrics';
+import { loadRegistry, loadRegistryMap, REGISTRY_MAP_FILE, type Registry, type RegistryMap } from '../src/lib/registry';
 import { z } from 'astro/zod';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -224,6 +228,75 @@ for (const [slug, related] of deviceRelated) {
   for (const r of related) {
     if (!deviceSlugs.has(r)) {
       fail(join(DEVICES_DIR, `${slug}.yaml`), `related device "${r}" does not exist`);
+    }
+  }
+}
+
+// ---- hardware registry mapping ---------------------------------------------
+//
+// info.yaml files name hardware by ids in the ifw-core registry (the pinned
+// `instrument-firmware` devDependency ships it). Every device slug must be a
+// registry device slug or alias, a row in src/data/registry-map.yaml, or listed
+// under `unmapped:`; every row must point at records the registry has.
+
+const registryMapFile = join(ROOT, REGISTRY_MAP_FILE);
+let registryDevices = 0;
+let registryMapped = 0;
+let registryUnmapped = 0;
+{
+  let registry: Registry | undefined;
+  let map: RegistryMap | undefined;
+  try {
+    registry = loadRegistry();
+    map = loadRegistryMap();
+  } catch (e) {
+    fail(registryMapFile, (e as Error).message);
+  }
+  if (registry && map) {
+    const unmapped = new Set(map.unmapped);
+    if (unmapped.size !== map.unmapped.length) {
+      const dup = map.unmapped.find((s, i) => map.unmapped.indexOf(s) !== i);
+      fail(registryMapFile, `unmapped lists "${dup}" more than once`);
+    }
+    const targetOwner = new Map<string, string>();
+    for (const [from, ids] of Object.entries(map.mapped)) {
+      if (!deviceSlugs.has(from)) fail(registryMapFile, `mapped row "${from}" is not a device in src/content/devices`);
+      if (unmapped.has(from)) fail(registryMapFile, `"${from}" is both mapped and unmapped`);
+      if (registry.kinds.get(from) === 'device') fail(registryMapFile, `"${from}" is already a registry device slug; remove its mapped row`);
+      if (new Set(ids).size !== ids.length) fail(registryMapFile, `mapped row "${from}" lists a registry id more than once`);
+      for (const id of ids) {
+        if (!registry.kinds.has(id)) {
+          const canonical = registry.aliases.get(id);
+          fail(
+            registryMapFile,
+            canonical
+              ? `"${from}" maps to "${id}", an alias; use its slug "${canonical}"`
+              : `"${from}" maps to "${id}", which is not a record in the hardware registry`,
+          );
+        }
+        if (id !== from && deviceSlugs.has(id)) fail(registryMapFile, `"${from}" maps to "${id}", which is also a device page of its own here`);
+        const other = targetOwner.get(id);
+        if (other && other !== from) fail(registryMapFile, `registry id "${id}" is mapped from both "${other}" and "${from}"`);
+        targetOwner.set(id, from);
+      }
+    }
+    for (const slug of unmapped) {
+      if (!deviceSlugs.has(slug)) fail(registryMapFile, `unmapped entry "${slug}" is not a device in src/content/devices`);
+      if (registry.kinds.get(slug) === 'device' || registry.aliases.has(slug)) {
+        fail(registryMapFile, `"${slug}" is unmapped but the registry now has it; remove it from unmapped`);
+      }
+    }
+    for (const slug of [...deviceSlugs].sort()) {
+      if (registry.kinds.get(slug) === 'device') registryDevices++;
+      else if (map.mapped[slug]) registryMapped++;
+      else if (unmapped.has(slug)) registryUnmapped++;
+      else if (registry.aliases.has(slug)) registryDevices++;
+      else {
+        fail(
+          join(DEVICES_DIR, `${slug}.yaml`),
+          `device slug "${slug}" is not a hardware registry id, alias or mapped row; add it to mapped or unmapped in ${REGISTRY_MAP_FILE}`,
+        );
+      }
     }
   }
 }
@@ -673,5 +746,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `\nCatalog OK: ${deviceSlugs.size} device(s), ${firmwareTotal} firmware entr${firmwareTotal === 1 ? 'y' : 'ies'}${sharedTotal ? ` (${sharedTotal} listed on more than one device)` : ''}, ${manufacturerTotal} manufacturer file(s)${hiddenTotal ? ` (${hiddenTotal} hidden as stale)` : ''}${remoteNote}.`,
+  `\nCatalog OK: ${deviceSlugs.size} device(s), ${firmwareTotal} firmware entr${firmwareTotal === 1 ? 'y' : 'ies'}${sharedTotal ? ` (${sharedTotal} listed on more than one device)` : ''}, ${manufacturerTotal} manufacturer file(s), registry ids: ${registryDevices} direct, ${registryMapped} mapped, ${registryUnmapped} unmapped${hiddenTotal ? ` (${hiddenTotal} hidden as stale)` : ''}${remoteNote}.`,
 );

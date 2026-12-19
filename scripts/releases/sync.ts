@@ -6,6 +6,14 @@
  *   pnpm releases:sync --base <sha> --head <ref>     report on another ref (read with git show)
  *   ... --notice                                     the short version for a fork PR comment
  *   pnpm releases:sync --write src/content/firmwares/x/y.yaml ...   named files only
+ *   pnpm releases:sync --forge-ids [--write]         record forge repo ids for every entry's source
+ *
+ * Forge repo ids: with --write, the entries looked at (and with --forge-ids, every
+ * entry, archived ones too) get the numeric repo id of their `source` recorded in
+ * src/data/forge-ids.json, for GitHub, GitLab and Forgejo/Gitea hosts. The id survives
+ * renames and transfers; the claim matching and seed endpoints use it. Only ids not
+ * recorded yet are fetched (scripts/lib/forge-ids.ts). With --forge-ids no releases are
+ * looked at, and without --write nothing is written: the report says what would be.
  *
  * Only entries the branch adds or modifies are looked at, so a contributor who
  * updates an entry for a new release gets its versions[] row without typing it,
@@ -45,7 +53,9 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { readdirSync } from 'node:fs';
 import { parse, stringify } from 'yaml';
+import { lookupIds, readIds, reposOf, writeIds, type IdResult } from '../lib/forge-ids.ts';
 import { arr, asObj, graphql, progress, str, type GqlItem, type Obj } from '../lib/github.ts';
 import {
   COMMIT_VERSION,
@@ -103,16 +113,21 @@ const { values, positionals } = parseArgs({
     head: { type: 'string' },
     write: { type: 'boolean', default: false },
     notice: { type: 'boolean', default: false },
+    'forge-ids': { type: 'boolean', default: false },
     help: { type: 'boolean', short: 'h', default: false },
   },
 });
 
 if (values.help) {
-  console.error('Usage: pnpm releases:sync [--base <ref> [--head <ref>]] [--write | --notice] [file ...]');
+  console.error('Usage: pnpm releases:sync [--base <ref> [--head <ref>]] [--write | --notice] [file ...]\n       pnpm releases:sync --forge-ids [--write]');
   process.exit(0);
 }
-if (!values.base && positionals.length === 0) {
+if (!values.base && positionals.length === 0 && !values['forge-ids']) {
   console.error('releases:sync: pass --base <ref> or the files to check');
+  process.exit(2);
+}
+if (values['forge-ids'] && (values.base || values.head || positionals.length || values.notice)) {
+  console.error('releases:sync: --forge-ids covers the whole catalog; it takes only --write');
   process.exit(2);
 }
 if (values.write && values.notice) {
@@ -139,7 +154,16 @@ function changedFiles(): string[] {
 
 const readEntry = (file: string) => (values.head ? git(['show', `${values.head}:${file}`]) : readFileSync(file, 'utf8'));
 
-function loadEntries(files: string[], notes: string[]): Entry[] {
+/** Every firmware entry file in the catalog. */
+const allFiles = () =>
+  readdirSync('src/content/firmwares', { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .flatMap((d) => readdirSync(`src/content/firmwares/${d.name}`).map((f) => `src/content/firmwares/${d.name}/${f}`))
+    .filter((f) => FIRMWARE_FILE.test(f))
+    .sort();
+
+/** Entries with a GitHub source to check for releases; every file's `source` goes into `sources`. */
+function loadEntries(files: string[], notes: string[], sources: string[] = []): Entry[] {
   const entries: Entry[] = [];
   for (const file of files) {
     let raw: string;
@@ -151,7 +175,9 @@ function loadEntries(files: string[], notes: string[]): Entry[] {
       notes.push(`${code(file)}: could not read it (${text((e as Error).message.split('\n')[0])})`);
       continue;
     }
-    if (!fw || str(fw.status) === 'archived') continue;
+    if (!fw) continue;
+    if (str(fw.source)) sources.push(str(fw.source));
+    if (str(fw.status) === 'archived') continue;
     const m = GITHUB_SOURCE.exec(str(fw.source));
     if (!m) continue;
     const repo = `${m[1]}/${m[2]}`;
@@ -346,9 +372,55 @@ function notice(outcomes: Outcome[], notes: string[]): string {
 const output = (outcomes: Outcome[], notes: string[]) =>
   values.notice ? notice(outcomes, notes) : report(outcomes, notes, values.write);
 
+const forgeIdsReport = (r: IdResult, wrote: boolean, wanted: number, have: number) => {
+  const L = [`### Forge repo ids`, ''];
+  const found = Object.keys(r.found).length;
+  L.push(`${have} already recorded; ${wanted} looked up: ${found} ${wrote ? 'recorded' : 'found (not written without --write)'}, ${r.failed.length} failed.`, '');
+  if (r.renamed.length) {
+    L.push('Recorded under their old URL; GitHub or the forge now names them differently:', '');
+    for (const x of r.renamed) L.push(`- ${code(x.url)} is now ${code(x.now)}`);
+    L.push('');
+  }
+  if (r.failed.length) {
+    L.push('No id recorded:', '');
+    for (const x of r.failed) L.push(`- ${code(x.url)}: ${text(x.reason)}`);
+    L.push('');
+  }
+  return L.join('\n');
+};
+
+/** Looks up and (with --write) records the ids of `sources` that are not recorded yet. */
+async function syncForgeIds(sources: string[]): Promise<{ result: IdResult; wanted: number; have: number } | undefined> {
+  const ids = readIds();
+  const repos = reposOf(sources);
+  const missing = new Map([...repos].filter(([key]) => !ids[key]));
+  if (!missing.size) return undefined;
+  const result = await lookupIds(missing);
+  if (values.write && Object.keys(result.found).length) writeIds({ ...ids, ...result.found });
+  return { result, wanted: missing.size, have: repos.size - missing.size };
+}
+
 async function main() {
   const notes: string[] = [];
-  const entries = loadEntries(changedFiles(), notes);
+  if (values['forge-ids']) {
+    const sources: string[] = [];
+    loadEntries(allFiles(), notes, sources);
+    const done = await syncForgeIds(sources);
+    process.stdout.write(done ? forgeIdsReport(done.result, values.write, done.wanted, done.have) : 'All forge repo ids are already recorded.\n');
+    if (notes.length) process.stdout.write(['', ...notes.map((n) => `- ${n}`), ''].join('\n'));
+    return;
+  }
+  const sources: string[] = [];
+  const entries = loadEntries(changedFiles(), notes, sources);
+  if (values.write && !values.notice) {
+    // A lookup problem never stops the release rows; it is reported as a note.
+    try {
+      const done = await syncForgeIds(sources);
+      for (const x of done?.result.failed ?? []) notes.push(`${code(x.url)}: no forge repo id recorded (${text(x.reason)}).`);
+    } catch (e) {
+      notes.push(`forge repo ids not recorded (${text((e as Error).message)}).`);
+    }
+  }
   if (!entries.length) {
     progress('releases:sync: no changed entries with a GitHub source');
     process.stdout.write(output([], notes));

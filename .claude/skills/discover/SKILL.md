@@ -103,6 +103,7 @@ Dedupe once more by hand: grep `src/content` for the repository owner, the proje
 ## 4. Write the entries
 
 - Device first when it does not exist: `src/content/devices/<slug>.yaml` from the CONTRIBUTING device template. Slug is `manufacturer-device` in kebab-case. Set `added` to today's date. Fill `description` with two to four factual sentences, `platform` and `stock_firmware` when known, `links.manufacturer` and a community link or two.
+- A new device slug that isn't an ifw hardware registry id needs a row in `src/data/registry-map.yaml`, or `pnpm validate` fails. Search with `pnpm exec ifw hardware <name>`: add the slug under `mapped` with the registry ids it stands for, or under `unmapped` when the registry has no record.
 - Every new device gets an `image` whenever one can be sourced. The only exceptions are pseudo-devices that are not one product (the `*-tools` entries, `portmaster-compatible-handhelds`, `spin-fv-1`), which fall back to the manufacturer logo. Use the first source that works:
   1. the manufacturer's product page (`license: manufacturer product image`, `credit` the manufacturer's display name);
   2. the manufacturer's press kit (`manufacturer press kit`);

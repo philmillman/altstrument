@@ -1,0 +1,57 @@
+device: yamaha-seqtrak
+name: SEQTRAK Sampler
+kind: tool
+summary: Desktop app and y3s2wav command-line tool that convert SEQTRAK .Y3S resample exports to trimmed WAV files, and, over USB, record, trim, slice and tune the unit's sampler pads.
+description: >-
+  Yamaha's SEQTRAK app exports resampled sounds as .Y3S files that it cannot import into a synth track. The app and y3s2wav read those files and write trimmed 44.1 kHz 16-bit stereo WAV files, with an optional normalise to -1 dBFS and a 16 second limit. Slice mode splits one pad's sample across pads
+  and Keys mode tunes one sample across seven pads to a scale, both by setting pad parameters over SysEx without copying audio. With a unit connected, the panel records its USB audio, lists the seven sampler pads, trims a pad's start and end on the device with undo, and edits volume, pan, pitch, envelope, filter and a loop point live.
+  Folder watching, drag-out into Yamaha's app and auto-save speed up the round trip. The Y3S format is described in FORMAT.md. The author says the loop calculation has not been checked on a SEQTRAK yet. An experimental Android app only tests whether a phone can do the same over USB.
+  The app is built with PySide6, and Windows and macOS builds are not code-signed.
+status: active
+authors:
+  - name: rechandler
+    url: https://github.com/rechandler
+source: https://github.com/rechandler/seqtrak_sampler
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement; pyproject.toml names no licence. The README says the app only reads .Y3S files and never writes Yamaha files. An early commit held Yamaha's Data List PDF; a later commit removed it and linked Yamaha's copy.
+homepage: https://rechandler.github.io/seqtrak_sampler/
+distribution: download
+requires_stock: "2.00"
+install_notes: >-
+  Download the macOS or Windows zip from the release page, or install with pip and run seqtrak-sampler or y3s2wav. On macOS right-click the app and choose Open the first time; on Windows choose More info, then Run anyway. For the device panel, turn on the SEQTRAK's USB MIDI Transmit System Exclusive setting, which is off by default,
+  and on Windows close the SEQTRAK app because only one program can use the MIDI port. Trim and sound changes write pad parameters, which Undo reverses; the unit keeps each pad's whole recording. No firmware is written.
+brick_risk: false
+tags: [sampler, converter, editor, python, usb-midi, usb-audio, sysex, desktop]
+image:
+  url: https://raw.githubusercontent.com/rechandler/seqtrak_sampler/main/docs/screenshot.png
+  alt: SEQTRAK Sampler in dark theme with a connected SEQTRAK panel and seven pads on the left and a stereo waveform of a Vox chop sample with two orange trim handles, Apply to pad 2 and Export WAV buttons
+  credit: rechandler
+  source_url: https://github.com/rechandler/seqtrak_sampler
+  first_party: true
+versions:
+  - version: v0.9.0
+    date: 2026-11-01
+    url: https://github.com/rechandler/seqtrak_sampler/releases/tag/v0.9.0
+    notes: Adds live editing of a pad's sound and loop on the SEQTRAK. The release page has no notes.
+  - version: v0.8.0
+    date: 2026-10-31
+    url: https://github.com/rechandler/seqtrak_sampler/releases/tag/v0.8.0
+    notes: Adds Keys mode, which tunes one sample across the seven pads.
+  - version: v0.6.0
+    date: 2026-10-21
+    url: https://github.com/rechandler/seqtrak_sampler/releases/tag/v0.6.0
+    notes: Slice mode loads its segments straight onto pads without re-recording.
+  - version: v0.4.0
+    date: 2026-10-21
+    url: https://github.com/rechandler/seqtrak_sampler/releases/tag/v0.4.0
+    notes: Adds Slice mode, which spreads segments of one sample over pads.
+  - version: v0.3.0
+    date: 2026-10-21
+    url: https://github.com/rechandler/seqtrak_sampler/releases/tag/v0.3.0
+    notes: Click a sampler pad to open it and apply a trim directly to the device.
+  - version: v0.1.0
+    date: 2026-10-20
+    url: https://github.com/rechandler/seqtrak_sampler/releases/tag/v0.1.0
+    notes: First release, with the desktop app, the y3s2wav command and the project website.

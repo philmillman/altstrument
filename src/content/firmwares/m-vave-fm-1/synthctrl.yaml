@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+kind: tool
+name: SynthCtrl
+summary: >-
+  ESP32-P4 and ESP32-C6 firmware for a Waveshare dev board that sequences any USB-MIDI synth from a phone browser and, when an FM-1 is attached, lists The Firmware Hub, saves packages to a MicroSD card and flashes them over USB.
+description: >-
+  Two ESP-IDF programs, one for the ESP32-P4 (USB host MIDI, an eight-track sequencer, the flasher) and one for the ESP32-C6 (Wi-Fi, a web interface and over-the-air updates), written for Waveshare's ESP32-P4 Wi-Fi 6 dev kit. The web interface has a piano roll, drum step and Euclidean views, CC lanes, patterns and a song mode, and it works with class-compliant USB-MIDI synths in general; two mapping presets are for SLOOP and JIANT FM on the FM-1.
+  An FM-1 tab appears only after the attached device answers the FM-1 identity probe. It then browses the catalogue of The Firmware Hub (CC BY 4.0, cached for a day), downloads a .fwsc package with a SHA-256 check, keeps it in /sdcard/fm1/ on a MicroSD card, and flashes it from the P4's memory over USB MIDI SysEx. It can also flash a .fwsc you upload, or one already on the card. In m-bootloader's MIDI mode it can back up the whole flash to the card first. The repository does not hold any firmware packages. The project was started on 2026-12-16.
+status: active
+authors:
+  - name: narioinc
+    url: https://github.com/narioinc
+source: https://github.com/narioinc/SynthCtrl
+source_status: open
+license: Apache-2.0
+homepage: https://narioinc.github.io/SynthCtrl/
+distribution: download
+requires_stock: m-bootloader MIDI mode recommended for flashing; stock firmware with M-VAVE's OTA service also works
+install_notes: >-
+  Needs the Waveshare ESP32-P4 Wi-Fi 6 dev kit and a FAT32 MicroSD card. The releases carry synthctrl-p4-app.bin and synthctrl-c6-app.bin, which are written to the two chips with the scripts in tools/ (one USB cable through the P4 is described), and later updates can be taken from the web interface. For FM-1 flashing, use the docs' route: hold PLAY at power-on and choose MIDI mode on a unit with m-bootloader, or flash from running firmware with M-VAVE's update service, which the docs warn can put the stock bootloader back. The docs say MIDI mode writes only from 0x4000 and leaves the boot area and key area alone.
+brick_risk: false
+tags: [flasher, backup, sequencer, midi, usb-midi, web, utility]
+versions:
+  - version: v0.1.1
+    date: 2026-12-20
+    url: https://github.com/narioinc/SynthCtrl/releases/tag/v0.1.1
+    notes: Release page has only a changelog link. The commits that day add a check for the wrong FM-1 product ID before flashing, light and dark themes, and skipping a download when the package is already on the card.
+  - version: v0.1.0
+    date: 2026-12-20
+    url: https://github.com/narioinc/SynthCtrl/releases/tag/v0.1.0
+    notes: First release; the page has only a changelog link.

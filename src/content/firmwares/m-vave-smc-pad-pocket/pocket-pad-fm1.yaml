@@ -1,0 +1,43 @@
+device: m-vave-smc-pad-pocket
+name: Pocket Pad FM-1
+summary: >-
+  Open firmware that makes the SMC-PAD Pocket a USB host: plugged into an FM-1 by USB-C its 16 pads play the FM-1 with velocity and aftertouch, and on a computer it is a plain USB MIDI pad.
+description: >-
+  The pad starts as a USB MIDI device and, when nothing is using the port, checks every two seconds for an attached device and
+  becomes its host. It has four presets (MIDI channel, a note per pad, velocity range and aftertouch mode), palettes that match the
+  FM-1's colours, a power-on intro and screen savers, all set in the browser. It updates itself over MIDI from a browser page, and
+  from 1.2.0 the page can put the factory firmware back from a backup saved before the first install. The firmware is a sketch built on
+  open-smc-pad-pocket with patches from 12-Step Program and a host driver ported from felucca-bsp. The FM-1 firmware felucca-pad lights
+  and reads the pads and a short protocol lets any FM-1 firmware do the same. The README says both a Pocket and a
+  Donner Starrypad Mini, which it calls the same pad, were installed and play an FM-1.
+status: active
+authors:
+  - name: substatica
+    url: https://github.com/substatica
+source: https://github.com/substatica/pocket-pad-fm1
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is the MIT text. The USB host driver in fw/usb/ is MPL-2.0, ported from felucca-bsp, and NOTICE lists the pieces from
+  open-smc-pad-pocket and 12-Step Program (MIT). The pad's factory firmware is never in the repository; backups/ is ignored.
+homepage: https://substatica.github.io/pocket-pad-fm1/
+based_on: m-vave-smc-pad-pocket/open-smc-pad-pocket
+distribution: browser-installer
+requires_stock: Factory firmware SMC-PAD Pocket_004, or STARRYPAD MINI_010 on the Donner pad
+install_notes: >-
+  Install page on the project site in Chrome or Edge. A pad on factory firmware goes to the flash page, which saves a backup to the
+  computer, then installs the open bootloader and firmware; the backup is the only way back to the factory firmware, which cannot be
+  downloaded. The install writes flash from 0x1000 to 0x75000 and replaces the bootloader. A power cut while sector 0x1000 is
+  written, which the project's plan puts at tens of milliseconds, would need the chip's ROM download mode with a Pico or ESP32-S3
+  to recover. The flash page's install from factory firmware was not yet run on a factory pad as of the README. A pad already
+  on Pocket Pad FM-1 updates over MIDI with one button.
+brick_risk: true
+tags: [controller-mode, usb-midi, presets, editor, flasher]
+versions:
+  - version: 1.2.0
+    date: 2026-12-20
+    url: https://github.com/substatica/pocket-pad-fm1/releases/tag/v1.2.0
+    notes: Adds putting the factory firmware back over the USB cable from a backup; it worked on a real pad and passes tests on a simulated flash.
+  - version: 1.1.0
+    date: 2026-12-19
+    url: https://github.com/substatica/pocket-pad-fm1/releases/tag/v1.1.0

@@ -1,0 +1,47 @@
+device: elektron-digitakt
+also_devices: [elektron-digitakt-ii]
+name: Digitakt Sample Manager
+kind: tool
+summary: >-
+  Native macOS app that talks to a Digitakt or Digitakt II over USB MIDI to browse +Drive, audition samples on the Mac
+  and place, move or remove samples in Project RAM slots, and to copy samples from a Digitakt II to an original Digitakt.
+description: >-
+  The window has two panes. The left one shows the +Drive folder tree with green markers on samples that are loaded in
+  the current project, and the right one shows the Project RAM slots (127 on the original Digitakt, 1,016 in eight banks
+  on the Digitakt II) with an estimated figure for free RAM on the Digitakt II. Samples are dragged to empty slots,
+  slots can be rearranged, and a registration can be removed without deleting the file from +Drive. On the Digitakt II
+  the app reports which samples are stereo and writes mono copies with a _MONO suffix next to the originals. Samples can
+  also be copied from a Digitakt II to an original Digitakt, downmixed to mono where needed and read back to check the
+  transfer. The README says moving a RAM sample does not update pattern or sample-lock references, so a project should
+  be backed up first, and the app deletes files only from the original Digitakt's +Drive after a confirmation. It was
+  checked on Digitakt II OS 1.16 and 1.17 and Digitakt OS 1.53, has a demo mode without hardware and Japanese and English
+  interfaces, and the protocol notes in PROTOCOL.md cite Elektroid and elk-herd as references.
+status: active
+authors:
+  - name: junelectric
+    url: https://github.com/junelectric
+source: https://github.com/junelectric/Digitakt-Sample-Manager
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL version 3 text. No sample audio is included.
+distribution: source-only
+requires_stock: Digitakt II OS 1.16 or 1.17, or Digitakt OS 1.53 (the versions the README reports testing)
+install_notes: >-
+  Needs macOS 14 or later and Swift 6 tools. Run bash build-app.sh to produce a locally signed app bundle that is not
+  notarized. Close Elektron Transfer and other editors while the app writes to the device, and back up the project
+  before editing RAM slots. The app writes only sample registrations and, for the original Digitakt, copied or deleted
+  +Drive files; it installs no firmware.
+brick_risk: false
+tags: [sample-manager, samples, desktop, usb-midi, sysex, librarian]
+image:
+  url: https://raw.githubusercontent.com/junelectric/Digitakt-Sample-Manager/main/docs/screenshots/digitakt-ii-project-ram.webp
+  alt: Digitakt Sample Manager on a Mac showing a +Drive folder list and sample list on the left and the Project RAM slots A001 onward on the right, with a green marker on the sample loaded in slot A001.
+  credit: junelectric
+  source_url: https://github.com/junelectric/Digitakt-Sample-Manager#readme
+  first_party: true
+versions:
+  - version: main @ 77e1417
+    date: 2026-12-20
+    url: https://github.com/junelectric/Digitakt-Sample-Manager/commit/77e14177d932c79cf89ca3348673c8a9d8c6f2d8
+    notes: No tagged releases; this is the latest commit. The README describes version 1.0.1.

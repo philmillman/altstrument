@@ -1,0 +1,35 @@
+device: m-vave-fm-1
+name: FM1ANX
+summary: >-
+  Virtual analog synth firmware for the FM-1 modelled on the Yamaha AN1x: two VCOs with sync, FM and ring, VCA feedback, a Free EG, scene morphing, arpeggiator, step sequencer, XG-style effects and AN1x voice loading over SysEx.
+description: >-
+  The engine is written new for the FM-1, with two scenes per voice that the SCENE knob morphs between. Each voice has two oscillators with sync, FM and ring modulation, VCA feedback, several filter types, a Free EG, a control matrix,
+  eight assign knobs, unison, dual and split modes, an arpeggiator and a step sequencer, plus variation, EQ, delay and reverb effects in the style of Yamaha's XG
+  effects. It has 128 built-in voices that the author designed from the AN1x's published parameter meanings, and it receives AN1x voice and pattern SysEx, so voice files you already own can be sent to it. The author fitted the engine's curves against recordings made on their own AN1x and says no Yamaha firmware, code or voice data is committed; the repository's .gitignore excludes .BIN and .syx files. A helper script reads a firmware dump the user supplies. It is built on fm1-base and its Felucca platform layer, and the project's CI builds a package on each push and publishes a web installer, a browser emulator and a manual. The version is a build number (0.1-bN).
+status: active
+authors:
+  - name: Plieuw
+    url: https://github.com/Plieuw
+source: https://github.com/Plieuw/fm1anx
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0 (LICENSE). The fm1-base and felucca-bsp submodule files stay under their own MPL-2.0 licence. AN1x is a Yamaha trademark; the README says the project is not affiliated with Yamaha.
+homepage: https://plieuw.github.io/fm1anx/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  Web installer at the project's site in Chrome or Edge with the FM-1 on USB; the page says it can put M-VAVE's firmware back. The package (fm1anx-0.1-bN.fwsc) can also be installed with fm1-base's tools/fm1_install.py. The page asks for an AN1x voice file of your own if you want to load one after the install. To build it, clone with submodules and run the build script for the device (docs/FIRMWARE.md); it needs the JieLi toolchain and the AC79 SDK. The site says to install at your own risk. The engine can use the second core for odd voices, and the footer shows 1C when that core is not running. No GitHub release exists; the site carries the latest CI build.
+brick_risk: false
+tags: [synth-engine, oscillator, fx, arpeggiator, sequencer, emulator, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/Plieuw/fm1anx/main/app/docs/img/screen-home.png
+  alt: "FM1ANX home screen: voice A001 Basic Saw, QUICK knob 1-4 for scene 1 with four value rows, a scene bar from S1 to S2 and a footer with octave, tempo and ARP off"
+  credit: Plieuw
+  source_url: https://plieuw.github.io/fm1anx/
+  first_party: true
+versions:
+  - version: main @ 0e13579
+    date: 2026-12-20
+    url: https://github.com/Plieuw/fm1anx/commit/0e1357977955e98e507555db982fafabaa358d12
+    notes: No tagged releases or GitHub releases; this is the latest commit. The project's CI rebuilds the web installer package (0.1-b22 when checked) on each push to main.

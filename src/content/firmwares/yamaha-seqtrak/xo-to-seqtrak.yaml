@@ -1,0 +1,25 @@
+device: yamaha-seqtrak
+name: XO to SEQTRAK
+kind: tool
+summary: Web page that splits a MIDI file exported from XLN Audio XO into one file per drum slot, each on note C3 at 480 ticks per quarter note, for the SEQTRAK app's per-slot MIDI import on a DrumKit track.
+description: >-
+  The SEQTRAK app imports MIDI into each slot of a DrumKit track separately, so a pattern from XO has to be cut apart first. The page reads an XO MIDI file, separates it by note from the lowest pitch to the highest, renames the notes in every part to C3 and writes the parts as 1.mid, 2.mid and so on in a ZIP archive.
+  Timing and velocity are kept, other channel events such as control change and pitch bend are dropped, and the output resolution is 480 ticks per quarter note with delta times adjusted when the input differs. The tool runs in the browser, loads JSZip from a CDN and fonts from Google Fonts, and makes no connection to the unit.
+status: active
+authors:
+  - name: i-am-absent
+    url: https://github.com/i-am-absent
+source: https://github.com/i-am-absent/xo-to-seqtrak
+source_status: open
+license: MIT
+license_notes: The LICENSE file is the MIT License, with a copyright holder named mak-ogw rather than the account name.
+homepage: https://i-am-absent.github.io/xo-to-seqtrak/
+distribution: browser-installer
+install_notes: Open the page, load an XO MIDI file and download the ZIP, then import each file into a slot with the SEQTRAK app's MIDI import. It writes nothing to the device.
+brick_risk: false
+tags: [converter, web, midi, drums, utility]
+versions:
+  - version: main @ 7790876
+    date: 2026-07-04
+    url: https://github.com/i-am-absent/xo-to-seqtrak/commit/779087637edf465f7de4595e7388d4483c3896b6
+    notes: No tagged releases; this is the latest commit.

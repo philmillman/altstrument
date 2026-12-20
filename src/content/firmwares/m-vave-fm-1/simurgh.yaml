@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: Simurgh
+summary: >-
+  Generative drone and field-recording instrument for the FM-1: thirty bird calls across seven valleys, a flock of up to six birds that sing and answer each other, and a drone shaped by wind and water.
+description: >-
+  Simurgh plays thirty bird recordings from the US National Park Service sound libraries, plus stream, forest, wind and market ambience. The keys play single calls, and the CHORUS page lets you pick up to six birds that take turns singing, with knobs for call rate, distance and the chance of a reply. Each of seven valleys sets a slowly changing chord, meter and flock; a drone with four algorithms (Silk, Reed, Glass and Choir), a pulse, echoes of the calls and synthesized train and jet sounds sit under the birds. USB MIDI notes 48 to 77 trigger the birds. It starts muted and plays only its built-in sounds; it cannot load projects or samples from other firmware. The author asks that it be used indoors only, so the recordings do not disturb wild birds. The board support code comes from felucca-bsp, and the package includes the Felucca update loader. The release notes warn that switching firmware made the previous firmware's saved projects look empty until a backup was restored, so back up first.
+status: active
+authors:
+- name: du-song
+  url: https://github.com/du-song
+source: https://github.com/du-song/fm1-simurgh
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  AGPL-3.0-only covers the original code. The board support files (bsp/, src/device.c, src/app.ld) are MPL-2.0, adapted from felucca-bsp; tools/lz4blk.py and tools/package.py stay GPL-3.0-only from Felucca; the package includes three Apache-2.0 JieLi AC79 SDK files. The recordings are public domain (National Park Service Yellowstone and Rocky Mountain sound libraries) or CC0 1.0 (the market recording); assets/field.csv lists the recordist and source of each. None are non-commercial or no-derivatives.
+homepage: https://github.com/du-song/fm1-simurgh#readme
+based_on: m-vave-fm-1/felucca-bsp
+distribution: download
+install_notes: >-
+  Download simurgh.fwsc from the release and install it with a Felucca-compatible installer; the Simurgh-FM1.zip holds the same file with the credits and licences. The author tested round trips from Simurgh to stock V15 and back, and to SiZhu SZ51 and back, on a physical FM-1 over USB MIDI. The firmware ID is FM-1_730004, which older tools show as FM-1_730. Back up the unit before switching firmware: Simurgh cannot read other firmware's projects or samples, and in the author's test the earlier firmware's slots looked empty until the backup was restored. Recovery is the FM-1's mask-ROM boot mode and M-VAVE's V15 package.
+brick_risk: false
+tags: [synth-engine, ambient, drone, generative, sampler, midi, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/du-song/fm1-simurgh/main/doc/media/github.png
+  alt: Pixel-art banner reading SIMURGH, FM-1 / THIRTY BIRDS, with a belted kingfisher calling in front of a full moon over a mountain lake at dusk
+  credit: du-song
+  source_url: https://github.com/du-song/fm1-simurgh#readme
+  first_party: true
+versions:
+- version: 1.0.0
+  date: 2026-12-20
+  url: https://github.com/du-song/fm1-simurgh/releases/tag/v1.0.0
+  notes: First release, with the thirty bird calls, seven valleys, the CHORUS flock page and the Felucca update loader.

@@ -1,0 +1,33 @@
+device: yamaha-seqtrak
+name: S49 MK2 to SEQTRAK bridge
+kind: tool
+summary: C++ program for a headless Raspberry Pi that hosts a Native Instruments KOMPLETE KONTROL S49 MK2 and a SEQTRAK on a USB hub, relays MIDI between them and maps the S49's knobs and function buttons to SEQTRAK controls.
+description: >-
+  It ports an existing Python research project on the S49 MK2's USB protocol to C++ with hidraw and libusb for the keyboard's HID and LCD interfaces and ALSA raw MIDI for both devices. The router passes MIDI and SysEx through and turns knobs and Function buttons into the SEQTRAK's default control change assignments on channel 1.
+  The LCDs show only a static test frame, and light guide and LED feedback from the SEQTRAK, the jog wheel and a step sequencer UI are not implemented; an internal step sequencer engine is scaffolding only. A dry-run mode reads the hardware and prints what it would send. Test programs probe HID input, LCD packets and SEQTRAK blocks and names.
+  The README says it was tested on a Raspberry Pi Zero W and a Pi 4, and lists a phased bring-up. It links a YouTube video of the bridge running; the README is in English and Japanese.
+status: active
+authors:
+  - name: hiroakiha-ux
+    url: https://github.com/hiroakiha-ux
+source: https://github.com/hiroakiha-ux/S49mk2RaspbellyPiZero
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement. It builds on a Python research project for the S49 MK2 whose code is not in the repository. include/seqtrak_sound_data.h holds sound names generated from Yamaha's Data List.
+distribution: source-only
+install_notes: >-
+  Build with CMake on the Pi, add udev rules for the keyboard's hidraw and USB interfaces, check the port names with amidi -l and run s49mk2_bridge --dry-run before the live run. The README suggests keeping the SEQTRAK's volume low for the first live run. It sends MIDI to the unit and writes no firmware.
+brick_risk: false
+tags: [controller, midi, usb-midi, raspberry-pi, sysex, display]
+video:
+  url: https://youtu.be/JYyXQgCoOQ0
+  title: "Raspberry PiでS49 MK2からSEQTRAKを操作してみた. #seqtrak  #kompletekontrol"
+  credit: hiro1966
+  first_party: true
+  found_via: https://github.com/hiroakiha-ux/S49mk2RaspbellyPiZero
+versions:
+  - version: main @ f8f4409
+    date: 2026-08-11
+    url: https://github.com/hiroakiha-ux/S49mk2RaspbellyPiZero/commit/f8f44092de6118e2e8a1ea999c7e34d6e9de4078
+    notes: No tagged releases; this is the latest commit.

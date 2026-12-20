@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+kind: tool
+name: FM-1 Wi-Fi Link kit
+summary: >-
+  Source kit that adds on-device Wi-Fi setup and Ableton Link to FM-1 firmware built on fm1-base. An Auto command converts a copy of a project's source, or a coding agent can port it by hand. Experimental; needs the firmware's source.
+description: >-
+  The kit holds the Wi-Fi screens, a password editor, four saved networks, reconnect, Link discovery and a sample-timed beat follower, written as headers for an fm1-base app, plus an example app. The radio and protocol come from fm1-base. A command, fm1-link auto, takes the source folder or GitHub URL of a firmware and works on temporary copies: it builds the original and the changed firmware, runs the host test suites, exercises Wi-Fi and a simulated Link peer, measures how the notes land against the peer's beat, checks memory and the package layout, and writes a new project folder with a development image and a report. It never flashes a device. The result adds a panel opened with GLO and SEL, where LOCAL keeps playback independent and SHARED follows the peer's transport, with tempo edits both ways. Auto handles only some fm1-base projects that are GPL or MPL-2.0 or MIT licensed and have a standard layout. Other projects need a manual port, for which the repository has a developer guide, a memory-fit checker and an instruction file for coding agents. A compiled .fwsc cannot be converted. The README says to test on hardware, as simulation cannot confirm real Wi-Fi or timing, and notes that Auto runs the target project's build scripts on your computer, so only trusted sources should be used. A firmware that includes Link is distributed as GPL-3.0-only as a whole.
+status: active
+authors:
+- name: GregCLR
+  url: https://github.com/GregCLR
+source: https://github.com/GregCLR/fm1-link
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. dist/ keeps the upstream notices of fm1-base (MPL-2.0 files, with Apache-2.0 and BSD-2-Clause parts) and the Link code, which is GPL-3.0-only. The README tells users to check their rights to each firmware and its assets before distributing builds.
+homepage: https://github.com/GregCLR/fm1-link
+distribution: download
+install_notes: >-
+  Download FM1-Link.zip from the release page and unzip it; the README gives two routes, a coding agent working from AGENTS.md or the Auto command in a terminal. Both need Python 3.11 or newer, Git, a C compiler and the PI32V2 toolchain, set up as SETUP.md describes. The kit changes only a copy of the source you give it and produces a development firmware that you install yourself. The README says to back up the instrument first, because the build writes its Wi-Fi record to flash. Nothing in the kit writes to the FM-1.
+brick_risk: false
+tags: [sdk, wifi, ableton-link, sync, midi, python, experimental]
+versions:
+- version: 0.1.0
+  date: 2026-12-19
+  url: https://github.com/GregCLR/fm1-link/releases/tag/v0.1.0
+  notes: First release, the FM1-Link.zip kit with the Auto command, agent guide, Wi-Fi and Link source, example and memory checks.

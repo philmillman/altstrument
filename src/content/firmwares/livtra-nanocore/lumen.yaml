@@ -1,0 +1,34 @@
+device: livtra-nanocore
+name: Lumen OS
+summary: >-
+  Replacement screen interface for the NanoCore on top of its stock 1.2 sound engine, with a pedal-board home screen, a block editor, chain reordering, accent colours and automatic power-off, installed from a web page.
+description: >-
+  Rights warning: the patch file the installer uses, lumen-1.2.json, holds about 2 KB quoted from Livtra's 1.2 OS image, so that the installer can check and undo its changes. No complete firmware image is in the repository.
+  The home screen shows the eight effect blocks as pedals with meters, preset name, volume, battery and processor load. Blocks are edited three or six parameters at a time, swapped in the chain and switched on or off from the pedal, and presets load while the selector turns. Other additions are a save panel that asks before overwriting, a tuner, USB loopback and input gain settings, a choice of seven accent colours and a power-off timer. The sound engine is unchanged, so ToneCommand and the USB MIDI commands keep working. The site can also back up all presets to a file and restore chosen slots, without NAM captures or cabinet responses. The web installer's source is published; the 91 KB module it adds to the pedal is there only in compiled form.
+status: active
+authors:
+  - name: 28spawn
+    url: https://github.com/28spawn
+source: https://github.com/28spawn/lumen
+source_status: patcher-only
+license: GPL-3.0-only
+license_notes: >-
+  The README puts Lumen OS, its interface design and website under GPL-3.0, and the code headers say GPL-3.0-only. The USB and backup modules are adapted from jcuhnoio/re-nanocore under the MIT licence. The repository has no source for the compiled module in lumen-1.2.json.
+homepage: https://28spawn.github.io/lumen/
+distribution: browser-installer
+requires_stock: NanoCore firmware 1.2
+install_notes: >-
+  Use desktop Chrome or Edge on Windows or macOS, with audio cables removed and ToneCommand closed. The page backs up the pedal's OS partition, accepts only stock 1.2 or an earlier Lumen build, writes the patched partition and verifies it byte for byte; download the backup it offers. The README says the bootloader is never written, that stock 1.2 can be restored from the browser, and that switching the pedal on and off three times within 20 seconds enters update mode.
+brick_risk: false
+tags: [ui, patch, fx, web, presets, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/28spawn/lumen/main/assets/ui-home.png
+  alt: "Lumen OS home screen: IN and OUT meters, preset 12 BLUES at volume 70, pedal drawings for GATE, WAH, NAM, CAB, DELAY, VIBE, REVERB and EQ3, and a status line with battery, CPU and tuner"
+  credit: 28spawn
+  source_url: https://28spawn.github.io/lumen/
+  first_party: true
+versions:
+  - version: main @ 2155381
+    date: 2026-12-01
+    url: https://github.com/28spawn/lumen/commit/2155381f89c0bc4f06bb6068b33be623f9cf87a1
+    notes: No tagged releases; this is the latest commit. The changelog calls the current firmware build L17, which adds accent colours and lets pedals on an earlier Lumen build upgrade in place.

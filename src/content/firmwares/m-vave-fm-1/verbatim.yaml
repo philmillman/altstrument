@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: VERBATIM
+summary: >-
+  Speech synth for the FM-1 with a word on each of the 27 keys, spoken by a TMS5100 chip as emulated in MAME. 585 words, new ones on a hold of HOME, bends that turn the voice to gibberish, and an arpeggiator mode that sings the words.
+description: >-
+  The voice is a TMS5100 speech chip, the one in the 1978 Speak & Spell, rebuilt from MAME's emulation: a buzz or hiss goes through a 10-stage lattice filter and a frame of about 50 bits is read every 25 ms. The 585 words are the author's own data, spoken by the SVOX Pico text-to-speech program on GitHub's machines and coded into TMS5100 frames by an encoder in the repository, so none comes from Texas Instruments' ROMs. Holding HOME draws 27 new words from a chosen deck (sentence order, spelling, numbers, robot talk, creatures, sea and sky, kitchen or all), SEL repeats the words just played and holding it plays them backwards. PITCH, SPEED, VIBRATO and octave buttons change the voice, THROAT, MOUTH, VOICING and BITS change the chip, and GLITCH, STUTTER, BACKWARDS and BUZZ bend it. The envelope has one-shot, gate, freeze and loop modes. The 32-step sequencer and the arpeggiator say whichever words are on the keys, and the arpeggiator's NOTES mode sings each word on its notes in a chosen key and scale. It has a reverb, tempo echo, LFO, four lanes of recorded knob moves, nine voices and eight user slots. It is written on Dinghy, so it has MIDI clock sync, MIDI in and out, USB audio, FM-1 Mirror and a backup page, and reuses pages and effects from the author's ORRERY. Adding a word means editing the word list, running the words workflow on GitHub and running the encoder. The README says it was tested on a real FM-1.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/Verbatim
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. The chip emulation and its tables follow MAME's TMS5100 code, which is BSD-3-Clause (Frank Palazzolo, Couriersud, Jonathan Gevaryahu), and LICENSING.md reproduces that licence. The words were said by SVOX Pico (Apache-2.0), which is not in the firmware, and no word data comes from Texas Instruments' ROMs. LICENSING.md lists the fonts and the JieLi SDK files, which are read from the builder's own checkout.
+homepage: https://github.com/jaak-stjaaques/Verbatim
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Each release has an FM-1 package and three SMK-37 packages (standard, MKE and Elite) with a SHA256SUMS file. The README gives no install steps beyond the build, which is sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README warns it was tested on a real FM-1 and to use it at your own risk. Dinghy keeps a USB rescue mode and an install that can be repeated if cut off.
+brick_risk: false
+tags: [voice, speech, chiptune, synth-engine, sequencer, arpeggiator, scales, reverb, delay, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/Verbatim/main/docs/screenshots/home.png
+  alt: "VERBATIM HOME page: 27 words in three columns of nine, the first reading MY ANCIENT FATHER CRIES and on, with FATHER highlighted, under the label VERBATIM SENTENCE"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/Verbatim
+  first_party: true
+versions:
+- version: 0.0.1
+  date: 2026-12-20
+  url: https://github.com/jaak-stjaaques/Verbatim/releases/tag/v0.0.1
+  notes: First release, built from ORRERY 0.0.2's platform and pages, with 585 words and 9 voices.

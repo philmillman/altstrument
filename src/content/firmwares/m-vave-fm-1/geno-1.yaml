@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: GENO-1
+summary: >-
+  Six-voice genetic synth for the FM-1: 48 sound genes with lock, grow and plant editing, 100 factory sounds, a 64-step melody and call-and-response generator and a held-key arpeggiator.
+description: >-
+  Starts from a sound, such as a glass bell, and offers twelve branches that each change the sound differently with the GROW control; planting a branch makes it the start of the next twelve. A genes page exposes 48 values that can be locked one by one. There are 100 factory sounds in seven families and 28 user seed slots. The sequencer has three parts over 64 steps, a phrase generator that writes a call and a reply, and an arpeggiator that plays held chords without starting the transport. Version 19 lets parts A, B and C each use a different sound. SAVE keeps a sound only; patterns are lost at power-off. A browser version of the instrument runs the same sounds with its saves cleared on reload. The host, loader and board support derive from fm1-dock, itself built on Dinghy and the Felucca and SLOOP platform. The project says it is experimental full-firmware and is independent of M-VAVE.
+status: active
+authors:
+- name: Cyber Café
+  url: https://github.com/cybrcafe
+source: https://github.com/cybrcafe/geno-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and NOTICES.txt state GPL-3.0-only, with the LICENSE file the GPL-3.0 text. NOTICES.txt lists separately licensed parts: the Spleen font (BSD-2-Clause), Inter glyphs and the Terminus font (SIL OFL 1.1), the platform code credited to fm1-dock and Felucca, and Apache-2.0 JieLi SDK material.
+homepage: https://cybrcafe.github.io/geno-1/try/
+based_on: m-vave-fm-1/fm1-dock
+distribution: download
+install_notes: >-
+  Download GENO-1-v19.fwsc from the release, compare its SHA-256 with the published value and install it with the fm1-dock command-line installer (tools/fm1_install.py) as docs/FIRMWARE.md describes; a prior fm1-dock install is not needed. The guide says to back up the unit first, because writing firmware can erase sounds or leave the unit in update mode, and warns that a real interrupted-write recovery has not been tested. Holding OCT+ from before power-on starts a sine-only safe mode, and holding OCT- requests USB rescue; neither reinstalls stock. A v18-pre2 round trip to stock V15 passed on a physical FM-1 using the Firmware Hub restore tool, and the FM-1's mask-ROM boot mode is the fallback.
+brick_risk: false
+tags: [synth-engine, generative, sequencer, arpeggiator, sampler, emulator, web, midi]
+image:
+  url: https://raw.githubusercontent.com/cybrcafe/geno-1/main/docs/guide/home.png
+  alt: GENO-1 HOME screen in green on black, showing a DNA helix in a ring, sound F01 Glass Wake, branch 02, and Grow 0%, Mutate 23%, Space 38% and Voices 6
+  credit: Cyber Café
+  source_url: https://github.com/cybrcafe/geno-1#readme
+  first_party: true
+versions:
+- version: '19'
+  date: 2026-12-20
+  url: https://github.com/cybrcafe/geno-1/releases/tag/v19
+  notes: Parts A, B and C of the sequencer can each play their own factory preset or saved seed instead of following the main sound.
+- version: '18'
+  date: 2026-12-20
+  url: https://github.com/cybrcafe/geno-1/releases/tag/v18
+  notes: EDIT opens the 48-gene editor and SEL opens Grow. The release says it was tried on a physical FM-1.

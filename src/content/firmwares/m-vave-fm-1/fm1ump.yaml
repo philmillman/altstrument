@@ -13,14 +13,18 @@ source_status: open
 license: GPL-3.0-only
 license_notes: >-
   The README and LICENSING.md state GPL-3.0-only and LICENSE is the GPL-3.0 text. Dinghy's platform files keep their upstream notices. The USB-MIDI 2.0 code follows tusb_ump (MIT) in layout only, and the screen mirror module is MIT. The designburg logo under assets is all rights reserved and not under the GPL.
-homepage: https://github.com/atsushieno/fm1ump
+homepage: https://atsushieno.github.io/fm1ump/
 based_on: m-vave-fm-1/dinghy
-distribution: source-only
+distribution: browser-installer
 install_notes: >-
-  Build with ./build.sh (the JieLi toolchain and three AC79 SDK files, through Docker on macOS) and install the .fwsc with tools/fm1_install.py. No release is published. If the unit does not start, switch it on and press OCT- within 2 seconds to open the USB rescue, where another build can be installed. If macOS still lists the FM-1 as MIDI 1.0, remove it in Audio MIDI Setup and plug it in again.
+  Open the installer page in Chrome or Edge, connect the FM-1 by USB and press Install; the page always carries the latest build of main. To build it yourself, run ./build.sh (the JieLi toolchain and three AC79 SDK files, through Docker on macOS) and install the .fwsc with tools/fm1_install.py. No release is published. If the unit does not start, switch it on and press OCT- within 2 seconds to open the USB rescue, where another build can be installed. If macOS still lists the FM-1 as MIDI 1.0, remove it in Audio MIDI Setup and plug it in again.
 brick_risk: false
 tags: [usb-midi, midi, platform, controller]
 versions:
+  - version: main @ b927137
+    date: 2026-12-20
+    url: https://github.com/atsushieno/fm1ump/commit/b9271373af26e7affac282d7d2abbf095455012d
+    notes: No tagged releases; this is the latest commit. It adds CI and a browser installer page, which carries the latest build of main, and corrects the README to say that hosts without MIDI 2.0 see a USB-MIDI 1.0 device.
   - version: main @ 0dd87e6
     date: 2026-12-19
     url: https://github.com/atsushieno/fm1ump/commit/0dd87e60ad50db33939cfef5a977a899cbe439a2

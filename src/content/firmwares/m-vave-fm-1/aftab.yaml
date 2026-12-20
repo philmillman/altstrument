@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: AFTAB
+summary: >-
+  Four-lane groovebox for the FM-1 in the style of the Roland S-1 and SH-101: a synth with 2 to 7 voice unison, two FM lanes or FM plus a drone, 11 synthesised drums, a piano-roll sequencer, an arpeggiator and effects.
+description: >-
+  Lane A is a subtractive synth with saw, square, sub and noise, a low-pass filter, envelopes, two LFOs, a unison page (2 to 7 voices with detune) and a 128-slot sound bank. Lane B is a four-operator FM voice; lane C is a second FM voice or a harmonic drone with strings, drift and a vowel filter; lane D plays 11 drum sounds. The FM lanes share a 32-slot library with 16 slots free for your own sounds. A piano-roll sequencer, arpeggiator, shared reverb and delay, and a RESOURCES page that shows CPU and voice use complete it. Factory content is 30 sounds plus a minimal bank of 13 synth and 8 FM sounds. It keeps its own sounds and sequences and cannot read projects or samples from other firmware. The project page has a browser emulator, screenshots, a manual and a one-page cheat sheet. The firmware is built on fm1-base and the repository carries only the AFTAB folder, which is copied into an fm1-base checkout to build. The README and manual warn that newer-flash units, such as the UC25HQ80, may brick and advise flashing an older unit first.
+status: active
+authors:
+- name: saeen007
+  url: https://github.com/saeen007
+source: https://github.com/saeen007/AFTAB
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says the firmware as a whole is GPL-3.0 (LICENSE is the GPL-3.0 text, with no later-version wording). Files taken from fm1-base keep their MPL-2.0 headers and stay MPL-2.0. The manual-hosting pages use Barlow fonts under the SIL OFL 1.1.
+homepage: https://saeen007.github.io/AFTAB/
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Download aftab-1.0.2.fwsc from the release and flash it with your usual FM-1 tool after trying it in the browser emulator. The README and manual say to back up the stock firmware first and to flash an older unit first, because newer-flash units (UC25HQ80) may brick; they give no recovery steps. The FM-1's mask-ROM boot mode and M-VAVE's V15 package remain the fallback, and the device notes list which firmware knows the newer flash chip.
+brick_risk: false
+tags: [groovebox, synth-engine, fm, drone, sequencer, arpeggiator, drums, fx, emulator, web]
+image:
+  url: https://raw.githubusercontent.com/saeen007/AFTAB/main/docs/screens/02_rows.png
+  alt: AFTAB ROWS page with four lanes, A ACID SQUEAL, B BELL (FM 4 OPS), C DRONE (harmonic) and D 808 KIT, above four orange LEVEL A to D knobs set to 100, 60, 70 and 80
+  credit: saeen007
+  source_url: https://saeen007.github.io/AFTAB/
+  first_party: true
+versions:
+- version: 1.0.2
+  date: 2026-12-20
+  url: https://github.com/saeen007/AFTAB/releases/tag/v1.0.2
+  notes: Changing the synth preset no longer resets the tempo to 120. The package tags and details now describe AFTAB.
+- version: 1.0.1
+  date: 2026-12-20
+  url: https://github.com/saeen007/AFTAB/releases/tag/v1.0.1
+  notes: Both FM lanes now render on the chip's second core, which removes CPU spikes when poly chords, an FM lane and drums play together.

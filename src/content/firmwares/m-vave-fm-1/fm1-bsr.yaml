@@ -4,7 +4,7 @@ kind: tool
 summary: >-
   Windows app that revives an FM-1 with a black screen and no USB device, using a Raspberry Pi Pico wired to the FM-1's USB-C data pins; it backs up the flash and writes back the matching official V15 or V16.
 description: >-
-  A graphical wrapper around the recovery scripts and Transporter firmware of MvaveFM1Unbricker, which it vendors with one local patch that keeps waiting for the loader hand-off. The app walks through preparing the Pico, wiring D+, D- and ground, connecting to the chip, a double-read backup of the whole 1 MB flash, a dry run and the write, which covers only the firmware sectors (0x4000 to 0x92FFF for V15, up to 0xA8FFF for V16) and is verified sector by sector and by a full read-back. The Prepare step downloads the official firmware package and JieLi's loader on the user's PC, checks their SHA-256 values and builds the Pico firmware there, so neither is in the repository or the installer. From 1.2.0 the app reads the boot code from the backup and writes V16 to a unit that was ever updated to V16, where V15 would not start, and refuses V15 on such a unit. The boot code, Bluetooth data, sounds and settings are not written. The release says the V16 write was not yet tried on real hardware. Backups and logs go to a folder under Documents. The repository holds the app, an Inno Setup installer script, a wiring diagram and an illustrated guide.
+  A graphical wrapper around the recovery scripts and Transporter firmware of MvaveFM1Unbricker, which it vendors with one local patch that keeps waiting for the loader hand-off. The app walks through preparing the Pico, wiring D+, D- and ground, connecting to the chip, a double-read backup of the whole 1 MB flash, a dry run and the write, which covers the firmware sectors (0x4000 to 0x92FFF for V15, up to 0xA8FFF for V16) and is verified sector by sector and by a full read-back. The Prepare step downloads the official firmware package and JieLi's loader on the user's PC, checks their SHA-256 values and builds the Pico firmware there, so neither is in the repository or the installer. From 1.2.0 the app reads the boot code from the backup and writes V16 to a unit that was ever updated to V16, where V15 would not start, and refuses V15 on such a unit. From 1.3.0 it can also put the stock V15 boot code back, after asking, on a unit whose boot code was replaced, for example by m-bootloader, which removes m-bootloader. Bluetooth data, sounds and settings are not written. The release says the V16 write was not yet tried on real hardware. Backups and logs go to a folder under Documents. The repository holds the app, an Inno Setup installer script, a wiring diagram and an illustrated guide.
 status: active
 authors:
 - name: Swamp82
@@ -17,10 +17,14 @@ license_notes: >-
 based_on: m-vave-fm-1/fm1-unbricker
 distribution: download
 install_notes: >-
-  Run FM1-Unbrick-Setup.exe from the release on Windows 10 or 11; it is not code-signed, so SmartScreen warns, and the release page lists its SHA-256. Needs a Raspberry Pi Pico, a USB-C cable that can be cut or a breakout, and an FM-1 with a charged battery. The first Prepare step needs internet. The write touches only the firmware area and the app asks for a typed WRITE after a mandatory backup.
+  Run FM1-Unbrick-Setup.exe from the release on Windows 10 or 11; it is not code-signed, so SmartScreen warns, and the release page lists its SHA-256. Needs a Raspberry Pi Pico, a USB-C cable that can be cut or a breakout, and an FM-1 with a charged battery. The first Prepare step needs internet. The app asks for a typed WRITE after a mandatory backup. The write touches only the firmware area unless you also accept the offer to restore stock boot code (1.3.0 and later); an interrupted write can be run again, because the Pico reaches the chip's ROM boot mode.
 brick_risk: false
 tags: [flasher, loader, backup, utility]
 versions:
+- version: v1.3.0
+  date: 2026-12-19
+  url: https://github.com/Swamp82/FM1_BSR/releases/tag/v1.3.0
+  notes: Puts the stock V15 boot code back on a unit that already has V15 but whose boot code was replaced, for example by M-Flasher's m-bootloader. The app asks first, writes the firmware sectors that differ and then the four boot-code sectors, and checks each sector and the whole flash. The notes say it fixed the dark FM-1 that prompted it, and that an installed m-bootloader is removed.
 - version: v1.2.0
   date: 2026-12-18
   url: https://github.com/Swamp82/FM1_BSR/releases/tag/v1.2.0

@@ -1,0 +1,43 @@
+device: noise-engineering-univer-inter
+name: open-univer
+kind: tool
+summary: >-
+  Noise Engineering's open-source framework for writing custom Univer Inter firmware, with a hardware access layer, a MIDI-to-CV example firmware and Node.js build, flash and debug scripts.
+description: >-
+  Published by Noise Engineering, the module's maker, alongside equivalent frameworks for the Gamut Repetitor, Legio and Versio. It is a narrow extract of the company's
+  internal embedded library, lacerti, and holds a bare-metal hardware layer and scripts that download the ARM GCC toolchain, build, flash over
+  USB and stream a debug log over USB without a probe, with USB MIDI still working. The one example firmware is a monophonic MIDI-to-CV converter. The
+  repository does not contain the Univer Inter's own firmware, its configuration tool support or its expander protocol. It also carries instruction
+  files for coding agents.
+status: active
+authors:
+  - name: Noise Engineering
+    url: https://noiseengineering.us
+source: https://github.com/noiseeng/open-univer
+source_status: open
+license: MIT
+license_notes: >-
+  Per LICENSE.md, copyright 2019-2026 Noise Engineering.
+community:
+  - label: Noise Engineering Discord
+    url: https://discord.gg/QZsTDJGnmD
+distribution: source-only
+install_notes: >-
+  Needs Node 24 or newer. Fork and clone the repository, run npm i and npm run setup to fetch the toolchain, then npm run build
+  and npm run flash. For the first flash, or when a firmware has stopped, power off and unplug the module, hold the small white button on the
+  back while connecting USB, and release it. On Windows the bootloader needs the WinUSB driver, installed with Zadig. A build replaces the module's
+  own firmware and its saved configuration; the original firmware can be put back at any time from Noise Engineering's firmware
+  page, but not the configuration. Modifying the hardware or changing option bytes voids the warranty.
+brick_risk: false
+tags: [official, sdk, framework, cpp, stm32]
+image:
+  url: https://raw.githubusercontent.com/noiseeng/open-univer/main/images/univer.webp
+  alt: Black Univer Inter panel drawing with a USB B socket, MIDI in and out jacks and eight numbered output jacks with orange lights
+  credit: Noise Engineering
+  source_url: https://github.com/noiseeng/open-univer#readme
+  first_party: true
+versions:
+  - version: main @ dc0742e
+    date: 2026-12-08
+    url: https://github.com/noiseeng/open-univer/commit/dc0742e
+    notes: No tagged releases; this is the first and latest commit.

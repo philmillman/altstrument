@@ -1,0 +1,60 @@
+device: akai-mpc-live
+also_devices: [akai-mpc-sample]
+name: Hybridz
+summary: >-
+  Insert effect plug-in for standalone MPCs that tracks the notes of an instrument played into it and replays each one
+  on its own synth voice, in the style of a polyphonic tracking synth pedal, with 42 programs.
+description: >-
+  Hybridz listens to a guitar, bass, voice or keys signal every 5 ms, finds each note and its harmonics, and plays
+  them back on synth voices built from two oscillators, a filter, a mod matrix, an envelope follower, four effects,
+  three envelopes and two LFOs. Track modes are Full Range, Gtr Fast and Mono Bass. OSC A offers 100 waves, including
+  morphing tables, sample voices and ten slots each for the user's own WAV tables and samples. The BENT page has seven
+  circuit bends and there are 42 programs. The README describes it as styled after a synth pedal, and says its
+  tracking is a guess at the pedal's firmware. It lists a test of 0.2.0 on an MPC Key 61 with MPC OS 3.11.0.12, says
+  the CPU load on the MPC has not been measured, and says neither an MPC Sample nor a 64-bit MPC was used.
+status: active
+authors:
+  - name: GreasyCratez
+    url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/Hybridz
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez. The README says all DSP is original and that every wave, table and
+  sample in Content/ is synthesized by the author's own script (tools/make_content.py, MIT), with nothing sampled from
+  elsewhere. The skin fonts are under the SIL Open Font License (tools/fonts). The README says the CC map is the pedal
+  maker's.
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the
+  folder GreasyCratez - VST - Hybridz from the release's mpc-sdk zip into a folder named VST2 Plugins at the root of
+  an MPC drive and restart, then add it as an insert effect under External VST Plugins > GreasyCratez > Hybridz. Feed
+  it one clean, dry instrument at a time. Your own WAV tables and samples go in Content/User Tables and Content/User
+  Samples inside the plugin folder and load on the next start. On an MPC Sample it runs as a Knob FX and needs
+  firmware 1.4.0 or later with Custom Plug-In Support on under MIDI Config > Dev Enhancements (Beta); install through
+  the microSD card in SD Card Access mode. Delete the folder to remove it.
+brick_risk: false
+tags: [plug-in, effect, synth-engine, polyphonic, filter, wavetable, pedal-style]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/Hybridz/main/docs/screenshots/hybridz.png
+  alt: >-
+    Hybridz's PEDAL page: a white pedal with four colour-ringed encoders and three footswitches, beside LEVEL, TRACKER
+    and FILTER cards showing Sens, Comp, Octave, Chrom, Type, Freq and other values
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/Hybridz#readme
+  first_party: true
+versions:
+  - version: v0.2.0
+    date: 2026-12-19
+    url: https://github.com/GreasyCratez/Hybridz/releases/tag/v0.2.0
+    notes: Adds a new 3D pedal skin and larger touch keys; sound and parameters are unchanged.
+  - version: v0.1.2
+    date: 2026-12-13
+    url: https://github.com/GreasyCratez/Hybridz/releases/tag/v0.1.2
+    notes: Fixes the knobs so they follow a preset picked in the MPC's PRESET menu.
+  - version: v0.1.1
+    date: 2026-12-10
+    url: https://github.com/GreasyCratez/Hybridz/releases/tag/v0.1.1
+    notes: First release, tested on an MPC Key 61.

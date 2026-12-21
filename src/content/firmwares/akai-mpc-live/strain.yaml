@@ -1,0 +1,70 @@
+device: akai-mpc-live
+name: Strain
+summary: >-
+  Instrument plug-in for standalone MPCs that stretches a WAV 1x to 1000x with a Paulstretch-style spectral engine and
+  lets you play the result from pads or a keyboard, with up to eight voices.
+description: >-
+  Strain loads a WAV and stretches it from 1x to 1000x, with FFT size from 1K to 64K and five analysis windows setting
+  how smeared the result is. Up to eight voices play the stretch at their own pitch from the pads or a keyboard.
+  Spectral stages cover harmonics, tonal and noise balance, an octave mixer, ratio mix, spread and a compressor,
+  followed per voice by pitch shift, frequency shift, a filter and an eight-band free filter. A browser reads the
+  MPC's drives, a Strain Samples folder is listed near the top, and eight factory samples and 12 programs are
+  included. The README says the engine is the author's own implementation of the published Paulstretch algorithm, with
+  no code copied from it or from PaulXStretch. It does not run on the MPC Sample. The README lists tests on an MPC Key
+  61, the latest for 0.3.6 on MPC OS 3.11.0.12, and says 0.3.7 only adds a tile and an icon and has not been on an
+  MPC.
+status: active
+authors:
+  - name: GreasyCratez
+    url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/Strain
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez, and covers the code, skin and the eight factory samples, which the
+  README says are synthesized from code with no recordings. The algorithm is Paulstretch by Nasca Octavian Paul, which
+  the author implemented from the published description. The Paul window follows the public-domain paulstretch_python.
+  The README says no code comes from Paulstretch or from PaulXStretch (GPL v3), and none from MPC firmware or
+  Steinberg's VST SDK. Fonts used to draw the skin images are under the SIL OFL, Bitstream Vera or DejaVu licences and
+  are not in the plug-in.
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support, accept the
+  warning and restart. Copy the folder GreasyCratez - VST - Strain from the release's mpc-sdk zip into a folder named
+  VST2 Plugins at the root of an MPC drive and restart. One folder serves both 32-bit and 64-bit MPCs, and the OpenMPC
+  Plugin Manager can install it too. Add a Plugin track and pick it under External VST Plugins. For your own samples,
+  make a folder called Strain Samples at the top level of a drive. The MPC Sample loads effects only, so Strain, an
+  instrument, does not run there. Delete the folder to remove it.
+brick_risk: false
+tags: [plug-in, sampler, polyphonic, filter, drone, synth-engine]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/Strain/main/docs/screenshots/strain.png
+  alt: >-
+    Strain's main page with a green waveform display and range markers, transport keys, a row of spectral stage
+    switches, and knobs for stretch, FFT size, window, level, start, end, playhead and direction
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/Strain#readme
+  first_party: true
+versions:
+  - version: v0.3.7
+    date: 2026-12-21
+    url: https://github.com/GreasyCratez/Strain/releases/tag/v0.3.7
+    notes: Adds a Sounds mode tile and a Track Edit icon. Sound, parameters and Q-Links unchanged.
+  - version: v0.3.6
+    date: 2026-12-17
+    url: https://github.com/GreasyCratez/Strain/releases/tag/v0.3.6
+    notes: Two factory programs no longer lean left, via a small per-program balance trim, and a refreshed skin.
+  - version: v0.3.5
+    date: 2026-12-14
+    url: https://github.com/GreasyCratez/Strain/releases/tag/v0.3.5
+    notes: Choosing a preset in the MPC's preset menu now moves the on-screen knobs to match.
+  - version: v0.3.3
+    date: 2026-12-06
+    url: https://github.com/GreasyCratez/Strain/releases/tag/v0.3.3
+    notes: New defaults (1x stretch, 2K FFT, retrigger playhead) that play the loaded sample before smearing it.
+  - version: v0.3.2
+    date: 2026-12-05
+    url: https://github.com/GreasyCratez/Strain/releases/tag/v0.3.2
+    notes: First public release.

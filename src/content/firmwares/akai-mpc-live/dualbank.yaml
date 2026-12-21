@@ -1,0 +1,64 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: DualBank
+summary: >-
+  Dual resonant filter bank effect plug-in for standalone MPCs, with envelope, LFO, FM, AM and feedback. The repo also
+  ships DualBank SC Send, a companion plug-in that feeds four sidechain channels.
+description: >-
+  This entry covers two plug-ins from one repo. DualBank 2 is an insert effect with two 12 dB filters described as
+  LTC1060-style, drive, an ADSR, an envelope follower, an AR-gated VCA, an LFO, FM, AM, feedback and four sidechain
+  inputs. Its pages are FILTERS, ENV LFO, PATCH, BENT and CALIB, and the BENT page holds circuit-bend style controls.
+  The README says the design is based on the Filterbank 2 owner's manual published by Sherman. DualBank SC Send goes
+  on a kick or hat track and sends that audio to sidechain channel SC 1 to 4. The pair exchange sidechain audio
+  through a small temporary file. The README lists DualBank 2 0.3.3 as tested on an MPC Key 61 with MPC OS 3.10.1.12,
+  and says the 64-bit MPCs, the MPC Sample and the sidechain on the Sample are untested. The companion has its own
+  tags; its latest, 0.1.5, is not yet tried on an MPC.
+status: active
+authors:
+  - name: GreasyCratez
+    url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/DualBank
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez, and covers both plug-ins. The README says all DSP is original and
+  that the design follows the published Sherman Filterbank 2 manual, with no affiliation to the hardware's makers.
+  Skin fonts Barlow Semi Condensed and Sedgwick Ave are under the SIL OFL (tools/fonts).
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Take the
+  folders GreasyCratez - VST - DualBank SC Send and GreasyCratez - VST - DualBank 2 out of the mpc-sdk zips of their
+  two releases, put them in a folder named VST2 Plugins on an MPC drive, then restart. Both appear as insert effects.
+  Delete the folders to remove them. The two plug-ins pass sidechain audio through a shared file in /dev/shm or /tmp,
+  the only place they write outside their own folders. On an MPC Sample DualBank 2 runs as a Knob FX with six knobs,
+  needing firmware 1.4.0 or later with Custom Plug-In Support on under MIDI Config > Dev Enhancements (Beta); copy it
+  over the microSD card in SD Card Access mode.
+brick_risk: false
+tags: [plug-in, effect, filter, sidechain, lfo, modulation, emulator]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/DualBank/main/docs/screenshots/dualbank-2.png
+  alt: >-
+    DualBank 2's FILTERS page styled as a silver rack unit, with rows of knobs for Filter 1, Filter 2, Input and
+    Output and a column of touch switches on the right
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/DualBank#readme
+  first_party: true
+versions:
+  - version: v0.3.4
+    date: 2026-12-14
+    url: https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.4
+    notes: The Greasy.wtf mark replaces the old logo on the panel; sound unchanged.
+  - version: v0.3.3
+    date: 2026-12-14
+    url: https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.3
+    notes: Selecting a preset in the MPC's preset menu now moves the on-screen knobs to match.
+  - version: v0.3.2
+    date: 2026-12-07
+    url: https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.2
+    notes: Level-matched so switching the effect on no longer jumps in volume against the dry signal.
+  - version: v0.3.1
+    date: 2026-12-05
+    url: https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.1
+    notes: First tagged release of DualBank 2; knobs redrawn in the shape and colours of the hardware, screen only.

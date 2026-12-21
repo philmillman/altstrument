@@ -1,0 +1,65 @@
+device: akai-mpc-live
+name: HyperNova
+summary: >-
+  Instrument plug-in for standalone MPCs: a polyphonic synthesizer in the style of a Supernova II with three
+  oscillators, multimode filters, three envelopes, two LFOs, an arpeggiator and seven effects.
+description: >-
+  HyperNova is a Supernova II-style polyphonic synthesizer. It has three oscillators with square, saw and double-saw
+  shapes, virtual sync, skew, formant and hardness, ring modulation, FM into oscillator 3 and noise. The filter has
+  low-pass, band-pass and high-pass modes at 12, 18 and 24 dB, plus nine dual and resonant types. The voice also has
+  three envelopes, two LFOs, a modulation matrix for each oscillator, unison of 2 to 8 voices, portamento and an
+  arpeggiator synced to the MPC tempo. Seven effects come in 19 configurations. The factory programs are not included:
+  a ROM import reads the user's own Supernova II OS EPROM images and builds banks A to D, E to H and two drum banks,
+  and without it there is a single Init program. The README says it contains no ROM data. Versions 0.1.5, 0.2.0 and
+  0.2.1 are listed as tried on an MPC Key 61 with MPC OS 3.10.1.12; the newest release, 0.2.2, has no listed hardware
+  test.
+status: active
+authors:
+  - name: GreasyCratez
+    url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/HyperNova
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez. The README says all code was written for the project, the zip
+  inflater follows RFC 1951, and no ROM or other data from the original instrument is included; the factory programs
+  come only from EPROM images the user supplies. The skin font Barlow Semi Condensed is under the SIL OFL.
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the
+  folder GreasyCratez - VST - HyperNova from the release's mpc-sdk zip into a folder named VST2 Plugins at the root of
+  an MPC drive and restart, then pick it under External VST Plugins on a plugin track. It does not run on the MPC
+  Sample. Delete the folder to remove it. For the factory programs the user must supply their own Supernova II OS
+  EPROM images (zip or 1 MB bin files), put them in a ROMs folder, push PROGRAM three times to reach the ROM page,
+  choose the file with Q-Link 1 and touch import rom. The import writes outside the plug-in's folder: a banks.dat file
+  in ROMs/HyperNova, plus a preset folder for each bank under MPC Documents/Plugin Presets/Instruments/ on the drive
+  holding the plug-in.
+brick_risk: false
+tags: [plug-in, synth-engine, emulator, polyphonic, arpeggiator, filter, presets]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/HyperNova/main/docs/screenshots/hypernova.png
+  alt: >-
+    HyperNova's PROGRAM page, a blue panel with a program name display, bank and prog arrow keys, eight knobs
+    including volume, polyphony and detune, and voice-mode buttons
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/HyperNova#readme
+  first_party: true
+versions:
+  - version: v0.2.2
+    date: 2026-12-21
+    url: https://github.com/GreasyCratez/HyperNova/releases/tag/v0.2.2
+    notes: Adds a Sounds mode tile and a Track Edit icon; sound, parameters and Q-Links are unchanged.
+  - version: v0.2.1
+    date: 2026-12-15
+    url: https://github.com/GreasyCratez/HyperNova/releases/tag/v0.2.1
+    notes: "Skin only: the envelope sliders use fewer animation frames to keep the skin image under the size limit."
+  - version: v0.2.0
+    date: 2026-12-14
+    url: https://github.com/GreasyCratez/HyperNova/releases/tag/v0.2.0
+    notes: Adds an FX Stereo tab with pan sync, pan effects, balance and output width; fixes the Init pan and restores FX Morph and dry levels from the ROM banks.
+  - version: v0.1.6
+    date: 2026-12-05
+    url: https://github.com/GreasyCratez/HyperNova/releases/tag/v0.1.6
+    notes: First GitHub release, with 32-bit and 64-bit packages and a plain folder for the SDK layout.

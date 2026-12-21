@@ -6,10 +6,10 @@ description: >-
   Runs NeuralAmpModelerCore (Steven Atkinson, MIT) inside MPC's own plugin host and draws its pages on the MPC touchscreen with
   Q-Link control. The signal path is mono: input gain, noise gate, the capture, a bass/mid/treble tone stack, a cab impulse
   response, a pitch shifter of plus or minus 24 semitones, delay, reverb and output gain. A2 slimmable captures run at their Lite
-  size by default, which the author measured at about 13% of one core on a Key 37, while full-size and A1 captures need more
-  than the CPU allows beside MPC. A browser lists the .nam files in the models folder with favourites, recent and a delete that
-  moves files to a recycle folder. A TONE3000 tab downloads captures straight onto the device after you sign in on a phone
-  through a small web page the plugin serves on port 8090. The plugin was developed and measured on an MPC Key 37; on an MPC Sample
+  size by default, which the author measured at about 13% of one core on a Key 37 with the cab, pitch, delay and reverb on, while a
+  standard A1 capture with everything on averages about 45%, and a capture that stays over 70% of the block is bypassed. A browser lists the .nam files in the models folder with favourites, recent and a delete that
+  moves files to a recycle folder. A TONE3000 tab downloads captures straight onto the device after you sign in with a code that you
+  enter at tone3000.com/activate on a phone or computer, and the plugin serves a small web page on port 8090. The plugin was developed and measured on an MPC Key 37; on an MPC Sample
   it shows its own screen page when the draw handler addin is installed and is added to a project with the rack addin. The README
   says the project is not affiliated with Akai, inMusic, Neural Amp Modeler or TONE3000 and was built with Claude Code.
 status: active
@@ -35,6 +35,14 @@ install_notes: >-
 brick_risk: false
 tags: [fx, emulator, ui, platform]
 versions:
+  - version: v1.3.0
+    date: 2026-12-21
+    url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/nam-vst-v1.3.0
+    notes: Moves the pitch shifter in front of the gate and the capture, so drop tunings sound like a downtuned guitar. Lowers the CPU use of the default A2 Lite capture to about 10% of a Key 37 core and makes the cab impulse response about 7 times cheaper.
+  - version: v1.2.0
+    date: 2026-12-21
+    url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/nam-vst-v1.2.0
+    notes: Adds NEON code that cuts CPU use sharply (A1 standard from 102% to 39% of a Key 37 core), bypasses a capture that stays over 70% of the block, and signs in to TONE3000 with a code entered on tone3000.com/activate.
   - version: v1.1.2
     date: 2026-11-16
     url: https://github.com/jacob-sabella/mpc-vst-nam/releases/tag/nam-vst-v1.1.2

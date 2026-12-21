@@ -1,0 +1,40 @@
+device: m5stack-cardputer
+name: M2MIDI
+summary: >-
+  Bluetooth LE MIDI keyboard firmware for the Cardputer ADV that plays notes from its own keys or from an external
+  4x10 matrix keyboard built on shift registers.
+description: >-
+  The firmware makes the Cardputer ADV a BLE MIDI controller, built with the Control Surface library. Notes come from
+  the built-in keyboard, from an optional external button matrix scanned through a 74HC595 and two 74HC165 shift
+  registers, or from both. An on-screen menu sets octave, velocity, BLE transmit power, MIDI channel and the note
+  source, and the screen shows the current note, BLE status and battery level. Leaving play mode sends All Notes Off.
+  The README, written in Russian with English and Chinese versions, says it targets the Cardputer ADV and was not
+  tested on the original Cardputer, and includes the wiring for the matrix keyboard.
+status: active
+authors:
+  - name: art-8bit
+    url: https://github.com/art-8bit
+source: https://github.com/art-8bit/m2midi
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README states GPL-3.0-or-later and gives the dependency on the GPL Control Surface library as the reason; the
+  LICENSE file is the GPL version 3 text.
+distribution: download
+requires_stock: Cardputer ADV
+install_notes: >-
+  Flash the merged image from the release, or from the release folder in the repository, to address 0x0 with esptool
+  or M5Burner, or build with PlatformIO and upload over USB. The image includes the bootloader and partition table of
+  the Cardputer ADV's ESP32-S3, so it replaces the whole app set on the device. Bluetooth MIDI shows up in MIDI apps
+  as a BLE MIDI port, not in the operating system's Bluetooth list.
+brick_risk: false
+tags: [midi, ble-midi, keyboard, esp32-s3, open-source]
+versions:
+  - version: v1.0.3
+    date: 2026-12-21
+    url: https://github.com/art-8bit/m2midi/releases/tag/v1.0.3
+    notes: Reads all ten columns of the external matrix through two cascaded 74HC165 chips and no longer needs an external inverter.
+  - version: v1.0.0
+    date: 2026-12-21
+    url: https://github.com/art-8bit/m2midi/releases/tag/v1.0.0
+    notes: First public release; restores BLE advertising on arduino-esp32 4.x.

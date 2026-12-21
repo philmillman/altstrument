@@ -1,0 +1,44 @@
+device: m-vave-fm-1
+name: AERIAL
+summary: >-
+  Synth for the FM-1 that the Wi-Fi in the air plays (called ETHER before 0.3.0): the radio counts frames, signal, noise, channel use and errors on one channel, and an eight-slot mod matrix turns them into scale-locked notes and sound changes.
+description: >-
+  The FM-1's Wi-Fi receiver listens to one channel without joining a network or sending anything. Its five readings, plus an LFO, a random source and a crackle source, feed eight matrix slots that choose which note a step plays, the step division, the chance that a step sounds or stays silent, noise bursts, the filter, a crusher, the delay and the reverb. Notes stay in one of eleven scales or eleven chords, rooted on the key pressed, and fall on the steps of AERIAL's own clock or a MIDI clock followed over USB, the TRS jack or Bluetooth. On its own tempo it sends MIDI clock to USB and Bluetooth, and passes incoming MIDI on to the other outputs. The voice has nine oscillator types with a resonant filter and envelope, 27 presets sit on the keys, and the landing page draws the readings as a drifting landscape of points in four views and six palettes. Each random throw is either tonal or a radio throw of short noise ticks. Version 0.2.0 added a connections page for Bluetooth MIDI devices, the USB role and the MIDI channel. The repository also holds a separate measuring firmware, the probe, that shows the raw Bluetooth and Wi-Fi radio numbers. It is built on fm1-base and the README calls 0.x a beta whose saved-patch format may still change. The project was renamed in 0.3.0 because another firmware already used the name ETHER; the old repository address forwards to ejtb76/aerial, and installing 0.3.0 over 0.2.0 keeps the patch and presets.
+status: active
+authors:
+- name: Presethead
+  url: https://github.com/ejtb76
+source: https://github.com/ejtb76/aerial
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSE state GPL-3.0-only, with fm1-base's files keeping their own licences. Every sound is synthesized.
+homepage: https://ejtb76.github.io/aerial/
+distribution: browser-installer
+install_notes: >-
+  Open the installer page in Chrome or Edge with the FM-1 on USB. An interrupted install carries on when you press Install again, and the same page has Back to the stock firmware, or you can install any other firmware. Each release also attaches a .fwsc for The Firmware Hub and the command-line installer. AERIAL keeps its patch, 27 presets and Wi-Fi record in flash outside the firmware, which another firmware may erase.
+brick_risk: false
+tags: [synth-engine, generative, sequencer, midi, usb-midi, ble-midi, fx, web, emulator]
+image:
+  url: https://raw.githubusercontent.com/ejtb76/aerial/master/app/site/img/screen.png
+  alt: AERIAL's landing page on a black screen, a landscape of blue and orange points seen at an angle, with the title AERIAL, the note A2, tempo 110, and A PENTA MIN at the bottom
+  credit: Presethead
+  source_url: https://ejtb76.github.io/aerial/
+  first_party: true
+versions:
+- version: 0.3.1
+  date: 2026-12-20
+  url: https://github.com/ejtb76/aerial/releases/tag/v0.3.1
+  notes: Same firmware as 0.3.0; the project site's screenshot and tagline now say AERIAL.
+- version: 0.3.0
+  date: 2026-12-20
+  url: https://github.com/ejtb76/aerial/releases/tag/v0.3.0
+  notes: Renamed from ETHER to AERIAL, with a new splash. Random throws are now tonal or radio throws of short noise ticks, and noise bursts follow a short decay.
+- version: 0.2.0
+  date: 2026-12-20
+  url: https://github.com/ejtb76/aerial/releases/tag/v0.2.0
+  notes: Released as ETHER. Random throws are more ambient, MIDI clock and Start/Stop go out over USB and Bluetooth, a connections page is added, and the landing page has four views and six palettes.
+- version: 0.1.0
+  date: 2026-12-12
+  url: https://github.com/ejtb76/aerial/releases/tag/v0.1.0
+  notes: First release, as ETHER.

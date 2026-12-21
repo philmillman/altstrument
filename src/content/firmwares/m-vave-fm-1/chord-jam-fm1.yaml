@@ -1,0 +1,53 @@
+device: m-vave-fm-1
+name: Chord Jam FM-1
+summary: >-
+  Chord-band firmware for the FM-1: pick one of 12 genres and a small band plays a verse, lift, chorus and bridge from an
+  island of chords while chord keys and scale-locked melody keys let you play along, with endless and pattern modes.
+description: >-
+  Twelve genres (pop, rock, ballad, funk, hip hop, bossa, reggae, house, disco, jazz, country, blues) each have three grooves
+  with their own band and tempo, and eight chord progressions. The band plays sections that change who plays and how loud,
+  with drum fills into each section, a bass that walks into the next chord and a short tune in the chorus. The lower keys
+  play the chords of the key and the upper keys a melody that stays in the scale, with pitch bend and vibrato on two knobs.
+  EDIT rolls another progression, SEQ starts an endless mode in which the band changes chords, grooves and keys by itself,
+  and pattern pages give a step grid for drums, bass and chords. Sounds are Felucca's synth engines and its FM6 engine, a
+  sampled kit and twelve sampled instruments, with reverb, delay and a speaker setting. It takes MIDI clock and MIDI in and
+  sends USB audio. It is Dinghy 0.6 with a new app. The README calls it a hobby beta and says it was tried on one real
+  FM-1 with the newer flash chip, installed over two other firmwares and played, and not yet installed straight from M-VAVE's
+  firmware, on the older chip or after a cut-off update.
+status: active
+authors:
+- name: winniegotmilk
+  url: https://github.com/winniegotmilk
+source: https://github.com/winniegotmilk/ChordJam-FM1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file and README give GPL-3.0-only, as the Dinghy platform requires. The sampled drums and instruments are cut
+  from GeneralUser GS (its licence v2.0, free for any use); LICENSING.md repeats the soundfont author's caveat that the author
+  cannot be fully certain of the origin of every sample and tells builders to replace the three sample tables for material
+  of known origin. No soundfont file is in the repository. The name Chord Jam and the artwork's look stay with the author,
+  and the separate Chord Jam web app is not covered.
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Download chordjam-0.1.1.fwsc from the release and run python3 tools/fm1_install.py chordjam-0.1.1.fwsc with the FM-1 on USB
+  (it needs mido and python-rtmidi, shows the package and asks before writing). It has package identity FM-1_251 and works
+  with both flash chips. Another firmware installs over it as usual, and the Firmware Hub has a Back to official V15 button.
+  If it hangs at start, holding OCT- while switching on starts the update loader only. The update loader never writes the
+  first 16 KiB of flash; the cut-off-update behaviour was tested only against a simulated flash. It saves settings at
+  0xFC000 and patterns at 0xF4000, so other firmwares' settings in those sectors can be reset.
+brick_risk: false
+tags: [groovebox, chords, sequencer, drums, synth-engine, sampler, fx, generative, midi, usb-audio]
+image:
+  url: https://raw.githubusercontent.com/winniegotmilk/ChordJam-FM1/main/docs/screens/tour.png
+  alt: >-
+    Four Chord Jam screens in a hand-drawn style with fruit characters on an island: a bossa in C major playing Am7, a
+    melody over it, endless mode, and a drum step-grid page
+  credit: winniegotmilk
+  source_url: https://github.com/winniegotmilk/ChordJam-FM1
+  first_party: true
+versions:
+- version: 0.1.1
+  date: 2026-12-20
+  url: https://github.com/winniegotmilk/ChordJam-FM1/releases/tag/v0.1.1
+  notes: Beta pre-release whose only change from 0.1.0 is the package identity, now FM-1_251, which no other firmware on the Firmware Hub uses.

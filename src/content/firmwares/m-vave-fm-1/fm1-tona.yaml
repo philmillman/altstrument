@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+name: fm1-tona
+summary: >-
+  Groovebox firmware for the FM-1 written in Rust, running tonband audio nodes on eight tracks with a per-track effect
+  rack, performance effects, hardware EQ, a scene-based song mode and a built-in four-scene demo groove.
+description: >-
+  A no_std Rust firmware that drives a vendored copy of the tonband audio library (0.2.2, with an opt-in mcu-lite
+  feature for small targets) as five starter engines on eight tracks: a sampler kit, a polyphonic pad, a drum machine,
+  a bass synth and a four-operator FM voice. It has a per-track effect rack, chorus, plate reverb, ping-pong delay, 12
+  live punch-in effects, tape saturation, a six-band master EQ on the chip's EQ block, a lookahead limiter, parameter
+  locks, a Euclidean pattern page, an arpeggiator, a song arranger, an oscilloscope and a spectrum display. It
+  keeps the ideas and a starter project from the author's earlier RP2350 sampler firmware. The build script expects the
+  PI32v2 Rust toolchain and an fm1-rust checkout, and produces an .fwsc package. The README reports tests on a computer
+  and runs in the fm1-emu emulator, and says nothing about trying it on an FM-1. The repository has one commit and no
+  releases, and it was created on 2026-12-21.
+status: active
+authors:
+- name: domenukk
+  url: https://github.com/domenukk
+source: https://github.com/domenukk/fm1-tona
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement. The vendored tonband library under vendor/tonband
+  carries its own MIT and Apache-2.0 licence files.
+distribution: source-only
+install_notes: >-
+  Build with scripts/build-fm1.sh flash-storage, which needs the PI32v2 Rust toolchain and an fm1-rust checkout at the
+  paths the script sets, and flash the resulting fm1-tona.fwsc with M-Flasher or another FM-1 updater. The README says
+  projects use two checksummed 4 KiB flash slots and that SAVE only works on a real FM-1. It does not describe a way
+  back; M-VAVE's V15 package and the usual FM-1 recovery tools restore the original firmware.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, drums, fx, rust, arpeggiator]
+versions:
+- version: main @ 1d6c68c
+  date: 2026-12-21
+  url: https://github.com/domenukk/fm1-tona/commit/1d6c68c3a0c229ee413686b81522fc18d1cbf582
+  notes: No tagged releases; this is the latest commit.

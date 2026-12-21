@@ -1,0 +1,43 @@
+device: m-vave-smk-37
+name: SF2 Player SMK-37
+summary: >-
+  SoundFont player firmware for the SMK-37 Pro, Elite and MKE-P37 with 16 built-in sounds, 24 voices, effects, and
+  a page that converts your own SF2 files and uploads them over USB. Tested in a simulator only.
+description: >-
+  Plays 16 factory sounds cut down from the FluidR3 GM SoundFont and has 160 KB of space for sounds of your own, which
+  the browser page meus-sons.html converts from an SF2 file and sends over USB. It plays 24 notes at once, can layer or split
+  two sounds on the keyboard, and has attack, decay, sustain, release, filter cutoff and resonance, a filter envelope and
+  vibrato saved per sound. Effects are four reverbs, chorus, delay, a three-band equaliser, a compressor and a limiter.
+  The knobs, faders, pads and buttons are mapped to these, and MIDI comes in over USB and the keyboard's MIDI connector. The
+  firmware is built on fm1-base and felucca-bsp with the knobs remapped. The README is in Portuguese and says the firmware has
+  run in a simulator but not yet on a real keyboard. Reading a USB stick, opening an SF2 file directly and Bluetooth are listed
+  as missing.
+status: active
+authors:
+  - name: fabiohrsi-wq
+    url: https://github.com/fabiohrsi-wq
+source: https://github.com/fabiohrsi-wq/sf2-player-smk37
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENCAS/LEIA.md lists the parts. The player, effects, screens, converter and pages are MPL-2.0; base/ is fm1-base and
+  felucca-bsp under MPL-2.0 with parts under GPL-3.0-only and Apache-2.0 (base/LICENSING.md). The 16 factory sounds are
+  cut and re-encoded from FluidR3 GM by Frank Wen, which the file lists as MIT. Three unmodified files from JieLi's AC79
+  SDK (Apache-2.0) are committed under sdk/, one of them the SDK's own boot loader, and the factory bank is a binary
+  file in the repository. Sounds you convert yourself keep their own licence.
+homepage: https://github.com/fabiohrsi-wq/sf2-player-smk37#readme
+distribution: source-only
+requires_stock: SMK-37 Pro, Elite or MKE-P37, with M-VAVE's original firmware and M-UPGRADE kept to go back
+install_notes: >-
+  No release exists yet. The GitHub Actions workflow named compilar, or compilar.sh on Linux or WSL, builds one .fwsc
+  per model, and paginas/instalar.html writes it from Chrome or Edge. The README tells you to download M-VAVE's original
+  firmware and the M-UPGRADE updater first, because that is how the keyboard goes back to stock, and says the firmware
+  does not write the calibration area. If a write stops, the keyboard waits in update mode and the install can be
+  repeated. Holding OCTAVE- and OCTAVE+ for five seconds enters the chip's recovery mode.
+brick_risk: false
+tags: [sampler, synth-engine, fx, reverb, presets, midi, usb-midi]
+versions:
+  - version: main @ 2c6185f
+    date: 2026-12-20
+    url: https://github.com/fabiohrsi-wq/sf2-player-smk37/commit/2c6185f
+    notes: No tagged releases; this is the latest commit. The publish workflow builds a release from a v1.0 tag.

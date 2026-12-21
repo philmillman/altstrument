@@ -1,0 +1,42 @@
+device: m-vave-smk-37
+name: SMK-37 MIDI 2.0
+summary: >-
+  Experimental firmware that turns the SMK-37 Pro or Elite into a USB MIDI 2.0 controller with high-resolution
+  controls, MIDI-CI program names and a Bluetooth LE MIDI 2.0 preview.
+description: >-
+  Over USB the keyboard appears as a MIDI 2.0 device that sends Universal MIDI Packets and exposes three function
+  blocks for keys, pads and controllers, falling back to USB MIDI 1.0 on hosts without MIDI 2.0. Velocity comes from the timing
+  of each key's two contacts, the pads send polyphonic pressure, and the wheels and encoders send high-resolution values.
+  The < and > buttons step through a synth's programs by name through MIDI-CI Property Exchange and show the name on
+  the screen. The pads light in a colour that follows how hard they are hit. The Bluetooth part follows a draft of the
+  Bluetooth LE MIDI 2.0 specification and is a preview. The author tested one Pro and one Elite with MIDI 2.0 hosts and has not
+  tried the MIDI 1.0 fallback. Some Elites sold from late 2026 have a different flash chip and are untested. The README
+  says AI coding agents wrote the firmware under the author's direction.
+status: active
+authors:
+  - name: Pete Brown
+    url: https://github.com/Psychlist1972
+source: https://github.com/Psychlist1972/smk37-midi2
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is MIT for the code written for the project. Files based on M-VAVE's SMK-37 Open are GPL-3.0-only with M-VAVE's
+  linking exception, and files adapted from JieLi's AC79 SDK are MIT and Apache-2.0 (THIRD_PARTY_NOTICES.md). The
+  README says ready-made packages are not published, because a package combines M-VAVE's GPL code with JieLi's prebuilt
+  libraries that come without source, until that is cleared with M-VAVE. No firmware image is committed.
+homepage: https://github.com/Psychlist1972/smk37-midi2/blob/main/docs/install.md
+distribution: source-only
+requires_stock: SMK-37 Pro or Elite with M-VAVE's original firmware
+install_notes: >-
+  Build the package yourself, one per model, and install it with Julius Vitkauskas's M-Flasher. The guide has you back up
+  the whole flash first and install m-bootloader, so that holding SEQ REC at power-on always starts download mode,
+  then write the .fwsc, which keeps the bootloader and never writes the factory data. M-VAVE's firmware can be put back from
+  M-Flasher at any time. M-VAVE's own updates restore M-VAVE's bootloader, so m-bootloader must be installed again after
+  one. The Pro package on an Elite makes it report itself as a Pro until the backup is restored.
+brick_risk: false
+tags: [midi, usb-midi, ble-midi, controller-mode, velocity, bluetooth]
+versions:
+  - version: main @ eb233f7
+    date: 2026-12-21
+    url: https://github.com/Psychlist1972/smk37-midi2/commit/eb233f7
+    notes: No tagged releases; this is the latest commit, which tunes Bluetooth transmit power, the send buffer and diagnostics.

@@ -1,0 +1,38 @@
+device: m-vave-smk-37
+name: SMK-37 Pro MorningDAW
+kind: tool
+summary: >-
+  Lua controller scripts that let an SMK-37 Pro on stock firmware drive the MorningDAW digital audio workstation, with
+  transport, pan, volume and track navigation, plus a Linux ALSA launcher. Release candidate, not yet checked on hardware.
+description: >-
+  Scripts for MorningDAW's Controller API 1 that use the keyboard's stock firmware 1.16 with its Preset 4. The main
+  controller handles transport with LEDs that follow the DAW, track navigation, pan from the second knob bank and operating
+  modes, and a second Master script passes the musical input and can add volume control from the knobs and faders. Knobs
+  and faders pick a value up only when moved past the on-screen one, so parameters do not jump. Experimental shift transport
+  and clip stage options are off until switched on. A Linux helper and launcher set up the ALSA route and check it. The
+  documentation is in Russian. It describes the 1.0.0-rc.1 candidate and says the full physical acceptance of it is still open,
+  and that the automated tests do not confirm hardware behaviour.
+status: active
+authors:
+  - name: mabobylev
+    url: https://github.com/mabobylev
+source: https://github.com/mabobylev/smk37-morningdaw
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no licence file and the README makes no licence statement.
+distribution: source-only
+requires_stock: SMK-37 Pro on stock firmware 1.16, Preset 4
+install_notes: >-
+  Build the script packages and the candidate archive with build_packages.py and release/build_candidate.py, import the
+  .mdscript files in MorningDAW's Controllers settings, and choose the keyboard's ports by hand. The docs advise a separate test
+  project and writing down the existing controller assignments first. On Linux the standard launcher is installed with
+  launcher/install_standard.py, which builds a helper and checks it against a pinned SHA-256. The keyboard's firmware is
+  not changed.
+brick_risk: false
+tags: [controller-mode, scripting, midi, python]
+versions:
+  - version: main @ db8f251
+    date: 2026-12-20
+    url: https://github.com/mabobylev/smk37-morningdaw/commit/db8f251
+    notes: No tagged releases; this is the latest commit, which documents the 1.0.0-rc.1 candidate.

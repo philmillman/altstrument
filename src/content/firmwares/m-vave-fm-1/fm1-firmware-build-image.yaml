@@ -4,7 +4,7 @@ kind: tool
 summary: >-
   Signed, reproducible container images that run JieLi's closed Linux x86-64 compiler on a Mac or other non-x86 host when building FM-1 firmware. They hold only glibc and the C++ runtime, and you mount your own copy of the toolchain.
 description: >-
-  JieLi's clang for the AC79's pi32v2 CPU is a Linux x86-64 binary, so build setups on other machines run it in a linux/amd64 container. This repository publishes two minimal images built from Wolfi packages: a plain one with no shell, for builds that start a container per tool call, and one with busybox added, for builds that keep a container running and exec each tool in it, as fm1-base does. Both run as a non-root user and are about 5 MB compressed. The toolchain itself is not in the images and is mounted from the user's own copy, so nothing of JieLi's is redistributed. The images are signed keyless by the repository's workflow with build provenance and an SBOM, can be rebuilt byte for byte from the lock files, and are refreshed every five days from Wolfi's newest packages after a vulnerability scan. The README tells builds to pin an image by digest and lists the current digests in images.lock. The README thanks the authors of Felucca, fm1-base and GHOULBOX, whose builds it serves.
+  JieLi's clang for the AC79's pi32v2 CPU is a Linux x86-64 binary, so build setups on other machines run it in a linux/amd64 container. This repository publishes three images. Two are minimal and built from Wolfi packages: a plain one with no shell, for builds that start a container per tool call, and one with busybox added, for builds that keep a container running and exec each tool in it, as fm1-base does. They are about 5 MB compressed and do not hold JieLi's toolchain, which is mounted from the user's own copy, so nothing of JieLi's is redistributed. The third, llvm, is about 60 MB compressed and carries the open pi32v2-llvm toolchain and the three AC79 SDK files a firmware package takes, so a build downloads nothing from JieLi. All run as a non-root user. The images are signed keyless by the repository's workflow with build provenance and an SBOM, can be rebuilt byte for byte from the lock files, and are refreshed every five days from Wolfi's newest packages after a vulnerability scan. The README tells builds to pin an image by digest and lists the current digests in images.lock. The README thanks the authors of Felucca, fm1-base and GHOULBOX, whose builds it serves.
 status: active
 authors:
 - name: Drew Robinson
@@ -20,6 +20,10 @@ install_notes: >-
 brick_risk: false
 tags: [sdk, utility, platform, open-source]
 versions:
+- version: main @ d34eaab
+  date: 2026-12-20
+  url: https://github.com/ocean/fm1-firmware-build-image/commit/d34eaab04252916d9e2508204d56fb821f0623aa
+  notes: No tagged releases; this is the latest commit. Since the previous row the commits add an llvm image that holds the open pi32v2-llvm toolchain and the SDK's package files, so a build downloads nothing from JieLi, and rebuild the images from Wolfi's newest packages.
 - version: main @ bdb617e
   date: 2026-12-09
   url: https://github.com/ocean/fm1-firmware-build-image/commit/bdb617e16d4c7154e4ab477e83fa1bf4f1232716

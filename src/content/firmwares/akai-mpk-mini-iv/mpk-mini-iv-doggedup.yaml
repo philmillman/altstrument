@@ -1,0 +1,51 @@
+device: akai-mpk-mini-iv
+name: MPK mini IV DoggedUp
+summary: >-
+  Replacement application firmware for the MPK mini IV with a 16-track looper, chord pads in 103 styles, a generator,
+  mod-wheel MIDI effects and analog clock in and out through an optional internal mod.
+description: >-
+  The keyboard becomes a MIDI performance sequencer. It holds 16 patterns of 16 tracks, each track on its own MIDI
+  channel over USB and DIN, with record, overdub, undo, per-track lengths and pattern switching on the bar. The 16
+  chord pads draw on 35 scales, 103 styles and six voicings. A generator writes parts on a Euclidean, straight or
+  syncopated rhythm, and Mutate and Evolve vary them. The mod wheel can play one effect per track, such as strum,
+  octaver, echo, ratchet, trance gate or bloom, and an edit page changes pitch, velocity, length, swing and other
+  values across all tracks. Clock in and out jacks at 1, 2, 4 or 24 PPQN need a small mod: two jacks wired to the
+  TE1 header, which is the chip's SWD debug port, with protection parts, described in docs/CLOCK-MOD.md. Everything
+  else works on an unmodified keyboard. The README says build 0.17 was tried on the author's keyboard only, and the
+  controls may still change. Akai's bootloader is kept and never written; the release holds only the app part, and a
+  script reads Akai's stock image from Akai's public installer to assemble the full image on your computer. The
+  repository states that it holds no Akai firmware.
+status: active
+authors:
+  - name: Gianducaconte
+    url: https://github.com/Gianducaconte
+source: https://github.com/Gianducaconte/MPK-mini-IV-DoggedUp
+source_status: open
+license: MIT
+license_notes: >-
+  GitHub reports no license because the LICENSE file adds a list of third-party licences after the MIT text. The
+  project is MIT. TinyUSB (MIT), Artery's AT32F402/405 headers (BSD-3-Clause), Arm CMSIS headers (Apache-2.0) and the
+  Barlow font glyphs (SIL OFL 1.1) keep their own licences.
+distribution: download
+requires_stock: "1.41"
+install_notes: >-
+  Needs Python 3.11 or later with hidapi, mido and python-rtmidi. Run tools/get_stock_firmware.py to fetch and check
+  Akai's stock image, back up the keyboard's programs with tools/mpk_backup.py, then build the full image from the
+  release's app package with tools/mkimage.py. Dry-run it with tools/mpk_flash.py, put the keyboard in update mode
+  (hold SHIFT and UNDO while plugging in USB) and flash with --write. Every flash erases the stored programs and
+  patterns. The docs say Akai's bootloader is never written and that a failed flash is fixed by entering update mode
+  again; "flash stock --write" returns the keyboard to Akai's firmware. The clock mod needs opening the keyboard and
+  voids its warranty.
+brick_risk: false
+tags: [sequencer, looper, midi, chords, arpeggiator, performance, clock-sync, open-source, flasher]
+image:
+  url: https://raw.githubusercontent.com/Gianducaconte/MPK-mini-IV-DoggedUp/main/docs/img/screens/home-playing.png
+  alt: Orange dot-matrix home screen showing chord name A Neo Soul 1, pattern 3, track 5, tempo 122 and a loop progress bar
+  credit: Gianducaconte
+  source_url: https://github.com/Gianducaconte/MPK-mini-IV-DoggedUp#readme
+  first_party: true
+versions:
+  - version: v0.17
+    date: 2026-12-20
+    url: https://github.com/Gianducaconte/MPK-mini-IV-DoggedUp/releases/tag/v0.17
+    notes: First public release; adds bloom and pick effects on the mod wheel, bars per track and an edit page.

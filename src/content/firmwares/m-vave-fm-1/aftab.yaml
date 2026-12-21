@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: AFTAB
 summary: >-
-  Four-lane groovebox for the FM-1 in the style of the Roland S-1 and SH-101: a synth with 2 to 7 voice unison, two FM lanes or FM plus a drone, 11 synthesised drums, a piano-roll sequencer, an arpeggiator and effects.
+  Four-lane groovebox for the FM-1 in the style of the Roland S-1 and SH-101: a synth with 2 to 7 voice unison, a bass lane, an FM lane or a drone, 11 synthesised drums, a piano-roll sequencer, an arpeggiator and effects.
 description: >-
-  Lane A is a subtractive synth with saw, square, sub and noise, a low-pass filter, envelopes, two LFOs, a unison page (2 to 7 voices with detune) and a 128-slot sound bank. Lane B is a four-operator FM voice; lane C is a second FM voice or a harmonic drone with strings, drift and a vowel filter; lane D plays 11 drum sounds. The FM lanes share a 32-slot library with 16 slots free for your own sounds. A piano-roll sequencer, arpeggiator, shared reverb and delay, and a RESOURCES page that shows CPU and voice use complete it. Factory content is 30 sounds plus a minimal bank of 13 synth and 8 FM sounds. It keeps its own sounds and sequences and cannot read projects or samples from other firmware. The project page has a browser emulator, screenshots, a manual and a one-page cheat sheet. The firmware is built on fm1-base and the repository carries only the AFTAB folder, which is copied into an fm1-base checkout to build. The README and manual warn that newer-flash units, such as the UC25HQ80, may brick and advise flashing an older unit first.
+  Lane A is a subtractive synth with saw, square, sub and noise, a low-pass filter, envelopes, two LFOs, a unison page (2 to 7 voices with detune) and a 128-slot sound bank. Lane B is a mono bass voice with 16 sounds; lane C is a four-operator FM voice or a harmonic drone with strings, drift and a vowel filter; lane D plays 11 drum sounds. The FM voice uses a 32-slot library with 16 slots free for your own sounds. A piano-roll sequencer, arpeggiator, shared reverb and delay, and a RESOURCES page that shows CPU and voice use complete it. Factory content is 30 sounds plus a minimal bank of 13 synth and 8 FM sounds. It keeps its own sounds and sequences and cannot read projects or samples from other firmware. The project page has a browser emulator, screenshots, a manual and a one-page cheat sheet. The firmware is built on fm1-base and the repository carries only the AFTAB folder, which is copied into an fm1-base checkout to build. The README and manual warn that newer-flash units, such as the UC25HQ80, may brick and advise flashing an older unit first.
 status: active
 authors:
 - name: saeen007
@@ -17,16 +17,31 @@ homepage: https://saeen007.github.io/AFTAB/
 based_on: m-vave-fm-1/fm1-base
 distribution: download
 install_notes: >-
-  Download aftab-1.0.2.fwsc from the release and flash it with your usual FM-1 tool after trying it in the browser emulator. The README and manual say to back up the stock firmware first and to flash an older unit first, because newer-flash units (UC25HQ80) may brick; they give no recovery steps. The FM-1's mask-ROM boot mode and M-VAVE's V15 package remain the fallback, and the device notes list which firmware knows the newer flash chip.
+  Download aftab-1.3.0.fwsc from the release and flash it with your usual FM-1 tool after trying it in the browser emulator. The README and manual say to back up the stock firmware first and to flash an older unit first, because newer-flash units (UC25HQ80) may brick; they give no recovery steps. The FM-1's mask-ROM boot mode and M-VAVE's V15 package remain the fallback, and the device notes list which firmware knows the newer flash chip.
 brick_risk: false
 tags: [groovebox, synth-engine, fm, drone, sequencer, arpeggiator, drums, fx, emulator, web]
 image:
   url: https://raw.githubusercontent.com/saeen007/AFTAB/main/docs/screens/02_rows.png
-  alt: AFTAB ROWS page with four lanes, A ACID SQUEAL, B BELL (FM 4 OPS), C DRONE (harmonic) and D 808 KIT, above four orange LEVEL A to D knobs set to 100, 60, 70 and 80
+  alt: AFTAB LANES page with four lanes, A ACID SQUEAL, B BELL, C DRONE switched off and D 808 KIT, each with a step row and level bar, above four orange LEVEL A to D knobs set to 100, 60, 70 and 80
   credit: saeen007
   source_url: https://saeen007.github.io/AFTAB/
   first_party: true
 versions:
+- version: 1.3.0
+  date: 2026-12-21
+  url: https://github.com/saeen007/AFTAB/releases/tag/v1.3.0
+  notes: >-
+    Lane B becomes a mono bass voice (saw or square with a sub oscillator, a 24 dB resonant filter, 16 sounds, glide and legato), with a bass feel page and a bass motion page. FM now lives on lane C only. Adds 8 song slots that each store a full copy of the groove.
+- version: 1.2.0
+  date: 2026-12-21
+  url: https://github.com/saeen007/AFTAB/releases/tag/v1.2.0
+  notes: >-
+    Holding HOME on the lanes page puts the selected lane's own HOME knobs on the four knobs. SEQ page 2 gets RANDOM in place of MUTE, since muting now lives on the lanes page.
+- version: 1.1.0
+  date: 2026-12-21
+  url: https://github.com/saeen007/AFTAB/releases/tag/v1.1.0
+  notes: >-
+    Adds a startup sound, live FX on the lanes page (hold HOME and a black key for filter sweeps and reverb or delay throws), a perform view with per-lane mute from HOME plus F, G, A or B, and a step-recording switch (hold SEQ and tap REC). The sun page moves to a long press of GLO.
 - version: 1.0.2
   date: 2026-12-20
   url: https://github.com/saeen007/AFTAB/releases/tag/v1.0.2

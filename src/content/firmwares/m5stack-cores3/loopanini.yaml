@@ -1,0 +1,25 @@
+device: m5stack-cores3
+name: Loopanini
+summary: Single-track audio looper for the M5Stack CoreS3 with an AMY synth and sampler, a four-level mixer, USB audio out and USB and DIN MIDI.
+description: >-
+  Loopanini is an Arduino sketch that turns a CoreS3 with an M5Stack ModuleAudio into an audio looper. It records and overdubs a loop of up to 16 seconds in PSRAM, with undo, clear and a time machine capture, and plays it back next to a synth and sampler built on the AMY library across four channels. A mixer with Int, Ext, Loop and All levels, a limiter per channel and a beat stutter sit on a five-screen touch interface. MIDI comes in over USB as a device, from keyboards on a Module USB v1.2 host, and over DIN through a Unit MIDI. The CoreS3's own USB-C port also appears as a class-compliant, output-only USB audio device. The repository carries a firmware plan, the pin budget for stacking the three modules, patches for the vendored USB Host Shield library and host-side tests.
+status: active
+authors:
+  - name: wozlol
+    url: https://github.com/wozlol
+source: https://github.com/wozlol/loopanini
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement. It vendors the USB Host Shield Library 2.0, whose source headers grant the GPL version 2 or later, with the author's patches applied.
+distribution: source-only
+requires_stock: M5Stack CoreS3 with a ModuleAudio (switch B), a Module USB v1.2 and a Unit MIDI on Port B
+install_notes: >-
+  Open loopanini/loopanini.ino in the Arduino IDE with the CoreS3 board selected, USB Mode set to USB-OTG (TinyUSB) and USB CDC On Boot disabled, then upload over USB-C. On the Module USB v1.2 only the G5 SS and G35 INT switches are on. The repository has no release builds, and the sketch replaces whatever app is on the CoreS3. The ESP32-S3 can be reflashed from download mode, entered by holding the reset button.
+brick_risk: false
+tags: [looper, synth-engine, sampler, midi, usb-midi, usb-audio, usb-host, mixer, esp32-s3]
+versions:
+  - version: main @ 45070f7
+    date: 2026-09-28
+    url: https://github.com/wozlol/loopanini/commit/45070f75af146d8b0c7fa6d1e3230dab0c8f811d
+    notes: No tagged releases; this is the latest commit.

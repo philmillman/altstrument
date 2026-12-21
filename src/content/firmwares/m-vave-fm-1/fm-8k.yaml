@@ -1,0 +1,27 @@
+device: m-vave-fm-1
+name: FM-8K
+summary: >-
+  Two-part virtual analog synth for the FM-1 in the style of a late-1990s super-saw synthesizer, with 64 factory presets, two arpeggiators, two step sequencers, a mixer and a browser installer.
+description: >-
+  Source note: the repository has no source tree to browse. It commits each revision only as a zip of the firmware sources and M-VAVE's unchanged FM-1 SDK, and a browser installer page built from revision 46 on the author's Windows machine. The README says the installer was built from the revision 46 zip with that zip as the corresponding source, and the installer's firmware (471,604 bytes, SHA-256 e771fbef) matches the hash the README gives. Two parts, A and B, each carry their own sound, arpeggiator and 16 to 64 step sequence and share six voices, one chorus and delay bus, and optional reverb, phaser and flanger. The sound engine has super-saw oscillators; the PRESETS encoder picks factory presets 1 to 64 or INIT starting points 65 to 100, and ALGORITHM picks the part. A mixer page sets level, pan and mute for each part. MIDI over USB, DIN and Bluetooth addresses the parts on channels 1 and 2, with MIDI clock and MMC. SAVE writes individual sounds or complete setups into the 16 MEMORY slots. Revision 46 switches a part's arpeggiator off when a preset loads and stores arp settings with each saved sound, which older firmware cannot read. The kit is built on M-VAVE's open FM-1 application, and the author says it is independent of Roland and of the OberVave firmware whose navigation it imitates. The README says the build has not been confirmed on an FM-1.
+status: active
+authors:
+- name: TheUnlovedKid
+  url: https://github.com/TheUnlovedKid
+source: https://github.com/TheUnlovedKid/fm1-fm8k-firmware
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md inside the zip: GPLv3 only for the application sources, with M-VAVE's linking exception for the FM-1 binary SDK. The repository itself has no top-level LICENSE file. The binary SDK (libfm1_engine.a) is M-VAVE's, redistributable for FM-1 devices only. The recovery image the installer embeds is the licensed M-VAVE FM-1_015.fwsc (Apache-2.0, 699,956 bytes, git blob ce49cc15), which matches exactly. THIRD_PARTY.md lists Open303, DaisySP, MSFA, emu2149 and other parts under their own licences.
+homepage: https://theunlovedkid.github.io/fm1-fm8k-firmware/
+based_on: m-vave-fm-1/fm1-open
+distribution: browser-installer
+install_notes: >-
+  Open the installer page in Chrome or Edge on a computer, choose Connect device and use the Device update tab. The page is M-VAVE's standard FM-1 workbench, so it shows the firmware as V14 and describes the original FM-1; the same page can restore M-VAVE's V15. Its SHA-256 is 4d5f18e0e5f166a994fec9622b61b10a523c1b5ca49bae645c657fa0be1465a5. The package identity is FM-1_8000014. Back up projects, samples and DX7 banks first, because revision 46 keeps the revision 42 setup format and cannot read records saved by revisions 43 and 44. The release is marked a pre-release and the README says the installer has not yet been confirmed on a unit. Recovery is the FM-1's mask-ROM boot mode and M-VAVE's V15 package.
+brick_risk: false
+tags: [synth-engine, oscillator, arpeggiator, sequencer, fx, midi, ble-midi, usb-midi, presets]
+versions:
+- version: '46'
+  date: 2026-12-20
+  url: https://github.com/TheUnlovedKid/fm1-fm8k-firmware/releases/tag/v46
+  notes: Pre-release with the browser installer. Switches the arpeggiator off when a preset loads, saves arp settings with each sound, and keeps the two-step numerical knob edits from revision 45.

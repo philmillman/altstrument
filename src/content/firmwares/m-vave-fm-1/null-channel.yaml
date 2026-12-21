@@ -10,8 +10,8 @@ description: >-
   repeats it, OCT jumps somewhere by chance with an eye-catch, eight pages shape the sound and the picture, and SAVE
   keeps one state. No recordings are used. The screen text is in English and Japanese, with manuals in both. The
   README says version 1.0 keeps only its own settings and reads nothing another firmware saved, so a backup of the
-  stock firmware's data is advised first. It builds on fm1-base and felucca-bsp. The repository has no release yet and
-  its linked project site returned 404 on 2026-12-16, so it can be built from source only for now.
+  stock firmware's data is advised first. It builds on fm1-base and felucca-bsp. Release 1.0 attaches the package
+  files, and the project site and its install page answered on 2026-12-21.
 status: active
 authors:
 - name: hacha
@@ -25,13 +25,12 @@ license_notes: >-
   the Japanese lines were drawn from Noto Sans JP into bitmaps. The AC79 SDK files are read from the builder's own
   checkout (Apache-2.0).
 homepage: https://github.com/hacha/nullchannel
-distribution: source-only
+distribution: browser-installer
 install_notes: >-
-  Build with build.sh (JieLi toolchain and AC79 SDK needed) and write the package with install.sh over USB, or use
-  the project's install page in Chrome or Edge once its site is up; the README links that page and a release
-  package, and neither existed on 2026-12-16. A host simulator and browser emulator build from the
-  same source. The README advises backing up what the stock firmware saved first. fm1-base's installer can restore
-  M-VAVE's firmware.
+  Open the project's install page in Chrome or Edge, connect the FM-1 by USB and let it write the package, or download
+  nullchannel-1.0.fwsc from the release. From a clone, install.sh builds the firmware (JieLi toolchain and AC79 SDK
+  needed) and writes it over USB. A host simulator and browser emulator build from the same source. The README advises
+  backing up what the stock firmware saved first. fm1-base's installer can restore M-VAVE's firmware.
 brick_risk: false
 tags: [ambient, generative, performance, synth-engine, emulator, ui]
 image:
@@ -41,19 +40,7 @@ image:
   source_url: https://github.com/hacha/nullchannel
   first_party: true
 versions:
-- version: main @ 97a18d8
-  date: 2026-12-18
-  url: https://github.com/hacha/nullchannel/commit/97a18d8cf5023a1bcb2d2e1673ca2c9a5be48d82
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits make the screen reader read the screen out in English, give the firmware the name NULL CHANNEL with its space on the .rfm1 and the crash and safe-mode screens, and update the README and front pages.
-- version: main @ 9532d0c
-  date: 2026-12-18
-  url: https://github.com/hacha/nullchannel/commit/9532d0c29915ed177b97d0f12c0cdd02c53be037
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits make REC a single press whose section length is drawn by lot, add a GLO setting that shows a small line of English under the screen's words, add a K3 control that bends the top of the picture sideways, and move the story-form setting from GLO to SEQ."
-- version: main @ 8b16bff
-  date: 2026-12-17
-  url: https://github.com/hacha/nullchannel/commit/8b16bff7caf4dcc7a0f8c14b0cd9d0467f0693ee
-  notes: "No tagged releases; this is the latest commit. Since the previous row the commits add a sixth kind of programme to every channel, a fifth hour called the rerun, and a REC that catches a bar or two from the moment it is pressed and keeps it as a section."
-- version: main @ 88dad6e
-  date: 2026-12-15
-  url: https://github.com/hacha/nullchannel/commit/88dad6e2c7379350a3c2a5ba6c2f73f0eb040e00
-  notes: No tagged releases; this is the latest commit. The README calls it version 1.0.
+- version: "1.0"
+  date: 2026-12-21
+  url: https://github.com/hacha/nullchannel/releases/tag/v1.0
+  notes: First tagged release, with .fwsc, .rfm1 and app .bin packages and a checksum file. The release page has only a changelog link; the tag sits on the 18 December commit 97a18d8. Later commits add the Firmware Hub's card and verify file and drop the screen reader from the texts.

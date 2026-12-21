@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: Blop (pabiz fork)
+summary: >-
+  Fork of the Blop one-finger chord firmware that adds MIDI clock sync over the TRS jack, a recordable chord loop that follows
+  MIDI Start, Stop and Continue, 40 sounds and 18 drum patterns.
+description: >-
+  Starts from Blop 1.1.0 and adds eight releases, 1.1.1 to 1.2.4. MIDI clock is read from the TRS jack as well as USB, and the
+  tempo holds against jitter. A chord loop of one to eight bars is recorded with REC, closes on the bar line, can be overdubbed
+  and is saved with the settings. It follows the host's transport: Start plays it from bar 1 at the first clock, Stop stops
+  it and Continue resumes on the next bar. Other additions are a fifth VINTAGE sound family, a snare page with snare and
+  clap rows, eight more drum patterns and a delay whose time glides to the tempo. The README is in French and still calls
+  the firmware a prototype never tested on a real FM-1. The overview page by the fork's author lists it as 1.2.4 with MIDI sync.
+status: active
+authors:
+  - name: pabiz
+    url: https://github.com/pabiz
+source: https://github.com/pabiz/OSR-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Inherited from upstream, whose README and CREDITS.md state GPL-3.0-only. The fm1-base and felucca-bsp files stay MPL-2.0,
+  and each package holds three JieLi AC79 SDK files (Apache-2.0).
+homepage: https://pabiz.github.io/OSR-1/install/
+distribution: browser-installer
+install_notes: >-
+  Use the fork's install page in Chrome or Edge with the FM-1 on USB, or flash the blop-X.fwsc from a release with a
+  flasher. The author's overview page advises pressing SAVE first, keeping the screen on and not unplugging during the
+  install, and notes that data from different firmwares can mix, which a factory reset clears.
+brick_risk: false
+tags: [chords, synth-engine, drums, midi, usb-midi, fork]
+versions:
+  - version: 1.2.4
+    date: 2026-11-30
+    url: https://github.com/pabiz/OSR-1/releases/tag/v1.2.4
+    notes: The chord loop starts at the host's first MIDI clock after Start, and Continue resumes on the host's next bar.
+  - version: 1.2.0
+    date: 2026-11-30
+    url: https://github.com/pabiz/OSR-1/releases/tag/v1.2.0
+    notes: Adds the chord loop, a snare page, 40 sounds with the VINTAGE family, 18 drum patterns and MIDI sync over TRS.
+  - version: 1.1.1
+    date: 2026-11-29
+    url: https://github.com/pabiz/OSR-1/releases/tag/v1.1.1
+    notes: MIDI clock in on the TRS jack, and a clock without Start places the beats.

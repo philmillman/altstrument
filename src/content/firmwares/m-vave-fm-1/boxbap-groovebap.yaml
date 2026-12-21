@@ -1,0 +1,50 @@
+device: m-vave-fm-1
+name: BoxBap Groovebox
+summary: >-
+  Four-track groovebox firmware for the FM-1 with bass, harmony and melody synth engines, a drum track with a built-in
+  sample bank, 16 patterns, a step editor with ratchets, shared effect sends, colour themes and a boom-bap demo.
+description: >-
+  Rights warning: the repository bundles four unmodified FM-1 factory voice banks (vendor/factory-voices, as .syx files
+  in the firmware manager) that a contributor recovered from M-VAVE's firmware, and the drum sounds in
+  FM-1-GrooveBoxBap/src/DrumSounds and the built-in PCM bank have no stated source or licence. The voice banks'
+  provenance notice says the voices come from Yamaha ROM and cartridge material and a community compilation, selected
+  by M-VAVE. The firmware has four tracks and 16 patterns of up to 128 events per track, with a monophonic bass and
+  polyphonic harmony and melody tracks of four voices each, and the repository describes the poly algorithms as small
+  adaptations of ideas from JIANT, dxsloop and Felucca (JUNO, DX7, PROP, SRUM, EPNO and STRG). It offers a step editor
+  with note length and ratchets, an arpeggiator, shared effect sends, nine screen colour themes, ten start-up sounds
+  and two checksummed project slots in flash. At start-up OCT+ loads a built-in boom-bap demo and OCT- loads the saved
+  project. The same repository holds a Windows firmware manager that checks and installs any .fwsc package in the
+  browser, and a browser emulator built on fm1-emu; both are separate tools with their own licences. The README says
+  version 1.2's themes and sounds have been tested in software but not yet on hardware, and that the build before it was
+  tried on an FM-1. The repository was created on 2026-12-20, with earlier history from 2026-12-12.
+status: active
+authors:
+- name: ChrisKincaid
+  url: https://github.com/ChrisKincaid
+source: https://github.com/ChrisKincaid/boxbap-groovebap
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and src/README say the groovebox firmware is GPL-3.0-only, and the root LICENSE is the GPL-3.0 text. The
+  firmware manager is MIT with vendored fm1-base protocol code under MPL-2.0 and the m-bootloader 1.2 package under
+  MIT, and the emulator engine (fm1-emu) is MIT; each keeps its own notice. The factory voice banks are offered under
+  CC0 for the contributor's capture work only, with no claim on the voice data itself. The drum sounds have no stated
+  licence.
+distribution: download
+install_notes: >-
+  The repository holds BoxBap-1.2.fwsc and a test package, BoxBap-Test.fwsc, which use the generic FM-1_000 identity.
+  Install a package with the bundled Windows firmware manager (BoxBap Firmware Manager.exe, or Start-BoxBap.cmd in
+  FM-1-Firmware-Manager) or any other FM-1 updater. Projects are stored in two flash slots, and the notes warn that
+  format-11 projects cannot be read by older firmware, so back up hardware projects before installing a test build or
+  returning to an older version. M-VAVE's V15 package and the usual FM-1 recovery tools restore the original firmware.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, drums, arpeggiator, fx, sampler, emulator]
+versions:
+- version: main @ 6ed24f8
+  date: 2026-12-20
+  url: https://github.com/ChrisKincaid/boxbap-groovebap/commit/6ed24f8
+  notes: No tagged releases; this is the latest commit, which upgrades the harmony and melody poly engines.
+- version: main @ e3f7a23
+  date: 2026-12-13
+  url: https://github.com/ChrisKincaid/boxbap-groovebap/commit/e3f7a23
+  notes: The commit that released BoxBap 1.2; there is no GitHub release page. The repository's BoxBap-1.2.fwsc is described as the official firmware.

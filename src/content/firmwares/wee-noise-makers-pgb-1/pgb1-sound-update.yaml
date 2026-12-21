@@ -1,0 +1,24 @@
+device: wee-noise-makers-pgb-1
+name: PGB-1 Sound Update (click and pop fixes)
+summary: Fork of the official PGB-1 firmware that removes several clicks and pops, adds live pitch bend, a polyphonic Chord track and Last Note Retrigger.
+description: >-
+  This fork keeps the official firmware's structure and changes the audio path and some tracks. The codec now takes its sample clock from the RP2040's bit clock and the system clock runs at 200 MHz, which the README gives as the cause of a periodic click. Waveforms are band-limited per pitch zone, four engines no longer step their envelopes, and Bass and Lead fade when a new note takes the voice. Pitch bend works live on every pitched voice with a selectable range and resolution, hi-hats become pitched, and the Chord track has one to five voices with voice stealing. It also adds Last Note Retrigger per track, a Preferences tab on the Live FX screen, wrap-around settings tabs, and treats a zero-velocity Note On as a Note Off. The repository includes a built .uf2 file and patch scripts for pinned dependencies. The author notes that a looper mode is in development on a separate branch.
+status: active
+authors:
+  - name: wozlol
+    url: https://github.com/wozlol
+source: https://github.com/wozlol/WNM-PGB1-firmware-multivoice-soundmodule-optimized
+source_status: open
+license: GPL-3.0-only
+license_notes: GitHub fork of the official firmware, with the same GPL version 3 LICENSE text and no "or any later version" grant.
+distribution: download
+requires_stock: PGB-1 groovebox
+install_notes: >-
+  Connect the PGB-1 by USB, turn it on and press Menu, then Update Mode, then A and confirm. Drag PGB-1-Sound-Update-1.0.uf2 onto the RPI-RP2 drive that appears and the PGB-1 restarts by itself. Projects and samples are kept. If Update Mode cannot be reached, the official manual's forced update with the Boot button applies. To build instead, build once with Alire, run patches/apply.sh and build again with the release profile, because debug builds do not run correctly on the hardware. The RP2040 boot ROM allows reflashing at any time.
+brick_risk: false
+tags: [fork, open-source, groovebox, chords, synth-engine, sequencer, rp2040]
+versions:
+  - version: sound-update-1.0
+    date: 2026-12-18
+    url: https://github.com/wozlol/WNM-PGB1-firmware-multivoice-soundmodule-optimized/releases/tag/sound-update-1.0
+    notes: First release. The author says it was tested on hardware.

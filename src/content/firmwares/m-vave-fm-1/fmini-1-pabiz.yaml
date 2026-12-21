@@ -1,0 +1,37 @@
+device: m-vave-fm-1
+name: FMini-1 (pabiz fork)
+summary: >-
+  Fork of the FMini-1 Minimoog firmware with CC 64 hold, longer sequencer notes, a tempo fallback when MIDI clock stops,
+  the last preset at power-on and a full factory reset.
+description: >-
+  Keeps FMini-1's Minimoog model and adds six changes, listed on the author's overview page as versions hold v1 to pabiz v7.
+  CC 64 holds the notes of the FM-1's own keys as well as incoming ones. In sequencer step recording, holding a key and turning
+  SELECT right lengthens the note by a step each. Without MIDI clock the sequencer runs on its own tempo and keeps the last
+  tempo if the clock disappears. The last preset is recalled at power-on instead of preset 00. GLOBAL, FACTORY RESET erases the
+  whole store, including data left by other firmwares, and velocity sensitivity is on from the factory. The overview page says
+  v7 has not yet been tested on the device. The repository README is the upstream one and does not describe these changes.
+status: active
+authors:
+  - name: pabiz
+    url: https://github.com/pabiz
+source: https://github.com/pabiz/fmini-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Inherited from FMini-1, whose README and LICENSING.md state GPL-3.0-only. Its engines submodule is MIT and ported DSP, fonts
+  and samples keep their own licences.
+homepage: https://pabiz.github.io/fm1/
+distribution: browser-installer
+install_notes: >-
+  The author's overview page links a web installer for the fork (https://pabiz.github.io/fmini-1/), used in Chrome or Edge
+  with the FM-1 on USB. The page advises pressing SAVE on the FM-1 first, keeping the screen on while installing, and not
+  unplugging. It says the loaders do not write the data area but data from different firmwares can mix, which the firmware's
+  factory reset clears. FM-1 units with the M-VAVE logo on the front have a newer flash chip and only suit firmwares cleared
+  for it.
+brick_risk: false
+tags: [synth-engine, sequencer, midi, performance, fork]
+versions:
+  - version: main @ 8bf5682
+    date: 2026-12-13
+    url: https://github.com/pabiz/fmini-1/commit/8bf5682
+    notes: No tagged releases; this is the latest commit, which switches velocity sensitivity on by default (pabiz v7).

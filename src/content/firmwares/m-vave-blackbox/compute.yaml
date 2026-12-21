@@ -1,21 +1,24 @@
 device: m-vave-blackbox
 name: COMPUTE
 summary: >-
-  Alpha replacement firmware for the Blackbox with a low-latency 48 kHz engine, over 110 hot-loadable LLFX effect modules,
-  40 presets with four scenes each, a browser Migration Tool and editor, and an LLFX SDK.
+  Alpha replacement firmware for the Blackbox with a low-latency 48 kHz engine, over 120 hot-loadable LLFX effect modules, serial
+  or split signal paths, 40 presets with four scenes each, a browser Migration Tool and editor, and an LLFX SDK.
 description: >-
-  The engine routes audio through a serial chain of up to 16 slots or a two-slot parallel route, and loads each effect as
-  a native LLFX module that can be installed, updated or removed without reflashing the firmware. The module catalog has
-  over 110 entries and a 29-module Basic Pack, among them amp, drive, pitch, glitch, granular, spectral resynthesis,
-  reverb and cabinet effects, plus an experimental Neural Amp Modeler player for A2-Lite captures. A unified library
-  store gives 540 KiB of on-device space for up to 144 modules, NAM captures, impulse responses and micro presets on both
-  hardware layouts, and a module can optionally run analysis or synthesis on the chip's second core. Presets and scenes
-  are recalled from the footswitches or MIDI, and the six panel keys jump straight to chain slots. A redesigned,
-  responsive browser editor and a Copilot performance view work over Web MIDI, and the README reports 0.792 ms analog
-  input-to-output latency from one preliminary measurement with three effects. The repository includes the LLFX SDK,
-  module sources, a two-core emulator and tests. The README calls the 0.5.0 build, now 0.5.0-blefix, a development preview: NAM playback, MIDI
-  and USB Audio under load, BLE pairing and firmware recovery still need hardware qualification. It carries code from
-  OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed in NOTICE.md, and says it is not an M-VAVE product.
+  The engine routes audio through up to 16 slots, in series or split into two parallel paths, and loads each effect as a native LLFX module that can be installed, updated or removed without
+  reflashing the firmware. The module catalog has 124 entries and an optional Basic Pack of 30, among them amp, drive, pitch, glitch,
+  granular, spectral resynthesis, reverb and cabinet effects, plus an experimental Neural Amp Modeler player for A2-Lite captures.
+  Several drive, amp and modulation modules are adjustable models fitted to circuit diagrams and measurements of real gear: the author's one-off Ampere
+  Distortion pedal, the OD1 channel of a Marshall JVM, a hand-built bucket-brigade chorus whose delay sweep and treble loss were measured over
+  a full cycle, a modified Timmy and a Red Llama. A unified library store gives 540 KiB of on-device space for modules, NAM captures, impulse responses and
+  micro presets, and a module can run analysis or synthesis on the chip's second core. Presets and scenes are recalled from the
+  footswitches or MIDI. Since 0.7.0 global MIDI commands select scenes and presets, tap the tempo and open the tuner, each preset holds eight MIDI
+  assignments with ranges, and single effects can take a foot control number. There is a global master EQ and no factory preset bank yet.
+  A browser editor and a Copilot performance view work over Web MIDI, a demo editor runs without a pedal, and a separate Chocolate Editor sets up the M-VAVE
+  Chocolate Plus footswitch. The README reports 0.792 ms analog input-to-output latency from a preliminary
+  measurement with three effects. The repository includes the LLFX SDK, module sources, a two-core emulator and tests. The README recommends 0.7.2 but calls COMPUTE a
+  development preview: NAM playback, MIDI and USB Audio under load, BLE pairing and firmware recovery still need hardware
+  qualification. It carries code from OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed in NOTICE.md, and says
+  it is not an M-VAVE product.
 status: active
 authors:
   - name: Alex Knip
@@ -42,7 +45,7 @@ install_notes: >-
   factory V20 or V23, fetching the M-VAVE package from its original source rather than bundling it. Restore Stock can
   also move a pedal between the V20 and V23 boot layouts; the README reports both directions verified on the author's
   pedal without an earlier backup, but warns that this step is not power-loss safe and that no backup helps if a damaged
-  bootloader no longer exposes MIDI or the ROM. An interrupted COMPUTE update is finished by reconnecting and resuming
+  bootloader no longer exposes MIDI or the ROM. For an update that keeps user data, leave Clean install off and clear Install basic modules. An interrupted COMPUTE update is finished by reconnecting and resuming
   with the matching package. The repository also documents an engineering USB ROM recovery, whose entry after damage to
   the boot area is marked untested. Going from COMPUTE straight to OpenPocket is not supported; restore stock V20 first.
 brick_risk: false
@@ -54,11 +57,16 @@ image:
   source_url: https://github.com/alexknip-volgastimme/compute-blackbox#readme
   first_party: true
 versions:
+  - version: main @ 55962f9
+    date: 2026-12-21
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/55962f9cd5f950a4ff14fab9362a53f1579c56e5
+    notes: >-
+      The latest commit; the firmware builds are published through the installer and the repository rather than as GitHub releases, and COMPUTE 0.7.2 is the recommended one for Legacy and Modern pedals. Since 0.5.1-memory the commits publish 0.5.2 with new DMA handling, split and merge routing (0.6.1), a reworked chain screen (0.6.3), global MIDI commands, expression ranges and per-effect foot control (0.7.0), a USB audio fix (0.7.1) and scrolling MIDI lists (0.7.2). New modules include measured models of the Ampere Distortion, Tommy OD, JVM OD1 and a BBD chorus, along with PLATFORM, MEGADRIVE, CABINET and MIC PRE. Older firmware may reject presets that use the new routes or MIDI assignments, so back up first.
   - version: 0.5.1-memory
     date: 2026-12-18
     url: https://github.com/alexknip-volgastimme/compute-blackbox/releases/tag/0.5.1-memory
     notes: >-
-      Pre-release and the first GitHub release, an experimental build for hardware testing made on 0.5.0-blefix for Legacy and Modern Black Boxes. The release notes, in Russian, keep 0.5.0-blefix as the recommended version and say moving to or from its LIB5 library needs a Clean Install, which removes user modules, NAM, IR, LLP and micro presets. The packages are in the repository, not attached to the release. The rows below it are earlier commits; the repository head has moved on without a further release.
+      Pre-release and the first GitHub release, an experimental build for hardware testing made on 0.5.0-blefix for Legacy and Modern Black Boxes. The release notes, in Russian, keep 0.5.0-blefix as the recommended version and say moving to or from its LIB5 library needs a Clean Install, which removes user modules, NAM, IR, LLP and micro presets. The packages are in the repository, not attached to the release. The rows below it are earlier commits.
   - version: main @ abd766b
     date: 2026-12-17
     url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/abd766bfa3127f7ac91224ee9578cdd8afa266fe

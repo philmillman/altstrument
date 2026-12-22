@@ -9,7 +9,7 @@ export function GET(context: APIContext) {
   const site = new URL(import.meta.env.BASE_URL, context.url);
   const abs = (path: string) => new URL(path, site).href;
   const doc = [{ href: abs('/about#api'), type: 'text/html' }];
-  const apis = ['/api/catalog.json', '/api/stats.json'];
+  const apis = ['/api/devices.json', '/api/catalog.json', '/api/stats.json'];
 
   const linkset = [
     { anchor: abs('/.well-known/api-catalog'), item: apis.map((p) => ({ href: abs(p), type: 'application/json' })) },

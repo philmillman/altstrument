@@ -1,7 +1,7 @@
 /**
- * The site is static assets; this Worker only answers POST /api/request (see
- * `run_worker_first` in wrangler.jsonc). Everything else is served from dist/
- * without running this code.
+ * The site is static assets; this Worker only answers POST /api/request and
+ * GET /api/catalog.json (catalog.ts; see `run_worker_first` in wrangler.jsonc).
+ * Everything else is served from dist/ without running this code.
  *
  * /api/request turns the request form (src/pages/request.astro) into a public
  * GitHub issue or, with `channel: "email"`, a private email to the maintainer,
@@ -28,6 +28,8 @@
  * read and write), TURNSTILE_SECRET, PRIVATE_REQUEST_TO (a verified Email
  * Routing destination; kept out of this public repository). See .dev.vars.example.
  */
+
+import { CATALOG_ROUTE, serveCatalog } from './catalog';
 
 interface Env {
   ASSETS: Fetcher;
@@ -394,6 +396,14 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === CATALOG_ROUTE) {
+      try {
+        return await serveCatalog(request, env.ASSETS);
+      } catch (e) {
+        console.error(e);
+        return json(500, { error: 'the catalog could not be read; try /api/devices.json' });
+      }
+    }
     if (url.pathname !== ROUTE) return env.ASSETS.fetch(request);
     try {
       return await handleRequest(request, env, ctx);

@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+name: fm1-mmu
+kind: tool
+summary: >-
+  Hardware reference and lab tools for the memory management unit in the FM-1's JieLi AC791N chip, with SRAM probes, cache measurements and demand-paging experiments.
+description: >-
+  MMU.md explains how addresses translate, how to update a mapping and why a missing page is hard to retry, backed by bench
+  logs from one FM-1. The lab side is a persistent USB monitor that runs on the synth, small C probes uploaded to SRAM from a
+  Python client, and verification scripts for each result. Other documents cover the two cores, translation caches, faults and
+  gaps in the published pi32v2 instruction set. The README treats the findings as a description of one configuration, not a
+  vendor guarantee.
+status: active
+authors:
+  - name: salva
+    url: https://github.com/salva
+source: https://github.com/salva/fm1-mmu
+source_status: open
+license: unspecified
+license_notes: No licence file or statement in the repository.
+distribution: source-only
+install_notes: >-
+  Reading the reference needs nothing. Running the lab replaces the synth's application with the monitor, built with the AC79
+  SDK, JieLi's toolchain and felucca-bsp, and the synth is unavailable until a firmware is installed again. The monitor's
+  documented restore uses a package made from your own backup, and its flash writes are limited to the update staging region.
+brick_risk: false
+tags: [research, reference, hardware]
+versions:
+  - version: main @ 72f5e16
+    date: 2026-12-22
+    url: https://github.com/salva/fm1-mmu/commit/72f5e16
+    notes: No tagged releases; this is the latest commit.

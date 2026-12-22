@@ -2,9 +2,9 @@ device: m-vave-fm-1
 name: FM-1 Flasher for Android (mightycoco)
 kind: tool
 summary: >-
-  Android app in Kotlin that browses The Firmware Hub, downloads checked firmware packages into a local library and makes a verified read-only backup of an FM-1's flash over USB; flashing is not implemented yet.
+  Android app in Kotlin that browses The Firmware Hub, downloads checked firmware packages into a local library, and backs up and flashes an FM-1 over USB; the README says flashing is untested on hardware.
 description: >-
-  The Library keeps .fwsc files imported from the file picker. Browse reads thefirmwarehub.com's catalogue with search, artwork, maker, version and licence, caches it for 24 hours and downloads a selected firmware from its maker's GitHub release after matching exactly one .fwsc asset and checking its size and SHA-256. The Device screen finds the FM-1 over USB-MIDI, enters download mode with a guard, talks to the chip through USB mass-storage bulk transfers, loads a hash-checked M-Flasher loader into RAM, reads the 1 MiB flash twice, compares the two dumps and the chip's CRC32 and saves a .bin with JSON metadata for export. The flash erase and program commands are not in the app, and the README says the backup path has not yet been tried on a unit. The flash map screen is a placeholder until the dump's file table is parsed. Another Android flasher is catalogued separately.
+  The Library keeps .fwsc files imported from the file picker. Browse reads thefirmwarehub.com's catalogue with search, artwork, maker, version and licence, caches it for 24 hours and downloads a selected firmware from its maker's GitHub release after matching exactly one .fwsc asset and checking its size and SHA-256. The Device screen finds the FM-1 over USB-MIDI, enters download mode with a guard and installs a package from the Library with a RAM loader from M-Flasher. Before an install it checks the package and flash chip, reads the 1 MiB flash twice, compares the chip's CRC32 and saves a .bin recovery backup with JSON metadata. It erases only changed sectors between 0x04000 and 0xFEFFF, leaving the bootloader and factory data alone, reads each sector back and checks the whole chip at the end. 0.8.0 shows a live map of the sectors, starts as soon as Flash is tapped and removes the manual backup and export controls from the Device screen. The README says installation has not yet been tested on an FM-1. Another Android flasher is catalogued separately.
 status: active
 authors:
 - name: mightycoco
@@ -14,13 +14,17 @@ source_status: open
 license: MIT
 license_notes: >-
   The LICENSE file is the MIT text. The two RAM loader images in FlashLoaderAssets.kt come from M-Flasher, which the source comment calls MIT-licensed; the catalogue data is CC BY 4.0 from The Firmware Hub.
-distribution: source-only
+distribution: download
 install_notes: >-
-  Build with Android SDK 36, JDK 17 and Gradle 8.11.1 using gradle assembleDebug. The repository's CI workflow builds a signed debug APK and uploads it as a workflow artifact, with no release page. The app only reads the flash, though it writes its loader to the unit's RAM in download mode.
+  Download the signed APK from the latest release and install it on an Android phone; the app's Settings page can check for updates. Flashing writes to the unit and the README says it is untested on hardware. Keep the FM-1 powered until the app reports the final check; after a power loss during writing the bootloader recovery mode may be needed.
 brick_risk: false
 tags: [flasher, backup, android, utility]
 versions:
-- version: main @ d36a76d
-  date: 2026-12-16
-  url: https://github.com/mightycoco/fm1-flasher-android/commit/d36a76d7d3687bdd89b34a2e8cdf20ac23fdbcde
-  notes: No tagged releases; this is the latest commit.
+- version: 0.8.0
+  date: 2026-12-22
+  url: https://github.com/mightycoco/fm1-flasher-android/releases/tag/v0.8.0
+  notes: Redesigns the Device screen, starts flashing as soon as Flash is tapped, shows a live map of flash sectors and removes the manual backup and export controls from that screen.
+- version: 0.3.0
+  date: 2026-12-21
+  url: https://github.com/mightycoco/fm1-flasher-android/releases/tag/v0.3.0
+  notes: The first GitHub release with a signed APK; flashing with a verified backup had been added by then. 0.4.0 to 0.7.0 followed the same day and are not listed.

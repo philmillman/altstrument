@@ -2,16 +2,15 @@ device: m-vave-chocolate
 name: COMPUTE Chocolate Editor
 kind: tool
 summary: >-
-  Standalone browser editor for the Chocolate Plus over USB from the COMPUTE project, with ready-made templates for scenes, presets
+  Standalone browser editor for the Chocolate and Chocolate Plus over USB from the COMPUTE project, with ready-made templates for scenes, presets
   and live control, offline editing, backups and verified writes.
 description: >-
-  The page sets up a Chocolate Plus without M-VAVE's CubeSuite and works on its own, although its templates match the MIDI commands of the COMPUTE
+  The page sets up a Chocolate Plus, or experimentally a regular Chocolate, without M-VAVE's CubeSuite and works on its own, although its templates match the MIDI commands of the COMPUTE
   firmware for the M-VAVE Blackbox. Scenes puts four scenes on the four switches, Performance puts previous and next scene on A and B and two effect
   footswitches on C and D, and Presets gives previous and next preset, tap tempo and tuner. A further option loads all three into
   groups 1 to 3. Beyond the templates it edits up to eight groups with up to 16 messages per action, including program changes, control
   changes and SysEx, plus the expression pedal. Projects can be edited offline and saved as JSON, and a full CubeSuite .fcp image can be
-  imported and exported. The guide says writing is limited to units that report FootCtrlPlus_016, that other Plus revisions are only
-  identified, and that the regular Chocolate is not supported. Most of the exchange has been tested against a simulation, and hardware verification is still in progress. The guide is in Russian; the page is in English.
+  imported and exported. The README lists the Chocolate Plus reporting FootCtrlPlus_016 and, experimentally, the regular Chocolate reporting FootCtrl_030 or 031; on the regular model each template works as a single group. Most of the exchange has been tested against a simulation, and hardware verification is still in progress. The guide is in Russian; the page is in English.
 status: active
 authors:
   - name: Alex Knip
@@ -24,13 +23,18 @@ license_notes: >-
   from the MIT-licensed chocolate-midi-editor, Chocolate Studio and ChocoEdit, credited in web/NOTICE.txt.
 homepage: https://alexknip-volgastimme.github.io/compute-blackbox/chocolate.html
 distribution: browser-installer
-requires_stock: Chocolate Plus reporting FootCtrlPlus_016
+requires_stock: Chocolate Plus reporting FootCtrlPlus_016, or Chocolate reporting FootCtrl_030 or 031
 install_notes: >-
-  Nothing is flashed. Connect the Chocolate Plus by USB in mode U, close CubeSuite and other editors, open the page in Chrome or Edge, press Connect
+  Nothing is flashed. Connect the controller by USB (a Chocolate Plus in mode U), close CubeSuite and other editors, open the page in Chrome or Edge, press Connect
   and allow MIDI with SysEx. Read the settings and export a full .fcp backup before the first write; the editor reads the configuration back after each write to verify it.
 brick_risk: false
 tags: [editor, midi, usb-midi, web-midi, backup, web]
 versions:
+  - version: main @ 57220d1
+    date: 2026-12-21
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/57220d12df2dd125eed4d958f5215b5db2edfffd
+    notes: >-
+      No tagged releases of the editor. This commit, released with COMPUTE 0.7.3, adds experimental support for the regular Chocolate (FootCtrl_030 and 031) beside the Chocolate Plus.
   - version: main @ 7aa707e
     date: 2026-12-21
     url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/7aa707e9a533c3337dd557ad5ce4a51e4cab14a4

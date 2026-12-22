@@ -1,14 +1,14 @@
 device: clavia-nord-lead-a1
 kind: tool
 name: lead-a1-emu
-summary: Early-development emulator for the Nord Lead A1 that is meant to run the unchanged OS 1.36 you supply; it checks the firmware images and shows a parameter table, and starts its original startup code, but cannot play it yet.
+summary: Early-development emulator for the Nord Lead A1 that runs the unchanged OS 1.36 you supply; its original code takes MIDI and produces audio, but far slower than real time.
 description: >-
   lead-a1-emu aims to execute Clavia's original OS 1.36 on a host machine, with a model of the board and the original MIDI and
-  audio paths. Today it parses and checks the update images, decodes their compressed sections and runs the ARM and SHARC
-  DSP code in small reference cases with fixed inputs, backed by a large set of self-tests. Its command now also starts the
-  original OS 1.36 at the ARM0 entry and runs the startup through timer, flash identification, I2C, UART and USB setup to the first SHARC boot block. It also has a GTK4 window that
-  lists parameter values for parts A to D, which stays empty until a producer feeds it. The README says
-  that DSP readiness, MIDI and audio are still open, so nothing can be played yet. You supply the official updater archive yourself, or the
+  audio paths. It parses and checks the update images, then starts the original OS 1.36 at the ARM0 entry and runs both SHARC DSPs.
+  With a local EEPROM image, the README says the headless Linux JACK runtime reaches readiness, takes MIDI through the
+  original UART listener and delivers firmware-generated audio, and macOS plays the main stereo pair. It runs far below
+  real time, one known timing fault can still stop a DSP, and live MIDI on macOS is open. It also has a GTK4 window that
+  lists parameter values for parts A to D, which stays empty until a producer feeds it. You supply the official updater archive yourself, or the
   repository can download it on request, and no Clavia files are in the repository. The author also keeps a separate
   private project for reconstructing the firmware.
 status: active
@@ -27,12 +27,17 @@ license_notes: >-
 distribution: source-only
 requires_stock: "1.36"
 install_notes: >-
-  Nothing is installed on a Nord Lead A1 and the firmware does not run in the emulator yet. A Linux build needs LLVM 19,
+  Nothing is installed on a Nord Lead A1. A Linux build needs LLVM 19,
   CMake, Ninja, Python 3.11 or newer and a Ghidra 12.1.2 checkout, and the OS 1.36 updater archive comes from Clavia.
-  Building gives an image inspector and the parameter window only.
+  Building also needs a local EEPROM image for MIDI and audio playback, which is not yet usable in real time.
 brick_risk: false
 tags: [emulator, cpu-emulation, research]
 versions:
+  - version: main @ 346beb8
+    date: 2026-12-22
+    url: https://github.com/Weichwolf/lead-a1-emu/commit/346beb829b936e7b4836fd888d90e0a11097474e
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the commits tune and verify the SHARC execution. The README now says the headless Linux JACK runtime runs the original OS to readiness and delivers firmware-generated audio; the coverage notes show it still runs far below real time.
   - version: main @ 543be92
     date: 2026-12-21
     url: https://github.com/Weichwolf/lead-a1-emu/commit/543be92e070e9ddcf53831d2f8b86ef8cf468f6d

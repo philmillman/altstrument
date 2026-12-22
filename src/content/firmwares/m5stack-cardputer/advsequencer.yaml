@@ -1,27 +1,30 @@
 device: m5stack-cardputer
 name: ADVSequencer
 summary: >-
-  Arduino MIDI sequencer for the Cardputer ADV that sends generated patterns and CC automation over a serial MIDI output to a Roland SE-02 and a Korg Volca Kick, with a generator for SE-02 patches.
+  Arduino MIDI sequencer for the Cardputer and Cardputer ADV with ten generator engines for melody, bass, acid, chords and drums, driving a Roland SE-02, other synths and an M-VAVE FM-1 running SHRUB.
 description: >-
-  The sketch, named SE-02 Brain in its source and Se02_Main in the README, runs on the Cardputer's keyboard and screen and writes MIDI at 31250 baud on
-  the Grove port pins, which the README pairs with a SAM2695 MIDI unit. It has five engines, switched with keys 1 to 5: Euclidean melody, bass, a stochastic ML-185 stage sequencer, Brain, which generates an SE-02 patch of about 60 CC values and learns from like and dislike ratings, and a Volca Kick pattern engine. It also has scale and
-  complexity controls, mutation, eight save slots, latency compensation and per-device CC profiles. A hardware timer drives the
-  clock with the MIDI task pinned to its own core. The Volca Kick engine shares the same bus and
-  takes master or slave MIDI clock. The README now covers controls, how each engine works and the build steps (arduino-esp32 core 2.x, not 3.x), describes the status as v16.x tested on real hardware with an SE-02 and an FM-1, and notes there is no automated CI.
+  The sketch runs on the Cardputer's keyboard and screen and is the clock master. It writes MIDI at 31250 baud on the Grove port pins and, from a boot menu, can also send class-compliant USB MIDI to an FM-1 running SHRUB. Keys 1 to 9 and 0 pick the engines: Euclidean melody, riff bass, an ML-185 style stage sequencer, TB-303 style acid, electro bass, a Turing Machine style loop, arpeggios, dub techno chord stabs, pads, and four-bar drum patterns in 16 genres for SHRUB's drum machine. Tab switches the target synth and its CC map between the SE-02, IK UNO Synth Pro, TB-3, SHRUB and SHRUB's 303 voice. It also has save slots, latency compensation and recording a four or eight bar take into another sequencer. The README says engines 1 to 4 and the drums have long been used on hardware, engines 5 to 9 are new in v18 and verified in simulation, and there is no automated CI. The drum, harmony and several other parts are ported from JIANT.
 status: active
 authors:
   - name: Dasteque
     url: https://github.com/Dasteque
 source: https://github.com/Dasteque/ADVSequencer
 source_status: open
-license: MIT
-license_notes: The LICENSE file is the MIT text, copyright 2026 Dasteque.
+license: GPL-3.0-only
+
+license_notes: >-
+  The README gives GPL-3.0-only, because the drum and engine files are ported from JIANT under that licence, and the LICENSE file is the GPL version 3 text. It was MIT until 2026-12-21.
 distribution: source-only
 install_notes: >-
-  Put every file from the repository in a folder named Se02_Main, build it with the Arduino IDE using the M5Stack board package (arduino-esp32 core 2.x) and the M5Cardputer library, and connect a MIDI circuit to the Grove port pins.
+  Put every file from the repository in a folder named Se02_Main, build it with the Arduino IDE using the M5Stack board package (arduino-esp32 core 2.0.17 or 3.x) and the M5Cardputer library, and connect a MIDI circuit to the Grove port pins.
 brick_risk: false
 tags: [sequencer, midi, generative, arduino, euclidean, drum-machine]
 versions:
+  - version: main @ 7a8b246
+    date: 2026-12-21
+    url: https://github.com/Dasteque/ADVSequencer/commit/7a8b246377f38fe542fee9c4a9e69354237a57d60ca4b3fe80c21dff2779d81a
+    notes: >-
+      v18: ten engines, including new Acid, Electro, Turing, Arp, Stabs, Pad and drum engines, USB MIDI to an M-VAVE FM-1 running SHRUB and more target synths. The licence changes from MIT to GPL-3.0 and the sketch moves to a Se02_Main folder.
   - version: main @ 8706f8b
     date: 2026-12-18
     url: https://github.com/Dasteque/ADVSequencer/commit/8706f8bd6251f4ef9ac7a6f29cbaf204a84cf48f109e4f08a86dff36d36285d3

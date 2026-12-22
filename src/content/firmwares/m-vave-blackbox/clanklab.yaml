@@ -1,10 +1,10 @@
 device: m-vave-blackbox
 name: ClankLab
 summary: >-
-  OpenPocket-based firmware for a Blackbox on factory V20 that adds three bass presets, a clean reference and two EQ-only profiles that bring out the metallic string attack, with a matching Windows monitoring app.
+  OpenPocket-based firmware for a Blackbox on factory V20 that adds seven bass presets, from a clean reference and EQ profiles that bring out the metallic string attack to compressed and driven Drop A voicings, with a matching Windows monitoring app.
 description: >-
   ClankLab started as a Windows bass processor whose attack controls follow the note around 2.8 kHz and 5 kHz. The Blackbox 1.9 package ports its DSP into isod89's OpenPocket v42 as a patch plus two C files.
-  It adds presets 25 CLANK DRY, 26 CLANK A and 27 CLANK B, which use only the EQ block, and works on 64-frame blocks at 44.1 kHz. The build is reproducible from a pinned OpenPocket commit and the JieLi toolchain.
+  It adds presets 25 CLANK DRY, 26 CLANK A and 27 CLANK B and, since 2.6.0, 28 STEEL PEDAL, 29 PUNCH DI, 30 PUNCH CLEAN and 31 BROKEN MID. All use only the EQ block. The firmware works on 64-frame blocks at 44.1 kHz. The build is reproducible from a pinned OpenPocket commit and the JieLi toolchain.
   The README says it has been tested offline only: first boot, output level, latency and processor margin still need a check on a real pedal. It targets V20 only, because V22 and V23 use a different flash layout.
   The release carries a source archive, and the Windows app has its own release.
 status: active
@@ -22,11 +22,16 @@ based_on: donner-pocket-x/openpocket
 distribution: download
 requires_stock: M-VAVE Blackbox factory firmware V20
 install_notes: >-
-  Back up presets and save the official BlackBox_020 package first. Install ClankLab-1.9-BlackBox-V20.zip with a local copy of OpenPocket's installer that includes the layout check from its pull request 35;
+  Back up presets and save the official BlackBox_020 package first. Install ClankLab-2.6.0-BlackBox-V20.zip with a local copy of OpenPocket's installer that includes the layout check from its pull request 35;
   the public installer page does not offer this build. Going back uses the same installer to restore the V20 package, which it checks by identity, size and SHA-256. The release is marked a pre-release.
 brick_risk: false
 tags: [fx, bass, eq, fork, windows]
 versions:
+  - version: blackbox-v2.6.0
+    date: 2026-12-21
+    url: https://github.com/Malatiel/ClankLab/releases/tag/blackbox-v2.6.0
+    notes: >-
+      Pre-release; adds four presets in slots 28 to 31 with compression and drive for Drop A bass. Passed offline tests only; V20 pedals only.
   - version: blackbox-v1.9
     date: 2026-12-11
     url: https://github.com/Malatiel/ClankLab/releases/tag/blackbox-v1.9

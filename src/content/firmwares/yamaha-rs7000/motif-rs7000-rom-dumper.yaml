@@ -1,0 +1,30 @@
+device: yamaha-rs7000
+name: Motif-RS7000 ROM dumper
+kind: tool
+summary: Python scripts that read the program, style and wave ROMs out of your own RS7000 through the serial console on its mainboard.
+description: >-
+  Talks to the debug console in the RS7000's OS over three wires soldered to an unfitted header, and only sends
+  commands that read memory. A second script checks the program dump against Yamaha's updater file and cuts the
+  result into one image per chip, including the merged file the RS7007 emulator loads. Dumps resume after an
+  interruption and can be verified by reading the unit again. The RS7000 routines were confirmed on a real unit.
+  Settings for the Motif and Motif ES keyboards are included, but the author has not run them on hardware.
+status: active
+authors:
+  - name: sneak-thief
+    url: https://github.com/sneak-thief
+source: https://github.com/sneak-thief/Motif-RS7000_ROM_dumper
+source_status: open
+license: MIT
+license_notes: The licence covers the scripts only; the dumps contain Yamaha's firmware and samples and are for your own use.
+distribution: download
+install_notes: >-
+  Needs Python 3.8 or newer with pyserial, a USB-to-serial adapter with 3.3 V logic, and soldering inside the unit
+  (header CN23 and the pads for R148 and R149). An RS-232 or 5 V adapter can destroy the CPU's pins. A full program
+  dump takes two to three hours and the wave ROM five to six. Nothing is written to the unit.
+brick_risk: false
+tags: [rom-dump, research, serial, python]
+versions:
+  - version: main @ 4d3dbf8
+    date: 2026-12-20
+    url: https://github.com/sneak-thief/Motif-RS7000_ROM_dumper/commit/4d3dbf8
+    notes: No tagged releases; this is the latest commit.

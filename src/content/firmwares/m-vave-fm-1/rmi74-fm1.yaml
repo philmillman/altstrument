@@ -3,7 +3,7 @@ name: RMI-74
 summary: >-
   Monophonic harmonic synth for the FM-1 after the 1974 RMI Harmonic Synthesizer: two generators of 16 harmonics, sync, FM, AM, noise, a morphing filter, arpeggiator, split keyboard and flanger.
 description: >-
-  Two digital generators each hold 16 harmonic levels with five stacking presets, in 8 or 10 bit with no interpolation. They can be synced, frequency-modulated or amplitude-modulated, and white or pink noise with stepped modulation adds to them. The signal goes through amplifier and filter envelopes, an LFO, glide, a four-pole filter that morphs from low-pass through band-pass to high-pass, and a flanger. With the split on, the keys below a split note drive an arpeggiator on the first generator and the keys above play the second. It follows MIDI clock, saves eight patch slots with four factory sounds, and takes MIDI in over USB and TRS. The README says the firmware is feature complete but has been tested only in a simulator, not on a real FM-1, and lists hardware tests as open.
+  Two digital generators each hold 16 harmonic levels with five stacking presets, in 8 or 10 bit with no interpolation. They can be synced, frequency-modulated or amplitude-modulated, and white or pink noise with stepped modulation adds to them. The signal goes through amplifier and filter envelopes, an LFO, glide, a four-pole filter that morphs from low-pass through band-pass to high-pass, and a flanger. With the split on, the keys below a split note drive an arpeggiator on the first generator and the keys above play the second. It follows MIDI clock, saves eight patch slots with eight factory sounds, and takes MIDI in over USB and TRS. The README says the firmware is feature complete but has been tested only in a simulator, not on a real FM-1, and lists hardware tests as open.
 status: active
 authors:
 - name: DanielB2810
@@ -16,11 +16,15 @@ license_notes: >-
 distribution: download
 requires_stock: Untested on hardware; handles both flash chips the FM-1 uses (856014 and B36014)
 install_notes: >-
-  The release attaches rmi74-1.0.fwsc with checksums, and the README says to install it with the FM-1 Firmware Hub's installer. The README states the firmware has not been tried on a real FM-1. Recovery in the README is a safe mode after two failed starts, the installer's way back to M-VAVE's firmware, and update mode with REC held at power-on, which needs m-bootloader or felucca-bsp's fm1_rescue.sh on macOS.
+  The release attaches the .fwsc package with checksums, and the README says to install it with the FM-1 Firmware Hub's installer. The README states the firmware has not been tried on a real FM-1. Recovery in the README is a safe mode after two failed starts, the installer's way back to M-VAVE's firmware, and update mode with REC held at power-on, which needs m-bootloader or felucca-bsp's fm1_rescue.sh on macOS.
 brick_risk: false
 tags: [synth-engine, oscillator, filter, fm, arpeggiator, fx, midi]
 versions:
+- version: "1.1"
+  date: 2026-12-21
+  url: https://github.com/DanielB2810/rmi74-fm1/releases/tag/v1.1
+  notes: "Moves the effects page to the FX button and Clarinet to REC, removes the REC shortcut that loaded a factory lead, and ships eight renamed factory sounds; settings saved by 1.0 are replaced by them."
 - version: "1.0"
   date: 2026-12-21
-  url: https://github.com/DanielB2810/rmi74-fm1/releases/tag/v1.0
-  notes: First release. Built and tested in a simulator only.
+  url: https://github.com/DanielB2810/rmi74-fm1
+  notes: First release, built and tested in a simulator only. Its release page has since been removed.

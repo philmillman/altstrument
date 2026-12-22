@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+name: FM1-UNBRICK
+kind: tool
+summary: >-
+  Recovery kit for an FM-1 that no longer shows up over USB: an ESP8266 adapter sketch to reach download mode, a Windows USB watcher and an illustrated English and Russian guide to restoring V15.
+description: >-
+  The guide starts with cable and button checks and only then moves to the hardware route, a NodeMCU ESP8266 on a breadboard
+  with four 220 ohm resistors wired to a USB-C plug breakout. The sketch tests its own signal paths before making one attempt to
+  put the synth into the chip's download mode. Backup of the whole flash and restore of M-VAVE's V15 are then done with
+  M-Flasher, which the guide links along with the file and its checksum. The author calls the ESP8266 route experimental.
+  No firmware is committed to the repository.
+status: active
+authors:
+  - name: G-ERA (xSH1KUx)
+    url: https://github.com/xSH1KUx
+source: https://github.com/xSH1KUx/FM1-UNBRICK
+source_status: open
+license: MIT
+license_notes: >-
+  MIT covers the sketch, watcher, tests and site code. The written guides, wiring diagram and panel illustrations are CC BY 4.0.
+distribution: source-only
+install_notes: >-
+  Upload FM1_Four_V2.ino to a NodeMCU with the Arduino IDE (esp8266 core 3.1.2) and follow the guide. Wiring mistakes can
+  damage the adapter and the FM-1, and the guide connects only D+, D- and ground. Restoring writes the application area with
+  M-Flasher after a full backup and leaves the bootloader alone.
+brick_risk: false
+tags: [utility, hardware, backup, usb]
+versions:
+  - version: 1.0.0
+    date: 2026-12-22
+    url: https://github.com/xSH1KUx/FM1-UNBRICK/releases/tag/1.0.0

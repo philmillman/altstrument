@@ -5,10 +5,10 @@ summary: >-
   sequencer with parameter locks, arpeggiators, a mixer and USB multitrack audio.
 description: >-
   Four synth tracks each run their own Plaits engine, and four drum tracks play kick, snare and hi-hat models. The sequencer
-  steps through up to 64 steps a track with polymeter lengths, sixteen patterns that can be chained, copied and pasted, tap
+  steps through up to 64 steps a track with polymeter lengths, sixteen patterns that can be chained, arranged into a song, copied and pasted, tap
   tempo, swing, parameter locks and live recording. Each synth track has an envelope, an LFO and an arpeggiator that are saved
   with its sound, and 64 user preset slots. A mixer has levels, sends, mutes, solos and panning, and the effect section offers a
-  hall reverb, tape colouring and a tempo-synced echo. USB MIDI and TRS MIDI input are supported, with clock in and out, and the
+  hall reverb, tape colouring and a tempo-synced echo, with a compressor and an equaliser on the whole mix. Ableton Link keeps it in time with other devices over USB or Wi-Fi. USB MIDI and TRS MIDI input are supported, with clock in and out, and the
   FM-1 appears as a USB sound card that can send each track on its own input. The home screen draws each track as a
   terrace in a landscape, and a screen show starts after the unit sits idle. The project began as GRAV CODE and was renamed in
   0.36. It is built on fm1-base and felucca-bsp, and a browser emulator is part of the tree.
@@ -19,16 +19,14 @@ authors:
 source: https://github.com/gravkode/gravkode-fm1
 source_status: open
 homepage: https://gravkode.github.io/gravkode-fm1/
-license: MPL-2.0
+license: GPL-3.0-only
 license_notes: >-
-  LICENSE is MPL-2.0 and the README says Terykons' own code is MPL-2.0, on fm1-base (Charles Vestal) and felucca-bsp
-  (Leo Kuroshita). Plaits, Beads' reverb engine and stmlib by Emilie Gillet are MIT and vendored in terykons/vendor, with
+  Since 1.6.0 the firmware as a whole is GPL-3.0-only (LICENSE), because its Ableton Link code is; the README says Terykons' own files stay under MPL-2.0. It is built on fm1-base (Charles Vestal) and felucca-bsp (Leo Kuroshita). Plaits, Beads' reverb engine and stmlib by Emilie Gillet are MIT and vendored in terykons/vendor, with
   their licence files. Fonts are SIL OFL 1.1. The repository's web/m-bootloader/ holds an m-bootloader 1.2 installer package
   (MIT, Julius Vitkauskas) that the web installer can offer; it is not a stock M-VAVE image.
 distribution: browser-installer
 install_notes: >-
-  Open the project's install page in Chrome or Edge with the FM-1 on a USB data cable and press Install. There is no
-  release page; to install a build of your own, make terykons-VERSION.fwsc with base/tools/build.py (JieLi toolchain and AC79
+  Open the project's install page in Chrome or Edge with the FM-1 on a USB data cable and press Install. Releases also carry the .fwsc package. To install a build of your own, make terykons-VERSION.fwsc with base/tools/build.py (JieLi toolchain and AC79
   SDK), generate the site with base/tools/make_site.py, serve it locally and install from there. The README says the same page
   writes M-VAVE's stock firmware back. Installing is at your own risk.
 brick_risk: false
@@ -40,6 +38,38 @@ image:
   source_url: https://github.com/gravkode/gravkode-fm1
   first_party: true
 versions:
+- version: v1.6.1
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.6.1
+  notes: "Fixes from a review of the whole firmware in patterns, songs, MIDI, sounds and saving, and frees 5 KB of memory."
+- version: v1.6.0
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.6.0
+  notes: "Adds Ableton Link over the USB cable, your Wi-Fi or the FM-1’s own network. The firmware as a whole becomes GPL-3.0-only."
+- version: v1.5.0
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.5.0
+  notes: "Adds SONG mode, up to 64 rows of patterns with repeats and mutes."
+- version: v1.4.0
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.4.0
+  notes: "Adds a compressor (GLUE) and an equaliser on the whole mix."
+- version: v1.3.0
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.3.0
+  notes: "Each pattern can have its own sounds, mixer, effect and tempo."
+- version: v1.2.0
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.2.0
+  notes: "Adds per-step micro-timing, ratchet and FILL and random conditions."
+- version: v1.1.0
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.1.0
+  notes: "Adds LIVE scenes that morph between two mixes, macros and mute groups."
+- version: v1.0.0
+  date: 2026-12-21
+  url: https://github.com/gravkode/gravkode-fm1/releases/tag/v1.0.0
+  notes: "First full release: mixer and envelope previews, fixes USB recording freezes and MIDI clock tempo."
 - version: v0.90.0
   date: 2026-12-21
   url: https://github.com/gravkode/gravkode-fm1/releases/tag/v0.90.0

@@ -2,26 +2,43 @@ device: m-vave-fm-1
 name: MDMA
 kind: firmware
 summary: >-
-  Performance firmware with six toggled layers, four scenes for each city preset and a 16-step drum sequencer, plus a browser page that backs up and restores the cities.
+  Performance firmware with six toggled layers, vocal synth and sampler strips, four scenes for each city preset and a 16-step drum sequencer, with Wi-Fi radio, Bluetooth audio and a browser page that backs up the cities.
 description: >-
-  Each city is a preset with INTRO, GROOVE, TENSION and PEAK scenes. Six layers (drums, bass, ambient, pluck, lead and sparks) are switched on and off with the black keys, while the white keys play the selected layer in the city's scale. The pages cover a mixer with volume, pan, filter and resonance, an effects bank with reverb, delay, phaser and saturation, a four-band EQ, tone controls for each layer and a scale page. The drum sequencer edits 16 steps in six lanes with velocity, timing, attack and release for each step, queued fills and a draft HAT and PERC variation. A separate HTML page backs up the cities as JSON over WebMIDI and restores them. The source is published as a patch against the Dinghy platform plus a pattern file. The 0.7.7 release notes say installation was reported on a physical FM-1 only for 0.6.2, and the 0.8.1 notes say its startup was confirmed on a physical FM-1. Since 0.7.7 the layers have an ARP, a help overlay, live performance tools and a City Designer page that edits all six layers.
+  Each city is a preset with INTRO, GROOVE, TENSION and PEAK scenes. Six layers (drums, bass, ambient, pluck, lead and sparks) are switched on and off with the black keys, while the white keys play the selected layer in the city's scale. The pages cover a mixer with volume, pan, filter and resonance, an effects bank with reverb, delay, phaser and saturation, a four-band EQ, tone controls for each layer and a scale page. The drum sequencer edits 16 steps in six lanes with velocity, timing, attack and release for each step, queued fills and a draft HAT and PERC variation. A separate HTML page backs up the cities as JSON over WebMIDI and restores them. The source is published as a patch against the Dinghy platform plus a pattern file. The 0.7.7 release notes say installation was reported on a physical FM-1 only for 0.6.2, and the 0.8.1 notes say its startup was confirmed on a physical FM-1. Since 0.7.7 the layers have an ARP, a help overlay, live performance tools and a City Designer page that edits all six layers. By 1.0.0 it also has a synthesized vocal and a sampler (eight mixer strips in all), Wi-Fi radio streaming, Bluetooth and USB audio, a synchronized visuals page, and FM-1 Reader and Big Screen accessibility support.
 status: active
 authors:
 - name: mdmarinato
   url: https://github.com/mdmarinato
 source: https://github.com/mdmarinato/MDMA
 source_status: open
-license: GPL-3.0-or-later
+license: GPL-3.0-only
 license_notes: >-
-  The LICENSE file is the GPL-3.0 text, and its appended notice grants use under version 3 or, at the user's option, any later version. GitHub reports it as unrecognised. The notice names 2024 as the copyright year.
+  The LICENSE file is the GPL-3.0 text, and the README and docs/licenses.md state version 3 only. An earlier appended
+  notice that allowed later versions was removed when the official text was restored on 2026-12-06.
 homepage: https://github.com/mdmarinato/MDMA
 based_on: m-vave-fm-1/dinghy
 distribution: download
 install_notes: >-
   Each release attaches the .fwsc package, a SHA256SUMS file and the City Designer HTML page, and links installation and backup guides; the package identity was FM-1_63620001 in 0.5.7 and FM-1_63770001 in 0.7.7. docs/build.md gives a build that applies the repository's patches to a Dinghy checkout, then checks the result against that checksum. Dinghy keeps its update loader and writes only the firmware area, so the FM-1's ROM boot mode remains the way back.
 brick_risk: false
-tags: [groovebox, sequencer, drums, performance, backup]
+tags: [groovebox, sequencer, drums, performance, backup, sampler, bluetooth, wifi]
 versions:
+- version: 1.2.5
+  date: 2026-12-22
+  url: https://github.com/mdmarinato/MDMA/releases/tag/v1.2.5
+  notes: "OP11 mutes or recalls the whole mix, PLAY/STOP controls drums and bass as a pair, and each city keeps its own tempo and swing."
+- version: 1.2.0
+  date: 2026-12-22
+  url: https://github.com/mdmarinato/MDMA/releases/tag/v1.2.0
+  notes: "Vocal and Sample takes can be arpeggiated, with full envelopes and eight-strip navigation. The release says physical testing is still open."
+- version: 1.0.0
+  date: 2026-12-22
+  url: https://github.com/mdmarinato/MDMA/releases/tag/v1.0.0
+  notes: "First stable release; Vocal and Sample have their own envelopes and tremolo."
+- version: 0.9.9
+  date: 2026-12-21
+  url: https://github.com/mdmarinato/MDMA/releases/tag/v0.9.9
+  notes: "Public beta with eight MIX strips, Bluetooth, Wi-Fi radio and FM-1 Reader screen-reader support."
 - version: 0.8.5
   date: 2026-12-18
   url: https://github.com/mdmarinato/MDMA/releases/tag/v0.8.5

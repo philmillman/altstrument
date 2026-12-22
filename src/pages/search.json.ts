@@ -5,7 +5,7 @@ import { getDevicesWithFirmwares, getManufacturerEntries, groupByManufacturer } 
  * Index for the site-wide search modal (src/components/SearchModal.astro), fetched the
  * first time the modal opens. Keys are short to keep the file small:
  * n name, u url, m manufacturer, c category (categories for entries), t tagline,
- * p entry count, k kind, d device names, a authors, g tags, s summary.
+ * o other names it is sold under, p entry count, k kind, d device names, a authors, g tags, s summary.
  * Entries hidden as stale are left out (device.firmwares excludes them).
  */
 export const GET: APIRoute = async () => {
@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
     m: d.data.manufacturer,
     c: d.data.category,
     ...(d.data.tagline ? { t: d.data.tagline } : {}),
+    ...(d.data.sold_as.length ? { o: d.data.sold_as.map((s) => `${s.manufacturer} ${s.name}`) } : {}),
     p: d.firmwares.length,
   }));
 

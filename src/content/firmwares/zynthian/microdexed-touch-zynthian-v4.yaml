@@ -1,0 +1,42 @@
+device: zynthian
+name: MicroDexed-touch for Zynthian V4
+summary: Experimental port of the MicroDexed-touch synth and groovebox from the Teensy 4.1 to the Zynthian V4 kit, where it runs directly on the Raspberry Pi 4 in place of ZynthianOS.
+description: >-
+  MicroDexed-touch combines Dexed FM voices, an electric piano, other synth
+  engines, drums, samples and a sequencer. This port runs it on the Pi without
+  Linux, using the Circle library, and supports the V4's touchscreen,
+  encoders, switches and audio output, plus USB MIDI. The author reports
+  using it daily on that hardware and warns of rough edges and crashes.
+
+  The same repository builds the program for Linux and Android, and for the
+  original Teensy 4.1 hardware, where the added features are untested. It
+  also adds support for the Maschine Jam and for a Komplete Kontrol M32
+  running the My Kontrol firmware.
+status: active
+authors:
+  - name: Hannes Janetzek (hjanetzek)
+    url: https://github.com/hjanetzek
+  - name: MicroDexed-touch authors
+    url: https://codeberg.org/positionhigh/MicroDexed-touch
+source: https://github.com/hjanetzek/mdt
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  From the MicroDexed-touch source headers; the repository has no top-level
+  licence file. The msfa FM engine is Apache-2.0, and Circle and the Teensy
+  Audio library keep their own licences.
+based_on: https://codeberg.org/positionhigh/MicroDexed-touch
+distribution: download
+requires_stock: Zynthian V4 hardware with a Raspberry Pi 4
+install_notes: >-
+  Unzip microdexed-touch-rpi4-zynthian-v4.zip from the continuous pre-release
+  onto a separate FAT32 microSD card and start the Zynthian from it. Put the
+  ZynthianOS card back to return. The pre-release is built automatically from
+  each change and marked untested on hardware.
+brick_risk: false
+tags: [fm, groovebox, sequencer, drums, bare-metal, port]
+versions:
+  - version: main @ ec1b332
+    date: 2026-12-16
+    url: https://github.com/hjanetzek/mdt/commit/ec1b3321367a1545ab59f184d616af4476b1a020
+    notes: Source of the current continuous pre-release, which is rebuilt in place. Follows MicroDexed-touch 2.0.21.

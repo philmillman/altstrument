@@ -1,0 +1,63 @@
+device: m-vave-fm-1
+name: FM1 Foundation
+summary: >-
+  Base for building FM-1 instruments on fm1-base: shared code for controls, pages, LEDs, MIDI, arpeggiator, LFO, saving
+  and release packaging, with a small flashable probe synth and a starter project generator.
+description: >-
+  A framework folder holds reusable services for encoder acceleration, key and MIDI note handling, display pages, LEDs,
+  an arpeggiator, a fixed-point LFO, an effects shell, saved settings and an output trim that starts at -24 dB.
+  tools/create_native_product.py makes a new project with an app, a host test, build and release workflows and a record
+  of the Foundation commit it started from. The released package is a probe: one monophonic saw voice with a splash,
+  credits and MIDI pages. BoarO, NRDLR and Laboratory by the same author are built this way. The builds leave out
+  Bluetooth.
+status: active
+authors:
+- name: Haze Anderson
+  url: https://github.com/BridgeTech-Agent-Lab
+source: https://github.com/BridgeTech-Agent-Lab/foundation
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The project's application files are MPL-2.0; the fm1-base platform and felucca-bsp keep their own component licences
+  (THIRD_PARTY_NOTICES.md).
+homepage: https://github.com/BridgeTech-Agent-Lab/foundation#readme
+based_on: m-vave-fm-1/fm1-base
+distribution: download
+install_notes: >-
+  Download the .fwsc from the newest foundation release, check it against SHA256SUMS and install it with an FM-1
+  updater; keep the unit powered and close other MIDI applications. The repository's hosted install.html offered BoarO,
+  not Foundation, when checked. The README asks for a known way back and treats the two FM-1 flash chips as separate
+  test targets.
+brick_risk: false
+tags: [platform, sdk, synth-engine, midi, usb-audio, ui]
+image:
+  url: https://raw.githubusercontent.com/BridgeTech-Agent-Lab/foundation/main/foundation-splash.png
+  alt: "Foundation splash art: the word Foundation above a rendering of an orange FM-1 with its knobs, buttons and keys on a concrete block"
+  credit: Haze Anderson
+  source_url: https://github.com/BridgeTech-Agent-Lab/foundation#readme
+  first_party: true
+versions:
+- version: foundation-v1.0.7
+  date: 2026-12-23
+  url: https://github.com/BridgeTech-Agent-Lab/foundation/releases/tag/foundation-v1.0.7
+  notes: Moves the package to its own identity number, FM-1_8314, with no intended change to sound or screens.
+- version: foundation-v1.0.6
+  date: 2026-12-23
+  url: https://github.com/BridgeTech-Agent-Lab/foundation/releases/tag/foundation-v1.0.6
+  notes: Adds a release contract for products, metadata checks and the licence text in generated starter projects.
+- version: foundation-v1.0.5
+  date: 2026-12-22
+  url: https://github.com/BridgeTech-Agent-Lab/foundation/releases/tag/foundation-v1.0.5
+  notes: Adds reusable USB audio output and screen mirroring for development.
+- version: foundation-v1.0.4
+  date: 2026-12-19
+  url: https://github.com/BridgeTech-Agent-Lab/foundation/releases/tag/foundation-v1.0.4
+  notes: Adds MIDI CC to parameter routing, shared page and LED code and settings migration helpers.
+- version: foundation-v1.0.3
+  date: 2026-12-18
+  url: https://github.com/BridgeTech-Agent-Lab/foundation/releases/tag/foundation-v1.0.3
+  notes: Adds a full-screen splash and an expanded credits screen.
+- version: foundation-v1.0.2
+  date: 2026-12-15
+  url: https://github.com/BridgeTech-Agent-Lab/foundation/releases/tag/foundation-v1.0.2
+  notes: First release under the Foundation name after two probe pre-releases.

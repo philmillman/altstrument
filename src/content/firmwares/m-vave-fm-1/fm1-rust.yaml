@@ -4,7 +4,15 @@ kind: tool
 summary: >-
   Bare-metal Rust board support crate for the FM-1 on embedded-hal 1.0, with no allocator and example firmwares: a blinking LED, colour test cards and a square-wave tone, plus companion crates for audio, front-panel input, text and waveform drawing and an RTICX task runtime.
 description: >-
-  The fm1 crate runs on the first core of the JieLi AC791N chip. A function passed to the entry macro receives exclusive ownership of the board: the PLAY LED and button, the switch and LED matrix, the 240 by 240 screen, a cycle counter with a delay timer, the headphone jack switch and, behind a feature, stereo audio output to the DAC. Releases since 0.2 add flash storage for patches and MIDI sequences, TRS MIDI input and low-battery and charger status, and 0.2.1 adds stereo USB audio capture next to MIDI and watchdog and reset control. The README says the blink, display and tone examples were observed on an FM-1 running M-Bootloader. It builds on Julius Vitkauskas's Rust blink proof of concept from pi32v2-isa. Firmware builds need a patched Rust compiler, the pi32v2 LLVM tools and pi32v2-isa's packager, while host tests run on stable Rust.
+  The fm1 crate runs on the first core of the JieLi AC791N chip. A function passed to the entry macro receives
+  exclusive ownership of the board: the PLAY LED and button, the switch and LED matrix, the 240 by 240 screen, a
+  cycle counter with a delay timer, the headphone jack switch and, behind a feature, stereo audio output to the DAC.
+  Release 0.3.0 adds the Bluetooth LE radio, with BLE MIDI in the companion fm1-bluetooth crate, and USB storage host
+  support. Releases since 0.2 add flash storage for patches and MIDI sequences, TRS MIDI input and low-battery and
+  charger status, and 0.2.1 adds stereo USB audio capture next to MIDI and watchdog and reset control. The README
+  says the blink, display and tone examples were observed on an FM-1 running M-Bootloader. It builds on Julius
+  Vitkauskas's Rust blink proof of concept from pi32v2-isa. Firmware builds need a patched Rust compiler, the pi32v2
+  LLVM tools and pi32v2-isa's packager, while host tests run on stable Rust.
 status: active
 authors:
 - name: FM-1 Rust Developers
@@ -21,6 +29,14 @@ install_notes: >-
 brick_risk: false
 tags: [sdk, platform, rust, research]
 versions:
+- version: fm1/v0.3.1
+  date: 2026-12-23
+  url: https://github.com/fm1-rust/fm1-rust/tree/fm1/v0.3.1
+  notes: "Git tag; no GitHub release page. It is the fm1 crate's 0.3.1, which fixes Bluetooth LE central connection timeouts."
+- version: fm1/v0.3.0
+  date: 2026-12-23
+  url: https://github.com/fm1-rust/fm1-rust/tree/fm1/v0.3.0
+  notes: "Git tag; no GitHub release page. It is the fm1 crate's 0.3.0, which adds the Bluetooth LE radio (with the protocol stack and BLE MIDI in the separate fm1-bluetooth crate), Embassy USB device and USB storage host support, use of part of the data cache as memory and experimental read-only m-card support."
 - version: fm1/v0.2.7
   date: 2026-12-13
   url: https://github.com/fm1-rust/fm1-rust/tree/fm1/v0.2.7

@@ -1,21 +1,18 @@
 device: sonicware-smpltrek
 name: EasyDAW
 summary: >-
-  An app for Enaga that turns the SmplTrek into a groovebox meant to be easy to start and deep to explore, with a drum
-  track, three interchangeable instrument tracks, three microphone tracks and a step sequencer that records knob movements.
+  Groovebox app for Enaga with seven tracks: modelled drums, three instrument tracks with 24 instruments to choose from, and
+  three tracks for recorded sounds, including an 8-track looper. Its step sequencer records notes and knob movements.
 description: >-
-  EasyDAW runs as an app on top of the Enaga firmware. To start, the upper pads choose one of seven tracks, the lower eight
-  play it in a scale, and notes go on the steps; underneath, every sound is synthesised live and every setting can be
-  shaped and recorded step by step. The drum track has six kits modelled on 1980s analogue machines. The three instrument
-  tracks can each play any of the basses, pianos and plucked or bowed models, held sounds and winds, or 8-bit sounds. The
-  three microphone tracks slice a recorded voice, play it from a small keyboard, or loop it. Since 1.6 each track has three
-  menus, for the notes, the instrument and the track's sound, and the track menu is the same on all seven: a filter, sends to
-  the song's reverb and delay, compression, ducking from the kick drum, a tempo-synced chopper, autopan, distortion and lo-fi.
-  The four knobs outside the menus can each be given any setting. The sequencer has one to four bars of 1 to 64 steps,
-  separate line lengths for polyrhythms, step editing while a step is held, undo and 64 songs on the SD card, and a song can be recorded to a WAV file as it
-  plays. Effects for the whole song include a delay, a tempo-synced beat repeat, a pump and a comb filter tuned to the
-  song's key. The README is in French; from 1.7.2 the on-screen text can be French or English. A developer note, in English, describes how the processor's
-  cache limits Enaga apps and how to measure that in the emulator.
+  EasyDAW runs as an app on top of the Enaga firmware. The upper pads choose one of seven tracks, the lower eight play it, and
+  the step keys place the notes. The drum track has six kits modelled in the manner of analogue drum machines. The three
+  instrument tracks share 24 instruments computed live, including modelled strings and tubes, struck resonators, a choir with
+  vowel filters, FM, classic synthesis and 8-bit sounds. The last three tracks hold recorded sounds: SPLIT cuts a recording
+  into eight slices, KEY plays one at different pitches, and LOOPER has seven loops of up to 16 seconds with layers, plus one
+  long recording of up to three minutes. Recorded sounds can be time-stretched or pitch-shifted. Every track has the same
+  effects menu, with a filter, reverb and delay, dynamics and distortion. A song has up to four blocks of one to four bars.
+  Notes and clock go in and out over MIDI, 64 songs fit on the SD card, and a song can be exported as one WAV per track. The
+  on-screen text and the manual are in English and French, and a version that runs in the browser can be tried without the unit.
 status: active
 authors:
   - name: komak1983
@@ -23,6 +20,7 @@ authors:
 source: https://github.com/komak1983/easydaw
 source_status: open
 license: CC0-1.0
+homepage: https://komak1983.github.io/easydaw/
 based_on: sonicware-smpltrek/enaga
 distribution: download
 requires_stock: Enaga 1.0.0 or later (the app runs on the Enaga firmware, which is installed once from Enaga's release)
@@ -30,17 +28,22 @@ install_notes: >-
   Install Enaga 1.0.0 or later first. Then download easydaw-carte-sd.zip from the latest release, unzip it, copy the ENAGA
   folder to the root of the SD card, merging it with the one already there, and choose EASYDAW in Enaga's menu. The
   release's EASYDAW.ENA file is for Enaga's Apps page; copied by hand, it has to be named APP.ENA in ENAGA/APPS/EASYDAW/.
-  The 1.6.0 notes say songs from earlier versions are not carried over as they were and suggest starting new ones. The app
-  only adds files to the card and leaves the firmware alone.
+  Songs from earlier versions open in 2.0 but may sound a little different, and songs saved with 2.0 do not open in earlier
+  versions, so keep a copy of ENAGA/DATA/EASYDAW before updating. The app only adds files to the card and leaves the firmware
+  alone.
 brick_risk: false
 tags: [groovebox, sequencer, beginner, synth-engine, sampler, looper, fx, cpp]
 image:
   url: https://raw.githubusercontent.com/komak1983/easydaw/main/docs/img/ecran-batterie.png
-  alt: "EasyDAW's drum screen while playing: tempo 100 and the track name BATTERIE at the top, a step grid with light and dark steps, and the sound name TCHAK at the bottom"
+  alt: "EasyDAW's logo and five of its screens: drum steps, the guitar's effects, piano notes, the guitar's synthesis settings and the whole song, above a row of seven coloured pads"
   credit: komak1983
   source_url: https://github.com/komak1983/easydaw#readme
   first_party: true
 versions:
+  - version: v2.0.0
+    date: 2026-12-23
+    url: https://github.com/komak1983/easydaw/releases/tag/v2.0.0
+    notes: Reworks the instruments and distortions, and adds layers in the looper, time stretch, pitch shift, export of one WAV per track, longer song automation, an English manual and a version to try in the browser.
   - version: v1.8.1
     date: 2026-12-21
     url: https://github.com/komak1983/easydaw/releases/tag/v1.8.1

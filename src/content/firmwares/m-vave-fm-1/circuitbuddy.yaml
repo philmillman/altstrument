@@ -15,7 +15,8 @@ description: >-
   Rhythm firmware cannot load; they give the Rhythm a pad grid and a velocity keyboard and are a separate piece
   from the FM-1 package. The README calls the FM-1 build a first hardware-test build, says installation and two-device play are checked separately from the simulators, and says hardware checks run on the owner's bench. The repository
   is developed by several AI coding agents at once, coordinated through ROADMAP.md, and its roadmap and notes
-  change daily. There is no release and no committed package; the .fwsc is built locally with the project's build script.
+  change daily. Tagged pre-releases, from v0.1.0 on 2026-12-23, carry the built .fwsc and the Rhythm modules; the release notes say much of it has not
+  been checked on the real devices.
 status: active
 authors:
 - name: jason-bohan
@@ -28,9 +29,9 @@ license_notes: >-
   the Rhythm module notice (MIT, from the Arrhythmia project) and the Barlow fonts (SIL OFL). The web folder also
   holds WAV sample packs; their provenance is not stated in the README.
 based_on: m-vave-fm-1/fm1-base
-distribution: source-only
+distribution: download
 install_notes: >-
-  Clone with submodules and build with python tools/build_fm1.py firmware (the project patches fm1-base, and building with fm1-base's own script stops with an error), which needs the toolchain
+  Download the .fwsc and INSTALL.md from a pre-release, or clone with submodules and build with python tools/build_fm1.py firmware (the project patches fm1-base, and building with fm1-base's own script stops with an error), which needs the toolchain
   fm1-base specifies. SETUP_AND_RECOVERY.md installs the result with platform/fm1-base/tools/fm1_install.py,
   which writes only the changed sectors and resumes an interrupted install; it says to keep a known-good package to
   go back to, and that M-VAVE's own package also works for returning to stock. The install clears the FM-1's working take.
@@ -44,33 +45,18 @@ image:
   source_url: https://github.com/jason-bohan/CircuitBuddy
   first_party: true
 versions:
-- version: "main @ dd22028"
+- version: v0.1.2
   date: 2026-12-23
-  url: https://github.com/jason-bohan/CircuitBuddy/commit/dd22028f5659d3a9493d55f43b4ed64c9934c6b5
+  url: https://github.com/jason-bohan/CircuitBuddy/releases/tag/v0.1.2
   notes: >-
-    No tagged releases; this is the latest commit. Since the previous row the commits let the FM-1 on a powered hub do more without the computer bridge (Grid mixer, parts for tracks 2 to 8, saves to the Rhythm card, transport), and add stock-style Grid FX pages and step and mixer automation in the browser simulator.
-- version: main @ ca68ea4
-  date: 2026-12-22
-  url: https://github.com/jason-bohan/CircuitBuddy/commit/ca68ea4fc1dcbedbd576bf04672234dc0c5ca13e
+    Pre-release. Makes saving to the card safe while the Rhythm plays, adds WTS Tape Drag and brings recorded parts on the powered hub up to what the computer bridge does. The changes since v0.1.0 are not yet tried on hardware.
+- version: v0.1.1
+  date: 2026-12-23
+  url: https://github.com/jason-bohan/CircuitBuddy/releases/tag/v0.1.1
   notes: >-
-    No tagged releases; this is the latest commit. Since the previous row the commits add fixed-length and trimmable Sample Rec takes, record quantise for Drum Pads, capture of Note Repeat rolls, more Buddy Play voice, preset and saving features, and a test hub that runs the two devices without the bridge.
-- version: main @ 7f93df5
-  date: 2026-12-21
-  url: https://github.com/jason-bohan/CircuitBuddy/commit/7f93df52d3e2ceec232ac97e842d30a06d97e9ab
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits capture stock Sample Rec audio and download Rhythm-ready WAVs, record stock Drum Pads and Slice Note taps into the running pattern, bring Buddy Play's knobs, slides and pads to the FM-1, and fix the FM-1 firmware build for the device.
-- version: main @ 2cba459
-  date: 2026-12-20
-  url: https://github.com/jason-bohan/CircuitBuddy/commit/2cba459a6518de24d3405f600229923ce1a40fde
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits let the FM-1 piano roll open and close for Formant tracks, show link warnings that name the device on the PC bridge, reject a stale Rhythm pack after Follow reads, and add fixes for the physical dock and waveform reads.
-- version: main @ 0ef78f5
-  date: 2026-12-19
-  url: https://github.com/jason-bohan/CircuitBuddy/commit/0ef78f505c07492446613b41f5fcf95b34401dc8
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits add an animated four-knob Kick FX audition and a Home treatment on the FM-1 screen, route the Rhythm kit Drive and Cutoff knobs to the focused track, and add a worst-case offline rehearsal and an extended-display Visual Mixer. The repository's two tags, archive/kit-locks-reference and archive/fm1-visualizer-reference, are archived reference points, not releases.
-- version: main @ 996a1b6
-  date: 2026-12-18
-  url: https://github.com/jason-bohan/CircuitBuddy/commit/996a1b67e6700bf90b041e01ddc0a8ae1b8acca1
-  notes: No tagged releases; this is the latest commit. Since the previous row the commits keep a drum's pitch and length on the FM-1, borrow spare RAM for larger drum kits, retry failed kit uploads, pace the kit SysEx chunks and add a paired drum-project copy that is checked on offline packs. The repository's two tags, archive/kit-locks-reference and archive/fm1-visualizer-reference, are archived reference points, not releases.
-- version: main @ 65253b3
-  date: 2026-12-17
-  url: https://github.com/jason-bohan/CircuitBuddy/commit/65253b3d263fcdd2fc6f75193800cf29bf41b712
-  notes: No tagged releases; this is the latest commit.
+    Pre-release. More of the FM-1 works on a powered hub without a computer, including Formant parts on Track 8, and uses less memory.
+- version: v0.1.0
+  date: 2026-12-23
+  url: https://github.com/jason-bohan/CircuitBuddy/releases/tag/v0.1.0
+  notes: >-
+    Pre-release, the first tagged build: FM-1 firmware, two Rhythm modules and the browser tools.

@@ -1,14 +1,11 @@
 device: akai-s2000
 name: S2000 Rosetta OS
-summary: Patch kit for the S2000's OS 2.0 that adds reverb, echo and reverse delay without the EB16 board, live input effects, a small synth rompler and redesigned menus, booted from a Gotek.
+summary: >-
+  Adds a colour screen and phone pads and knobs through a soldered-in ESP32-S3, and patches your own OS 2.0 boot floppy for reverb, echo and reverse delay without the EB16 board. The patched OS also runs with the stock screen.
 description: >-
-  Build scripts patch your own copy of the OS 2.0 floppy into a boot image for a Gotek floppy emulator running FlashFloppy. The patched OS uses the voice chip's
-  built-in delay line and taps for an EFFECTS page with room, hall, plate, echo, ping-pong, chorus and flanger types, plus tape, dub and resonator variants, and reverse delays
-  on played notes. The sampling screen can send the live input through the same effects, including a reverse delay tied to a set tempo. Other additions are a home screen, grouped menus for
-  program, sample and global editing, hold or tap recording, a synth page for tweaking the nine bundled synth programs, and drift, detune and filter LFO controls on MIDI CCs 20 to 25. An optional solder-in panel (ESP32-S3, colour screen and antenna) replaces the stock display and serves a phone page with pads, knobs and sample loading over Wi-Fi; the author calls it a working prototype in one S2000.
-  The stock boot ROM loads only 256 KB, so extra code is read from the boot floppy into spare RAM after boot. The README reports most features running on a real S2000 and says the
-  moving effects (chorus, flanger, juno, tape) crackled on held chords up to build 0.36C, which the author reports fixed by ear on one S2000, with a very mild crackle left on loud sounds. The author credits Claude, an AI assistant, with the code and reverse engineering. A homemade V53 disassembler and
-  emulator are in the repository.
+  An ESP32-S3 board and a 2.79 inch colour LCD are wired to the empty internal SCSI holes. The screen replaces the stock 16x2 display, and a web page served over Wi-Fi gives MPC-style pads in four banks, the panel keys and DATA wheel, an XY effects pad, knobs for programs and effects, a mod matrix, scopes, and WAV, MP3 or M4A files sent to the sampler as kits or keyboard sounds. The panel also acts as a 4 MB SCSI disk. The author calls it a working prototype in one S2000, and the README marks several phone pages, the headless build without a colour screen and whole sample CDs over Wi-Fi as not yet proven on hardware.
+  Build scripts patch your own copy of the OS 2.0 floppy into a boot image for a Gotek floppy emulator running FlashFloppy. The patched OS uses the voice chip's built-in delay line and taps for an EFFECTS page with reverb, echo, ping-pong, chorus, flanger, tape, dub, resonator and drive types, reverse delays on played notes and on the live input, and resampling on board. It also adds a home screen, grouped menus, hold or tap recording, a small synth rompler, a synth page and analog-style drift, detune and filter LFO controls on MIDI CC. The stock boot ROM loads only 256 KB, so extra code is read from the boot floppy into spare RAM after boot.
+  The README reports the crackle of the moving effects fixed by ear on one S2000, with slight clicks left in TAPE and, above TIME 100, in CHORUS. Windows apps in pre-release control the sampler from a PC over SCSI alone; the author says they are untested on a real SCSI card. The 0.33 version for the stock screen is kept in a separate Legacy repository. The author credits Claude, an AI assistant, with the code and reverse engineering. A homemade V53 disassembler and emulator are in the repository.
 status: active
 authors:
   - name: JunkSmithWizard (yuyoi)
@@ -21,17 +18,22 @@ homepage: https://yuyoi.github.io/Akai-S2000-Rosetta-OS/
 distribution: patch-your-own
 requires_stock: "2.0"
 install_notes: >-
-  Needs your own OS 2.0 floppy as a Teledisk or raw image, Python with numpy, NASM, a Gotek with FlashFloppy and an HFE template of an Akai HD floppy. Run the two
-  build scripts, copy the resulting HFE file to the USB stick as DSKA0000.hfe and boot the S2000 from the Gotek. Nothing is written to ROM or flash; booting your stock disk gives back the
-  stock OS. Built images contain Akai's code and should not be shared.
-tags: [sampler, fx, reverb, delay, ui, synth-engine, research]
-image:
-  url: https://raw.githubusercontent.com/yuyoi/Akai-S2000-Rosetta-OS/main/docs/mascot/roland_chan_boot.gif
-  alt: Animation of the Rosetta OS boot sequence, a pixel-art mascot drawn on an LCD
+  For the boot disk you need your own OS 2.0 floppy as a Teledisk or raw image, Python with numpy, NASM, a Gotek with FlashFloppy and an HFE template of an Akai HD floppy. Run the two build scripts, copy the resulting HFE file to the USB stick as DSKA0000.hfe and boot the S2000 from the Gotek. Booting your stock disk gives back the stock OS. Built images contain Akai's code and should not be shared.
+  The colour panel means soldering inside the sampler: an ESP32-S3, the screen, an antenna and about 30 wires, with the ESP firmware built by the Arduino CLI after setting a Wi-Fi password in config.h. Read the wiring guide first, since pin 26 of the P11 header carries about 5 V. Leave the old LCD plugged in, because the S2000 does not start without it unless the boot chip is patched from a dump of your own.
+brick_risk: false
+tags: [sampler, fx, reverb, delay, ui, synth-engine, hardware-mod, display, wifi, research]
+video:
+  url: https://www.youtube.com/shorts/0pbVsIa3wyI
+  title: "JSW| Akai S2000 mod: colour screen, MPC pads on your phone, Wi-Fi samples (ESP32 SCSI)"
   credit: JunkSmithWizard
-  source_url: https://github.com/yuyoi/Akai-S2000-Rosetta-OS#readme
   first_party: true
+  found_via: https://github.com/yuyoi/Akai-S2000-Rosetta-OS#readme
 versions:
+  - version: main @ 08e9290
+    date: 2026-12-23
+    url: https://github.com/yuyoi/Akai-S2000-Rosetta-OS/commit/08e9290d6dcb423116e442ed96a8b269f2d3469d
+    notes: >-
+      Latest commit; the repository's only releases are pre-releases of the PC apps. Since the previous row the commits add wiring pictures, a fix so notes play the program again after a DATA wheel pick, and Rosetta PC up to 0.5 plus a PC version of the panel pages, both over SCSI.
   - version: main @ 7d06034
     date: 2026-12-22
     url: https://github.com/yuyoi/Akai-S2000-Rosetta-OS/commit/7d06034f03dd69a0e37f93a42a26606e198b2b46

@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+name: FM-1 V16 Reset Patches fix
+summary: >-
+  Unofficial patch for your own copy of M-VAVE's V16 firmware that makes Reset Patches work, where the original
+  reports Bank C Not Reset. Tested only in the fm1-emu emulator.
+description: >-
+  The repository traces the failure to the reset asking for more memory than the nearly full heap can give, and
+  changes one instruction so the heap grows in 1 KiB steps instead of 4 KiB. A Python script builds the patched
+  package from the V16 file you download, checking both checksums, and holds no firmware. It also has a script
+  that lists what a reset would restore from a flash dump, scripts that reproduce the fault in fm1-emu, and notes
+  on how presets migrate between V15 and V16. A reset restores each voice's stored backup, which is not
+  necessarily the factory sound. The patched firmware still shows version 016.
+status: active
+authors:
+- name: sezuan
+  url: https://github.com/sezuan
+source: https://github.com/sezuan/fm1-v16-reset-patch
+source_status: open
+license: unspecified
+license_notes: >-
+  No LICENSE file or license statement. The README says the file in patches/ contains parts of fm1-emu's source
+  (MIT) and that the firmware belongs to M-VAVE.
+distribution: patch-your-own
+requires_stock: Official V16 package (2026-10-21) with SHA-256 d017fb65e70aca97ee29d944470c3515a74581df5c0576bf70de917c7b2b61d5
+install_notes: >-
+  Download FM-1.fwsc from M-VAVE, run python3 tools/apply_patch.py FM-1.fwsc FM-1_016-resetfix.fwsc, back up
+  the flash with M-Flasher in download mode, then install the new file with m-flasher firmware. To go back,
+  install the original file or restore the backup. M-VAVE's M-UPGRADE was not tried. Installing V15 over V16
+  data breaks presets; see V16-DATA-MIGRATION.md.
+brick_risk: false
+tags: [patch, patcher, python, presets]
+image:
+  url: https://raw.githubusercontent.com/sezuan/fm1-v16-reset-patch/main/docs/before-after.png
+  alt: "Two FM-1 screens: the original V16 reports Bank C Not Reset, and the patched one shows Bank Export, Bank Reset and Version 016 on globe page 5 of 5"
+  credit: sezuan
+  source_url: https://github.com/sezuan/fm1-v16-reset-patch
+  first_party: true
+versions:
+- version: main @ 59f2e55
+  date: 2026-12-24
+  url: https://github.com/sezuan/fm1-v16-reset-patch/commit/59f2e55
+  notes: No tagged releases; this is the latest commit.

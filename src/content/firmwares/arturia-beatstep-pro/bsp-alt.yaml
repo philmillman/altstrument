@@ -1,0 +1,39 @@
+device: arturia-beatstep-pro
+name: BSP Alt
+summary: >-
+  Firmware patch for the BeatStep Pro's 2.0.1.6 firmware that adds a second bank of three melodic sequencer tracks,
+  played over MIDI, and MIDI thru between the DIN and USB ports.
+description: >-
+  The patch keeps the stock features and places new code in blank space at the end of Arturia's firmware image,
+  redirecting calls in the stock code to it. Shift and CONTROL MODE switch to bank B, where tracks 4, 5 and 6 are
+  edited from the panel like the two stock melodic sequencers, with up to 64 steps, recording from the pads, scales,
+  directions and 16 patterns per track kept in the unit. The new tracks play over USB and DIN MIDI only, not CV and
+  gate, and MIDI Control Center backups do not include their patterns. MIDI thru passes DIN input to USB and DIN out and
+  USB input to DIN out, without clock, transport or SysEx. A web page patches and installs the update, and Python tools
+  do the same from the command line. The README says it has run on one unit, cannot be combined with other modified
+  firmware and that the repository holds no Arturia firmware.
+status: active
+authors:
+  - name: muR Lab
+    url: https://github.com/robmurru
+source: https://github.com/robmurru/bsp-alt
+source_status: open
+license: MIT
+license_notes: The LICENSE covers the repository's code, not Arturia's firmware.
+homepage: https://murlab.it/bsp-alt/
+distribution: patch-your-own
+requires_stock: 2.0.1.6
+install_notes: >-
+  Back up projects with MIDI Control Center first. Download BeatStepPro_Firmware_Update_2_0_1_6.led from Arturia's
+  support page, choose it on the BSP Alt page in Chrome, Edge or Opera, close MIDI Control Center, hold PLAY, STOP and
+  RECORD while switching the unit on, then Connect and Install. The patched file can also be saved and installed with
+  MIDI Control Center, or built with fw/build.py and sent with tools/flash.py. To go back, install Arturia's original
+  file the same way. The README says updates never write the updater, so PLAY, STOP and RECORD at power-on always
+  starts it.
+brick_risk: false
+tags: [patch, sequencer, midi, web]
+versions:
+  - version: main @ f1f494a
+    date: 2026-12-24
+    url: https://github.com/robmurru/bsp-alt/commit/f1f494a
+    notes: No tagged releases; this is the latest commit. The changelog gives the build as 0.14.3.

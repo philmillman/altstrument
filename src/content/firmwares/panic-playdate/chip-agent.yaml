@@ -1,0 +1,34 @@
+device: panic-playdate
+name: ChipAgent
+kind: tool
+summary: >-
+  Toolkit for writing chiptune music and sound effects as text, by hand or with an AI agent, and playing them on the
+  Playdate through a C runtime or baking them to audio files.
+description: >-
+  Scores are plain-text tracker rows or generative motifs with a random seed, and adaptive scenes switch material between
+  game states. Sound profiles cover the Game Boy APU, Playdate, NES, Mega Drive, SN76489, SID and OPL2 and OPL3, and a
+  browser Studio auditions five sample banks. A Playdate adapter runs the same C engine inside a game or Lua layer and
+  builds a PDX demo; the repository's device reports give audio load measurements taken on a physical Playdate. The
+  project is aimed at game developers, and rendering on a computer needs Python and a C compiler.
+status: active
+authors:
+  - name: jenissimo
+    url: https://github.com/jenissimo
+source: https://github.com/jenissimo/chip-agent
+source_status: open
+license: MIT
+license_notes: The README says MIT covers the project code and original music.
+homepage: https://jenissimo.github.io/chip-agent/
+distribution: source-only
+requires_stock: Playdate SDK and an ARM GCC toolchain for the Playdate build
+install_notes: >-
+  Install the Python package from a checkout or the release wheel and render or build a score with the chipagent command.
+  For the console, run python ports/playdate/build.py with the Playdate SDK to get a .pdx package and sideload it.
+  Nothing replaces the Playdate's system software.
+brick_risk: false
+tags: [chiptune, composer, synth-engine, sdk, library, generative]
+versions:
+  - version: v0.1.0
+    date: 2026-12-20
+    url: https://github.com/jenissimo/chip-agent/releases/tag/v0.1.0
+    notes: First release, with the command-line wheel, browser demos, sample banks and an agent skill.

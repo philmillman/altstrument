@@ -1,0 +1,34 @@
+device: monome-teletype
+name: tt2
+summary: >-
+  Early standalone firmware that turns a Teletype into a four-lane CV sequencer, with patterns typed as short
+  expressions on a USB keyboard and a terminal simulator for trying it on a computer.
+description: >-
+  A rising edge on inputs 1 to 4 advances a lane, sets its CV output and fires a 10 ms trigger, and inputs 5 to 8
+  rewind the lanes. Each lane loops one to eight steps, each a fixed voltage or a sample of the IN jack or the PARAM
+  knob. It is its own C code on monome's libavr32 rather than a fork of the Teletype firmware, and it does not run
+  Teletype scripts. The author calls it a bring-up build with no scene storage, calibration loading, i2c, MIDI or grid
+  support, and patterns are held in RAM only.
+status: active
+authors:
+  - name: pdv
+    url: https://github.com/pdv
+source: https://github.com/pdv/tt2
+source_status: open
+license: unspecified
+license_notes: >-
+  No licence is given for the project's own code. LICENSES/libavr32-GPL-2.0.txt covers the libavr32 dependency, and the
+  README asks to review the combined terms, including Atmel's ASF conditions, before distributing builds.
+distribution: source-only
+install_notes: >-
+  Back up first, because flashing erases the application and existing scenes or calibration may not survive. Run
+  ./firmware.sh to build build/tt2.hex, hold the front button while powering on to enter the bootloader, connect a USB
+  A to A cable and run ./flash.sh with dfu-programmer installed. The script leaves the bootloader area untouched, and
+  official Teletype firmware can be flashed back the usual way.
+brick_risk: false
+tags: [sequencer, cv, live-coding, simulator]
+versions:
+  - version: main @ e0ed71a
+    date: 2026-12-24
+    url: https://github.com/pdv/tt2/commit/e0ed71a
+    notes: No tagged releases; this is the latest commit.

@@ -1,16 +1,25 @@
 device: preenfm3
 name: preenFM3 firmware (official)
-summary: The preenFM3's own firmware and bootloader, published with source by its designer Xavier Hosxe; six-operator FM over 32 algorithms, a mixer for up to six instruments, a step sequencer and effects.
+summary: >-
+  The preenFM3's own open firmware and bootloader by Xavier Hosxe. Release 1.x is a six-operator FM synth; the 2.0 beta
+  lets each of six instruments load its own engine, including DX7 FM, virtual analog, drums and a sampler.
 description: >-
   This is the firmware every preenFM3 ships with, released with its source in
   the same repository as the bootloader, the hardware files and the 3D-printed
   case. The synth plays up to six instruments at once from a mixer, each with
-  its own MIDI channel and output, and its engine runs six operators over 32
+  its own MIDI channel and output, and its FM engine runs six operators over 32
   algorithms, with filters, effects and a step sequencer. Releases
   from 1.00 on merge effects and engine work by Toltekradiation (Patrice
   Vigouroux): paraphonic chorus, flanger and ping-pong effects, two granular
-  effects and four VOSIM algorithms. The wiki in the repository is the manual.
-status: dormant
+  effects and four VOSIM algorithms. Firmware 2.0, on the V2.00 branch and not
+  yet a GitHub release (its images are numbered 1.99), adds selectable engines
+  per instrument (the original FM engine, a DX7 engine with SysEx import, a
+  JP-8000 style virtual analog, a TR-909 style drum machine, a TB-303 style
+  bass, the small FMini engine, a WAV sampler and a template for your own),
+  20 shared voices, a rebuilt sequencer with step probability, ratchets and
+  swing, a compressor, user waveforms, USB audio and a USB console. The wiki in
+  the repository is the manual.
+status: active
 authors:
   - name: Xavier Hosxe
     url: https://github.com/Ixox
@@ -18,18 +27,29 @@ source: https://github.com/Ixox/preenfm3
 source_status: open
 license: GPL-3.0-or-later
 license_notes: >-
-  The repository has no LICENSE file; the source files carry GPL version 3 or
-  later notices from Xavier Hosxe.
+  The source files carry GPL version 3 or later notices from Xavier Hosxe. The default branch has no LICENSE file; the
+  V2.00 branch adds the GPL version 3 text and a third_party/NOTICE, and its vendored engines keep their own licences,
+  such as Apache-2.0 for MSFA and MIT for the JT-8000 core.
 homepage: https://ixox.fr/preenfm2/
 distribution: download
 install_notes: >-
   Hold MENU while powering on to start the bootloader, then copy the .bin from a
   release to the SD card and flash it, or flash it over USB with dfu-util. The
   bootloader itself only needs replacing when a release asks for a newer one,
-  and a failed bootloader update can leave the unit unable to start.
+  and a failed bootloader update can leave the unit unable to start normally.
+  Moving to the 2.0 beta does need a new bootloader: the official console at
+  preen-console.ixox.fr has an "Upgrade V1 to V2" step that writes it and a
+  minimal firmware over DFU, entered from the bootloader or with the button or
+  jumper on the board, which is also the way back in if the update stops.
 brick_risk: false
-tags: [official, fm, synth-engine, sequencer, open-source]
+tags: [official, fm, synth-engine, sequencer, sampler, drum-machine, usb-audio, open-source]
 versions:
+  - version: V2.00 @ df8f485
+    date: 2026-12-22
+    url: https://github.com/Ixox/preenfm3/commit/df8f485
+    notes: >-
+      Firmware 2.0 beta, numbered 1.99, on the V2.00 branch with no GitHub release page yet. This commit adds mainboard
+      and control board V3.5 support.
   - version: v1.03
     date: 2024-03-17
     url: https://github.com/Ixox/preenfm3/releases/tag/v1.03

@@ -1,0 +1,57 @@
+device: befaco-ac-dc
+name: OpenWare AC/DC fork (fx)
+summary: >-
+  Fork of Rebel Technology's OpenWare for the AC/DC with lower input noise, USB audio timing fixes, standalone effects use, a
+  boot menu for the patch slot and the processor caches switched on.
+description: >-
+  Patch output reaches the jacks without a computer attached, where the original code mutes it, and a recording computer gets the
+  raw inputs instead of the patch output. Three timing bugs in the USB audio path and one in the MIDI send path are fixed. At
+  power-on, knobs choose the stored patch and whether the LEDs work normally, show clipping only or stay dark. The author measured
+  the noise line at 6 kHz about 5 dB lower than the original firmware on one module. It is based on OpenWare v22.4.r rather than
+  v22.5.0. Changing the patch by Program Change while a USB audio stream is open still breaks playback until the stream restarts.
+  It has been tested on one module with macOS.
+status: active
+authors:
+  - name: m9dfukc
+    url: https://github.com/m9dfukc
+source: https://github.com/m9dfukc/OpenWare/tree/acdc/fx1d
+source_status: open
+license: GPL-2.0-only
+license_notes: The repository keeps OpenWare's GPL version 2 LICENSE.
+distribution: download
+install_notes: >-
+  Restart the module into DFU mode from the OWL web page or with the boot pads on the board, read the 128 KB flash back with
+  dfu-util and keep that file, because it is the only way back to the firmware the module shipped with. Then write the .bin from
+  the release with dfu-util. DFU mode is in the chip's ROM, so a bad write can be repeated. Stored patches and settings are not
+  touched. The author warns against the official v22.5.0 ACDC.bin, which is reported to break USB.
+brick_risk: false
+tags: [fork, owl, usb-audio, fx, audio-interface, eurorack]
+versions:
+  - version: v22.4.r-fx9a
+    date: 2026-11-23
+    url: https://github.com/m9dfukc/OpenWare/releases/tag/acdc-v22.4.r-fx9a
+    notes: "Switches on the processor's data cache, which makes patches that run from external memory faster."
+  - version: v22.4.r-fx8a
+    date: 2026-11-23
+    url: https://github.com/m9dfukc/OpenWare/releases/tag/acdc-v22.4.r-fx8a
+    notes: "Switches on the instruction cache, which the stock Release build leaves off."
+  - version: v22.4.r-fx7a
+    date: 2026-11-19
+    url: https://github.com/m9dfukc/OpenWare/releases/tag/acdc-v22.4.r-fx7a
+    notes: "Adds LED modes (normal, clip only, off) to the boot menu and moves the LED dimming to 48 kHz, which removes a 2321 Hz tone."
+  - version: v22.4.r-fx5a
+    date: 2026-11-18
+    url: https://github.com/m9dfukc/OpenWare/releases/tag/acdc-v22.4.r-fx5a
+    notes: "Fixes damaged slot downloads and MIDI hanging when a stored patch is downloaded while another runs."
+  - version: v22.4.r-fx4b
+    date: 2026-11-17
+    url: https://github.com/m9dfukc/OpenWare/releases/tag/acdc-v22.4.r-fx4b
+    notes: "Adds the boot menu for choosing the patch slot."
+  - version: v22.4.r-fx3l
+    date: 2026-11-16
+    url: https://github.com/m9dfukc/OpenWare/releases/tag/acdc-v22.4.r-fx3l
+    notes: "Runs the periodic audio and USB code from fast internal memory, which lowers the 6 kHz noise line."
+  - version: v22.4.r-fx2d
+    date: 2026-11-16
+    url: https://github.com/m9dfukc/OpenWare/releases/tag/acdc-v22.4.r-fx2d
+    notes: "Input LEDs show the raw input level while the computer records."

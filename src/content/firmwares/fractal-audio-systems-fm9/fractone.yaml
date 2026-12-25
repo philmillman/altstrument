@@ -1,0 +1,46 @@
+device: fractal-audio-systems-fm9
+also_devices: [fractal-audio-systems-fm3]
+kind: tool
+name: FracTone
+summary: Windows MCP server and agent skills that let an AI assistant read, back up, edit, design and store Fractal FM9 presets, search the whole unit, level scenes and match a preset's tone to a recording. FM3 presets are an unverified beta.
+description: >-
+  Rights warning: the repository holds an FM9 parameter catalogue copied from MCP MIDI Control by way of ToneCommand and
+  extended with entries regenerated from FM9-Edit's dictionary.
+
+  The server runs on the PC the FM9 is plugged into and works with Claude Code or any MCP client. Besides editing presets
+  and FM9-Edit block favourites, it changes knobs, channels and scenes live with undo, plays a recorded guitar signal
+  back through every scene to level them, and fits an EQ to a reference recording. An optional add-on separates the guitar
+  from a full mix. Safeguards such as allowed slots, a backup before each store and a confirmation code are available but
+  off by default. It writes only to firmware 12. Support for the FM3 and Axe-Fx III is
+  planned: their preset files are an unverified beta, and a separate probe program collects reports from owners. Not affiliated with Fractal Audio.
+status: active
+authors:
+  - name: GreyManSoftware
+    url: https://github.com/GreyManSoftware
+source: https://github.com/GreyManSoftware/fractone
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. THIRD_PARTY_NOTICES.md lists the parameter catalogue as Apache-2.0 and names its changes. Data
+  taken from Fractal's editor belongs to Fractal Audio.
+homepage: https://fractone.greymansoftware.com
+distribution: download
+requires_stock: FM9 firmware 12
+install_notes: >-
+  Needs Windows, the .NET 10 SDK and FM9-Edit opened once with the FM9 connected. Install the plugin in Claude Code, or run
+  dnx FracTone as a stdio server in another client. Run dnx FracTone setup --careful first to switch every safeguard on,
+  and keep a backup of your presets.
+brick_risk: false
+tags: [mcp, ai, presets, sysex, usb-midi, windows, guitar]
+versions:
+  - version: v0.17.4
+    date: 2026-12-07
+    url: https://github.com/GreyManSoftware/fractone/releases/tag/v0.17.4
+    notes: Its own live edits no longer block the next load as unsaved changes.
+  - version: v0.17.0
+    date: 2026-10-26
+    url: https://github.com/GreyManSoftware/fractone/releases/tag/v0.17.0
+    notes: Handles bass presets and fits an EQ for each ranked cab.
+  - version: v0.16.0
+    date: 2026-10-15
+    url: https://github.com/GreyManSoftware/fractone/releases/tag/v0.16.0

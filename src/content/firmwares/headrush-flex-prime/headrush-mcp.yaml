@@ -1,0 +1,31 @@
+device: headrush-flex-prime
+kind: tool
+name: headrush-mcp
+summary: MCP server that lets an AI assistant inspect a Flex Prime and build rigs with parallel amps, scenes and footswitches over Wi-Fi. Writes are off until enabled and new rigs are read back before saving. Tested on the Flex Prime only.
+description: >-
+  A local stdio server with tools to list rigs and setlists, read blocks and footswitches, find models by the real
+  gear they are based on and, once writes are enabled, edit the chain, routing and scenes or create a rig from a
+  written spec. It allows only listed device calls, cannot delete or rename rigs, and refuses to load or create over
+  unsaved edits that it can detect. The repository includes a few example rig specs and notes on the pedal's API,
+  which was worked out from the official editor's traffic.
+
+  It has been tested only on a Flex Prime with firmware 5.2.0. The author notes that the Core and Prime use the same
+  API but have different footswitch counts, so footswitch tools may not fit them.
+status: active
+authors:
+  - name: Haervwe
+    url: https://github.com/Haervwe
+source: https://github.com/Haervwe/headrush-mcp
+source_status: open
+license: MIT
+distribution: source-only
+requires_stock: HeadRush firmware 4.0 or later
+install_notes: >-
+  Clone the repository, run uv sync and add the server to an MCP client such as Claude Code or Claude Desktop. Turn
+  on HeadRush Remote on the pedal. Set HEADRUSH_ALLOW_WRITES to 1 to permit changes.
+brick_risk: false
+tags: [mcp, ai, editor, presets, python]
+versions:
+  - version: v0.1.0
+    date: 2026-11-10
+    url: https://github.com/Haervwe/headrush-mcp/releases/tag/v0.1.0

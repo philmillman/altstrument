@@ -1,0 +1,48 @@
+device: novation-circuit-tracks
+also_devices: [roland-spd-sx, arturia-microfreak, fractal-audio-systems-fm3, fractal-audio-systems-fm9, arturia-minifreak]
+kind: tool
+name: MCP MIDI Control
+summary: MCP server that lets an AI assistant control hardware over USB, including patterns and samples on the Circuit Tracks, SPD-SX kits, MicroFreak presets and Fractal FM3 and FM9 editing. Support is verified on some devices, beta on the Fractals and CC-only on the MiniFreak.
+description: >-
+  Rights warning: the repository holds text copies of Fractal Audio and ASM manuals, and control names and screen layouts
+  extracted from Fractal's editor apps.
+
+  Among catalogued devices, the project marks three as verified on hardware. On the Circuit Tracks it authors patterns and
+  songs and transfers samples and projects, on the SPD-SX it writes waves and kits over USB storage, and on the MicroFreak
+  it reads, backs up and restores presets byte for byte. FM3 and FM9 are community beta: parameters, blocks, scenes and
+  saving, with some operations still unverified on hardware, the FM3 reached over its USB serial port. The MiniFreak has
+  only CC and Program Change control, untested on the device. It also supports synths, vocal and looper units, a sampler and
+  other Fractal processors that are not listed here, and sends generic MIDI to any USB device. Saves happen only when asked.
+status: active
+authors:
+  - name: Stephen Staker
+    url: https://github.com/TheAndrewStaker
+source: https://github.com/TheAndrewStaker/mcp-midi-control
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  The LICENSE file is Apache-2.0. It bundles three empty Fractal preset templates from the fractone project under MIT and
+  tables derived from fractal-syx-codec (Apache-2.0), both credited in NOTICE. The manual texts and editor-derived data
+  belong to their makers and are not covered by it.
+distribution: download
+install_notes: >-
+  On Windows, extract the release ZIP, run setup.cmd to register the server with Claude Desktop, then restart it. On macOS,
+  build from source with Node 20 or later. The FM3 on Windows needs Fractal's USB serial driver. Quit the maker's editor
+  first, and back up the device before writing to it.
+brick_risk: false
+tags: [mcp, ai, midi, sysex, usb-midi, presets, editor, sequencer, sample-transfer, windows, macos]
+versions:
+  - version: v0.10.2
+    date: 2026-12-10
+    url: https://github.com/TheAndrewStaker/mcp-midi-control/releases/tag/v0.10.2
+    notes: Fixes for FM3, FM9 and Axe-Fx III preset building, tested in a simulator only.
+  - version: v0.10.0
+    date: 2026-11-27
+    url: https://github.com/TheAndrewStaker/mcp-midi-control/releases/tag/v0.10.0
+    notes: Adds channel switching for the Fractal units.
+  - version: v0.9.0
+    date: 2026-11-13
+    url: https://github.com/TheAndrewStaker/mcp-midi-control/releases/tag/v0.9.0
+  - version: v0.5.1
+    date: 2026-06-18
+    url: https://github.com/TheAndrewStaker/mcp-midi-control/releases/tag/v0.5.1

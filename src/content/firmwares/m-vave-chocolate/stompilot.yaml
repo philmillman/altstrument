@@ -1,0 +1,51 @@
+device: m-vave-chocolate
+also_devices: [m-vave-tank-mini]
+name: Stompilot
+kind: tool
+summary: >-
+  Offline Chocolate Plus editor for Android and Windows that writes switch assignments over USB, with named
+  effect controls for the Tank Mini on stock V09 firmware or HyperRig and custom CC, Program Change and SysEx
+  commands.
+description: >-
+  Stompilot builds up to eight pages of switch assignments as a project file, shows the exact MIDI bytes each
+  switch will send and writes them to the footswitch after a preview and confirmation, saving a backup first.
+  Its two built-in profiles cover the Tank Mini: effect on/off and model parameters by SysEx for the stock
+  firmware, and Program Change and CC numbers for HyperRig. Other equipment is driven with commands typed in by
+  hand. Writing works on Chocolate Plus firmware 012 to 016. On the audited 013 build it rewrites the
+  configuration flash sector itself and verifies it after a restart, because the author traced lost settings to
+  the stock partial writes. The HyperRig profile had not yet been sent to a pedal, and sending Tank commands
+  through the Chocolate's HOST port is described as not yet fully tested. The repository's research folder also
+  holds an experimental firmware patch for HOST SysEx timing that the author reports as not working.
+status: active
+authors:
+  - name: danmigdev
+    url: https://github.com/danmigdev
+source: https://github.com/danmigdev/stompilot
+source_status: open
+license: GPL-3.0-or-later
+distribution: download
+install_notes: >-
+  Install Stompilot.apk on an arm64 Android 8 or later phone, or run Stompilot.exe on Windows (needs the Edge
+  WebView2 Runtime). Connect the footswitch by USB-C with MidiSuite closed. Only the footswitch's configuration
+  area is written; no firmware is flashed. Keep the pedal powered during a write and use Restore backup if a
+  save is interrupted.
+brick_risk: false
+tags: [editor, sysex, usb-midi, backup, android, windows]
+image:
+  url: https://raw.githubusercontent.com/danmigdev/stompilot/main/docs/screenshots/project-editor.png
+  alt: Stompilot project editor showing four footswitch cards A to D, the action list for a solo boost on switch B and a MIDI preview panel with SysEx bytes
+  credit: danmigdev
+  source_url: https://github.com/danmigdev/stompilot#readme
+  first_party: true
+versions:
+  - version: 0.5.0
+    date: 2026-12-05
+    url: https://github.com/danmigdev/stompilot/releases/tag/v0.5.0
+    notes: CC, Program Change and SysEx commands can be created in the editor for other MIDI devices.
+  - version: 0.4.3
+    date: 2026-11-15
+    url: https://github.com/danmigdev/stompilot/releases/tag/v0.4.3
+  - version: 0.3.2
+    date: 2026-10-03
+    url: https://github.com/danmigdev/stompilot/releases/tag/v0.3.2
+    notes: First release not marked as a pre-release; Windows only.

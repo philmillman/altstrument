@@ -1,0 +1,36 @@
+device: headrush-flex-prime
+kind: tool
+name: headrush (Python client)
+summary: Python client and CLI that scans every rig on a Flex Prime into a local catalogue, applies style recipes with undo and restore, logs ratings of what you hear and records or reamps over USB audio on Linux.
+description: >-
+  Rights warning: the repository commits data/catalogue.json and data/rigs.md, a scan of every rig on the author's
+  pedal with full block settings, most of which appear to be HeadRush factory rigs. It also commits five audio loops
+  in references/jazzmaster/ from third parties: one is tagged as copyright 2003 ueberschall sample service and two
+  as downloaded from Samplefocus.com.
+
+  The client pairs with the Remote Editor over Wi-Fi and reads, sets and watches any object on the pedal. On top of
+  that it has a hand-written reference for block types, a few YAML recipes in real units, a session with per-step
+  undo, TONE3000 search and download through the pedal, setlist helpers and tone cards. It is built around one
+  player's practice workflow and tested on a Flex Prime.
+status: active
+authors:
+  - name: fhu144098
+    url: https://github.com/fhu144098
+source: https://github.com/fhu144098/headrush
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement. The rig scan and the audio loops are third-party
+  material.
+distribution: source-only
+install_notes: >-
+  Clone the repository and run uv sync (Python 3.12 or newer), then uv run headrush pair and accept the PIN on the
+  pedal. The scan command loads every rig in turn, so turn the volume down. USB recording and reamping are set up
+  for Linux with PipeWire.
+brick_risk: false
+tags: [cli, python, librarian, editor, usb-audio]
+versions:
+  - version: main @ 3c9ba10
+    date: 2026-12-22
+    url: https://github.com/fhu144098/headrush/commit/3c9ba10
+    notes: No tagged releases; this is the latest commit.

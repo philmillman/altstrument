@@ -1,0 +1,39 @@
+device: sonicake-pocket-master
+name: Pocket Master Wind Synth & Pedal
+summary: Patch for Sonicake's V1.3.3 firmware that adds a wind synth played from a BLE MIDI wind controller and a Bluetooth page-turner mode that sends Left and Right arrows from the pedal's two buttons. Documented in Japanese.
+description: >-
+  The patch is applied to your own copy of the stock update file and keeps the stock functions. The wind synth receives notes
+  and breath from a BLE MIDI wind controller, offers sine, saw and square waves with filter, pitch bend, breath CC and ADSR
+  settings on the pedal, and plays straight to the output or through the pedal's effects. The pedal mode pairs with an iPad
+  as a Bluetooth keyboard, so the L and R buttons turn pages in score apps. The download is a zip with the patch data, the
+  apply script and source. The README is in Japanese. The developer notes in the zip, written for a later synth build, call
+  the route through the effects experimental and say that several features still need a test on the device.
+status: active
+authors:
+  - name: aomarudev
+    url: https://github.com/aomarudev
+source: https://github.com/aomarudev/-pocket-master-wind-pedal
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states no licence. Inside the download zip, the source folder that holds the added code carries a GPL-3.0
+  LICENSE file and SPDX GPL-3.0-only headers; it builds on parts of Molecular. No stock firmware is included.
+distribution: patch-your-own
+requires_stock: Sonicake Pocket Master firmware V1.3.3 (the original .bin; the script checks its SHA-256)
+install_notes: >-
+  Get V1.3.3 from Sonicake's download page, unzip the patch and run apply_patch.py with Python 3 on the stock .bin, then
+  choose the output in Sonicake Manager's firmware update. The script verifies the input and output hashes. To go back,
+  install Sonicake's V1.3.3 file with Sonicake Manager.
+brick_risk: false
+tags: [synth-engine, midi, ble-midi, patcher, bluetooth, controller]
+video:
+  url: https://www.youtube.com/watch?v=4C6Ks2ScNWE
+  title: Pocket Master カスタムファームウェア紹介
+  credit: 青マル EWI&SAX
+  first_party: true
+  found_via: https://github.com/aomarudev/-pocket-master-wind-pedal#readme
+versions:
+  - version: main @ 3fc3af4
+    date: 2026-11-22
+    url: https://github.com/aomarudev/-pocket-master-wind-pedal/commit/3fc3af418ebe32c209a849bc7f240f9ee0729e52
+    notes: No tagged releases; this is the latest commit. The download is named Pedal V5.

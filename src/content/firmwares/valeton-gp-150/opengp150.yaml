@@ -1,0 +1,74 @@
+device: valeton-gp-150
+name: OpenGP150
+summary: Replacement firmware for the Valeton GP-150 written in Rust, with its own effects engine, NAM and IR playback, scenes, a looper and custom effect plug-ins, plus desktop, Linux and Android apps. Young and fast-moving.
+description: >-
+  Rights warning: the repository holds an effect table that appears to come from Valeton's editor and USB descriptors
+  copied byte for byte from Valeton's firmware.
+
+  OpenGP150 replaces the application on the GP-150 and leaves the stock bootloader in place. It runs a 12-block stereo
+  effects chain with amp circuit models, plays NAM captures and cabinet impulse responses, and adds four scenes per
+  preset, setlists, a 3-minute looper, an acoustic drum machine and user effects written in C or C++. A desktop suite
+  and command line tool, a Qt wrapper for Linux and an Android app edit it over USB or Bluetooth MIDI, flash it and run
+  a simulator without a pedal. The author calls the firmware clean-room. The driver sources, however, cite routine
+  names and addresses in Valeton's V1.1.1 firmware as the origin of their register values, set-up sequences and tables.
+status: active
+authors:
+  - name: GalangKangin
+    url: https://github.com/GalangKangin
+source: https://github.com/GalangKangin/OpenGP150
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GNU GPL version 3 and the README says GPL-3.0-only. The drum samples are CC0, except the kick,
+  which is CC-BY 3.0. No Valeton firmware image is committed.
+homepage: https://galangkangin.github.io/OpenGP150/
+distribution: download
+requires_stock: GP-150 with its stock bootloader; the hardware notes were taken from V1.1.1
+install_notes: >-
+  Download the firmware file from a release, check it with opengp150 --verify-fw, then flash it with opengp150
+  --flash-fw, the desktop suite or the Android app. Only the application region is written; the bootloader, presets and
+  captures areas are left alone, and the project says Valeton's updater can put the stock firmware back. Its tools reach
+  the bootloader by asking the running firmware to reboot, and its documents give no button combination for a pedal
+  that no longer responds. A separate patch project reports A + B + PARA held at power-on, which Valeton's documents
+  have not been seen to confirm. An erased first flash sector can be repaired over USB with the --recover-fcb command,
+  on macOS only.
+brick_risk: false
+tags: [effects, nam, ir-loader, looper, editor, usb-midi, ble, rust, flasher]
+image:
+  url: https://raw.githubusercontent.com/GalangKangin/OpenGP150/main/docs/images/lcd_home.png
+  alt: OpenGP150 home screen drawn by its emulator, preset P001 with a chain of twelve effect blocks, the amp selected, an input meter and gain, master and bass values
+  credit: GalangKangin
+  source_url: https://github.com/GalangKangin/OpenGP150#readme
+  first_party: true
+versions:
+  - version: 0.5.3-hotfix.5
+    date: 2026-12-25
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.5.3-hotfix.5
+    notes: Recalibrates the amp and cabinet models, fixes a reset on warm start and smooths the display.
+  - version: 0.5.3-hotfix.4
+    date: 2026-12-25
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.5.3-hotfix.4
+    notes: Adds a C and C++ plug-in kit for custom effects.
+  - version: 0.5.3
+    date: 2026-12-24
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.5.3
+  - version: 0.5.2
+    date: 2026-12-17
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.5.2
+    notes: Faster NAM processing and fuller support for NAM model files.
+  - version: 0.5.1
+    date: 2026-12-14
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.5.1
+    notes: Adds scenes, the looper and newer NAM and IR loading.
+  - version: 0.5.0-alpha
+    date: 2026-12-08
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.5.0-alpha
+    notes: Pre-release.
+  - version: 0.3.0-alpha
+    date: 2026-12-02
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.3.0-alpha
+    notes: Pre-release.
+  - version: 0.1.0-alpha
+    date: 2026-12-01
+    url: https://github.com/GalangKangin/OpenGP150/releases/tag/v0.1.0-alpha
+    notes: First release, a pre-release.

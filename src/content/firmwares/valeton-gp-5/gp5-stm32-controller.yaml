@@ -1,0 +1,32 @@
+device: valeton-gp-5
+kind: tool
+name: GP-5 STM32 MIDI Controller
+summary: STM32G0 firmware for a footswitch controller that acts as USB host for the Valeton GP-5, saving and recalling presets on five buttons across 16 banks, with CTL and tap tempo buttons.
+description: >-
+  Firmware for an STM32G0B1KBU6 that connects to the pedal's USB port, powers the link as host, asks the GP-5 for its
+  current preset and stores preset numbers in 80 flash slots, five buttons by 16 banks. Holding a button with tap tempo
+  saves or clears a slot, the last recalled preset is restored at power-up, and the code also drives a small SSD1306
+  display. The author calls it tested on the target chip. It is a build-your-own project with no board design in the
+  repository. Nothing is written to the pedal's firmware.
+status: active
+authors:
+  - name: vardelean
+    url: https://github.com/vardelean
+source: https://github.com/vardelean/GP5_STM_V1
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with an added hardware disclaimer that asks users to hold the authors harmless. The
+  bundled STMicroelectronics USB Host Library is under ST's SLA0044, which limits its use to ST microcontrollers, and the
+  HAL and CMSIS folders carry their own licences.
+distribution: source-only
+install_notes: >-
+  Build with CMake and the Arm GCC toolchain, flash the STM32 board over SWD and wire the buttons and USB power as the
+  guides describe.
+brick_risk: false
+tags: [controller, hardware, stm32, usb-host, presets]
+versions:
+  - version: master @ 480fd51
+    date: 2026-05-03
+    url: https://github.com/vardelean/GP5_STM_V1/commit/480fd51
+    notes: No tagged releases; this is the latest commit.

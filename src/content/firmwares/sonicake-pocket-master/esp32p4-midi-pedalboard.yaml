@@ -1,0 +1,35 @@
+device: sonicake-pocket-master
+kind: tool
+name: MIDI Pedalboard (ESP32-P4)
+summary: Wired ESP32-P4 foot controller that acts as USB host for the Pocket Master, with up to 16 footswitches, six expression pedals, 5-pin DIN MIDI input, an OLED and a Web Serial configuration app. Prebuilt binaries only.
+description: >-
+  Firmware for the WT9932P4-TINY board that drives the pedal over its USB cable, with no Bluetooth. It reads the active
+  preset's effects, parameter values and BPM, selects presets, toggles modules, sends tap tempo and, with the community
+  custom firmware, scene, Freeze, global EQ and other commands. Each footswitch can run several actions across up to six
+  layers, expression pedals map to parameters with soft takeover, and incoming DIN MIDI is forwarded to the pedal. The
+  board can also switch to a USB MIDI mode for a computer. An optional WiFi bridge board allows setup and updates from
+  an iPhone. The web app is in Italian; the README is in English and gives the wiring. The author tested 1.4.0 with CFW
+  1.1.1. The Pocket Master itself is not modified.
+status: active
+authors:
+  - name: MarcoIro
+    url: https://github.com/MarcoIro
+source: https://github.com/MarcoIro/Sonicake-Pocket-Master-USB-Midi-Host-and-Analog-MIDI-IN-Pedalboard-NO-BLUETOOTH-
+source_status: binary-only
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and ships prebuilt firmware and the web app. The release tagged "release" attaches
+  an archive described as the uncompiled firmware, which has not been checked here.
+homepage: https://marcoiro.github.io/Sonicake-Pocket-Master-USB-Midi-Host-and-Analog-MIDI-IN-Pedalboard-NO-BLUETOOTH-/
+distribution: download
+install_notes: >-
+  Wire the board as the README shows. The first install runs the included PowerShell script on Windows with ESP-IDF
+  5.4.4 and permanently programs the board's USB_PHY_SEL eFuse, which cannot be undone and ends serial flashing on that
+  connector; later updates go through the web app. This applies to the controller board only.
+brick_risk: false
+tags: [controller, usb-midi, midi, esp32, hardware]
+versions:
+  - version: 1.4.0
+    date: 2026-12-07
+    url: https://github.com/MarcoIro/Sonicake-Pocket-Master-USB-Midi-Host-and-Analog-MIDI-IN-Pedalboard-NO-BLUETOOTH-/commit/5b7aa39
+    notes: Enabled expression pedal targets share one pedal position and update in a fixed order. WiFi bridge 1.1.10 is unchanged.

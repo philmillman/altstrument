@@ -1,0 +1,36 @@
+device: mooer-prime-m2
+name: Prime M2 MIDI Clock Sync Patch
+summary: Patches the owner's copy of the stock V100 image so the Prime M2 follows MIDI clock arriving at its TRS MIDI input, and includes a USB uploader that flashes the result. The author reports it working on a real pedal.
+description: >-
+  A Python script writes a small routine of its own into free space in A0_V100.mr and redirects the pedal's handling of
+  MIDI system messages to it. Every 24 clock bytes the routine works out the tempo and passes it to the firmware's own
+  tempo function, so the display and effects react as they do to tap tempo. Tempos from 30 to 300 BPM are accepted and
+  other MIDI messages go to the original code. A second script reboots the pedal into USB mass storage mode and copies
+  an image onto it. All offsets are hardcoded for one image; the script only warns, and carries on, when the file size or
+  the bytes at the patch sites differ. The README mentions a discover_offsets.py helper that is not in the repository.
+status: active
+authors:
+- name: andymann
+  url: https://github.com/andymann
+source: https://github.com/andymann/mooer-prime-m2-custom-firmware
+source_status: open
+license: MIT
+license_notes: >-
+  There is no LICENSE file. The README's License section says "MIT — do with it what you like, no warranty, flash at your
+  own risk". No Mooer firmware is in the repository.
+homepage: https://github.com/andymann/mooer-prime-m2-custom-firmware
+distribution: patch-your-own
+requires_stock: "V1.5.0 (the A0_V100.mr file inside Mooer Studio For M2 1.5.0)"
+install_notes: >-
+  Copy A0_V100.mr out of the Mooer Studio For M2 1.5.0 installer and keep it. Run patch_midi_clock.py on it, close Mooer
+  Studio, connect the pedal by USB and run upload_firmware.py on the patched file; hidapi is needed. The README's way
+  back is to upload the unmodified A0_V100.mr the same way, which relies on the pedal still answering the reboot command.
+  Its section on recovering from a bad flash is marked tbd, and the uploader warns that flashing wrong firmware can brick
+  the device.
+brick_risk: true
+tags: [firmware, midi, sync, patch, python, usb]
+versions:
+- version: main @ 65cc5d6
+  date: 2026-10-25
+  url: https://github.com/andymann/mooer-prime-m2-custom-firmware/commit/65cc5d6
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,33 @@
+device: m-vave-chocolate
+name: CQ-20B Bluetooth Foot Controller
+kind: tool
+summary: >-
+  Raspberry Pi 3B bridge that lets a Chocolate Plus control an Allen & Heath CQ-20B mixer: recording, monitor
+  level, FX mute and a break mode, sent over the network.
+description: >-
+  A Python service reads the footswitch over Bluetooth MIDI and sends NRPN and note messages to the mixer over
+  TCP. Switch A starts and stops recording through a soft key, B toggles a monitor send between two levels, C
+  mutes the effects group and D switches between playing and break-music mute groups. It searches the local
+  network for the mixer, reconnects after a dropped link and runs as a systemd service, with button numbers,
+  mute groups and addresses in config.yaml. The repository's own checklist for testing on the hardware is not
+  ticked off.
+status: dormant
+authors:
+  - name: btafoya
+    url: https://github.com/btafoya
+source: https://github.com/btafoya/cq-bluetooth-controller
+source_status: open
+license: MIT
+license_notes: >-
+  The README states "MIT License - Free to use and modify"; there is no LICENSE file.
+distribution: source-only
+install_notes: >-
+  On a Raspberry Pi 3B run install.sh, set the button and mixer settings in config.yaml, pair the footswitch
+  with pair_mvave.sh and enable the included service. Nothing is written to the footswitch.
+brick_risk: false
+tags: [controller, ble-midi, raspberry-pi, python, midi]
+versions:
+  - version: main @ a3abc02
+    date: 2025-11-01
+    url: https://github.com/btafoya/cq-bluetooth-controller/commit/a3abc02
+    notes: No tagged releases; this is the latest commit.

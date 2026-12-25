@@ -1,0 +1,34 @@
+device: headrush-mx5
+kind: tool
+name: HeadRush MX5 Rig Generator
+summary: Turns a plain-English tone request into an MX5 .rig file with two OpenAI calls, building it from parameter templates taken from real rigs and block dumps. Has a command line and a desktop GUI.
+description: >-
+  Rights warning: the repository commits 270 donor rigs, which the README calls factory rigs, and several hundred
+  block presets captured from an MX5. These are HeadRush's data, and no license is given for them or the code.
+
+  The first model call plans the signal chain from the names of blocks and models, and the second fills in the
+  parameters of the chosen blocks. A Python builder then assembles the rig from the stored templates and warns when a
+  value falls outside the range seen in the donor files. The desktop GUI can copy the result to a connected MX5, and
+  its drive detection is written for Windows. Impulse responses are never picked by name and have to be chosen on the
+  pedal.
+status: active
+authors:
+  - name: Traz13
+    url: https://github.com/Traz13
+source: https://github.com/Traz13/HeadrushMx5RigGenerator
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file or license statement, and the committed factory rigs and block presets belong to
+  HeadRush.
+distribution: source-only
+install_notes: >-
+  Install the Python requirements, put your own OpenAI API key in a .env file and run prompt_rig.py or run_gui.py.
+  API use is billed by OpenAI. Copy the generated rig to the Rigs folder in USB Transfer mode. Nothing is flashed.
+brick_risk: false
+tags: [generator, ai, presets, python]
+versions:
+  - version: main @ 36f3978
+    date: 2026-08-15
+    url: https://github.com/Traz13/HeadrushMx5RigGenerator/commit/36f3978
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,33 @@
+device: headrush-pedalboard
+also_devices: [headrush-mx5, headrush-gigboard]
+name: Linux kernel for RK3288 inMusic devices
+summary: Rebuilt Linux kernels (5.15 real-time and 6.18 real-time) for inMusic's RK3288 hardware, including the older HeadRush pedals, with built zImage and module releases but no install instructions.
+description: >-
+  A Linux kernel tree for the Rockchip RK3288 boards inMusic uses, which the author describes as being for legacy
+  HeadRush units. It carries device trees for the Pedalboard, Gigboard and MX5 among many other inMusic products, and
+  changes for the Mali graphics driver and the touchscreen, inMusic sound modules and drivers for USB Wi-Fi and
+  Bluetooth dongles. Releases attach a zImage, the modules and the build configuration. The repository has only the
+  standard kernel README, so it names no tested unit and gives no way of packing or flashing the kernel. It is a
+  building block for people who modify the firmware themselves.
+status: active
+authors:
+  - name: tertiumndatur
+    url: https://github.com/tertiumndatur
+source: https://github.com/tertiumndatur/linux-kernel-rk3288
+source_status: open
+license: GPL-2.0-only
+license_notes: GPL-2.0 with the Linux syscall note, as set out in the tree's COPYING file.
+distribution: download
+install_notes: >-
+  None are provided. Putting the kernel on a pedal means building it into a firmware image yourself. Official updaters
+  restore stock through update mode on the Pedalboard (footswitches 1 and 8 at power-on) and MX5 (1 and 2). The
+  Gigboard has no footswitch update mode, so a kernel that does not boot on it cannot be replaced from the pedal.
+brick_risk: true
+tags: [linux, kernel]
+versions:
+  - version: 6.18.44-rt6
+    date: 2026-12-06
+    url: https://github.com/tertiumndatur/linux-kernel-rk3288/releases/tag/kernel-6.18.44-rt6-1cce85ceef92
+  - version: 5.15.97-rt61
+    date: 2026-12-05
+    url: https://github.com/tertiumndatur/linux-kernel-rk3288/releases/tag/kernel-5.15.97-rt61-cbed3b490475

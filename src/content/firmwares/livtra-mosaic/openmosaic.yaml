@@ -1,0 +1,38 @@
+device: livtra-mosaic
+name: OpenMOSAIC
+summary: Replacement firmware for the Livtra MOSAIC with a free-order chain of up to 16 modules, NAM captures, impulse responses, 24 presets and USB audio, plus a Mac app to control it.
+description: >-
+  Nineteen modules (amp, bass preamp, cabinet, cab impulse responses, NAM captures, drive, compressors, gate, EQs, modulation,
+  bass synth, delay and reverb) can be used in any order and more than once. A module that needs too much processor time is
+  switched off instead of letting the sound drop out. The pedal adds level meters, a tuner, assignable footswitches and tap
+  tempo, and over USB works as an audio interface and takes MIDI. The effects are the project's own and do not reproduce
+  Livtra's amp and effect models; ToneCommand control, a looper and expression pedal support are not included.
+status: active
+authors:
+  - name: GhencianTimotei
+    url: https://github.com/GhencianTimotei
+source: https://github.com/GhencianTimotei/OpenMOSAIC
+source_status: open
+license: MIT
+license_notes: >-
+  THIRD_PARTY.md lists the SDK patches (Apache-2.0, with one GPL-2.0-or-later build script), Roboto letter shapes (Apache-2.0)
+  and the Flutter project templates (BSD-3-Clause).
+distribution: download
+install_notes: >-
+  With the pedal on and connected to a Mac over USB, install libusb, pyusb and pyserial and run
+  openmosaic/tools/usb_flash.sh with OpenMOSAIC-firmware.itb from a nightly release. The bootloader is never written, and
+  after three failed starts the pedal returns to update mode by itself. Livtra's ToneCommand app restores the original
+  firmware and erases your impulse responses and captures.
+brick_risk: false
+tags: [fx, nam, usb-audio, usb-midi, presets, tuner]
+image:
+  url: https://raw.githubusercontent.com/GhencianTimotei/OpenMOSAIC/main/docs/pedal.png
+  alt: Four OpenMOSAIC screens showing a chain of pedal modules, the knobs of a bass preamp, a grid overview of modules and a tuner reading A2
+  credit: GhencianTimotei
+  source_url: https://github.com/GhencianTimotei/OpenMOSAIC#readme
+  first_party: true
+versions:
+  - version: main @ fe7cdaa
+    date: 2026-12-24
+    url: https://github.com/GhencianTimotei/OpenMOSAIC/commit/fe7cdaa
+    notes: No version tags; CI publishes dated nightly pre-releases built from the latest commit.

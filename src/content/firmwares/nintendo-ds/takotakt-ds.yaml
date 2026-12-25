@@ -12,7 +12,7 @@ description: >-
   track, several DSes can play together as leader and followers over local wireless or a router, and up to 500 projects
   are saved on the flashcart's SD card.
 
-  The same C code is built as prototype apps for the iPhone and the Nintendo 3DS. The releases hold those two builds only; there is no release of the DS ROM. The README
+  The same C code is built as prototype apps for the iPhone and the Nintendo 3DS. Releases carry each build separately; the DS release holds the synth ROM and TakoTakt Lab, a sound editor that saves sounds to the card for the synth to use. The README
   says the project was tested on the host and in melonDS, and that sound, touch feel, SD saving, longer Wi-Fi sessions
   and the ensemble on real consoles are not yet checked. The user manual in LISEZMOI.md is in French.
 status: active
@@ -25,11 +25,12 @@ license: unspecified
 license_notes: >-
   The repository has no LICENSE file and the README states no licence for the project's own code. It names the licences
   of the bundled libraries (libnds zlib, maxmod ISC, DSWiFi MIT, and the Inter font under SIL OFL 1.1).
-distribution: source-only
+distribution: download
 install_notes: >-
-  No .nds release is published. Install the Wonderful Toolchain and BlocksDS 2.0, run make to produce takotakt.nds, then
-  copy it to the flashcart's microSD card; it also runs in melonDS. Projects and settings are written to a takotakt/ folder
-  on the card. Nothing is written to the console's firmware.
+  Copy takotakt.nds and takotakt-lab.nds from the latest roms release to the flashcart's microSD card, taking both from
+  the same version; they also run in melonDS. To build from source, install the Wonderful Toolchain and BlocksDS 2.0 and
+  run make. Projects and settings are written to a takotakt/ folder on the card. Nothing is written to the console's
+  firmware.
 brick_risk: false
 tags: [synth-engine, sequencer, chords, drums, handheld, midi, rtp-midi]
 image:
@@ -39,26 +40,8 @@ image:
   source_url: https://github.com/lazbutton/TakoTakt-DS#readme
   first_party: true
 versions:
-  - version: main @ f13f494
-    date: 2026-12-23
-    url: https://github.com/lazbutton/TakoTakt-DS/commit/f13f4946049d0e38bc444797036c7b41c6c35465
+  - version: "167"
+    date: 2026-12-24
+    url: https://github.com/lazbutton/TakoTakt-DS/releases/tag/roms-167
     notes: >-
-      The chord page's top screen follows the chord that is playing and the keyboard shows its octave; the iPhone app redraws its screens at full resolution. Releases up to 3ds-77 and iphone-77 hold the 3DS and iPhone apps only.
-  - version: main @ f859742
-    date: 2026-12-23
-    url: https://github.com/lazbutton/TakoTakt-DS/commit/f859742
-    notes: >-
-      Adds Tek and Zap kicks, a hardtek snare and hi-hat, double and triple drum hits and more transcribed projects, and a new app icon. Releases up to 3ds-75 and iphone-75 hold the 3DS and iPhone apps only.
-  - version: main @ 0c9edb4
-    date: 2026-12-21
-    url: https://github.com/lazbutton/TakoTakt-DS/commit/0c9edb456b805729c6fc5575fd2bbd767fab4f05
-    notes: >-
-      Since the previous entry the commits add a prototype native 3DS app, released as 3ds-63 and 3ds-65, and an Android phone app that serves as access point and stage screen. There is still no tagged release of the DS build.
-  - version: main @ d5b292b
-    date: 2026-12-20
-    url: https://github.com/lazbutton/TakoTakt-DS/commit/d5b292b009cc3123a8fe39f2b298d001dd5f9a71
-    notes: No tagged releases of the DS build; this is the latest commit. Since the previous entry the commits lighten the processor load on the DS and let the iPhone build run at full speed. The iphone-57 release holds only an iPhone app package.
-  - version: main @ 0f001f9
-    date: 2026-12-20
-    url: https://github.com/lazbutton/TakoTakt-DS/commit/0f001f9a431060da9661c5ec3804ac1b2d95bbc1
-    notes: No tagged releases of the DS build; this is the latest commit. The iphone-53 release holds only an iPhone app package.
+      First release of the DS builds: takotakt.nds and takotakt-lab.nds, a sound editor whose sounds TakoTakt DS reads from the card. The release notes are in French.

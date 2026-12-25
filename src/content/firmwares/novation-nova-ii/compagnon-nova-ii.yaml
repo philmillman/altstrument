@@ -1,0 +1,45 @@
+device: novation-nova-ii
+name: Compagnon Nova II
+summary: Single-page web editor and sound librarian for the Novation Nova II, with circuit bending and an experimental custom OS built from your own copy of OS 2.0; the custom OS has so far run mainly on a simulated unit.
+description: >-
+  The project is one HTML page, in French or English, that talks to the synth over MIDI. It edits every sound setting on one panel,
+  shows what the wheel, key pressure, LFOs and envelopes move, backs up and restores the memory, and has a circuit bending tab
+  for drawing oscillator curves and wavetables. These parts work with the stock OS or with no synth connected.
+
+  It can also patch Novation's OS 2.0 file, supplied by the owner, into an unofficial alternative OS. That OS draws envelopes,
+  LFOs and filter shapes on the synth's display, adds a six-part step sequencer and MIDI looper, patching without menus, a string
+  and tube oscillator, a vocoder fed with speech from the computer and reworked effects. The README says the custom OS has only
+  been tried on a simulated Nova II, an emulator running the original OS 2.0, and not yet on a real synth; the firmware page says
+  a first test on a real unit is under way. Part of it is also ported to the Supernova II, again tried only in simulation.
+status: active
+authors:
+  - name: komak1983
+    url: https://github.com/komak1983
+source: https://github.com/komak1983/compagnon-nova-ii
+source_status: open
+license: CC0-1.0
+license_notes: >-
+  The LICENSE is CC0 1.0 and the README says it covers the project's own work, not Novation's OS. The repository holds no Novation
+  OS file or sound ROM; the user supplies n2kos2.mid. The simulator downloads the Gearmulator processor emulation (GPL-3.0)
+  separately.
+distribution: patch-your-own
+requires_stock: OS 2.0 (only for the custom OS)
+install_notes: >-
+  Connect MIDI IN and OUT to the computer, download index.html, open it in Chrome or Edge and make a backup first. For the custom
+  OS, download n2kos2.mid from Novation and open it in the app, which has you send the official OS once before the modified one.
+  Do not cut power during the transfer. The update is received and checked before flash is written, a damaged OS falls back to
+  the rescue OS in ROM, and holding MUTE at power-up makes the synth wait for an OS, so the official file can be sent again. The
+  project notes that this was checked in simulation and that a real unit's boot ROM may be older.
+brick_risk: false
+tags: [editor, librarian, web-midi, sysex, firmware-patching, sequencer, looper, experimental]
+image:
+  url: https://raw.githubusercontent.com/komak1983/compagnon-nova-ii/main/docs/img/facade.png
+  alt: The editor's settings tab in French, with knobs, buttons and modulation grids for the three oscillators, filters, LFOs, envelopes and effects of the Nova II
+  credit: komak1983
+  source_url: https://github.com/komak1983/compagnon-nova-ii#readme
+  first_party: true
+versions:
+  - version: main @ 83c09f8
+    date: 2026-12-25
+    url: https://github.com/komak1983/compagnon-nova-ii/commit/83c09f8
+    notes: No tagged releases; this is the latest commit.

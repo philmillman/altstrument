@@ -1,0 +1,39 @@
+device: native-instruments-maschine-plus
+name: JC-303 for Maschine+
+summary: Linux VST3 port of the midilab JC-303 acid bass synth for standalone Maschine+, with a four-page, 32-control panel on the two displays.
+description: >-
+  A headless port of the JC-303 v0.14.1 engine, built on Robin Schmidt's Open303, with its own VST3 adapter and editor.
+  The instrument is monophonic with a stereo output. Overlapping notes slide and notes at velocity 100 or above are
+  accented by default. Maschine patterns do the sequencing; the desktop editor, its step sequencer, the GuitarML stage and
+  the extra oscillator engines are not part of the port, and desktop presets do not load. Cutoff covers 40 to 2394 Hz. The
+  release ZIP holds the plug-in, the panel, a demo recording and the sources it was built from.
+status: active
+authors:
+  - name: unbrokendub
+    url: https://github.com/unbrokendub
+source: https://github.com/unbrokendub/maschineplus/tree/main/panels/jc303
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  panels/jc303/DEVELOPING.md puts the new VST3 adapter under AGPL-3.0-or-later. The licenses folder carries the upstream
+  GPL, AGPL, MIT and BSD terms of JC-303, Open303 and the maths library. The repository has no top-level LICENSE file.
+distribution: download
+requires_stock: "3.7.3"
+install_notes: >-
+  Extract the ZIP, save your project, enable Custom VSTs, Custom Resources, MCP Server and SSH Access, and run
+  Install-JC303.command on a Mac with Python 3.9+, OpenSSH and luac on the same network, then press RESCAN. The four-page
+  panel needs a CreativeCave multi-instrument PanelPage installation. Without it, copy the VST3 bundle from the ZIP to
+  Native Instruments/VST on the SD card and use the standard controls. Restore-JC303.command removes it.
+brick_risk: false
+tags: [plug-in, synth-engine, bass, ui]
+image:
+  url: https://raw.githubusercontent.com/unbrokendub/maschineplus/main/panels/jc303/preview.png
+  alt: JC-303 synth page across both Maschine+ displays, with knobs for wave, tuning, cutoff, resonance, envelope mod, decay, accent and volume and a sawtooth trace
+  credit: unbrokendub
+  source_url: https://github.com/unbrokendub/maschineplus/tree/main/panels/jc303
+  first_party: true
+versions:
+  - version: "0.1.1"
+    date: 2026-12-23
+    url: https://github.com/unbrokendub/maschineplus/releases/tag/maschine-panels-3.7.3-v1
+    notes: First published release, shared with the CoreFM panel; cutoff spans 40 to 2394 Hz.

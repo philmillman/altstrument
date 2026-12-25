@@ -1,0 +1,65 @@
+device: teenage-engineering-op-xy
+also_devices: [teenage-engineering-op-1-field]
+name: waffle-boot
+summary: >-
+  Replacement bootloader for the OP-XY and OP-1 Field that starts the processors and loads the OS, with menus to
+  install older or newer firmware, boot other OS images, set a boot logo and recover over USB.
+description: >-
+  Takes the place of Teenage Engineering's bootloader in one of two slots on the SPI flash and leaves the first stage
+  in place. The boot menu installs firmware packages, signed or not, loads other OS images from files, and has settings
+  for a power-on confirm and a boot logo. A developer host link scripts file transfer and boots a test image from RAM.
+  The project says it is a clean-room implementation that holds no code or data from the device's firmware. It is an
+  early release. The 0.9.70 notes say its bootloader image has run on one OP-XY, its installer on no unit yet, and that
+  nothing since 0.9.48 has run on an OP-1 Field.
+status: active
+authors:
+  - name: Bag of Waffles
+    url: https://github.com/bagofwaffles
+source: https://github.com/bagofwaffles/waffle-boot
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  Vendored libraries keep their own licences (src/third_party/README.md). yaffs2 is GPL-2.0-only, so the built image is
+  distributed under GPL-2.0.
+homepage: https://bagofwaffles.github.io/waffle-boot/
+distribution: browser-installer
+install_notes: >-
+  Back up your files first, as the OS has to be installed again afterwards. On an OP-XY, the Waffle Iron page
+  (https://bagofwaffles.github.io/waffle-iron/, Chrome or Edge) puts the installer on the unit, which writes a trial and
+  keeps it only after it reaches the boot menu. On an OP-1 Field, run tools/mtpcp.py prepare-1f and then the unit's own
+  OS write. Holding M4 at power-on opens a recovery menu that switches bootloader slots or writes one over USB (the key
+  is provisional on the OP-1 Field). The project warns that some failures can only be repaired with an external SPI
+  flash programmer. It also warns not to install the backplane (PSoC) part of a firmware package, which is untested.
+brick_risk: true
+tags: [experimental, open-source, platform, utility]
+image:
+  url: https://raw.githubusercontent.com/bagofwaffles/waffle-boot/main/docs/ui/tour.gif
+  alt: "Animated tour of waffle-boot's screens on the OP-XY display, including the loading frame, boot menu, settings, developer menu, device info, an install and the recovery menu"
+  credit: bagofwaffles
+  source_url: https://github.com/bagofwaffles/waffle-boot
+  first_party: true
+versions:
+  - version: "0.9.70"
+    date: 2026-12-24
+    url: https://github.com/bagofwaffles/waffle-boot/releases/tag/v0.9.70
+    notes: New boot menu with tabs, colour schemes and navigation styles; recovery and the installer match it.
+  - version: "0.9.59"
+    date: 2026-12-15
+    url: https://github.com/bagofwaffles/waffle-boot/releases/tag/v0.9.59
+    notes: Adds power-on confirm and auto power-off settings.
+  - version: "0.9.57"
+    date: 2026-12-01
+    url: https://github.com/bagofwaffles/waffle-boot/releases/tag/v0.9.57
+    notes: Adds a battery page and a list of the OS files on the internal drive.
+  - version: "0.9.52"
+    date: 2026-11-23
+    url: https://github.com/bagofwaffles/waffle-boot/releases/tag/v0.9.52
+    notes: Adds a custom boot logo, a host link and a compressed image.
+  - version: "0.9.48"
+    date: 2026-11-21
+    url: https://github.com/bagofwaffles/waffle-boot/releases/tag/v0.9.48
+    notes: Initial OP-1 Field support.
+  - version: "0.9.38"
+    date: 2026-11-19
+    url: https://github.com/bagofwaffles/waffle-boot/releases/tag/v0.9.38
+    notes: First release, for the OP-XY.

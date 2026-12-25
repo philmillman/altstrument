@@ -5,7 +5,7 @@ kind: tool
 summary: >-
   Runs the open-source Deluge firmware engine headless on an Arduino UNO Q, with an Ableton Push 2 as the front panel, a USB audio interface for sound and an HDMI dashboard. Early, with no release yet.
 description: >-
-  DeluQ is a build of the Synthstrom Deluge community firmware's engine for a small Linux board, with no Deluge hardware involved. The repository holds a mirror of the upstream source at a pinned commit, a short series of marked engine patches, and a host layer that stands in for the Deluge's pads, buttons, encoders and displays. The Push 2's pads, buttons and encoders are mapped to Deluge controls, its display shows the Deluge's OLED screen scaled up, and an Audient EVO 4 carries the audio. An HDMI kiosk shows the song, the transport, the engine's load and a meter strip for each track. The author says it is early: the Push display, MIDI link and pad colours have run on a real Push 2, and some features pass tests but are not yet tried on the hardware. A nightly job opens a pull request to move the upstream pin. It is unofficial and not affiliated with Synthstrom Audible or Ableton.
+  DeluQ is a build of the Synthstrom Deluge community firmware's engine for a small Linux board, with no Deluge hardware involved. The repository holds a mirror of the upstream source at a pinned commit, a short series of marked engine patches, and a host layer that stands in for the Deluge's pads, buttons, encoders and displays. The Push 2's pads, buttons and encoders are mapped to Deluge controls, its display shows the Deluge's OLED screen scaled up, and an Audient EVO 4 carries the audio; the manual says other class-compliant 44.1 kHz USB interfaces work too, so far only in tests. Three further synths are hosted inside the engine: FM1-8P, a 303 and MINI. An HDMI kiosk shows the song, the transport, the engine's load and a meter strip for each track. The author says it is early: the Push display, MIDI link and pad colours have run on a real Push 2, and some features pass tests but are not yet tried on the hardware. A nightly job opens a pull request to move the upstream pin. It is unofficial and not affiliated with Synthstrom Audible or Ableton.
 status: active
 authors:
   - name: ericdahl-dev
@@ -17,7 +17,7 @@ license_notes: >-
   The README and manual say GPL-3.0 with no "or later" wording, and the LICENSE file is the GPL version 3 text copied from upstream. The mirrored engine files are DelugeFirmware's, whose catalogued entry reports version 3 or later in the source headers.
 homepage: https://ericdahl-dev.github.io/DeluQ/
 distribution: source-only
-requires_stock: Arduino UNO Q, an Ableton Push 2, an Audient EVO 4 and an HDMI monitor
+requires_stock: Arduino UNO Q, an Ableton Push 2, an Audient EVO 4 (or another class-compliant 44.1 kHz USB audio interface) and an HDMI monitor
 install_notes: >-
   There are no release packages. The scripts cross-build in Docker on a development machine and copy the engine and kiosk to the board over SSH; hdmi-kiosk.sh kiosk-only makes the board boot into DeluQ and hdmi-kiosk.sh desktop switches back. The build is for the UNO Q's Linux side, and nothing is flashed to a Deluge or a Push 2.
 brick_risk: false
@@ -29,6 +29,11 @@ image:
   source_url: https://github.com/ericdahl-dev/DeluQ#readme
   first_party: true
 versions:
+  - version: "master @ 3dfdf59"
+    date: 2026-12-25
+    url: https://github.com/ericdahl-dev/DeluQ/commit/3dfdf59255b05316ec8701ed162c88772d3ef24b
+    notes: >-
+      Adds three hosted synths (FM1-8P, a 303 and MINI), mute, solo and pan on the Push's Mix page, output pairs for each track and support for other USB audio interfaces, with many crash fixes.
   - version: master @ df5037f
     date: 2026-12-24
     url: https://github.com/ericdahl-dev/DeluQ/commit/df5037f98c0ea92d5be66cb9b7966615c0802053

@@ -2,9 +2,10 @@ device: line-6-hx-stomp-xl
 kind: tool
 name: hx-bridge
 summary: >-
-  ESP32-S3 firmware that acts as a USB host for the HX Stomp XL and serves a phone web page and an MCP endpoint over Wi-Fi, with preset and snapshot select, block editing, parameter knobs, global settings, IR management and an undo log. An Android app wraps the page.
+  ESP32-S3 firmware that hosts the HX Stomp XL over USB and serves a phone web page and MCP endpoint over Wi-Fi for presets,
+  blocks, parameters, global settings, IRs and undo. An Android app wraps the page and a Windows build runs it on a PC.
 description: >-
-  A Seeed XIAO ESP32-S3 plugs into the Stomp XL's USB port and speaks the protocol HX Edit uses, which the author mapped from USB captures on top of what OpenHX documents. The page follows the Stomp live, including changes made on the pedal and in HX Edit. Writes to stored presets name the preset expected in the slot and are refused otherwise, and the bridge keeps the newest 40 replaced presets, global settings and IRs in an undo log in its flash. The bridge broadcasts its own access point or joins the home network, and takes updates over HTTP. The MCP endpoint is stateless, has no authentication and is meant for a local network. Model and parameter names come from the user's own HX Edit install through a script that uploads a catalog to the bridge, because those files belong to Line 6. The repository also has capture and decode tools, protocol notes and preset backup and IR scripts. The project says it is independent of Line 6.
+  A Seeed XIAO ESP32-S3 plugs into the Stomp XL's USB port and speaks the protocol HX Edit uses, which the author mapped from USB captures on top of what OpenHX documents. The page follows the Stomp live, including changes made on the pedal and in HX Edit. Writes to stored presets name the preset expected in the slot and are refused otherwise, and the bridge keeps the newest 40 replaced presets, global settings and IRs in an undo log in its flash. The bridge broadcasts its own access point or joins the home network, and takes updates over HTTP. The MCP endpoint is stateless, has no authentication and is meant for a local network. Model and parameter names come from the user's own HX Edit install through a script that uploads a catalog to the bridge, because those files belong to Line 6. The repository also has capture and decode tools, protocol notes and preset backup and IR scripts. A Windows build, hx-bridge.exe, runs the same page and MCP endpoint with the Stomp plugged into the PC through Line 6's WinUSB driver. The project says it is independent of Line 6.
 status: active
 authors:
   - name: adman234
@@ -22,6 +23,10 @@ install_notes: >-
 brick_risk: false
 tags: [usb, mcp, presets, web, editor]
 versions:
+  - version: main @ 3208a86
+    date: 2026-12-24
+    url: https://github.com/adman234/hx-bridge/commit/3208a86d7ba01801130e060867f36913a293ecf4
+    notes: No tagged firmware releases; this is the latest commit. Since the previous row the commits add a Windows version of the bridge, fix the controller assignment count in presets converted from .hlx, keep the undo log from stalling the bridge and recover from a frozen Stomp without a power cycle.
   - version: main @ 4b49fbd
     date: 2026-12-15
     url: https://github.com/adman234/hx-bridge/commit/4b49fbd

@@ -22,7 +22,8 @@
  *   - tagged the way the entry's versions are: the same words around the numbers,
  *     and, when its rows link tags with a component prefix, that whole prefix,
  *     digits included (other components of a monorepo, e.g. `smk-` builds in an
- *     FM-1 repo or `king-ex75-` next to `king-ex65-`, are skipped and reported).
+ *     FM-1 repo or `king-ex75-` next to `king-ex65-`, are skipped and reported);
+ *   - not named in the entry's `skip_releases`, which holds releases left out on purpose.
  * Entries are left alone, and reported, when the repo's recent releases don't
  * include the anchor and nothing is dated to compare with, when the top version is
  * a `<branch> @ <sha>` commit (switching to releases needs a person), when
@@ -37,7 +38,7 @@
  *
  * stdout gets a markdown report (empty when there is nothing to say). With
  * --notice it is the comment for a fork PR instead: its releases are added after
- * merge (the push to main runs this with --write), so the comment only says so and
+ * merge (the push to main that merges it runs this with --write), so the comment only says so and
  * lists the entries that will need a person; no YAML to paste. Progress
  * goes to stderr. GitHub is reached through the `gh` CLI. Exit 0 unless the
  * command line is wrong (2) or GitHub could not be reached (1).
@@ -53,6 +54,7 @@ import {
   isoDay,
   listed,
   ownTags,
+  skippedOnPurpose,
   SWEEP_SKIP_REPOS,
   versionSpelling,
   type VersionRow,
@@ -85,6 +87,8 @@ interface Entry {
   name: string;
   repo: string;
   versions: VersionRow[];
+  /** Tags in `skip_releases`. */
+  skip: string[];
   raw: string;
 }
 
@@ -161,7 +165,8 @@ function loadEntries(files: string[], notes: string[]): Entry[] {
       .filter((v): v is Obj => !!v)
       .map((v) => ({ version: str(v.version), date: str(v.date) || undefined, url: str(v.url) || undefined }))
       .filter((v) => v.version);
-    entries.push({ file, name: str(fw.name) || file, repo, versions, raw });
+    const skip = arr(fw.skip_releases).map(str).filter(Boolean);
+    entries.push({ file, name: str(fw.name) || file, repo, versions, skip, raw });
   }
   return entries;
 }
@@ -226,12 +231,13 @@ function plan(entry: Entry, refs: RepoRefs): Outcome {
   const out: Outcome = { entry, rows: [], skipped: [] };
   const top = entry.versions[0];
   const fromTags = refs.releases.length === 0;
-  const candidates = fromTags ? refs.tags : refs.releases;
+  const wanted = (r: Ref) => !skippedOnPurpose(entry.skip, r.name);
+  const candidates = (fromTags ? refs.tags : refs.releases).filter(wanted);
   if (!top) {
     return candidates.length ? { ...out, held: 'versions[] is empty, so there is nothing to tell which releases are new' } : out;
   }
   if (COMMIT_VERSION.test(top.version)) {
-    const newest = refs.releases.find((r) => !r.prerelease) ?? refs.tags[0];
+    const newest = refs.releases.find((r) => !r.prerelease && wanted(r)) ?? refs.tags.find(wanted);
     return newest ? { ...out, held: `the top version is a commit (${code(top.version)}) and the repo now has ${code(newest.name)}; replace the commit row by hand` } : out;
   }
   const anchored = candidates.some((r) => listed(entry.versions, r.name));

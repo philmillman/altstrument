@@ -39,7 +39,8 @@ async function build(site: URL | undefined) {
     // An entry that targets several devices (also_devices) appears under each of
     // them with the same `id` and `url`; dedupe by `id` to count entries.
     firmwares: d.firmwares.map((f) => {
-      const { device: _device, versions: _versions, ...rest } = f.data;
+      // skip_releases is a note for the release sweep, not catalog data.
+      const { device: _device, versions: _versions, skip_releases: _skip, ...rest } = f.data;
       return {
         id: f.id,
         slug: f.slug,

@@ -9,6 +9,8 @@
  *   - firmware directory name must equal the `device` field
  *   - `device` must point at an existing device file
  *   - `related` device slugs must exist
+ *   - a `sold_as` name appears once in the catalog; its `device`, when set, exists,
+ *     has the same name and manufacturer, and has no `sold_as` of its own
  *   - `also_devices` slugs must exist, differ from `device`, and not collide
  *     with a file of the same name in the other device's directory
  *   - `runs_on` follows the same rules, is only for `kind: tool`, and names no
@@ -43,7 +45,7 @@
 import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, basename, relative } from 'node:path';
 import { parse, type ParseOptions, type SchemaOptions } from 'yaml';
-import { deviceSchema, firmwareBaseSchema, manufacturerSchema, refineFirmware } from '../src/content/schema';
+import { deviceSchema, firmwareBaseSchema, manufacturerSchema, refineFirmware, type SoldAs } from '../src/content/schema';
 import { slugify } from '../src/lib/slug';
 import { youtubeOembedUrl } from '../src/lib/media';
 import { isStale, newestDate } from '../src/lib/stale';
@@ -173,6 +175,8 @@ const devicePinned = new Map<string, string[]>();
 const firmwareSlugsByDevice = new Map<string, Set<string>>();
 let hiddenTotal = 0;
 const deviceRelated = new Map<string, string[]>();
+const deviceNames = new Map<string, { name: string; manufacturer: string }>();
+const deviceSoldAs = new Map<string, SoldAs[]>();
 const deviceManufacturers = new Set<string>();
 
 for (const file of listYaml(DEVICES_DIR)) {
@@ -189,6 +193,8 @@ for (const file of listYaml(DEVICES_DIR)) {
   deviceSlugs.add(slug);
   deviceNotes.set(slug, parsed.data.notes);
   deviceRelated.set(slug, parsed.data.related);
+  deviceNames.set(slug, { name: parsed.data.name, manufacturer: parsed.data.manufacturer });
+  if (parsed.data.sold_as.length) deviceSoldAs.set(slug, parsed.data.sold_as);
   if (parsed.data.hide_stale_after_years !== undefined) deviceHideYears.set(slug, parsed.data.hide_stale_after_years);
   if (parsed.data.pinned.length) devicePinned.set(slug, parsed.data.pinned);
   deviceManufacturers.add(parsed.data.manufacturer);
@@ -225,6 +231,27 @@ for (const [slug, related] of deviceRelated) {
     if (!deviceSlugs.has(r)) {
       fail(join(DEVICES_DIR, `${slug}.yaml`), `related device "${r}" does not exist`);
     }
+  }
+}
+
+const soldAsOwner = new Map<string, string>();
+for (const [slug, names] of deviceSoldAs) {
+  const file = join(DEVICES_DIR, `${slug}.yaml`);
+  for (const s of names) {
+    const label = `${s.manufacturer} ${s.name}`;
+    const key = label.toLowerCase();
+    const owner = soldAsOwner.get(key);
+    if (owner) fail(file, `sold_as "${label}" is already listed on "${owner}"`);
+    soldAsOwner.set(key, slug);
+    const page = [...deviceNames].find(([, d]) => `${d.manufacturer} ${d.name}`.toLowerCase() === key)?.[0];
+    if (!s.device) {
+      if (page) fail(file, `sold_as "${label}" has its own device file; set device: ${page}`);
+      continue;
+    }
+    if (s.device === slug) fail(file, `sold_as "${label}" points at this same device`);
+    else if (!deviceSlugs.has(s.device)) fail(file, `sold_as device "${s.device}" does not exist`);
+    else if (page !== s.device) fail(file, `sold_as "${label}" does not match the name and manufacturer of "${s.device}"`);
+    else if (deviceSoldAs.has(s.device)) fail(file, `sold_as device "${s.device}" has a sold_as list too; keep it on one main device`);
   }
 }
 

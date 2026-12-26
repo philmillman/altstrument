@@ -177,6 +177,23 @@ export const manufacturerSchema = z.object({
   notes: z.string().optional(),
 });
 
+/**
+ * Another name the same product is sold under, listed on the main device only;
+ * the site works out the reverse link. See CONTRIBUTING "Rebranded devices".
+ */
+export const soldAsSchema = z.object({
+  /** Model name under the other brand, without the brand. */
+  name: z.string().min(1),
+  /** The other brand, as printed on the product. */
+  manufacturer: z.string().min(1),
+  /** Its own device page, when projects build or test for this name separately. */
+  device: slug.optional(),
+  /** Which package owners of this version install, in a sentence or two. */
+  install: z.string().min(1).max(200).optional(),
+  /** The project or manufacturer page that says it is the same product. */
+  source_url: url,
+});
+
 /** Public quality ratings; keep in step with RATINGS in src/lib/quality.ts. */
 export const QUALITY_RATINGS = ['foundational', 'established', 'rising', 'notable'] as const;
 
@@ -217,6 +234,8 @@ export const deviceSchema = z.object({
   notes: z.string().optional(),
   /** Other devices that share firmware or hardware (device slugs). */
   related: z.array(slug).default([]),
+  /** The same product under other brands. Not for siblings that only share a chip or firmware (use `related`). */
+  sold_as: z.array(soldAsSchema).default([]),
   image: imageSchema.optional(),
   /**
    * Hide this device's dormant and archived entries whose newest dated version
@@ -461,6 +480,7 @@ export type License = (typeof LICENSES)[number];
 export type Kind = (typeof KINDS)[number];
 export type DeviceData = z.infer<typeof deviceSchema>;
 export type DeviceImage = z.infer<typeof imageSchema>;
+export type SoldAs = z.infer<typeof soldAsSchema>;
 export type ManufacturerData = z.infer<typeof manufacturerSchema>;
 export type ManufacturerLogo = z.infer<typeof logoSchema>;
 export type FirmwareData = z.infer<typeof firmwareBaseSchema>;

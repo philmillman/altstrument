@@ -6,7 +6,7 @@ import QualityBreakdown from '@/components/QualityBreakdown.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import Prose from '@/components/Prose.astro';
 import DevicePhoto from '@/components/DevicePhoto.astro';
-import { CATEGORY_LABELS } from '@/content/schema';
+import { CATEGORY_LABELS, type SoldAs } from '@/content/schema';
 import { compareFirmwaresByQuality, compareText, firmwareUpdated, statusRank, getDevicesWithFirmwares, hostOf, isoDate, plural, type DeviceItem, type FirmwareItem } from '@/lib/catalog';
 import { cacheKeyOf } from '@/lib/cache-key';
 import { logoCreditLabel, looksLikeSpdx, spdxUrl } from '@/lib/labels';
@@ -16,13 +16,32 @@ import { RATINGS, RATING_DESCRIPTIONS, RATING_LABELS, type Rating } from '@/lib/
 export async function getStaticPaths() {
   const devices = await getDevicesWithFirmwares();
   return devices.map((device) => {
-    const props = { device, related: devices.filter((o) => device.data.related.includes(o.id)) };
+    // The main device this one is a rebrand of, found from that device's `sold_as`.
+    const main = devices.find((o) => o.data.sold_as.some((s) => s.device === device.id));
+    const listed = new Set(device.firmwares.map((f) => f.id));
+    const sameAs = main && {
+      name: main.data.name,
+      manufacturer: main.data.manufacturer,
+      url: main.url,
+      more: main.firmwares.filter((f) => !listed.has(f.id)).length,
+      entry: main.data.sold_as.find((s) => s.device === device.id)!,
+    };
+    const soldAs = device.data.sold_as.map((s) => ({ ...s, page: devices.find((o) => o.id === s.device)?.url }));
+    // Devices named in the rows above Related are not repeated there.
+    const shown = new Set([main?.id, ...device.data.sold_as.map((s) => s.device)]);
+    const related = devices.filter((o) => device.data.related.includes(o.id) && !shown.has(o.id));
+    const props = { device, related, soldAs, sameAs };
     return { params: { slug: device.id }, props, cacheKey: cacheKeyOf(props) };
   });
 }
 
-interface Props { device: DeviceItem; related: DeviceItem[] }
-const { device, related } = Astro.props;
+interface Props {
+  device: DeviceItem;
+  related: DeviceItem[];
+  soldAs: (SoldAs & { page?: string })[];
+  sameAs?: { name: string; manufacturer: string; url: string; more: number; entry: SoldAs };
+}
+const { device, related, soldAs, sameAs } = Astro.props;
 const { data } = device;
 // Quality is the default order everywhere; FirmwareFilter re-sorts on the client.
 const ordered = [...device.firmwares].sort(compareFirmwaresByQuality);
@@ -112,6 +131,33 @@ const itemAttrs = (f: FirmwareItem) => ({
             <ul class="flex flex-wrap gap-x-3">
               {data.links.community.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
             </ul>
+          </dd>
+        </>
+      )}
+      {soldAs.length > 0 && (
+        <>
+          <dt class="text-muted">Also sold as</dt>
+          <dd>
+            <ul class="flex flex-col gap-1">
+              {soldAs.map((s) => (
+                <li>
+                  {s.page ? <a href={s.page}>{s.manufacturer} {s.name}</a> : <span class="font-medium">{s.manufacturer} {s.name}</span>}{s.install ? ': ' : ' '}
+                  <span class="text-muted">{s.install}{s.install && ' '}(<a href={s.source_url} rel="noopener" aria-label={`Source for ${s.manufacturer} ${s.name}`}>source</a>)</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </>
+      )}
+      {sameAs && (
+        <>
+          <dt class="text-muted">Same hardware as</dt>
+          <dd>
+            <a href={sameAs.url}>{sameAs.manufacturer} {sameAs.name}</a>{sameAs.entry.install ? ': ' : ' '}
+            <span class="text-muted">
+              {sameAs.entry.install}{sameAs.entry.install && ' '}(<a href={sameAs.entry.source_url} rel="noopener" aria-label={`Source for ${data.name}`}>source</a>)
+              {sameAs.more > 0 && ` The ${sameAs.name} page has ${plural(sameAs.more, 'more entry', 'more entries')} not listed for the ${data.name}.`}
+            </span>
           </dd>
         </>
       )}

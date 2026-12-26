@@ -4,9 +4,9 @@ summary: Add-in for the MPC app on the MPC One G2 that lets plug-ins and a comma
 description: >-
   A shared library that the MPC app loads, installed over SSH under /data/mpc-addins, together with a command-line tool, pbctl. It reaches pad and
   program parameters of drum tracks, keygroup parameters and the parameters of VST and built-in plug-ins, and can read or set a value, ramp it over
-  time, list tracks and parameters and read the current sequence and its tempo. The plug-ins percSeq, scalaSeq, scalaMPE, gestureSeq, scalaCV, driftMod
-  and tempoDrift from the same repository use it, and it can also be loaded at app start through a loader setting in /run. Parameter tables were read
-  from the running app. It does nothing on any MPC OS build other than 3.10.1.12, and the README says other Gen 2 models are untested. A disabled file
+  time, list tracks and parameters and read the current sequence and its tempo. The plug-ins percSeq, scalaSeq, scalaMPE, gestureSeq, scalaCV, driftMod,
+  gestureTwister and tempoDrift from the same repository use it, and it can also be loaded at app start through a loader setting in /run. Parameter tables were read
+  from the running app. Since 0.6.0 it works only on MPC OS 3.11.0.12 (0.5.0 and earlier only on 3.10.1.12), and the README says other Gen 2 models are untested. A disabled file
   switches it off and an uninstall script removes it.
 status: active
 authors:
@@ -19,7 +19,7 @@ license_notes: >-
   The LICENSE file is MIT, copyright Amos Troitski. The README says the plug-ins were developed with the assistance of an LLM and use the manufacturer
   name blackdingus.
 distribution: download
-requires_stock: MPC One G2 on MPC OS 3.10.1.12; developer mode (SSH)
+requires_stock: MPC One G2 on MPC OS 3.11.0.12; developer mode (SSH)
 install_notes: >-
   Save the project, turn on developer mode on the MPC by tapping the version, serial number and firmware version values in Preferences > Info, unzip the
   release and run install.sh from a computer with ssh. It copies param_bridge.so and pbctl to /data/mpc-addins/paramBridge, asks before restarting the
@@ -28,6 +28,11 @@ install_notes: >-
 brick_risk: false
 tags: [platform, utility, midi, sdk]
 versions:
+  - version: v0.8.0
+    date: 2026-12-21
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/paramBridge-v0.8.0
+    notes: >-
+      Works on MPC OS 3.11.0.12 only (the change came in 0.6.0). Adds stored sequence tempo writes, track names and per-track-type safety lists, and refuses parameter ids that could crash the MPC app.
   - version: v0.5.0
     date: 2026-12-12
     url: https://github.com/biomassa/mpc-plugins/releases/tag/paramBridge-v0.5.0

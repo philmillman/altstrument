@@ -1,0 +1,62 @@
+device: m-vave-fm-1
+name: FM-1 Station
+kind: tool
+summary: >-
+  Android app that saves and restores a SLOOP FM-1's songs and settings over USB, records the FM-1's USB audio
+  without the clicks Android's audio path adds, and arranges the clips as lanes with effects and vocal takes.
+description: >-
+  The app talks to an FM-1 running SLOOP from a phone over USB-C. It saves the song, sections, sounds, samples and
+  settings to one file on the phone and puts them back, using the SLOOP editor's own backup format, so the file also
+  restores from the SLOOP web editor. Recording reads the isochronous USB audio stream itself, which the README says
+  avoids the clicks and pops that Pixel phones add when recording the FM-1 through Android's audio path. Later
+  releases cut recordings to whole bars from the FM-1's MIDI clock, arrange them as clips on track lanes with
+  per-track compress and reverb, record vocal takes over the song, add an auto-tune effect and effect presets, and
+  keep undo and redo. A Load test beat button writes a one-bar kick, snare and hi-hat pattern to the FM-1 after
+  saving the current song. The USB capture code comes from take taker (MIT) and the backup protocol is ported from
+  the SLOOP web editor. The README calls it early 0.x software, tried on one Pixel with SLOOP 2.8.5. The repository
+  was created on 2026-12-20 and the 27 releases of 0.3 to 0.29 were published that day; the app updates itself from
+  the releases page. The commit messages credit Claude Opus 5.5 as co-author.
+status: active
+authors:
+- name: atlas-asittley
+  url: https://github.com/atlas-asittley
+source: https://github.com/atlas-asittley/fm1-station
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text and the README says the app is GPL-3.0-only. The USB capture code
+  (jni/usbiso.c, UsbAudio.java) is MIT from take taker, with its notice in LICENSE-take-taker.txt.
+distribution: download
+requires_stock: SLOOP 2.8.5
+install_notes: >-
+  Download the APK from the latest release on the phone and open it; Android asks once to allow installs from the
+  browser. Later versions offer an Install update button in the app. Connect the FM-1 with a USB-C cable. Nothing is
+  written to the FM-1's firmware; the app only reads and restores SLOOP data and the test beat replaces the current
+  song after saving it.
+brick_risk: false
+tags: [android, backup, usb-audio, recorder, fx]
+versions:
+- version: '0.29'
+  date: 2026-12-20
+  url: https://github.com/atlas-asittley/fm1-station/releases/tag/v0.29
+  notes: Adds undo and redo, scroll bars instead of finger scrolling with pinch for zoom only, and deleting a track from its menu.
+- version: '0.28'
+  date: 2026-12-20
+  url: https://github.com/atlas-asittley/fm1-station/releases/tag/v0.28
+  notes: Adds an auto-tune effect that snaps a voice to the nearest note, with presets from natural to robot.
+- version: '0.22'
+  date: 2026-12-20
+  url: https://github.com/atlas-asittley/fm1-station/releases/tag/v0.22
+  notes: Adds compress and reverb sliders for every track on the mix screen.
+- version: '0.15'
+  date: 2026-12-20
+  url: https://github.com/atlas-asittley/fm1-station/releases/tag/v0.15
+  notes: Adds a Sing button that records a voice over the song and a one-time clap check for headphone delay.
+- version: '0.5'
+  date: 2026-12-20
+  url: https://github.com/atlas-asittley/fm1-station/releases/tag/v0.5
+  notes: Recognises the firmware and offers to fix the settings it needs, cuts recordings to whole bars from the FM-1's MIDI clock, and adds a gapless Loop button.
+- version: '0.3'
+  date: 2026-12-20
+  url: https://github.com/atlas-asittley/fm1-station/releases/tag/v0.3
+  notes: Updates come from GitHub releases. The first of 27 releases made on 2026-12-20; the entries between 0.3 and 0.29 are left out.

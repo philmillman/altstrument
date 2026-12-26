@@ -68,6 +68,7 @@ src/
   loaders/                    content loaders for entries fetched at build time
   pages/                      Astro pages and endpoints (/api/*.json, /feed.xml, /robots.txt, /.well-known/api-catalog, /request)
 worker/index.ts               Worker for POST /api/request: Turnstile check, then a GitHub issue
+worker/catalog.ts             Worker for GET /api/catalog.json: joins the parts the build writes
 public/                       favicons, device images, and Cloudflare _headers (Link headers) and _redirects
 scripts/
   validate.ts                 catalog validator (runs before build and in CI)
@@ -104,7 +105,7 @@ Builds need `SITE_URL` set to the public base URL the site is deployed to (for e
 
 The site is a static build served by Cloudflare Workers at [altstrument.org](https://altstrument.org). Workers Builds runs `pnpm run build` on every push to `main`, then `wrangler deploy` uploads `dist/` as static assets and bundles one small Worker (see `wrangler.jsonc`). `SITE_URL` and `PUBLIC_TURNSTILE_SITEKEY` are set in the Workers Builds environment.
 
-The Worker (`worker/index.ts`) only answers `POST /api/request`, the [request form](https://altstrument.org/request): it checks Cloudflare Turnstile, then opens a GitHub issue ("Open public request") or emails the request privately to the maintainer through Cloudflare Email Service ("Email private request", sent from `requests@altstrument.org`). People without a GitHub account can ask for changes either way. Every other path is served from `dist/` without running it. It needs three secrets, set with `wrangler secret put`: `GITHUB_ISSUES_TOKEN` (a fine-grained token for this repository with Issues read/write), `TURNSTILE_SECRET`, and `PRIVATE_REQUEST_TO` (the inbox private requests go to; a verified Email Routing destination, kept out of the repository). To try it locally, copy `.dev.vars.example` to `.dev.vars` (Turnstile testing keys, dry run), then `pnpm build && npx wrangler dev`.
+The Worker (`worker/index.ts`) answers two addresses. `GET /api/catalog.json` is streamed from parts in `dist/api/catalog/`, because Cloudflare refuses static files over 25 MiB, so it does not exist under `pnpm dev`; use `/api/devices.json` and `/api/devices/<id>.json` there. `POST /api/request` is the [request form](https://altstrument.org/request): it checks Cloudflare Turnstile, then opens a GitHub issue ("Open public request") or emails the request privately to the maintainer through Cloudflare Email Service ("Email private request", sent from `requests@altstrument.org`). People without a GitHub account can ask for changes either way. Every other path is served from `dist/` without running it. It needs three secrets, set with `wrangler secret put`: `GITHUB_ISSUES_TOKEN` (a fine-grained token for this repository with Issues read/write), `TURNSTILE_SECRET`, and `PRIVATE_REQUEST_TO` (the inbox private requests go to; a verified Email Routing destination, kept out of the repository). To try it locally, copy `.dev.vars.example` to `.dev.vars` (Turnstile testing keys, dry run), then `pnpm build && npx wrangler dev`.
 
 ## Contributing
 

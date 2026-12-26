@@ -1,0 +1,51 @@
+device: m-vave-fm-1
+name: ORGANS IMPLANT
+summary: >-
+  Ten organs for the FM-1 on one drawbar engine, from tonewheel and pipe organs to a calliope and a string machine, each with
+  a painted anatomical screen plate and a rhythm box, as an fm1-dock module.
+description: >-
+  Each preset is a different organ: tonewheel drawbar, Italian combo, cathedral pipe organ, harmonium, chapel organ,
+  theatre organ, garage combo, steam calliope, home organ with rhythm box and string machine. All ten share one engine with
+  eight stops from 16 feet to 1 foot, set in 3 dB steps, summed into band-limited wavetables. Controls cover chiff, tonewheel
+  percussion, vibrato, a rotary speaker with slow and fast and separate horn and drum inertia, ensemble, drive, tone, a reverb
+  with room sizes up to a cathedral, wind, and a swell pedal. A rhythm box offers eight styles and follows MIDI clock. SELECT
+  moves the current sound into another organ, and four user slots store sounds. The screen shows an anatomical plate for each organ
+  that animates with the playing. The README says the plates were painted with ChatGPT's image generator, the worst-case
+  load is 32 percent of the chip, and it has only been played in the emulator.
+status: active
+authors:
+  - name: Santein
+    url: https://github.com/Santein
+source: https://github.com/Santein/fm1-organs
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0-only: the README names it and LICENSE is the GPL-3.0 text. It is built on Joakim Eriksson's fm1-dock host,
+  which is GPL-3.0-only. The screen plates were generated with ChatGPT's image generator, and the generated source images
+  are committed in art/; the README gives no separate terms for them.
+homepage: https://santein.github.io/emuwave/?play=organs
+distribution: download
+install_notes: >-
+  Needs fm1-dock 1.1 or later on the FM-1 first. Download organs.dock from the release, drop it on Deploy a module in
+  fm1-dock's web console (or run tools/dock.py deploy from an fm1-dock checkout), then hold HOME on the FM-1 and pick
+  the module. A module is not a firmware, so fm1-dock's USB rescue and updater stay in place. The README says it has
+  only been played in the emulator so far, not on a real FM-1 or SMK-37, and the same module runs in the author's
+  Emuwave emulator in the browser.
+brick_risk: false
+tags: [synth-engine, drum-machine, reverb, fx]
+image:
+  url: https://raw.githubusercontent.com/Santein/fm1-organs/main/screen_organs.png
+  alt: "ORGANS IMPLANT screen showing preset 1 HEART: an illustrated anatomical heart in orange-red on a black background, captioned FIG. I HEART with the rotor set to slow"
+  credit: Santein
+  source_url: https://github.com/Santein/fm1-organs
+  first_party: true
+versions:
+  - version: v2
+    date: 2026-12-22
+    url: https://github.com/Santein/fm1-organs/releases/tag/v2
+    notes: >-
+      Fixes envelope times over 30 ms coming out as 30 ms, so attacks, releases and decays last as set.
+  - version: v1
+    date: 2026-12-21
+    url: https://github.com/Santein/fm1-organs/releases/tag/v1
+    notes: First release; the organs.dock module.

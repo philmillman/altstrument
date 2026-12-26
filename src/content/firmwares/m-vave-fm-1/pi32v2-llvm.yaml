@@ -7,8 +7,7 @@ summary: >-
 description: >-
   A branch of llvm-project that adds the pi32v2 CPU core of JieLi's AC79 chips as a code generation target. The releases
   are built from that branch and unpack to a clang that targets pi32v2 by default, ld.lld and the llvm- tools, with compiler-rt's builtins and
-  the runtime functions from pi32v2-isa. There is no C library, so firmware supplies its own start-up code and linker script and links with
-  -nostartfiles -nolibc. Docs/TOOLCHAIN.md in pi32v2-isa explains how to use it, and pi32v2-isa's setup action installs a
+  the runtime functions from pi32v2-isa. Since 23.1.8-5 the packages include the picolibc C library and LLVM's libc++, without exceptions or threads; firmware still supplies its own start-up code and linker script and links with -nostartfiles. Docs/TOOLCHAIN.md in pi32v2-isa explains how to use it, and pi32v2-isa's setup action installs a
   package in GitHub Actions. The pi32v2-isa entry says it builds m-bootloader, fm1-base, Felucca and SLOOP from source. The README states that it is
   unofficial and not affiliated with JieLi or M-VAVE. Each release follows an upstream LLVM release, from 23.1.5 to 23.1.8.
 status: active
@@ -19,8 +18,7 @@ source: https://github.com/jvitkauskas/pi32v2-llvm
 source_status: open
 license: Apache-2.0
 license_notes: >-
-  LLVM's licence, Apache-2.0 with LLVM exceptions (LICENSE.TXT, also in each package). The runtime functions taken from
-  pi32v2-isa are MIT-0.
+  LLVM's licence, Apache-2.0 with LLVM exceptions (LICENSE.TXT, also in each package). The runtime functions taken from pi32v2-isa are MIT-0, and picolibc is under BSD-style licences.
 homepage: https://github.com/jvitkauskas/pi32v2-isa/blob/main/docs/TOOLCHAIN.md
 distribution: download
 install_notes: >-
@@ -30,6 +28,23 @@ install_notes: >-
 brick_risk: false
 tags: [compiler, sdk, research, platform]
 versions:
+- version: pi32v2-23.1.8-5
+  date: 2026-12-23
+  url: https://github.com/jvitkauskas/pi32v2-llvm/releases/tag/pi32v2-23.1.8-5
+  notes: >-
+    Adds the picolibc C library and LLVM's libc++ (without exceptions or threads) to the packages, and fast math functions through the chip's CORDIC instructions.
+- version: pi32v2-23.1.8-4
+  date: 2026-12-22
+  url: https://github.com/jvitkauskas/pi32v2-llvm/releases/tag/pi32v2-23.1.8-4
+  notes: "Still LLVM 23.1.8. The commits add call-frame information for debugger call stacks, smaller and faster code generation and fixes for two outliner miscompiles."
+- version: pi32v2-23.1.8-3
+  date: 2026-12-20
+  url: https://github.com/jvitkauskas/pi32v2-llvm/releases/tag/pi32v2-23.1.8-3
+  notes: Still LLVM 23.1.8, built from the pi32v2 branch at commit 2b707a3 with pi32v2-isa's runtime. The release notes list no changes since 23.1.8-2.
+- version: pi32v2-23.1.8-2
+  date: 2026-12-20
+  url: https://github.com/jvitkauskas/pi32v2-llvm/releases/tag/pi32v2-23.1.8-2
+  notes: Still LLVM 23.1.8. Adds audio arithmetic selection, opt-in hardware repeat for short constant-trip loops and opt-in range extension thunks in the linker.
 - version: pi32v2-23.1.8-1
   date: 2026-12-17
   url: https://github.com/jvitkauskas/pi32v2-llvm/releases/tag/pi32v2-23.1.8-1

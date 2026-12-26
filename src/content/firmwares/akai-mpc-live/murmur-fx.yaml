@@ -1,0 +1,65 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: Murmur FX
+summary: >-
+  Live granular effect plug-in for standalone MPCs that keeps the last 10 seconds of input and plays a cloud of grains
+  from it, with a touch strip, cloud pad, freeze and scan, delay and reverb.
+description: >-
+  Murmur FX is the effect version of the separate Murmur instrument and uses the same grain engine. It records the
+  last 10 seconds of its input and plays grains from that history. Position sets how far back they read, with size,
+  density, spray and jitter shaping the cloud. Pitch has its own spray that can snap to a scale, and there are
+  reverse, pan spray, gain spray and three grain-window controls. Freeze stops recording and Scan moves through the
+  frozen audio. Feedback into the history, tempo sync and a duck control that lowers the cloud while input is loud are
+  included, finishing with a filter, a drifting chorus, a ping-pong delay and a reverb. A touch strip plays a chosen
+  target, by default Position, and a cloud pad sets spray and density. There are 14 programs. The README says it does
+  not read or write files and lists tests on an MPC Key 61 with MPC OS 3.10.1.12 up to 0.3.2, while the 0.3.3 release
+  notes also report a Key 61 test. It was not tried on a 64-bit MPC or the MPC Sample, where it runs as a Knob FX.
+status: active
+authors:
+  - name: GreasyCratez
+    url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/MurmurFX
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez. The README says the skin fonts Barlow Semi Condensed and Montserrat
+  are under the SIL OFL and that only images drawn with them ship. It says test inputs are generated from code and are
+  not part of the plug-in, and that it contains no code from MPC firmware or Steinberg's VST SDK, only the MPC Plugin
+  SDK's header-only framework.
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the
+  folder GreasyCratez - VST - Murmur FX from the release's mpc-sdk zip into a folder named VST2 Plugins at the top of
+  an MPC drive, creating it if needed, and restart if the MPC asks. Insert it as an effect on a track, program or
+  return. The README also points to the OpenMPC Plugin Manager. Delete the folder to remove it. On an MPC Sample it
+  runs as a Knob FX with six knobs and no Freeze or touch surface; it needs firmware 1.4.0 or later with Custom
+  Plug-In Support under MIDI Config > Dev Enhancements (Beta), copied via the microSD card in SD Card Access mode.
+brick_risk: false
+tags: [plug-in, effect, granular, delay, reverb, performance]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/MurmurFX/main/docs/screenshots/murmur-fx.png
+  alt: >-
+    Murmur FX's GRAINS page in dark purple with a Freeze button, a touch strip from now to 10 s ago, a cloud pad and
+    knobs including Position, Size, Density and Spray
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/MurmurFX#readme
+  first_party: true
+versions:
+  - version: v0.3.3
+    date: 2026-12-14
+    url: https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.3
+    notes: Choosing a preset in the MPC's PRESET menu now moves the on-screen knobs to match; tested on a Key 61.
+  - version: v0.3.2
+    date: 2026-12-07
+    url: https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.2
+    notes: Level matched so switching it on no longer jumps in volume; default Level is now 100 %.
+  - version: v0.3.1
+    date: 2026-12-07
+    url: https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.1
+    notes: History picture replaced by a touch strip with a target picker, orb replaced by a cloud pad, ribbon and Steer/Bow switch removed.
+  - version: v0.2.0
+    date: 2026-12-05
+    url: https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.2.0
+    notes: Adds a touch surface for playing the grains.

@@ -1,0 +1,37 @@
+device: hermetic-modular-alchemy-lab
+name: Alchemy Lab LED Calibration
+summary: >-
+  Stripped-down calibration firmware for the Alchemy Lab that shows a colour on the module's LEDs, paired with a WebSerial
+  app that matches it against an on-screen swatch and exports a palette.h header for other firmwares.
+description: >-
+  The firmware turns the Alchemy Lab into an LED colour tester. Three knobs set red, green and blue, or hue, saturation and
+  value when B2 toggles the mode, other knobs set panel brightness, a dim test and a fine trim, and B3 cycles between a
+  full-panel match, a meters and dim-test view and a six-colour palette view. The companion web app talks to the module over
+  the USB-C HostLink protocol and shows an edge-flush reference swatch that the module is held against, so each colour can be
+  matched by eye. It can seed colours from a measured white point and gamma, and exports a C++ palette.h of
+  alchemy::LedPanel::Rgb constants that it can import again. The README says QSPI flash writes and erases are blocked in
+  this firmware, so presets stored by other Alchemy Lab firmwares are not touched. It builds for both board versions with the
+  Alchemy SDK and libDaisy as submodules.
+status: active
+authors:
+  - name: awonak
+    url: https://github.com/awonak
+source: https://github.com/awonak/alchemy-lab-led-calibration
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License with copyright held by Hermetic Modular LLC.
+distribution: download
+requires_stock: Alchemy Lab V1 or V2 (the source builds for either board; BOARD=v2 is the default)
+install_notes: >-
+  Hold B3 during the boot animation to enter DFU, then run make program-dfu, or run make program-live from any firmware
+  that has HostLink. The release .bin can also be built from source with make after make libdaisy. The web app needs Chrome or
+  Edge over HTTPS or localhost (make web serves it). Flashing goes to the module's program area, as for the other Alchemy
+  Lab firmwares, and other firmwares' presets are left alone.
+brick_risk: false
+tags: [utility, calibration, web, led, open-source]
+versions:
+  - version: v0.1.0
+    date: 2026-12-20
+    url: https://github.com/awonak/alchemy-lab-led-calibration/releases/tag/v0.1.0
+    notes: First release, with a prebuilt led_calibration.bin.

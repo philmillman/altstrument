@@ -1,0 +1,34 @@
+device: dato-drum
+also_devices: [dato-duo]
+name: Dato DUO + DRUM (dishich)
+summary: Custom firmware pair for the Dato DRUM and older Dato DUOs, adding switchable drum kits and sixteenth-note tracks to the DRUM, and techno and organic house voices to the DUO.
+description: >-
+  The two builds are made to play together over a MIDI cable with the DRUM leading. On the DRUM, button combinations switch
+  between the built-in factory kit and two more banks of 32 samples, and set single tracks to sixteenths. The DUO gains three
+  modes with their own scales, filter settings and starting patterns, plus step accents and an optional dip in level on each
+  incoming kick note. The author tested both on one pair of instruments. Each is a patch on Dato's public source.
+status: active
+authors:
+  - name: dishich
+    url: https://github.com/dishich
+source: https://github.com/dishich/dato-firmware
+source_status: open
+license: MIT
+license_notes: >-
+  There is no licence file for the project itself; source/ carries the MIT licences of the Dato firmwares it patches. The
+  downloadable sample kits are original synthesized sounds. The demo's commercial samples are not included.
+based_on: dato-drum/drum-firmware
+distribution: download
+requires_stock: DRUM 1.0.1, or a DUO with the Kinetis processor (Brains 1)
+install_notes: >-
+  On the DRUM, back up the samples and flash the UF2 over USB MIDI with Dato's drumtool; flashing Dato's 1.0.1 the same way
+  restores it. On a Brains 1 DUO, enter the bootloader with the recessed button and write the .bin with dfu-util; the official
+  Brains 1 file goes back the same way. Do not use the DUO file on newer units, which have a different processor. Loading the
+  extra kits overwrites sample slots 30 to 93.
+brick_risk: false
+tags: [drums, sequencer, synth-engine, techno, midi-clock, fork]
+versions:
+  - version: v1.2.66
+    date: 2026-11-19
+    url: https://github.com/dishich/dato-firmware/releases/tag/v1.2.66
+    notes: DUO build 1.2.66 for Brains 1, and a DRUM build based on 1.0.1.

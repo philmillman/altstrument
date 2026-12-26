@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: Hexagon-78
+summary: >-
+  Six-voice polysynth for the FM-1 with 128 Boards of Canada-style presets in eight banks, a dual-layer analog and acoustic oscillator engine, a tape and VHS effect chain and a patch randomizer.
+description: >-
+  Each voice mixes two layers: ten analog-style waves (saw, PWM pulse, sync, ring-mod and others) and ten digital, acoustic or vocal engines such as FM, flute, organ, strings, bell, choir, guitar and brass. There are four filter types, five modulation effects, six delays including reverse, half-speed, shimmer and freeze, a hall reverb, and a master cassette and VHS stage with age, wow, flutter and dropouts. Presets are chosen with ALGORITHM for the bank and PRESETS for the patch, or by MIDI Program Change, and SEQ generates a random patch. The sounds are all synthesised; the README says there are no samples. The repository also builds a WebAssembly synth that plays in a browser, a macOS simulator and an Audio Unit plug-in from the same engine code. The firmware reports USB ID FM-1_778 and is built with the Felucca platform in CI.
+status: active
+authors:
+- name: Flierelier
+  url: https://github.com/Flierelier
+source: https://github.com/Flierelier/hexagon78-fm1-boc
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  LICENSE is the MPL-2.0 text and the README states MPL-2.0. The firmware build fetches Felucca and the JieLi AC79 SDK files in CI rather than storing them in the repository.
+homepage: https://flierelier.github.io/hexagon78-fm1-boc/
+based_on: m-vave-fm-1/felucca-bsp
+distribution: download
+install_notes: >-
+  Download hexagon78.fwsc from the release and install it with an FM-1 updater. The README lists a 5-second OCT- plus OCT+ hold for update-mode recovery, a boot-loop guard and support for both the P25Q80 and UC25HQ80 flash chips, and says the firmware keeps the full USB update loader, so any other firmware can be installed over it. It gives no separate return-to-stock steps; M-VAVE's V15 package and the FM-1's mask-ROM boot mode are the fallback.
+brick_risk: false
+tags: [synth-engine, oscillator, fx, delay, reverb, filter, presets, emulator, web, midi]
+image:
+  url: https://raw.githubusercontent.com/Flierelier/hexagon78-fm1-boc/main/docs/card.png
+  alt: Hexagon-78 PERF page on a dark screen, preset A01 OLSON VHS in bank MHTRTC, a cassette reel graphic with AGE at 50 and four knob cards K1 to K4 reading CUT 42, RESO 22, AGE 50 and RMIX 54 percent
+  credit: Flierelier
+  source_url: https://github.com/Flierelier/hexagon78-fm1-boc#readme
+  first_party: true
+versions:
+- version: 1.0.1
+  date: 2026-12-20
+  url: https://github.com/Flierelier/hexagon78-fm1-boc/releases/tag/v1.0.1
+  notes: Fixes the amplitude and filter envelope decay, sustain and release times so they work across their full ranges on the FM-1, in the browser synth, the macOS simulator and the Audio Unit.
+- version: 1.0.0
+  date: 2026-12-20
+  url: https://github.com/Flierelier/hexagon78-fm1-boc/releases/tag/v1.0.0

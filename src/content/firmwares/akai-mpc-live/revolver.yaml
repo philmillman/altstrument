@@ -1,0 +1,65 @@
+device: akai-mpc-live
+name: Revolver
+summary: >-
+  Instrument plug-in for standalone MPCs: a four-voice analog/digital hybrid synthesizer in the style of a Poly
+  Evolver, with a 4 x 16 step sequencer, 106 programs and optional import of your own wave and program files.
+description: >-
+  Revolver is a four-voice synthesizer. A voice combines two analog-style oscillators and two digital wave oscillators
+  with noise, then passes through a stereo lowpass filter with 2 or 4 poles, a VCA and a highpass. The signal then
+  gets pitch-tuned feedback, distortion, a delay with three taps and the output hack stage. Modulation sources are
+  three envelopes and four LFOs, with eight modulators and fixed routes for controllers, and a sequencer of four
+  tracks with 16 steps each is included. There are 106 programs, and a BENT page has eight circuit-bend controls.
+  Without extra files the digital oscillators play the plug-in's own waves. Users can optionally import EPROM images
+  of the original instrument's wave ROM and program dumps that they supply; the plug-in ships none of that data. The
+  README says it is not affiliated with the makers of the original hardware. It lists tests of 0.6.0, 0.6.1 and 0.6.2
+  on an MPC Key 61 with MPC OS 3.10.1.12; the current 0.6.3 adds only a tile and an icon and has not run on an MPC. It
+  does not run on the MPC Sample.
+status: active
+authors:
+  - name: GreasyCratez
+    url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/Revolver
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez. The README says the DSP code is original and that Revolver ships no
+  firmware, ROM or factory data, so its programs and waves are original. It says many envelope, glide, LFO and similar
+  numbers are ones sd88me measured in the original instrument's firmware for Morpho-PE (GPL-3.0), and that only the
+  numbers are used and none of that project's code; docs/ENGINE.md lists them. The skin fonts are under the SIL OFL.
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Copy the
+  folder GreasyCratez - VST - Revolver from the release's mpc-sdk zip into VST2 Plugins at the root of an MPC drive,
+  restart, then add it to a plugin track. The README also lists the OpenMPC Plugin Manager. Delete the folder to
+  remove it. Optionally, put EPROM images or program dumps that you own on the drive, open PROGRAM > ROM, pick the
+  file and push Import. Revolver then writes outside its own folder: ROMs/Revolver/ on that drive and a set of MPC
+  presets under MPC Documents/Plugin Presets/Instruments. The README says it does not run on the MPC Sample.
+brick_risk: false
+tags: [plug-in, synth-engine, polyphonic, sequencer, wavetable, filter, emulator]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/Revolver/main/docs/screenshots/revolver.png
+  alt: >-
+    Revolver's PROGRAM page in blue with walnut end cheeks, a display reading B001 Init Revolver, Bank and Program
+    buttons, Master Volume, Voice Volume and Polyphony knobs and a key-mode panel.
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/Revolver#readme
+  first_party: true
+versions:
+  - version: v0.6.3
+    date: 2026-12-21
+    url: https://github.com/GreasyCratez/Revolver/releases/tag/v0.6.3
+    notes: Adds a Sounds mode tile and a Track Edit icon; sound unchanged.
+  - version: v0.6.2
+    date: 2026-12-15
+    url: https://github.com/GreasyCratez/Revolver/releases/tag/v0.6.2
+    notes: "Skin only: Greasy.wtf mark on the panel and BENT board."
+  - version: v0.6.1
+    date: 2026-12-13
+    url: https://github.com/GreasyCratez/Revolver/releases/tag/v0.6.1
+    notes: Hardware MIDI controllers can set any parameter by NRPN; tested on a Key 61.
+  - version: v0.6.0
+    date: 2026-12-05
+    url: https://github.com/GreasyCratez/Revolver/releases/tag/v0.6.0
+    notes: Walnut end cheeks, a new FX BENT page with eight controls and six new Bent programs.

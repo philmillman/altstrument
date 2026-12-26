@@ -1,0 +1,41 @@
+device: elektron-digitone-ii
+name: quasmod
+summary: Test builds of a Digitone II OS 1.11 mod that adds the Digitakt II sample machines, stereo samples, a time-stretch machine and a virtual analog synth machine. It is built from your own Elektron OS files.
+description: >-
+  quasmod is the fourth repository in a line of forks that runs from Angel Linares's dn2_firmware_explore through De-Pattern's DN2mod to kittito's DN2MK2-MNMFX build. It keeps the sample machines, the recorder and the slice editor of that line, reworks them, adds loading from the +Drive over the fast link, stereo sample voices and stereo recording, and removes the Monomachine and Machinedrum machines and the Monomachine effects and routing. On top of that it adds TSTRETCH, a time-stretch sample machine using heavylight industries' keyframe engine, and VA4, a virtual analog synth machine modelled on the Analog Four, with a computer-side converter for Analog Four patches. The repository holds code, a build gate and documentation only: Elektron's OS files are not included and the .gitignore excludes .syx and .bin files. kittito's committed .syx images were removed from the history on 2026-12-19. The README says the project has test builds only (VERSION reads 1.0-t20 at the latest commit listed), no release, no patcher and no download, and warns against flashing a build you made unless you have proved recovery on your unit. The commit authors are listed as Eugene Park together with an agent.
+status: active
+authors:
+  - name: eugene-nhd
+    url: https://github.com/eugene-nhd
+source: https://github.com/eugene-nhd/quasmod
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  The LICENSE file is the AGPL version 3 text. THIRD-PARTY.md says the project is GNU AGPL-3.0-or-later, while the README says only AGPL-3.0 for each project in the line. It carries MIT code from mischa85/elektron-firmware-tool and others, and a GPL-2.0-or-later routine from digihealth used under GPL-3.0. docs/CHANGES-QUASMOD.md records the changes from kittito's v0.648-t29 as the AGPL requires.
+homepage: https://github.com/eugene-nhd/quasmod#readme
+based_on: elektron-digitone-ii/dn2mk2
+distribution: source-only
+requires_stock: "1.11"
+install_notes: >-
+  There is no patcher or download yet. A build is made with the repository's dnfw tools from your own copy of Elektron's Digitone II OS 1.11 file and sent like an OS update. Back up the +Drive with Elektron Transfer first. docs/SAFETY.md says the mod writes only the main OS and DSP program and refuses any build that changes the bootstrap, and it names recovery as holding FUNC at power-on, pressing TRIG 4 and sending stock 1.11 over a DIN MIDI cable. It tells you to prove that recovery on your unit before flashing anything modified.
+brick_risk: false
+tags: [machines, sampler, synth-engine, patch, os]
+versions:
+  - version: main @ 9215af9
+    date: 2026-12-24
+    url: https://github.com/eugene-nhd/quasmod/commit/9215af9ff4b9040076d2ad72971069d9f7c12902
+    notes: No tagged releases; this is the latest commit. Since the previous row the commits fix TSTRETCH's first-play blips and a stereo note's right channel not releasing, and put stock's FX page on VA4, which changes the saved-sound layout. The SWAVE and GND tests are removed. VERSION is 1.0-t20.
+  - version: main @ f6d4c0b
+    date: 2026-12-23
+    url: https://github.com/eugene-nhd/quasmod/commit/f6d4c0bff79e128bb14c102aedb2fb8c15485cc5
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the commits add the TSTRETCH time-stretch machine and the VA4 virtual analog machine, which replaces the earlier VA, rewrite how stereo gives way when the DSP runs short, and rewrite the README. VERSION is 1.0-t12.
+  - version: main @ 6d18417
+    date: 2026-12-20
+    url: https://github.com/eugene-nhd/quasmod/commit/6d1841756c05e95e5bb365be37331f6d390bbdea
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row only the README project description changed.
+  - version: main @ a63b7ab
+    date: 2026-12-20
+    url: https://github.com/eugene-nhd/quasmod/commit/a63b7ab0430601e071c75977dc675598ee8be488
+    notes: No tagged releases; this is the latest commit, with VERSION 1.0-t4.

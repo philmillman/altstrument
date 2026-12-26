@@ -1,0 +1,35 @@
+device: yamaha-seqtrak
+name: SLOPTRAK
+summary: Python builder that turns Yamaha's own SEQTRAK OS 2.00.2 update file into one with a tap-tempo patch, with reverse-engineering notes on the update container, the program image and the Y3S sample format.
+description: >-
+  The Features folder holds a command-line builder for a tap-tempo patch. It reads the stock 8Z33OS_.PGM that you download from Yamaha,
+  decompresses the program image, checks the original instruction words at every patch site, adds ARM code in unused space, recompresses the image and
+  fixes the length and checksum fields. It writes a new .PGM and never changes the input or touches the instrument. With PAGE or BPM+ held, eight taps on the
+  synth pads set the tempo, with the left pads counted as eighth notes and the right pads as quarter notes. The README says the author confirmed the patch on hardware.
+  The Research folder holds Markdown notes on the update file format, the memory map, the runtime structure, the SysEx tempo parameter,
+  the flashing pipeline and the Y3S sample format, with each finding marked as confirmed, likely or speculative. The notes name addresses and functions in the
+  firmware that came from a Ghidra analysis; the repository holds no Yamaha firmware, no disassembly listing and no decompiled source.
+status: active
+authors:
+  - name: rexendevar
+    url: https://github.com/rexendevar
+source: https://github.com/rexendevar/SLOPTRAK
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement. It holds no Yamaha firmware; the builder accepts only Yamaha's OS 2.00.2 file, which you
+  supply. The research notes quote the update file's plaintext copyright header and describe its structure.
+distribution: patch-your-own
+requires_stock: 2.00.2 (the official 8Z33OS_.PGM from Yamaha; the builder refuses any other layout)
+install_notes: >-
+  Build the patched file with the Python script, copy it to a USB drive that the SEQTRAK has formatted (hold the DX knob and Undo/Redo while powering on, which erases the drive),
+  rename it to 8Z33OS_.PGM, then power on holding the Kick knob and the Bar length button. The top knob row flashes green and the bottom row shows progress; if the LED column in the orange section lights all red,
+  the install failed. The README tells you to keep the untouched stock file as the recovery copy and says flashing always carries risk. The research notes record that two test files with a wrong
+  checksum were rejected by the installer with a red LED and that a corrected one was accepted. The notes also say the update file has no boot section and only updates the OS. No unit is reported as bricked, and the stock update file is installed the same way.
+brick_risk: false
+tags: [patcher, tap-tempo, reverse-engineering, research, python]
+versions:
+  - version: main @ 9cd61aa
+    date: 2026-11-18
+    url: https://github.com/rexendevar/SLOPTRAK/commit/9cd61aadfed9c51009b3a365810991e0a2610652
+    notes: No tagged releases; this is the latest commit. It adds the Y3S sample format notes.

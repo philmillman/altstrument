@@ -1,0 +1,41 @@
+device: zynthian
+name: zynthian-server
+summary: Runs a Zynthian without its screen, played and edited from a web browser, a Novation Launchpad or MIDI keyboards, with its own page for decks, mixer, step sequencer and piano roll.
+description: >-
+  A Rust server on the Raspberry Pi serves the web app and connects to
+  Zynthian's audio and MIDI. A companion program takes over hosting of
+  Zynthian's zynseq sequencer, so patterns edited in the browser also show in
+  the normal Zynthian UI. The app covers instruments, presets, effects,
+  snapshots, song arrangement and MIDI recording, streams the main output to
+  the browser and can show the original Zynthian screen over VNC. The
+  Launchpad X and original Launchpad work as step sequencer, note pads and
+  mixer without the browser open.
+status: active
+authors:
+  - name: Gary Trakhman (gtrak)
+    url: https://github.com/gtrak
+source: https://github.com/gtrak/zynthian-server
+source_status: open
+license: MIT
+license_notes: The zynthian-bridge add-on, which hosts the sequencer and includes the Zynthian controller driver, is GPL-3.0-or-later.
+distribution: source-only
+requires_stock: ZynthianOS Vangelis; tested by the author on a Raspberry Pi 4
+install_notes: >-
+  Cross-compile it on a Linux computer with Rust, Zig and Node.js, then run
+  the provisioning scripts, which install it on the Zynthian over SSH and
+  back up the files they change. Access control is off by default, so set
+  WEBUI_TOKEN unless the network is trusted. Writing a fresh ZynthianOS card
+  removes it.
+brick_risk: false
+tags: [web, headless, sequencer, mixer, launchpad, midi]
+image:
+  url: https://raw.githubusercontent.com/gtrak/zynthian-server/main/docs/screenshots/desktop.png
+  alt: Dark web page with ZynAddSubFX, RipplerX and Surge XT decks on the left, a large piano keyboard, five parameter knobs and a 16-step sequencer row for each deck
+  credit: Gary Trakhman
+  source_url: https://github.com/gtrak/zynthian-server
+  first_party: true
+versions:
+  - version: main @ 92419ce
+    date: 2026-12-18
+    url: https://github.com/gtrak/zynthian-server/commit/92419cee22a7fbb24106c9f30e05ced98b014787
+    notes: No tagged releases; this is the latest commit.

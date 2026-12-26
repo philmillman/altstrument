@@ -1,0 +1,64 @@
+device: elektron-digitakt-ii
+name: Advanced Sequencer
+summary: elekloader mods for the Digitakt II (OS 1.17) that add Playhead, a per-track sequencer page for direction, timing and swing, with per-step PLAY, PARAM and DIVIDE locks. Released as experimental prereleases.
+description: >-
+  The Playhead module needs a companion that stores the added data in each pattern. From 0.2.6 that is dt2-base-expander
+  (TELOS title BASE-XPAND), released in the author's separate repository; earlier releases shipped it as
+  advanced-sequencer-base. The module's page is titled ADVANCED SEQUENCER SETUP. Both build against the
+  official core-dt2 1.2 package and can be loaded from the unit's +Drive with TELOS, which Elekloader's documentation
+  marks as beta on the Digitakt II.
+
+  The README reports tests on a Digitakt II, where Playhead parameters and locks persisted across a reboot with TELOS
+  loading. Projects saved with the earlier Modwerk build of this work are not a compatibility target. An effects module
+  is planned as a later step and is not in the repository.
+status: active
+authors:
+  - name: tnecul
+    url: https://github.com/tnecul
+source: https://github.com/tnecul/dt2-advanced-sequencer
+source_status: open
+license: GPL-2.0-or-later
+license_notes: >-
+  The LICENSE file is the GPL version 2 text, and the README and both mod.json files state GPL-2.0-or-later. The mod.json
+  files name lucent as author. The repository holds no Elektron firmware.
+distribution: patch-your-own
+requires_stock: "1.17"
+install_notes: >-
+  Take the .elemod file from the release and dt2-base-expander 0.2.0 from https://github.com/tnecul/dt2-base-expander, then either patch them with core-dt2 1.2 onto your own official OS 1.17 .syx
+  using elekloader, or flash core-dt2 1.2 with TELOS 0.4 once and send the two files to the unit's TELOS store. The
+  README says TELOS does not touch the bootloader and that sending the stock OS file restores the unit.
+brick_risk: false
+tags: [sequencer, performance, parameter-locks, patcher]
+versions:
+  - version: v0.2.6-experimental
+    date: 2026-12-25
+    url: https://github.com/tnecul/dt2-advanced-sequencer/releases/tag/v0.2.6-experimental
+    notes: >-
+      Prerelease. Moves to the standalone dt2-base-expander 0.2.0 companion; the patched firmware image is byte-identical to 0.2.5, and this rebuild is verified in an emulator only.
+  - version: v0.2.5-experimental
+    date: 2026-12-23
+    url: https://github.com/tnecul/dt2-advanced-sequencer/releases/tag/v0.2.5-experimental
+    notes: >-
+      Prerelease. Fixes the Playhead grid resetting or skipping a step at pattern boundaries with RESET set to FREE.
+  - version: v0.2.4-experimental
+    date: 2026-12-23
+    url: https://github.com/tnecul/dt2-advanced-sequencer/releases/tag/v0.2.4-experimental
+    notes: >-
+      Prerelease. Fixes the timing of the Playhead grid LEDs so they follow the sounding step.
+  - version: v0.2.3-experimental
+    date: 2026-12-23
+    url: https://github.com/tnecul/dt2-advanced-sequencer/releases/tag/v0.2.3-experimental
+    notes: >-
+      Prerelease. Fixes pre-roll starts, so the stock count-in runs and Playhead plays from the start of the pattern, and records live notes to the step Playhead is playing.
+  - version: v0.2.2-experimental
+    date: 2026-12-21
+    url: https://github.com/tnecul/dt2-advanced-sequencer/releases/tag/v0.2.2-experimental
+    notes: Prerelease. Fixes Playhead locks being lost when the mods load from the TELOS store, and migrates blocks saved by earlier versions.
+  - version: v0.2.1-experimental
+    date: 2026-12-21
+    url: https://github.com/tnecul/dt2-advanced-sequencer/releases/tag/v0.2.1-experimental
+    notes: Prerelease. Both packages can now load from the TELOS store.
+  - version: v0.2.0-experimental
+    date: 2026-12-21
+    url: https://github.com/tnecul/dt2-advanced-sequencer/releases/tag/v0.2.0-experimental
+    notes: Prerelease. First release built against the official core-dt2 1.2.

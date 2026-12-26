@@ -1,0 +1,42 @@
+device: sonicake-matribox-ii-pro
+kind: tool
+name: Matribox Studio
+summary: SDK and desktop tools for the Matribox II Pro that write new effects in C, compose custom firmware from your own copy of the V1.2.2 image, add parallel chains and NAM captures, and edit presets and flash the pedal over USB. The app is in Portuguese.
+description: >-
+  Built by reverse engineering the official image. The tools write effects in C, remove or add effects in the pedal's
+  library, and patch the stock app for parallel chains drawn as two rows, knobs with named options and a Clone menu that
+  also runs a NAM network. NAM A2-Lite captures also run as an effect of their own. Effects can be ported from the Valeton
+  GP-200 and the Matribox II (QME-100), converted from firmware files you supply. Over USB the Studio reads and edits
+  presets, writes NAM captures and IRs, changes global settings and flashes firmware. The project's status table marks
+  these as tested on a real pedal, apart from a gain example and a later chain emulator that are checked only in
+  emulation. The guide is also in English, but the app's labels are Portuguese.
+status: active
+authors:
+  - name: zxmarcos
+    url: https://github.com/zxmarcos
+source: https://github.com/zxmarcos/matribox-studio
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. The NAM code is a port of NeuralAmpModelerCore (MIT) and the bundled IBM Plex fonts are under the
+  SIL Open Font License. No vendor firmware or module is committed or in the Windows zip. One data file lists parameter value
+  labels and a few truncated lines of decompiler output taken from the stock app.
+distribution: patch-your-own
+requires_stock: Matribox II Pro V1.2.2 (QME-200_FW_USB_V1.2.2.bin), supplied by you
+install_notes: >-
+  Unzip the Windows build, put the official V1.2.2 image in its firmware folder and run MatriboxStudio.exe, or install the
+  Python package with pip (Python 3.10 or later, with Zig 0.14). To go back, flash the official image from the Studio. If the
+  pedal does not start, hold the update-mode footswitch combination from Sonicake's instructions while powering on and flash
+  it again; a normal update never writes the bootloader, and the project reports this recovery tested on a pedal.
+brick_risk: false
+tags: [sdk, patch, editor, effects, dsp, nam, ir, presets, emulator, usb-midi, windows, python]
+image:
+  url: https://raw.githubusercontent.com/zxmarcos/matribox-studio/main/docs/images/studio.png
+  alt: Matribox Studio in Portuguese, with a preset list at left, a signal chain split into two parallel paths of effect blocks that merge into a reverb, and a grid of amp models below
+  credit: zxmarcos
+  source_url: https://github.com/zxmarcos/matribox-studio#readme
+  first_party: true
+versions:
+  - version: v0.1.0
+    date: 2026-10-18
+    url: https://github.com/zxmarcos/matribox-studio/releases/tag/v0.1.0

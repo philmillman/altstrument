@@ -10,9 +10,11 @@ name: Release sync
 #     pull_request_target job, which never checks out or runs the PR's code, only
 #     reads its YAML files as data and comments that releases are added after
 #     merge, listing any entry the script will leave alone.
-#   - Pushes to main (merged fork PRs): add the rows for the files the push changed,
-#     with main's own code. The push to main is refused by the ruleset, so it opens
-#     a PR instead.
+#   - Pushes to main that merge a fork's PR: add the rows for the files the push
+#     changed, with main's own code. The push to main is refused by the ruleset, so
+#     it opens a PR instead. Other pushes to main are left alone: a PR from this repo
+#     was synced on its branch, and a maintainer who pushes directly runs
+#     `pnpm releases:sync` first (a /discover run does).
 #
 # The token: a one-hour token from the metrics GitHub App when vars.METRICS_APP_ID
 # and secrets.METRICS_APP_PRIVATE_KEY are set, else GITHUB_TOKEN, handed only to
@@ -39,11 +41,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
-    # Same-repo PRs and pushes to main.
+  gate:
+    # Same-repo PRs always sync. A push to main syncs only when it merged a PR from a fork.
     if: >-
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
       github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            run=false
+            commits=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '.commits[].sha' 2>/dev/null) || commits="$GITHUB_SHA"
+            for sha in $commits; do
+              # A deleted fork leaves head.repo null, which also counts as not this repo.
+              forks=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/pulls" \
+                --jq "[.[] | select(.merged_at != null and .head.repo.full_name != \"$GITHUB_REPOSITORY\")] | length")
+              if [ "$forks" -gt 0 ]; then run=true; break; fi
+            done
+            [ "$run" = true ] || echo "This push merged no PR from a fork; nothing to sync."
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  sync:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

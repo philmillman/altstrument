@@ -1,8 +1,9 @@
 device: elektron-digitakt-ii
+also_devices: [elektron-digitakt]
 runs_on: [monome-norns]
 name: Greipr
 kind: tool
-summary: monome norns script, also ported to a Web MIDI app, that sits between external MIDI controllers and a Digitakt II, adding jump-free pickup, multi-destination macros, scene snapshots with morphing, LED feedback and read-only SysEx state sync.
+summary: monome norns script, also ported to a Web MIDI app, that sits between external MIDI controllers and a Digitakt II or Digitakt, adding jump-free pickup, multi-destination macros, scene snapshots with morphing, LED feedback and read-only SysEx state sync.
 description: >-
   Controllers are bound by twisting a knob and then a Digitakt II encoder, including relative encoder formats and
   touchstrips. A mapping can drive several Digitakt II parameters across tracks and FX, with per-target modes (pickup,
@@ -10,6 +11,8 @@ description: >-
   between. Outgoing feedback rules light controller LEDs and rings from the Digitakt II's state. Profiles are saved as
   YAML files. The repository also holds a web port, built as an installable web app with the same Lua engine running in the
   browser, that talks to the controllers and the Digitakt II through Web MIDI.
+
+  From 0.8.0 it also drives the first Digitakt (OS 1.52A or later), chosen in a device switcher.
 
   Greipr reads the unit's parameters, kit and project settings by SysEx and never sends SysEx write messages.
 status: active
@@ -21,12 +24,21 @@ source_status: open
 license: MIT
 distribution: source-only
 install_notes: >-
-  On a norns, run ;install https://github.com/sasha-ilatovskii/greipr in maiden, connect the Digitakt II and controllers
-  by USB and set the Digitakt II's MIDI config as the README's table shows. Nothing is written to the Digitakt II's
+  On a norns, run ;install https://github.com/sasha-ilatovskii/greipr in maiden, connect the Digitakt II or Digitakt and controllers
+  by USB and set the unit's MIDI config as the README's table shows. Nothing is written to the unit's
   firmware.
 brick_risk: false
 tags: [midi, controller, mapping, macros, norns]
 versions:
+  - version: v0.8.0
+    date: 2026-12-23
+    url: https://github.com/sasha-ilatovskii/greipr/releases/tag/v0.8.0
+    notes: >-
+      Adds Digitakt I support (OS 1.52A or later) with a device switcher, MIDI tracks and protection against device mismatch.
+  - version: v0.7.1
+    date: 2026-12-19
+    url: https://github.com/sasha-ilatovskii/greipr/releases/tag/v0.7.1
+    notes: Web app updates reload open clients when an update is installed, and visible LIVE mappings stay in place.
   - version: v0.7.0
     date: 2026-12-19
     url: https://github.com/sasha-ilatovskii/greipr/releases/tag/v0.7.0

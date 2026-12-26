@@ -1,0 +1,54 @@
+device: neural-dsp-nano-cortex
+kind: tool
+name: Nano Cortex Controller
+summary: Touch screen and footswitch controller firmware for two Waveshare ESP32 boards. The 7-inch board links to the Nano Cortex by USB and adds a looper, drums and backing tracks; the 4.3-inch board uses Bluetooth and also runs in a browser.
+description: >-
+  Both boards show eight tiles for up to eight footswitches, with own preset banks, six scenes per preset, an effect editor,
+  the capture and IR library, expression pedal assignments, a tuner and Bluetooth MIDI controller support. The 7-inch board
+  (ESP32-P4) connects over USB, with Bluetooth as an option, records and plays loops of up to about 16 seconds per part back
+  into the Nano, has a drum machine, plays WAV tracks from a microSD card and takes firmware over Wi-Fi. The 4.3-inch board
+  (ESP32-S3) connects over Bluetooth and plays no sound of its own. The same author's browser version, at the homepage, is
+  the 4.3-inch board's firmware compiled to WebAssembly, with eight on-screen footswitches, for Chrome or Edge, or Bluefy on
+  iOS. The README lists several 7-inch functions as not yet tested on hardware, including the published build itself.
+status: active
+authors:
+  - name: Dominik Schmidt
+    url: https://github.com/DrD85
+source: https://github.com/DrD85/nano-cortex-controller
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT and covers the project's own code. ESP-IDF, LVGL, the fonts and other components keep their own
+  licences, listed in docs/credits.md.
+based_on: neural-dsp-nano-cortex/nano-cortex-editor
+homepage: https://drd85.github.io/nano-cortex-controller-web/
+distribution: download
+install_notes: >-
+  Flash the release files for your board with esptool.spacehuhn.com in Chrome or Edge: the full file at 0x0 the first time,
+  the update file at 0x10000 afterwards. The 7-inch files have p4 in their names. Nothing is flashed to the Nano Cortex, but
+  the controller writes presets, so back them up first. The browser version needs no board, only Web Bluetooth.
+brick_risk: false
+tags: [controller, hardware, esp32, ble, usb-midi, looper, drum-machine, presets, web]
+image:
+  url: https://raw.githubusercontent.com/DrD85/nano-cortex-controller/main/docs/images/photos/7inch-looper.jpg
+  alt: A 7-inch touch screen in looper mode with eight coloured tiles, beside a Neural DSP Nano Cortex and above a wooden board with eight footswitches
+  credit: Dominik Schmidt
+  source_url: https://github.com/DrD85/nano-cortex-controller#readme
+  first_party: true
+versions:
+  - version: P4V1.4.0
+    date: 2026-12-11
+    url: https://github.com/DrD85/nano-cortex-controller/releases/tag/P4V1.4.0
+    notes: 7-inch board. Stability release that runs the firmware from PSRAM.
+  - version: P4V1.0.0
+    date: 2026-11-24
+    url: https://github.com/DrD85/nano-cortex-controller/releases/tag/P4V1.0.0
+    notes: First release for the 7-inch board.
+  - version: V1.23.0
+    date: 2026-11-15
+    url: https://github.com/DrD85/nano-cortex-controller/releases/tag/V1.23.0
+    notes: 4.3-inch board. Adds a pad that blends between four sounds in the effect editor.
+  - version: V1.0.0
+    date: 2026-10-02
+    url: https://github.com/DrD85/nano-cortex-controller/releases/tag/V1.0.0
+    notes: First release, for the 4.3-inch board.

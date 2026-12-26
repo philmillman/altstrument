@@ -1,0 +1,38 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37, erok-mke-p37]
+name: REMANENCE
+summary: >-
+  Tape-loop synth for the FM-1: it records what you play onto one loop held in memory, and every pass wears the loop away until it dulls, drops out in grains and is gone. Ensemble, horn and organ sounds, with the tape's speed on the keys.
+description: >-
+  The first REC starts a loop of 9 to 36 seconds and a second REC closes it. Each pass takes a little coating off the tape, weak spots first, and holes spread into their neighbours. DECAY sets how long a tape lasts, from 30 seconds to an hour, WEAR either makes a faster-playing tape wear faster (REAL) or stays fixed, and further takes recorded on top are heard through the tape as worn as the part of the loop they land on. RECOAT sets how much fresh coating a new take lays down, and SAVE protects the tape from wear and recording. Holding REC erases it, and nothing is kept at power-off. On the GLO page the keys set the tape's key and the octave buttons its speed, with motor inertia, flutter and hiss. The three sounds are an ensemble of strings and choir, a swelling horn section and an organ with five drawbars, each with its own volume, and chords play from one finger. A reverb and tempo echo come after the tape and do not wear. It also has ENV, LFO, an arpeggiator with latch, 49 scales and eight sounds. It is written on Dinghy, so it has MIDI clock sync, MIDI in and out, USB audio, FM-1 Mirror and a backup page, and it reuses pages and effects from the author's ORRERY. The idea is taken from William Basinski's Disintegration Loops and no sound of his is used. The README says it was tested on a real FM-1.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/Remanence
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. LICENSING.md keeps the upstream notices and lists separately licensed assets such as the IBM Plex Mono and Terminus fonts. The JieLi SDK files are read from the builder's own checkout.
+homepage: https://github.com/jaak-stjaaques/Remanence
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Each release has an FM-1 package and three SMK-37 packages (standard, MKE and Elite) with a SHA256SUMS file. The README gives no install steps beyond the build, which is sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README warns it was tested on a real FM-1 and to use it at your own risk. Dinghy keeps a USB rescue mode and an install that can be repeated if cut off.
+brick_risk: false
+tags: [looper, tape, ambient, synth-engine, chords, arpeggiator, scales, reverb, delay, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/Remanence/main/docs/screenshots/home.png
+  alt: "REMANENCE HOME page: a ring of dotted tape, PLAYING, 6.3 S, PASS 3, 77% COATING, KEY C, and settings SOUND ENSEMBLE, TONE 46%, DECAY 44 S, SPACE 50%"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/Remanence
+  first_party: true
+versions:
+- version: 0.0.2
+  date: 2026-12-19
+  url: https://github.com/jaak-stjaaques/Remanence/releases/tag/v0.0.2
+  notes: Recordings made on top of a loop are heard through the tape as it has worn, each sound gets a VOLUME that replaces the chord knob on EDIT, and the chord's notes are drawn one under another.
+- version: 0.0.1
+  date: 2026-12-18
+  url: https://github.com/jaak-stjaaques/Remanence/releases/tag/v0.0.1
+  notes: First release, built from ORRERY 0.0.2's platform and pages.

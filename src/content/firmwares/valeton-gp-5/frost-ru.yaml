@@ -1,11 +1,11 @@
 device: valeton-gp-5
 kind: firmware
 name: Frost RU
-summary: Russian-language build of Frost for the Valeton GP-5 with 87 effects, up to nine chain blocks and an Android remote app that controls the pedal over Bluetooth MIDI.
+summary: Russian-language build of Frost for the Valeton GP-5 with 131 effects in the FX131 builds, up to nine chain blocks and an Android remote app that controls the pedal over Bluetooth MIDI.
 description: >-
   Rights warning: the build carries a start-up animation whose authorship and redistribution permission the project says are unconfirmed, and five effects adapted from STM Punk's Black Pill Guitar Fx, for which the project says a licence for further use has not been agreed. STM Punk allowed publication of the adaptation and the firmware in this project only.
 
-  A community build of the Frost firmware (v0.2.1) and the OpenGP5 platform with a Russian menu, 87 effects, a start-up animation and a chain of up to nine blocks. The added effects include a chorus, flanger, vibrato, tremolo and reverse delay adapted from Black Pill Guitar Fx for STM32. The repository holds the source for the DSP and controller code, a prepared OpenGP5 build tree and the Android app, with a build guide for Linux. Releases offer a full image for a stock or FX84 pedal and a controller-only image for a pedal that already runs FX87. The Frost Remote app (Android 6.0 and newer) edits 60 presets, scenes, CTL groups and NAM and IR slots, and has a tuner and a DSP load meter; it also has an editor for the M-VAVE Chocolate Plus. The README says it was tested on one GP-5 and that installing the combined full image in one pass, installing the APK on a physical phone and setting up a real Chocolate Plus were not tested. The project states it is independent of Valeton and M-VAVE.
+  A community build of the Frost firmware (v0.2.1) and the OpenGP5 platform with a Russian menu, 131 effects since the FX131 builds (87 in the FX87 line), a start-up animation and a chain of up to nine blocks. The added effects include a chorus, flanger, vibrato, tremolo and reverse delay adapted from Black Pill Guitar Fx for STM32. The repository holds the source for the DSP and controller code, a prepared OpenGP5 build tree and the Android app, with a build guide for Linux. Firmware releases offer a full image and a controller-only image; which one applies depends on what the pedal already runs. The Frost Remote app (Android 6.0 and newer) edits 60 presets, scenes, CTL groups and NAM and IR slots, and has a tuner and a DSP load meter; it also has an editor for the M-VAVE Chocolate Plus. The README says it was tested on one GP-5 and that installing the combined full image in one pass, installing the APK on a physical phone and setting up a real Chocolate Plus were not tested. The project states it is independent of Valeton and M-VAVE.
 status: active
 authors:
   - name: lmarkdemon-cmyk
@@ -20,10 +20,30 @@ based_on: valeton-gp-5/frost
 distribution: browser-installer
 requires_stock: Valeton GP-5
 install_notes: >-
-  Back up first, with Valeton Suite on stock firmware or Back up everything in Frost Studio on Frost. Connect the pedal to a computer over a USB data cable, open Frost Studio's Firmware page in Chrome or Edge and choose the downloaded .bin by hand, since its automatic install button belongs to the upstream project. Use the full image for stock or FX84 pedals and the controller-only image for FX87. If an update stops, the README says to enter update mode by holding the footswitch and PARA while powering on, and points to OpenGP5's J7 recovery notes, which need hardware tools. Keep the previous image so you can go back.
+  Back up first, with Valeton Suite on stock firmware or Back up everything in Frost Studio on Frost. Connect the pedal to a computer over a USB data cable, open Frost Studio's Firmware page in Chrome or Edge and choose the downloaded .bin by hand, since its automatic install button belongs to the upstream project. For R19, use the full image for stock, FX84, FX87, FX131 up to R16.2 or an unknown DSP version, and the controller-only image for FX131 with the R16.3 DSP. Moving from FX87 to FX131 changes the preset storage format, so keep a backup. If an update stops, the README says to enter update mode by holding the footswitch and PARA while powering on, and points to OpenGP5's J7 recovery notes, which need hardware tools. Keep the previous image so you can go back.
 brick_risk: true
 tags: [fx, amp-modeler, nam, ir, localization, bluetooth-midi, android, web]
 versions:
+  - version: FX131-R19-limin
+    date: 2026-12-22
+    url: https://github.com/lmarkdemon-cmyk/Frost-RU-GP5/releases/tag/FX131-R19-limin
+    notes: >-
+      Adds a 25-band spectrum display behind the preset name and skips most processing for a bypassed BLEND COMP and the MZ blocks. The notes give a full image for stock, FX84, FX87 and FX131 up to R16.2, and a controller-only image for FX131 with the R16.3 DSP.
+  - version: Remote-1.4.0
+    date: 2026-12-22
+    url: https://github.com/lmarkdemon-cmyk/Frost-RU-GP5/releases/tag/Remote-1.4.0
+    notes: >-
+      Adds a live signal spectrum over Bluetooth MIDI, which needs FX131 R17 or newer on the pedal.
+  - version: Remote-1.3.1
+    date: 2026-12-22
+    url: https://github.com/lmarkdemon-cmyk/Frost-RU-GP5/releases/tag/Remote-1.3.1
+    notes: >-
+      Supports the 131-effect FX131 catalogue with up to ten parameters per block and rereads the pedal when a change is not confirmed.
+  - version: FX131-R16.2-limin
+    date: 2026-12-22
+    url: https://github.com/lmarkdemon-cmyk/Frost-RU-GP5/releases/tag/FX131-R16.2-limin
+    notes: >-
+      First FX131 release listed here: 131 effects in up to nine blocks, with fixes for STOMP on FRACTURE and PITCHDLY, peak limits in GAIN BOOST and PICK SHAPER and echoes that now die away on LO-FI, RING, SWEEP and ICE DELAY. Moving from FX87 changes the preset storage format.
   - version: FX87-R14-limin
     date: 2026-12-18
     url: https://github.com/lmarkdemon-cmyk/Frost-RU-GP5/releases/tag/FX87-R14-limin

@@ -1,0 +1,59 @@
+device: m-vave-fm-1
+name: FM1ANX
+summary: >-
+  Virtual analog synth firmware for the FM-1 modelled on the Yamaha AN1x: two VCOs with sync, FM and ring, VCA feedback, a Free EG, scene morphing, arpeggiator, step sequencer, XG-style effects and AN1x voice loading over SysEx.
+description: >-
+  The engine is written new for the FM-1, with two scenes per voice that the SCENE knob morphs between. Each voice has two oscillators with sync, FM and ring modulation, VCA feedback, several filter types, a Free EG, a control matrix,
+  eight assign knobs, unison, dual and split modes, an arpeggiator and a step sequencer, plus variation, EQ, delay and reverb effects in the style of Yamaha's XG
+  effects. It has 128 built-in voices that the author designed from the AN1x's published parameter meanings, and it receives AN1x voice and pattern SysEx, so voice files you already own can be sent to it. The author fitted the engine's curves against recordings made on their own AN1x and says no Yamaha firmware, code or voice data is committed; the repository's .gitignore excludes .BIN and .syx files. A helper script reads a firmware dump the user supplies. It is built on fm1-base and its Felucca platform layer, and the project's CI builds a package on each push and publishes a web installer, a browser emulator and a manual. The version is the DSP number with a build number (2.5.22-bN at the time of writing).
+status: active
+authors:
+  - name: Plieuw
+    url: https://github.com/Plieuw
+source: https://github.com/Plieuw/fm1anx
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0 (LICENSE). The fm1-base and felucca-bsp submodule files stay under their own MPL-2.0 licence. AN1x is a Yamaha trademark; the README says the project is not affiliated with Yamaha.
+homepage: https://plieuw.github.io/fm1anx/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  Web installer at the project's site in Chrome or Edge with the FM-1 on USB; the page says it can put M-VAVE's firmware back. The package (fm1anx-2.5.22-bN.fwsc) can also be installed with fm1-base's tools/fm1_install.py. The page asks for an AN1x voice file of your own if you want to load one after the install. To build it, clone with submodules and run the build script for the device (docs/FIRMWARE.md); it needs the JieLi toolchain and the AC79 SDK. The site says to install at your own risk. The engine can use the second core for odd voices, and the footer shows 1C when that core is not running. No GitHub release exists; the site carries the latest CI build.
+brick_risk: false
+tags: [synth-engine, oscillator, fx, arpeggiator, sequencer, emulator, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/Plieuw/fm1anx/main/app/docs/img/screen-home.png
+  alt: "FM1ANX home screen: voice A001 Basic Saw, QUICK knob 1-4 for scene 1 with four value rows, a scene bar from S1 to S2 and a footer with octave, tempo and ARP off"
+  credit: Plieuw
+  source_url: https://plieuw.github.io/fm1anx/
+  first_party: true
+versions:
+  - version: "main @ 8f8e2eb"
+    date: 2026-12-25
+    url: https://github.com/Plieuw/fm1anx/commit/8f8e2eb724f9176576d3250203a3c841bc8b5145
+    notes: "No tagged releases; this is the latest commit. Since the previous row the commits lower CPU load, level the distortions and compressor, stop VCA feedback from raising a voice's volume and replace the built-in bank A with a new set of 128 voices called Voltwerk."
+  - version: "main @ 9d0f7c6"
+    date: 2026-12-25
+    url: https://github.com/Plieuw/fm1anx/commit/9d0f7c6730bd1704d6f6ae0f59cc54180486f71b
+    notes: "No tagged releases; this is the latest commit. Since the previous row the DSP engine reaches 2.5.15: CC7 and CC11 follow the AN1x volume law, portamento follows its steps, dull VCO Edge settings and several effect parameters are fixed and the output stage is reworked."
+  - version: "main @ 6aebc35"
+    date: 2026-12-24
+    url: https://github.com/Plieuw/fm1anx/commit/6aebc35e9de0eddf8b9ef453ae50e8196a20c216
+    notes: "No tagged releases; this is the latest commit. Since the previous row the DSP engine reaches 2.5.10 on the web installer, with a Bluetooth MIDI device picker and automatic clock source, an optional Voltwerk 128 voice bank over USB and lower processor load."
+  - version: main @ 9dc2270
+    date: 2026-12-23
+    url: https://github.com/Plieuw/fm1anx/commit/9dc22705482c824d8e7b765a42d55d6866fff61e
+    notes: 'No tagged releases; this is the latest commit. Since the previous row the DSP engine moves through versions 2.0 to 2.5, with dual voice banks, clocked modulation, reworked sync and FM, and control curves, filter drive, mixer and envelopes revised; 2.5 is published on the web installer with signal meters.'
+  - version: main @ e7eeeca
+    date: 2026-12-22
+    url: https://github.com/Plieuw/fm1anx/commit/e7eeecad330db2215b514929eb2c9576dd3952cd
+    notes: "No tagged releases; this is the latest commit. Since the previous row the commits revise the DSP engine and output stage against AN1x recordings, fix clicks on overload and a dropout caused by saving settings, light arpeggiator and sequencer notes on the keys and add a splash screen."
+  - version: main @ 21cf745
+    date: 2026-12-21
+    url: https://github.com/Plieuw/fm1anx/commit/21cf745d6247a7ed11e8dad89cb7d1509e287883
+    notes: No tagged releases; this is the latest commit. Since the previous row the commits add a Free EG drawing page modelled on AN1x Edit, QUICK knobs that default to the FM-1 set on every voice, FX page knobs per effect type with delay times in milliseconds, a cleaner polyBLEP oscillator and lower CPU use.
+  - version: main @ 0e13579
+    date: 2026-12-20
+    url: https://github.com/Plieuw/fm1anx/commit/0e1357977955e98e507555db982fafabaa358d12
+    notes: No tagged releases or GitHub releases; this is the latest commit. The project's CI rebuilds the web installer package (0.1-b22 when checked) on each push to main.

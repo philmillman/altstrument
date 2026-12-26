@@ -1,0 +1,28 @@
+device: m-vave-tank-pro
+kind: tool
+name: Open TankPro SDK
+summary: >-
+  Bare-metal C SDK for the Tank-PRO with Windows backup, pack, flash and restore tools: runtime, LCD, keys and LEDs, I2S audio callback and USB-MIDI, with two examples. You supply your own stock image. Pre-v0.1.
+description: >-
+  The SDK covers start-up and power hold, watchdog, timing and fault handling, the 320 by 240 display, the buttons, footswitches, four encoders, the MASTER and EXP inputs, the RGB footswitch LEDs and button LEDs, a 44.1 kHz stereo I2S audio callback with mute, peak levels and load counters, and class-compliant USB-MIDI with SysEx. Not covered are TRS MIDI input, battery monitoring, app-level flash storage, Bluetooth, Wi-Fi and second-core support. Two examples build and pack: a Hello World with key and LED readout, audio passthrough and a USB-MIDI echo, and a program that sends notes, CC, Program Change, Pitch Bend and SysEx. A Python command line, otk.py, checks the environment, builds an app with JieLi's pi32v2 toolchain, backs up the whole 8 MiB flash, packs an image on top of a stock base image you supply, flashes it over USB-C in the pedal's WL83 bootloader and restores a backup. USB-C flashing currently works on Windows only. The author keeps their own DSP code and a full firmware private, and has switched off issues and discussions. The README says flashing a build, recovering into the bootloader by USB-MIDI and restoring a user-made backup were verified on a real Tank-PRO, while audio and other hardware features still need checking. It states that it is unofficial and unaffiliated with M-VAVE.
+status: active
+authors:
+- name: 28spawn
+  url: https://github.com/28spawn
+source: https://github.com/28spawn/open-tankpro-sdk
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSE state GPL-3.0-only. The author states that the earlier Tank Pro firmware code reused here is released under the same terms. The JieLi toolchain and your stock firmware are separate and keep their own terms. The shared pid.codes test USB ID is used, and the README asks anyone distributing a build to set their own.
+homepage: https://github.com/28spawn/open-tankpro-sdk
+distribution: source-only
+requires_stock: Your own Tank Pro stock firmware (a .fwsc package, a 0x13C000-byte .prct or a full 8 MiB flash backup), used as the base image for packing; the guide's examples use V40.
+install_notes: >-
+  Back up the pedal first with python tools/otk.py backup, from an Administrator PowerShell on Windows, then build and flash an example with otk.py. The tool compares the bootloader sectors 0x000000 to 0x003FFF with the connected pedal before writing and refuses to flash on a mismatch, writes only the 4 KiB sectors that differ and reads each back. Holding HOME and SAVE or FS1 and FS4 while powering on enters the WL83 UBOOT1.00 bootloader before user code runs, and otk.py restore writes a backup or stock image back. The README says a flash, the USB-MIDI recovery and a restore from a user-made backup were tried on a real pedal. There is no release yet.
+brick_risk: false
+tags: [sdk, platform, flasher, backup, usb-midi, usb-audio, windows, python, experimental]
+versions:
+- version: main @ f507cdf
+  date: 2026-12-19
+  url: https://github.com/28spawn/open-tankpro-sdk/commit/f507cdf321e3b41d973c8a4e2e1ef59538ac0582
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,43 @@
+device: fractal-audio-systems-fm3
+also_devices: [fractal-audio-systems-fm9]
+kind: tool
+name: ForgeFX
+summary: Open HTTP API and server for Fractal Audio processors that reads the live routing grid off an FM3 and edits blocks and parameters by name, for web editors, scripts and controllers to build on. Beta, verified on FM3 firmware 12.0; FM9 is untested.
+description: >-
+  Rights warning: the repository's test fixtures include preset dumps that appear to be Fractal factory presets, and editor
+  screen layout data taken from Fractal's editors.
+
+  A Node 20 server that talks to the unit over USB, on a computer or a Raspberry Pi. It decodes the current preset into the
+  real grid with its cabling, edits parameters, bypass, channels and block models, switches presets and scenes, streams
+  tuner and tempo data, converts presets between Fractal models and backs up and restores presets as .syx files. The
+  project reports it hardware-verified on FM3 firmware 12.0 only. The code also has FM9 and Axe-Fx III profiles, and drivers
+  for other Fractal units. The same author's Axis editor, in a separate repository, is a front end for it. Not affiliated
+  with Fractal Audio.
+status: active
+authors:
+  - name: sKuhLight
+    url: https://github.com/sKuhLight
+source: https://github.com/sKuhLight/ForgeFX
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. NOTICE credits mcp-midi-control and fractal-syx-codec (Apache-2.0) for the preset format, and the
+  Fractal Audio Wiki for model names. The licence does not cover material taken from Fractal's products.
+distribution: source-only
+install_notes: >-
+  Run npm install and npm run dev in the server folder with Node 20, or use Docker Compose; the codec package forgefx-midi
+  is a sibling checkout. Quit FM3-Edit and other programs holding the serial port first. Without access control, other
+  machines on the network can reach the API when it listens on all interfaces. Back up presets before writing.
+brick_risk: false
+tags: [sdk, api, editor, sysex, usb-midi, presets, backup, converter, raspberry-pi, nodejs]
+versions:
+  - version: v0.10.1-beta
+    date: 2026-11-30
+    url: https://github.com/sKuhLight/ForgeFX/releases/tag/v0.10.1-beta
+  - version: v0.8.0-beta
+    date: 2026-11-21
+    url: https://github.com/sKuhLight/ForgeFX/releases/tag/v0.8.0-beta
+  - version: v0.2.0-beta
+    date: 2026-06-28
+    url: https://github.com/sKuhLight/ForgeFX/releases/tag/v0.2.0-beta
+    notes: Earliest release.

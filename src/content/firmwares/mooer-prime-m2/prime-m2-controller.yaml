@@ -1,0 +1,32 @@
+device: mooer-prime-m2
+kind: tool
+name: Mooer Prime M2 Controller
+summary: Unofficial desktop apps for macOS (Swift) and Python that edit the Prime M2 over USB or Bluetooth LE, with all nine effect slots and all 80 presets, plus written documentation of the pedal's protocol.
+description: >-
+  Both versions list and select the 80 presets, follow preset and tempo changes made on the pedal, add, change, remove
+  and switch effects in the nine slots, edit parameters with the ranges and units of the official app, and save a preset
+  to any slot. The repository documents the framing and commands used over Bluetooth and USB and the whole-preset format,
+  all worked out by observing Mooer's apps and the pedal. It was tested on firmware V1.5.0. The looper, drum machine,
+  tuner, MIDI, global settings and user IR and sample slots are not supported. The Python version should also run on
+  Windows and Linux, which the README does not report as tested. The protocol notes warn never to send command 0x81 to
+  an M2, after which a preset's stored values read back as zeros.
+status: active
+authors:
+- name: andymann
+  url: https://github.com/andymann
+source: https://github.com/andymann/mooer-prime-m2-app
+source_status: open
+license: MIT
+homepage: https://github.com/andymann/mooer-prime-m2-app
+distribution: source-only
+install_notes: >-
+  For the Swift app (macOS 13 or later, Command Line Tools) run swift build in the swift folder, then
+  scripts/make_app.sh, and start the .app bundle. For the Python app (3.10 or later) install requirements.txt in the
+  python folder and run python -m mooer_prime.
+brick_risk: false
+tags: [editor, macos, python, swift, usb, bluetooth, presets]
+versions:
+- version: main @ 05515ad
+  date: 2026-10-28
+  url: https://github.com/andymann/mooer-prime-m2-app/commit/05515ad
+  notes: No tagged releases; this is the latest commit.

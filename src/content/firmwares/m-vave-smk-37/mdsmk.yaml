@@ -1,0 +1,45 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: Mutable Dreams for SMK-37 (mdsmk)
+summary: >-
+  konsumer's SMK-37 Pro, Elite and MKE-P37 builds of Kid Bunka's Mutable Dreams six-track generative synth, kept on an
+  unmerged branch with packages built by CI.
+description: >-
+  A repackaging of Mutable Dreams that trims the source so GitHub Actions can build it and, on the smk37 branch, adds the
+  SMK-37 board layer from genkigenki's erik37. The instrument, sounds and manual are Kid Bunka's, at about version 1.4,
+  so later additions from the FM-1 releases are not included. FM-1 controls move to labelled SMK-37 buttons, K1 to K8
+  cover the FM-1 knobs and the 16 pads play white keys; knob and fader banks, the arrow buttons, the outer keys, faders
+  and wheels are not used yet. A hardware calibration screen (hold OCTAVE- and OCTAVE+ at power-on) can reassign buttons.
+  The FM-1 builds in the same repository add nothing to the original. No hardware test on an SMK-37 is reported.
+status: active
+authors:
+- name: David Konsumer (konsumer)
+  url: https://github.com/konsumer
+- name: Kid Bunka
+  url: https://github.com/kidbee85-beep
+source: https://github.com/konsumer/mdsmk
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0-only as the original; Mutable Instruments code keeps its MIT notices, and fm1-base, felucca-bsp and the SMK-37
+  board layer are MPL-2.0. No stock firmware is committed.
+based_on: m-vave-fm-1/mutable-dreams
+distribution: source-only
+install_notes: >-
+  No release is tagged, although the README points to releases and mutant.cloud. Packages are the "firmware" artifact of
+  the GitHub Actions run on the smk37 branch, which needs a GitHub login and expires on 2027-02-03, or build them with the
+  foma toolchain image (BOARD=smk37, MODEL=pro, elite or mke). The first save releases the stock firmware's presets,
+  which are rebuilt on return to stock; the boot head, calibration and pairing areas are never written. Back up first.
+brick_risk: false
+tags: [generative, ambient, synth-engine, drums, sequencer, physical-modeling, fork]
+image:
+  url: https://raw.githubusercontent.com/konsumer/mdsmk/smk37/docs/screen.png
+  alt: "Mutable Dreams screen on the FM-1 showing a live biome at 76 BPM, six engine tracks and four knob values for density, motion, colour and space"
+  credit: David Konsumer
+  source_url: https://github.com/konsumer/mdsmk
+  first_party: true
+versions:
+- version: smk37 @ 3a1622b
+  date: 2026-11-05
+  url: https://github.com/konsumer/mdsmk/commit/3a1622b
+  notes: No tagged releases; this is the latest commit on the smk37 branch, not yet merged into main.

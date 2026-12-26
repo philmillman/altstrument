@@ -1,0 +1,32 @@
+device: m-vave-fm-1
+kind: tool
+name: FM1 Desk
+summary: >-
+  Linux desktop app for an FM-1 running Felucca or SLOOP: low-delay passthrough of its USB audio, recording to WAV with the matching MIDI, a 15-minute rewind buffer, section extraction and MP3 export, and a panel that edits the synth's sound and mixer.
+description: >-
+  It uses the USB audio and MIDI that Felucca-based firmware sends, through PipeWire and the ALSA sequencer, and finds the FM-1 when it is plugged in. Passthrough plays the synth through the computer with about 10 ms of delay. A Take is a WAV at the synth's own sample rate, saved with a .mid file holding what the synth played, and a Keep button saves the last 5, 15, 30 or 60 minutes that the app always holds on disk. A saved Take can be dragged into a DAW or editor, exported as MP3 with ffmpeg, or cut by marking a section on a waveform with a bars-and-beats ruler; the marked section can be dragged out as audio or saved as a new Take. The Panel shows the selected track's sound and the mixer of four tracks and changes them as turning a knob on the synth does, and follows the knobs on the synth. It needs Felucca 1.0.4 or newer, or SLOOP, whose parameters are numbered differently so the Panel lays them out separately. A PC only button sets the synth's USB LEVEL to FIXED so that the MASTER knob sets only its own speaker, which works on Felucca but not on SLOOP. The README says it is not affiliated with M-VAVE or Hügelton Instruments and that Hortator may work but has not been tried.
+status: active
+authors:
+- name: Venosta-web
+  url: https://github.com/Venosta-web
+source: https://github.com/Venosta-web/fm1-desk
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README and pyproject.toml state GPL-3.0-or-later and the LICENSE file is the GPL-3.0 text.
+homepage: https://github.com/Venosta-web/fm1-desk
+distribution: source-only
+requires_stock: An FM-1 running Felucca 1.0.4 or newer, or SLOOP (Hortator untried).
+install_notes: >-
+  Needs Linux with PipeWire (pw-record, pw-loopback, pactl), ALSA MIDI and Python 3.10 or newer, plus ffmpeg with libmp3lame for MP3 export. Install it with uv tool install from the GitHub URL, or pipx install from a clone, and add the included .desktop file to the app menu. It only reads and sends MIDI and audio and writes nothing to the FM-1's firmware. There is no release or tag.
+brick_risk: false
+tags: [recorder, utility, midi, usb-audio, linux, python, editor]
+versions:
+- version: main @ 1cb4139
+  date: 2026-12-20
+  url: https://github.com/Venosta-web/fm1-desk/commit/1cb41394acb8f6b524e703f19a31fa269769155b
+  notes: No tagged releases; this is the latest commit (pyproject.toml says 0.1.0). Since the previous row the commits loop a marked section of a Take between In and Out, remember In, Out, Loop, BPM and Snap for each Take, and add an illustrated guide to the README.
+- version: main @ 4435de1
+  date: 2026-12-20
+  url: https://github.com/Venosta-web/fm1-desk/commit/4435de1c4bff3d1a676a56e62b6bb49653e560dc
+  notes: No tagged releases; this is the latest commit (pyproject.toml says 0.1.0).

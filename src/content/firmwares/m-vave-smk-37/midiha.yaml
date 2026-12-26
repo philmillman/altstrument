@@ -1,0 +1,43 @@
+device: m-vave-smk-37
+name: MIDI HA
+summary: >-
+  SMK-37 Pro firmware that turns the pads, faders and knobs into Home Assistant controls over Bluetooth MIDI, with a
+  Python bridge on a computer and lamp and device states shown on the pads and screen.
+description: >-
+  Built on M-VAVE's SMK37 Open: a build script copies the official source, patches it and replaces the instrument with a
+  controller screen, so the keys and the sound engine do nothing. Pads toggle lights and other devices and light up with
+  their state, faders set brightness, colour temperature and speaker and TV volume, the knobs dim eight lamps, and a
+  second page is a TV remote. The bridge (ponte/ponte.py, Python 3.11 or later) runs on a machine with Bluetooth near the
+  keyboard, or over USB, and talks to Home Assistant by WebSocket. Locks, covers, valves and alarms need an explicit
+  opt-in. The README says it runs on the keyboard with the pads and TV control confirmed, while faders and knobs are
+  still being tested. Texts and screens are in Portuguese.
+status: active
+authors:
+- name: JeanJunior18
+  url: https://github.com/JeanJunior18
+source: https://github.com/JeanJunior18/midiha
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md and the source headers follow m-vave/smk37_open: GPL-3.0-only with the additional permission to link the
+  binary SDK. The SDK and engine library come in as a submodule of M-VAVE's repository; no firmware is committed.
+based_on: m-vave-smk-37/smk37-open
+distribution: source-only
+install_notes: >-
+  Clone with submodules and run build.ps1 -Package on Windows with JieLi's 2.5.3 PI32 toolchain, then serve the generated
+  SMK37-Open-Source.html locally and flash it from Chrome or Edge. The bridge asks for the Home Assistant address and a
+  long-lived token on first run. Flashing the previous firmware again returns to it; the controller does not read or
+  write the project slots 7 to 14.
+brick_risk: false
+tags: [controller, midi, bluetooth, utility]
+image:
+  url: https://raw.githubusercontent.com/JeanJunior18/midiha/main/docs/telas.png
+  alt: "Four MIDI HA screens: a start screen with a house and flask logo, two house pages with coloured windows showing a fan on and a room at 60 percent, and a TV page"
+  credit: JeanJunior18
+  source_url: https://github.com/JeanJunior18/midiha
+  first_party: true
+versions:
+- version: main @ 337d518
+  date: 2026-12-22
+  url: https://github.com/JeanJunior18/midiha/commit/337d518
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,44 @@
+device: zynthian
+name: FXBox
+summary: Turns a Zynthian Kit V4 into a standalone multi-effect unit for external instruments, with eight effects in a fixed chain, MIDI clock sync and presets. It replaces ZynthianOS on the card.
+description: >-
+  FXBox runs on Raspberry Pi OS Lite without the Zynthian software. The input
+  passes through filter, saturation, distortion, chorus, phaser, tape echo,
+  reverb and compressor, each of which can be switched off. The four encoders
+  control the four values on screen, the switches select presets and banks,
+  and two needle meters follow the output. It has 44 factory presets and 32
+  user slots. The on-screen text is in Dutch, with an English manual. A
+  desktop demo shows the interface without processing audio.
+
+  The author's test report of 1 November 2026 says installation, screen and
+  controls were checked on the hardware, but lists audio through the inputs
+  and outputs, latency and long-run stability as still to be checked.
+status: active
+authors:
+  - name: Steven Reekmans (Sreekmans)
+    url: https://github.com/Sreekmans
+source: https://github.com/Sreekmans/fxbox
+source_status: open
+license: GPL-3.0-or-later
+license_notes: The display overlays come from zynthian-sys (GPL-3.0).
+distribution: source-only
+requires_stock: Zynthian Kit V4 with a Raspberry Pi 4, ZynScreen and a ZynADAC or HiFiBerry DAC+ ADC Pro
+install_notes: >-
+  Write Raspberry Pi OS Lite 64-bit (Bookworm) to a separate microSD card,
+  copy the project over and run install/install.sh, which builds the audio
+  engine on the Pi. A script can also build a ready-to-write image on a Linux
+  PC. Put the ZynthianOS card back to return to Zynthian. The inputs expect
+  line level.
+brick_risk: false
+tags: [effects, multi-effects, faust, midi-clock, standalone]
+image:
+  url: https://raw.githubusercontent.com/Sreekmans/fxbox/main/docs/schermen/01_tape_echo@2x.png
+  alt: FXBox tape echo screen in its desktop simulation, with two needle meters, a row of eight effect names and tiles for time, feedback, mix and wow
+  credit: Steven Reekmans
+  source_url: https://github.com/Sreekmans/fxbox
+  first_party: true
+versions:
+  - version: main @ e06ed30
+    date: 2026-11-01
+    url: https://github.com/Sreekmans/fxbox/commit/e06ed302ea4b88d3e5b598c82efcdf645e868272
+    notes: No tagged releases; this is the latest commit. The test report calls it version 1.2.0.

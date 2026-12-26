@@ -1,0 +1,35 @@
+device: elektron-digitone-ii
+also_devices: [elektron-digitakt-ii]
+name: AutoDigiEQ
+summary: >-
+  DigiKit effect module that applies headphone EQ correction to the master output of a Digitone II or Digitakt II, with a browser picker that builds the module from AutoEq results and installs it over USB.
+description: >-
+  A web page searches AutoEq headphone results, previews the correction on a local audio file and builds a module holding up to seven
+  headphone tunings plus Flat. On the instrument, encoders pick the preset and set a bass shelf, correction amount, trim and mix, with a
+  soft limiter in the effect. It needs DigiKit already running and leaves the firmware and kit data alone. The author calls 0.3.0
+  experimental; a USB master test passed on a Digitone II, while the Digitakt II side has been tested in software only.
+status: active
+authors:
+  - name: Cartasiane
+    url: https://github.com/Cartasiane
+source: https://github.com/Cartasiane/AutoDigiEQ
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  NOTICE states AGPL-3.0 or later. The browser transfer client is derived from DigiKit, with its additional attribution terms in NOTICE.digikit.
+  Headphone measurement data is not included; the browser reads it from the AutoEq repository.
+homepage: https://cartasiane.github.io/AutoDigiEQ/
+based_on: elektron-tools/digikit
+distribution: browser-installer
+requires_stock: DigiKit 0.17.x or 0.20.x on Digitone II OS 1.12 or Digitakt II OS 1.17
+install_notes: >-
+  With DigiKit running, open the picker in desktop Chrome or Edge, choose the headphones and install over USB, then load the module under
+  FUNC + FX. A downloaded .dkmod can be imported in DigiKit Workbench instead. Only module files are written to the card, not the firmware.
+  Save the project, lower the volume and keep the previous module before replacing it.
+brick_risk: false
+tags: [fx, filter, web-midi]
+versions:
+  - version: v0.3.0
+    date: 2026-12-22
+    url: https://github.com/Cartasiane/AutoDigiEQ/releases/tag/v0.3.0
+    notes: Named headset sets, a live bass control and verified USB upgrades; the encoder layout changes.

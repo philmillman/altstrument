@@ -1,16 +1,15 @@
 device: m-vave-smk-37
+also_devices: [erok-mke-p37]
 name: Stage 37
 summary: >-
-  Stage-keyboard firmware for the SMK-37 Pro: eight sounds on the top pads, a second layered sound from the bottom pads, and
-  a MIDI controller mode on the GLOBE button, assembled and installed from a browser page.
+  Stage-keyboard firmware for the SMK-37 Pro and Elite: up to 16 sounds in two banks on the top pads, a second layered sound from the bottom pads, scale, chord and arpeggiator functions and a MIDI controller mode, assembled and installed from a browser page.
 description: >-
-  The eight pad sounds come from a library that includes acoustic, DX and electric pianos, an organ with a Leslie, strings,
+  The pad sounds, eight ready from the factory and eight more places in a second bank, come from a library that includes acoustic, DX and electric pianos, an organ with a Leslie, strings,
   pads, synth leads, flute and marimba. The bottom pads add a second sound to the first, with its own volume, cut-off, reverb
-  and octave. GLOBE switches to a controller mode in which the keys send notes on channel 1 and each pad sends a note, a
-  control change or a program change over USB. The project page lets you audition sounds in the browser with the same engine,
+  and octave. From 1.2.0 there are also scale, one-key chord, arpeggiator and note repeat functions. A controller mode on the PATCH button has each pad send a note, a control change or a program change over USB and MIDI OUT, and GLOBE opens the MIDI channel, pedal and key sensitivity settings. The README also describes a version for the FM-1, still being tested, that works as a sound module played over MIDI IN, USB or Bluetooth and is installed from the project page. The project page lets you audition sounds in the browser with the same engine,
   load DX7 .syx banks, SoundFont files or a recorded note, pick pad colours, save setups and send everything to the keyboard
   over USB. The engines come from OrganVave, FMini-1, setBfree and Frodhes, and the platform is fm1-base. The page and README
-  are in Portuguese, with an English summary at the top of the README. The author lists a known limit: heavy layers such
+  are in Portuguese, with an English summary at the top of the README. Version 1.1 adds Bluetooth MIDI in controller mode and playback of WAV files from a USB stick alongside the sounds on the Pro and Elite. The README says the Elite and MKE-P37 builds are new and still being tested on real devices. The author lists a known limit: heavy layers such
   as organ with Leslie plus piano or DX can crackle with many notes or the pedal.
 status: active
 authors:
@@ -33,11 +32,31 @@ install_notes: >-
   takes a few minutes and the keyboard restarts. This route makes no backup. The page says that if the write stops, the keyboard
   waits in update mode and the install resumes. The other route is the .fwsc from the release written with M-Flasher, which
   backs up the full flash first and can install the optional m-bootloader, after which holding SEQ and REC at power-on returns
-  to download mode. M-Flasher's restore of that backup, or M-VAVE's official package, returns the keyboard to stock. The
-  firmware is made for the SMK-37 Pro only.
+  to download mode. M-Flasher's restore of that backup, or M-VAVE's official package, returns the keyboard to stock; since 1.2.1 the project page can also write the official V016 package that the owner downloads from M-VAVE (still being tested). The firmware is made for the SMK-37 Pro, with builds for the Elite and MKE-P37 that are still being tested.
 brick_risk: false
 tags: [performance, synth-engine, sampler, midi, controller-mode, editor, web]
 versions:
+- version: v1.2.2
+  date: 2026-12-25
+  url: https://github.com/williamteclado/stage37/releases/tag/v1.2.2
+  notes: >-
+    Protects against sustain pedals that changed sounds or volumes and fixes USB stick reading that could stop after a
+    few seconds.
+- version: v1.2.1
+  date: 2026-12-24
+  url: https://github.com/williamteclado/stage37/releases/tag/v1.2.1
+  notes: >-
+    Fixes silent synth sounds, unsaved sounds starting at the wrong volume and layer headroom, and sends each Bluetooth MIDI note in full. The site gains 128 FM sounds that M-VAVE published as open source and a return to the official V016 firmware, still being tested.
+- version: v1.2.0
+  date: 2026-12-22
+  url: https://github.com/williamteclado/stage37/releases/tag/v1.2.0
+  notes: >-
+    Adds a second bank of 8 pads, scale, one-key chord, arpeggiator and note repeat, MIDI channel, pedal and sensitivity settings on GLOBE, Bluetooth on the BT button, install options without Bluetooth or USB stick, and a Midi Suite preset converter on the site.
+- version: v1.1
+  date: 2026-12-21
+  url: https://github.com/williamteclado/stage37/releases/tag/v1.1
+  notes: >-
+    Adds builds for the SMK-37 Elite, Bluetooth MIDI in controller mode, WAV playback from a USB stick, a three-band EQ, MIDI OUT, an expression pedal option and a new 32-pad controller mode. The keys now default to the heavy touch.
 - version: v1.0
   date: 2026-12-17
   url: https://github.com/williamteclado/stage37/releases/tag/v1.0

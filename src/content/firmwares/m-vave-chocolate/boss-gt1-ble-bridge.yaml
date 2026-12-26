@@ -1,0 +1,32 @@
+device: m-vave-chocolate
+name: ESP32-S3 BOSS GT-1 BLE Bridge
+kind: tool
+summary: >-
+  Arduino sketch for an ESP32-S3 that connects to a Chocolate Plus over Bluetooth MIDI and passes its messages,
+  SysEx included, to a BOSS GT-1 over USB.
+description: >-
+  The board scans for a Bluetooth MIDI device or one whose name starts with FootCtrl, subscribes to it and
+  forwards Control Change, Program Change and SysEx messages to the GT-1 as USB MIDI, acting as the USB host.
+  The README says the GT-1 is made to respond to SysEx as it would to BOSS Tone Studio on a computer. The sketch
+  itself only forwards what the footswitch sends, so those messages have to be set up on the Chocolate. Comments
+  and serial output are in Spanish. It is a single sketch with no wiring notes or test report.
+status: active
+authors:
+  - name: alascarlosroberto7-beep
+    url: https://github.com/alascarlosroberto7-beep
+source: https://github.com/alascarlosroberto7-beep/ESP32-S3-BOSS-GT1-BLE-Bridge
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement.
+distribution: source-only
+install_notes: >-
+  Build GT1_Bridge.ino in the Arduino IDE with the NimBLE-Arduino library and flash it to an ESP32-S3 whose USB
+  port can act as a host, then connect that port to the GT-1. Only the ESP32-S3 is flashed.
+brick_risk: false
+tags: [controller, ble-midi, usb-host, esp32, midi, arduino]
+versions:
+  - version: main @ ec4cfc8
+    date: 2026-11-04
+    url: https://github.com/alascarlosroberto7-beep/ESP32-S3-BOSS-GT1-BLE-Bridge/commit/ec4cfc8
+    notes: No tagged releases; this is the latest commit.

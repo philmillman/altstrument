@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+name: "Cammy"
+summary: >-
+  Cameron's Sequencer on the FM-1: four square-wave LFOs sum into five layers quantised to an editable scale,
+  played on the unit's own four timbres and sent as USB MIDI notes. Not yet flashed to hardware.
+description: >-
+  A port of the browser app Cameron's Sequencer, which in version 0.7 replaced the earlier generative CV and gate
+  design. Each LFO is either synced to 16th steps or free from 0.05 to 12 Hz, with an amount in semitones; the
+  running totals give five layers, each quantised to the scale over one to five octaves. Mono plays the total and
+  poly every layer, and only new notes fire. The keys edit the scale while stopped and set a transpose while
+  playing. Notes sound on a sine bleep, pulse, triangle or saw with an attack and release envelope, and go out over
+  USB MIDI. The screen draws the layers as a stepped scope with note dots and a playhead. The README says the
+  engine matches the browser app note for note on a host simulator, and that the firmware has not been flashed.
+status: active
+authors:
+  - name: "Gary Burton"
+    url: https://github.com/garyburton
+source: https://github.com/garyburton/cammy-fm1
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  There is no LICENSE file; firmware.json and the app sources' headers give MPL-2.0. The Mutable Instruments Braids
+  code of versions up to 0.6 is no longer in the tree.
+distribution: source-only
+install_notes: >-
+  No package is published. Build with build.sh and the fm1-base toolchain; the README says the build has not
+  been flashed to a unit.
+brick_risk: false
+tags: [sequencer, generative, synth-engine, lfo, usb-midi, scales, experimental]
+image:
+  url: https://raw.githubusercontent.com/garyburton/cammy-fm1/main/app/docs/img/screen-main.png
+  alt: "CAMMY screen: RUN at 110 BPM, a stepped scope with note dots and a playhead, two LFOs named SMUDGE and HAMISH, scale PENT and synth ON"
+  credit: "Gary Burton"
+  source_url: https://github.com/garyburton/cammy-fm1
+  first_party: true
+versions:
+  - version: "main @ d5fa169"
+    date: 2026-12-23
+    url: https://github.com/garyburton/cammy-fm1/commit/d5fa169d27ce81ea1af813c321ae2441d5acf9dd
+    notes: >-
+      No tagged releases; this is the latest commit. Version 0.7 replaces the generative CV and gate design with a port of the browser app Cameron's Sequencer, with four timbres of its own in place of Braids.
+  - version: "main @ 6a9ab52"
+    date: 2026-12-22
+    url: https://github.com/garyburton/cammy-fm1/commit/6a9ab52
+    notes: "No tagged releases; this is the latest commit."

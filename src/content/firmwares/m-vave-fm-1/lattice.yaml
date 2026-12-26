@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+name: LATTICE
+summary: >-
+  Generative microsound instrument for the FM-1 that plays itself: six synthesized layers from a low pulse to stereo noise packets and a high melody, with six rhythm generators, eight scenes and a 16-step editor. Not tried on a unit.
+description: >-
+  Nothing is sampled. Each bar is built from a score of 32-bit words per step, and the bits decide where a click sits in the stereo
+  field, how long a packet lasts and which octave answers the bass. Six generators (counter, prime, Fibonacci, Rule 30, Euclid and
+  chaos) and eight scenes change the material; MATRIX runs three prime-length cycles against the 16-step grid. FLOW keeps changing
+  movement every eight bars, and SUITE plays a finished 300-bar composition of about ten minutes. The keys can be played over it with
+  four sounds, a step editor pins and mutes the six rhythm rows, and a seed and patches can be saved. USB audio, USB MIDI and
+  the MIDI input jack work, and the four main knobs answer MIDI CC 20 to 23. The README says it was tested on a computer and
+  in an emulator, not yet on a physical FM-1. Hardware support is adapted from the author's OXIDE firmware.
+status: active
+authors:
+  - name: toonvank
+    url: https://github.com/toonvank
+source: https://github.com/toonvank/fm1-lattice
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL-3.0 text and LICENSING.md and the README state GPL-3.0-only. Terminus is SIL OFL 1.1 and three JieLi SDK files
+  that go into the package are Apache-2.0, read from the user's own SDK checkout at build time. The sounds are synthesized.
+homepage: https://toonvank.github.io/fm1-lattice/
+based_on: m-vave-fm-1/fm1-oxide
+distribution: browser-installer
+install_notes: >-
+  Install page on the project site in Chrome or Edge, which uses the unmodified fm1-dock installer, or tools/fm1_install.py with
+  lattice.fwsc from the release. It replaces whatever firmware is on the FM-1. Holding OCT- at power-on opens a rescue mode for
+  running the installer again. The README asks for a backup first and says the firmware was not yet run on a real FM-1.
+brick_risk: false
+tags: [generative, ambient, synth-engine, sequencer, usb-audio, midi, emulator]
+image:
+  url: https://raw.githubusercontent.com/toonvank/fm1-lattice/main/docs/media/matrix.png
+  alt: LATTICE shown on an FM-1 panel in an emulator, the screen with a red cursor moving over a grid of white binary score blocks, a waveform below and the bars SUB, DATA, AIR and SPACE
+  credit: toonvank
+  source_url: https://github.com/toonvank/fm1-lattice
+  first_party: true
+versions:
+  - version: v1.0
+    date: 2026-12-19
+    url: https://github.com/toonvank/fm1-lattice/releases/tag/v1.0
+    notes: First release; the lattice.fwsc package, checked in the host tests and an emulator but not on a unit.

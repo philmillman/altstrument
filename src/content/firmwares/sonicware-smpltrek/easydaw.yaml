@@ -1,0 +1,96 @@
+device: sonicware-smpltrek
+name: EasyDAW
+summary: >-
+  Groovebox app for Enaga with seven tracks: modelled drums, three instrument tracks with 24 instruments to choose from, and
+  three tracks for recorded sounds, including an 8-track looper. Its step sequencer records notes and knob movements.
+description: >-
+  EasyDAW runs as an app on top of the Enaga firmware. The upper pads choose one of seven tracks, the lower eight play it, and
+  the step keys place the notes. The drum track has six kits modelled in the manner of analogue drum machines. The three
+  instrument tracks share 24 instruments computed live, including modelled strings and tubes, struck resonators, a choir with
+  vowel filters, FM, classic synthesis and 8-bit sounds. The last three tracks hold recorded sounds: SPLIT cuts a recording
+  into eight slices, KEY plays one at different pitches, and LOOPER has seven loops of up to 16 seconds with layers, plus one
+  long recording of up to three minutes. Recorded sounds can be time-stretched or pitch-shifted. Every track has the same
+  effects menu, with a filter, reverb and delay, dynamics and distortion. A song has up to four blocks of one to four bars.
+  Notes and clock go in and out over MIDI, 64 songs fit on the SD card, and a song can be exported as one WAV per track. The
+  on-screen text and the manual are in English and French, and a version that runs in the browser can be tried without the unit.
+status: active
+authors:
+  - name: komak1983
+    url: https://github.com/komak1983
+source: https://github.com/komak1983/easydaw
+source_status: open
+license: CC0-1.0
+homepage: https://komak1983.github.io/easydaw/
+based_on: sonicware-smpltrek/enaga
+distribution: download
+requires_stock: Enaga 1.0.0 or later (the app runs on the Enaga firmware, which is installed once from Enaga's release)
+install_notes: >-
+  Install Enaga 1.0.0 or later first. Then download easydaw-carte-sd.zip from the latest release, unzip it, copy the ENAGA
+  folder to the root of the SD card, merging it with the one already there, and choose EASYDAW in Enaga's menu. The
+  release's EASYDAW.ENA file is for Enaga's Apps page; copied by hand, it has to be named APP.ENA in ENAGA/APPS/EASYDAW/.
+  Songs from earlier versions open in 2.0 but may sound a little different, and songs saved with 2.0 do not open in earlier
+  versions, so keep a copy of ENAGA/DATA/EASYDAW before updating. The app only adds files to the card and leaves the firmware
+  alone.
+brick_risk: false
+tags: [groovebox, sequencer, beginner, synth-engine, sampler, looper, fx, cpp]
+image:
+  url: https://raw.githubusercontent.com/komak1983/easydaw/main/docs/img/ecran-batterie.png
+  alt: "EasyDAW's logo and five of its screens: drum steps, the guitar's effects, piano notes, the guitar's synthesis settings and the whole song, above a row of seven coloured pads"
+  credit: komak1983
+  source_url: https://github.com/komak1983/easydaw#readme
+  first_party: true
+versions:
+  - version: v2.0.0
+    date: 2026-12-23
+    url: https://github.com/komak1983/easydaw/releases/tag/v2.0.0
+    notes: Reworks the instruments and distortions, and adds layers in the looper, time stretch, pitch shift, export of one WAV per track, longer song automation, an English manual and a version to try in the browser.
+  - version: v1.8.1
+    date: 2026-12-21
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.8.1
+    notes: >-
+      Playing tracks now light their pads gently, pitch also works on the piano-family sounds, each block has its own scale and key with three scales added, and turning a setting during playback no longer clicks.
+  - version: v1.8.0
+    date: 2026-12-21
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.8.0
+    notes: >-
+      Encoders accelerate with turning speed, DUB is played from one knob and loading an instrument now resets the whole track apart from its notes.
+  - version: v1.7.2
+    date: 2026-12-21
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.7.2
+    notes: Asks for French or English at the first start and keeps the choice on the card, reworks the POMPE and PUNCH effects and the effect levels, and shows a drum hit's length in the grid. Mute and solo now sit only on the GLOBAL screen.
+  - version: v1.7.1
+    date: 2026-12-21
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.7.1
+    notes: Compiles all the sound code with Texas Instruments' compiler, which lowers the processor load and allows two more simultaneous notes on the piano, pad, wind and voice tracks. Holding a step now opens note editing without leaving the sequence, with force, length, a nudge of up to half a step, roll, line and bar tools. Notes are in French.
+  - version: v1.7.0
+    date: 2026-12-21
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.7.0
+    notes: Fades to silence instead of looping the last audio block when the processor is overloaded, and compiles the heaviest loops with Texas Instruments' compiler to cut the load. Notes are in French.
+  - version: v1.6.1
+    date: 2026-12-20
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.6.1
+    notes: Removes clicks between notes of close velocities and ignores double hits and faint ghost touches on the pads.
+  - version: v1.6.0
+    date: 2026-12-20
+    url: https://github.com/komak1983/easydaw/releases/tag/V1.6.0
+    notes: >-
+      Gives every track three menus, for the notes, the instrument and the track's sound, the last the same on all seven
+      tracks, and adds kick ducking, a tempo-synced chopper, autopan, lo-fi, a sub octave on pianos and held sounds, a
+      bowed guitar and free knob assignments. Songs from earlier versions are not carried over as they were. This release
+      has no package attached; 1.6.1 has it.
+  - version: v1.5.0
+    date: 2026-12-20
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.5.0
+    notes: Rearranges the code to fit the unit's fast memory, which lowers the processor load and stops the clicks. The pads now stay lit while a note sounds, and the filter can be pushed until it rings by itself.
+  - version: v1.2.0
+    date: 2026-12-20
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.2.0
+    notes: Adds an analogue-style filter on the instrument tracks and a separate 8-bit engine. In older songs the filter on tracks 2 to 4 opens fully.
+  - version: v1.1.0
+    date: 2026-12-20
+    url: https://github.com/komak1983/easydaw/releases/tag/v1.1.0
+    notes: Adds new analogue drums, resonator sounds and a plucked guitar, a fuller arpeggiator, 8-bit sounds and assignable knobs, and needs Enaga 1.0. This release carries only the EASYDAW.ENA file.
+  - version: 1.0.0
+    date: 2026-12-19
+    url: https://github.com/komak1983/easydaw/releases/tag/1.0.0
+    notes: First public release. It has no package attached.

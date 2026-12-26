@@ -1,0 +1,50 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37, erok-mke-p37]
+name: SOMNOLENT
+summary: >-
+  Self-playing acid dub machine for the FM-1: three monosynths in the manner of the MC-202, a 606-style drum machine and a dub desk with tape echo and reverb on the keys. Patterns generate themselves from a seed and four knobs.
+description: >-
+  Each of the three voices (A, B, C) is monophonic, with saw, pulse and noise, a sub oscillator, a resonant four-pole filter, an ADSR, an LFO, slides and accents. The drums are a kick, snare, two toms, a cymbal and open and closed hats. Nobody enters notes: each track makes a pattern from a seed and the DENSITY, GLIDE, ACCENT and RANGE knobs (for the drums DENSITY, OFFBEAT, ACCENT and VARY), ARP again writes a new one at the next loop, and MUTATE changes steps over time. Every track has its own length, rate and shift so the loops drift apart, there are 48 scales and a swing setting, and FILL adds ghost notes, ratchets and rolls without writing them into the patterns. The keys work as a dub desk that throws tracks into a tape echo or a spring, mutes tracks while their echoes ring, freezes, runs away, dives, drops, sounds a siren and halves or doubles the tape speed. REC records two bars of those moves, snapped to the beat, and plays them back. SAVE keeps the patterns you like in memory and BACK brings them back, but nothing is saved at power-off. MIDI out sends A, B and C on channels 1 to 3 and the drums on channel 10. It is written on Dinghy, so it has MIDI clock sync, USB audio and FM-1 Mirror, and takes its look and effects from the author's PALME and SCANLINE. The README says Roland's MC-202 and TR-606 are referred to only as models and none of their circuits or recordings is copied. It says it was tested on a real FM-1.
+status: active
+authors:
+- name: Eric St-Jacques
+  url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/Somnolent
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README states GPL-3.0-only and the LICENSE file is the GPL-3.0 text. LICENSING.md keeps the upstream notices and lists separately licensed assets such as the Inter and Terminus fonts. The JieLi SDK files are read from the builder's own checkout.
+homepage: https://github.com/jaak-stjaaques/Somnolent
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Each release has an FM-1 package and three SMK-37 packages (standard, MKE and Elite) with a SHA256SUMS file. The README gives no install steps beyond the build, which is sh build.sh (Python 3 with Pillow, the JieLi toolchain and three AC79 SDK files, through Docker on macOS); every push to main also builds a package onto the repository's build branch. The README warns it was tested on a real FM-1 and to use it at your own risk. Dinghy keeps a USB rescue mode and an install that can be repeated if cut off.
+brick_risk: false
+tags: [acid, groovebox, generative, drums, sequencer, delay, reverb, synth-engine, scales, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/Somnolent/main/docs/screenshots/home.png
+  alt: "SOMNOLENT HOME page: four lanes A, B, C and 6 drawn as rows of short bars at the pitch of their notes, lane A boxed, and settings CUTOFF A 187 HZ, CUTOFF B 133 HZ, CUTOFF C 335 HZ, DENSITY 53%"
+  credit: Eric St-Jacques
+  source_url: https://github.com/jaak-stjaaques/Somnolent
+  first_party: true
+versions:
+- version: 0.0.6
+  date: 2026-12-21
+  url: https://github.com/jaak-stjaaques/Somnolent/releases/tag/v0.0.6
+  notes: The boot page now says 202 & 606 under the name, like the other firmwares in the series. New screenshots and Firmware Hub card.
+- version: 0.0.5
+  date: 2026-12-20
+  url: https://github.com/jaak-stjaaques/Somnolent/releases/tag/v0.0.5
+  notes: Adds a LEVELS page on HOME with a fader and meter per track, FILL and THIN on PRESETS to add or remove notes without ever emptying a loop, and a MIDI OUT switch and WIDTH setting on GLOBAL 2. REC now stays on until pressed again, and the cymbal is about 7 dB quieter. 0.0.4 is not listed.
+- version: 0.0.3
+  date: 2026-12-20
+  url: https://github.com/jaak-stjaaques/Somnolent/releases/tag/v0.0.3
+  notes: Replaces the spring with a reverb (throws on C4 to F4, a REVERB knob on DUB FX) and adds a REVERB SNARE on G4. The siren and the other fades now die away completely, and OCT- and OCT+ move the selected voice an octave on its own.
+- version: 0.0.2
+  date: 2026-12-20
+  url: https://github.com/jaak-stjaaques/Somnolent/releases/tag/v0.0.2
+  notes: A tap on SAVE keeps the four patterns and the BACK key restores them, holding SAVE locks them, and REC records two bars of dub-desk moves and loops them.
+- version: 0.0.1
+  date: 2026-12-20
+  url: https://github.com/jaak-stjaaques/Somnolent/releases/tag/v0.0.1
+  notes: First release, built from PALME 0.0.2's platform and look.

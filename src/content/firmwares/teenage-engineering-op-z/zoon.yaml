@@ -1,24 +1,37 @@
 device: teenage-engineering-op-z
 name: Zoon
 summary: >-
-  Browser app that installs new synth, drum synth and effect engines on the OP-Z over USB or Bluetooth MIDI, with one-tap backup and restore and a sample editor for drum kits and synths. In beta, with source promised.
+  Browser app that installs new synth, drum synth and effect engines on the OP-Z over USB or Bluetooth MIDI, with one-tap backup and restore and a sample editor for drum kits and synths. Open source, with an SDK for making engines.
 description: >-
-  Zoon loads custom engines into the OP-Z's sound slots through a web app that talks to the unit over MIDI, using a protocol the author reverse engineered from the firmware. The blog post lists 16 released engines, among them synths, drum synths and tape and master-track effects, and says some of them map parameters to different controls than the stock engines, so the documentation should be read. The app asks for a backup before changing anything and shows the date of the last one, and it can be saved as a single HTML file that runs offline. It works in Chrome or Edge on a computer or Android phone and in Bluefy on iOS. The engines cannot share the unit with other custom engines such as OP-FREE's, whose users need a factory reset first. Source code and an SDK are announced as coming soon, and the author's zoon repository holds only a one-line README. The author describes it as unofficial and not affiliated with teenage engineering.
+  Zoon loads custom engines into the OP-Z's sound slots through a web app that talks to the unit over MIDI, using a protocol the author reverse engineered from the firmware. The engines cover synths, drum synths, send effects, and tape and master-track effects; some map parameters to different controls than the stock engines, so each has its own guide and a player to hear it in the browser first. The app asks for a backup before changing anything and shows the date of the last one, and it can be saved as a single HTML file that runs offline. It works in Chrome or Edge on a computer or Android phone and in Bluefy on iOS. The engines cannot share the unit with other custom engines such as OP-FREE's, whose users need a factory reset first. The source was published in December 2026 with an SDK, a simulator and a command-line tool for writing engines in fixed-point C for the OP-Z's Blackfin DSP, and engines made by other users are shared in a separate zoon-community repository. The author describes it as unofficial and not affiliated with teenage engineering.
 status: active
 authors:
   - name: Yohan Lasorsa
     url: https://github.com/sinedied
-source_status: closed
-license: unspecified
+source: https://github.com/sinedied/zoon
+source_status: open
+license: GPL-3.0-or-later
 license_notes: >-
-  No licence or terms are stated on the forum thread or the blog post, and the sinedied/zoon repository has no source yet. The tool is described as free.
+  LICENSE is the GPL-3.0 text and docs/THIRD_PARTY_NOTICES.md says version 3 or later. Third-party code keeps its own licences, listed in the same file. The README says no
+  teenage engineering firmware, engines, keys or artwork is included.
 homepage: https://sinedied.github.io/zoon/
 community:
   - label: Elektronauts thread
     url: https://www.elektronauts.com/t/zoon-new-engines-for-your-op-z/260509
 distribution: browser-installer
-requires_stock: Latest OP-Z firmware; a factory reset if OP-FREE or other custom engines were installed before
+requires_stock: OP-Z OS 1.2.45; a factory reset if OP-FREE or other custom engines were installed before
 install_notes: >-
-  Open the app in a supported browser, connect the OP-Z by USB-C or Bluetooth, make the backup it asks for and pick engines to install. Samples for the sample editor are copied to the unit by hand in content mode. The author's blog post does not describe a recovery path beyond the backup and a factory reset, and nothing is flashed.
+  Open the app in a supported browser, connect the OP-Z by USB-C or Bluetooth, make the backup it asks for and pick engines to install. Samples for the sample editor are copied to the unit by hand in content mode. The documented way back is that backup or a factory reset, and the device firmware is not replaced.
 brick_risk: false
 tags: [synth-engine, drums, fx, sampler, web, web-midi, loader, editor]
+versions:
+  - version: v0.9.0-beta.2
+    date: 2026-12-24
+    url: https://github.com/sinedied/zoon/releases/tag/v0.9.0-beta.2
+    notes: >-
+      Pre-release. Adds a buffer engine, a samples page for drum kits and synth samples, community engines and an SDK, and fixes freezes in fuse and nioh.
+  - version: v0.9.0-beta.1
+    date: 2026-12-24
+    url: https://github.com/sinedied/zoon/releases/tag/v0.9.0-beta.1
+    notes: >-
+      Pre-release. First public release, with fifteen engines, backup and restore, slot changes in one tap and a manual and in-browser player for each engine.

@@ -1,0 +1,30 @@
+device: nintendo-game-boy-advance
+name: Woz GBA MIDI
+summary: RP2040 sketch that boots a cartridge-less Game Boy Advance over the link port into a MIDI synth and sequencer program and forwards USB and DIN MIDI to it.
+description: >-
+  An RP2040 board wired to the GBA link port uploads a small first-stage loader through the BIOS multiboot handshake, then streams a larger second-stage program into the GBA's memory and checks it before running it.
+  After that the sketch forwards MIDI from the built-in USB port and from a DIN input to the GBA, and also copies USB MIDI to DIN out and DIN in to USB, so it works as a two-way USB to DIN adapter. The GBA program is the
+  synth and eight-track sequencer from the SpritesMods GBA MIDI project by Sprite_tm, with changes. The repository carries both the original code and the adapted copy, a schematic and a plan for a rebuilt sound engine.
+  Only the two-stage cable profile for a Game Boy Color link cable is supported.
+status: active
+authors:
+  - name: wozlol
+    url: https://github.com/wozlol
+source: https://github.com/wozlol/woz_gba_midi
+source_status: open
+license: CC-BY-2.0
+license_notes: >-
+  The repository's LICENSE.md says CC BY 2.0 Generic and asks to keep attribution to SpritesMods for the original GBA MIDI concept and ROM behaviour.
+  The repository also holds the original SpritesMods code in two folders, and its own licence terms are not stated there.
+homepage: https://woz.lol/gbamidi2/
+distribution: source-only
+requires_stock: RP2040 board wired to the GBA link port; no cartridge needed
+install_notes: >-
+  Build the sketch GBA_Midi_RP2040_Woz.ino in the Arduino IDE with Arduino-Pico, USB Stack set to Adafruit TinyUSB and CPU speed 240 MHz, wire SC, SI and SO to GPIO2, GPIO3 and GPIO4 as in the schematic. The GBA program is embedded in the sketch and loaded each time; nothing is written to the GBA. The repository has no prebuilt UF2 file.
+brick_risk: false
+tags: [midi, synth, sequencer, usb-midi, link-cable, multiboot, rp2040]
+versions:
+  - version: main @ 96bcf1c
+    date: 2026-07-29
+    url: https://github.com/wozlol/woz_gba_midi/commit/96bcf1c
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,34 @@
+device: m-vave-chocolate
+also_devices: [jbl-bandbox]
+runs_on: [m5stack-cores3]
+name: bandbox-midi-bridge
+kind: tool
+summary: >-
+  ESP32-S3 firmware that lets a Chocolate Plus control a JBL BandBox guitar amp: it takes the pedal's USB MIDI and drives the
+  amp over Bluetooth LE, showing presets, looper and tuner on its screen.
+description: >-
+  The Chocolate Plus runs as USB host in its looper mode and the board appears to it as a USB MIDI device. The bridge steps
+  through presets, controls the looper and tuner, takes an expression pedal for level or an effect parameter, and toggles
+  effects from stomp pages. It runs on an M5Stack CoreS3, tested by the author with a BandBox Solo, and compiles for a
+  Waveshare ESP32-S3 3.49-inch touch board that is untested. The README marks which functions have been tried on hardware;
+  stomp pages, effects, tools and practice pages have not. The author calls the project in maintenance mode, with no new
+  features planned.
+status: maintained
+authors:
+  - name: Luca Nenni
+    url: https://github.com/lucanenni
+source: https://github.com/lucanenni/bandbox-midi-bridge
+source_status: open
+license: MIT
+license_notes: The Waveshare display drivers in waveshare349/ are Waveshare's, under Apache-2.0.
+distribution: source-only
+install_notes: >-
+  Build and flash the sketch for your board with arduino-cli and the library versions the README lists. Set the Chocolate Plus
+  to USB host mode (switch on H), mode 4. Nothing is written to the footswitch or the amp's firmware.
+brick_risk: false
+tags: [controller, midi, usb-midi, ble-midi, esp32, looper]
+versions:
+  - version: main @ a6e831d
+    date: 2026-12-01
+    url: https://github.com/lucanenni/bandbox-midi-bridge/commit/a6e831d
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,43 @@
+device: arturia-minilab-3
+name: MiniLab 3 Firmware Toolkit
+summary: >-
+  Toolchain that patches Arturia's own MiniLab 3 1.2.0 image you supply, linking extra Thumb code behind it, with a chord-pad
+  mode on user program 1 as the reference feature, plus a static verifier, an emulator and a DFU flasher.
+description: >-
+  The build script takes the stock 1.2.0 image that the user extracts from Arturia's update package, adds nine four-byte
+  hooks and about 6 KB of assembly placed in free flash behind the application, repairs the image header checksums and
+  stamps the result only after a static verifier with 2,537 checks, a Cortex-M0 emulator run and a mutation test pass.
+  The bootloader is not written. The reference feature, Dual Keyboard, makes the pads play the diatonic chords of the
+  current key with 13 chord types, inversions and seven scale modes, gives the keyboard single notes, assigns the eight
+  knobs to transpose, chord type, inversion, octaves, scale and pad velocity, and shows popups on the display. A flight
+  recorder reports faults as MIDI messages after a reset. The repository also holds a flasher that uses the bootloader's
+  USB DFU protocol, notes on the flash layout, image header, SysEx protocol and event flow, and a tutorial for adding a
+  knob function. The docs are in English and Chinese. The README says the reference code ran on one unit through sixteen
+  development versions, and that the exact image the repository builds has passed the gates but not yet run on hardware.
+  The committed stock_functions.csv and litscan.json list function addresses and literal-pool values found in the stock
+  image; they contain no firmware bytes.
+status: active
+authors:
+  - name: JoonSumisu
+    url: https://github.com/JoonSumisu
+source: https://github.com/JoonSumisu/minilab3-firmware-toolkit
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text and the README says the code and documentation are MIT. Arturia's firmware is not in the
+  repository; the README points to Arturia's support page for the 1.2.0 update package.
+distribution: patch-your-own
+requires_stock: 1.2.0 (fw1 build 1466, checked by sha256)
+install_notes: >-
+  Needs Python 3.9 or later, the GNU Arm toolchain and libusb. Extract the stock image with tools/extract_fw.py, run
+  tools/build.py (about five minutes), then flash with tools/flash.py using --extended because the image is longer than
+  the stock one. Unplug and replug the cable after the first start. The mode lives in user program 1. To go back, flash
+  the stock image the same way; if the unit does not show up, hold Shift and Hold while plugging in USB to start the
+  bootloader and flash stock. The tools were developed on macOS; Linux and Windows are untried.
+brick_risk: false
+tags: [controller, patcher, chords, scales, research, python, flasher, emulator]
+versions:
+  - version: main @ 421fd92
+    date: 2026-12-20
+    url: https://github.com/JoonSumisu/minilab3-firmware-toolkit/commit/421fd92edafbe22756c00fc34544a89ea7925d1c
+    notes: No tagged releases; this is the latest commit.

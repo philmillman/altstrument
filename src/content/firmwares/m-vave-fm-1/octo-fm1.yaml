@@ -1,0 +1,50 @@
+device: m-vave-fm-1
+name: OCTO
+summary: >-
+  Drone synthesizer for the FM-1: eight free-tuned voices in four cross-modulating pairs, played as touch
+  sensors, notes or by automatic hands, into a double delay and distortion. The screen is in Italian.
+description: >-
+  Each voice has its own tuning, level and modulation amount, one encoder per voice, with no scale imposed.
+  Voices rise and fall slowly. A pair's voices can modulate each other, or be modulated by the next pair, an LFO
+  or the whole instrument, as FM, ring modulation or XOR logic. Fifteen tunings can be built on the first voice,
+  48 presets are stored on the unit, and MIDI notes and CCs are read over USB and TRS. A browser editor runs the
+  same code as a simulator, transfers presets and installs the firmware. The author describes the idea as coming
+  from coupled-voice instruments such as SOMA Laboratory's Lyra-8. It uses the Felucca platform with SLOOP's
+  changes and parts of Dinghy, and grew out of the author's VIRGO and GRANA. Version 0.1.0 was tested on a real
+  FM-1 and in fm1-emu; version 0.2.0, which adds Bluetooth and USB host MIDI with profiles for the SMC-Mixer and the SMK-25, had only run
+  in the emulator. There is no MIDI clock sync, and preset transfer over USB is not yet confirmed on hardware.
+status: active
+authors:
+- name: Mario Texture
+  url: https://github.com/mongio
+source: https://github.com/mongio/OCTO-FM1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only. The Inter and Terminus fonts are SIL OFL 1.1, and three JieLi AC79 SDK files
+  (Apache-2.0) are read from the builder's SDK checkout into the package in dist/.
+based_on: m-vave-fm-1/virgo
+distribution: browser-installer
+install_notes: >-
+  Download octo-editor-0.2.0.html from dist/0.2.0, open it in Chrome or Edge with the FM-1 on USB and press
+  Installa OCTO; the .fwsc is in the same folder. If the install stops with a black screen, reconnect the cable
+  without switching off and retry, or switch on holding OCT- and reinstall. Sending GRANA a sample bank over
+  260 KB afterwards erases OCTO's presets.
+brick_risk: false
+tags: [synth-engine, drone, fm, delay, distortion, midi, editor, emulator]
+image:
+  url: https://raw.githubusercontent.com/mongio/OCTO-FM1/main/docs/shots/tune.png
+  alt: "OCTO's TUNE page for voices 1 to 4: an octopus with eight numbered arms above four tuning knobs reading G1, G1 +12, D2 and G2 +33"
+  credit: Mario Texture
+  source_url: https://github.com/mongio/OCTO-FM1
+  first_party: true
+versions:
+- version: main @ 0edd1c9
+  date: 2026-12-24
+  url: https://github.com/mongio/OCTO-FM1/commit/0edd1c9
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row OCTO 0.2.0 adds Bluetooth and USB host MIDI with profiles for the SMC-Mixer and SMK-25. The README says 0.2.0 has only run in the emulator; the 0.1.0 files stay in dist.
+- version: main @ 717a1ce
+  date: 2026-12-24
+  url: https://github.com/mongio/OCTO-FM1/commit/717a1ce
+  notes: No tagged releases; this is the latest commit. The dist folder holds the 0.1.0 files.

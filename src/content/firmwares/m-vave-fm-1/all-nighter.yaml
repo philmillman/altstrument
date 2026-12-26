@@ -1,19 +1,20 @@
 device: m-vave-fm-1
 name: ALL NIGHTER
 summary: >-
-  Turns the FM-1 into a sound module for the Strudel live-coding environment: eight tracks of TAWA's kick, drums, bass,
-  acid and your own recorded voices, played from Strudel over USB-MIDI, with live mutes, scenes and a standalone groove.
+  Turns the FM-1 into a controller for the Strudel live-coding environment: the computer makes the sound, and the FM-1
+  mixes it across eight tracks with mutes, solos, a filter, echo and reverb sends, macros, variations switched at the
+  bar line, scenes and pads.
 description: >-
-  Strudel writes the set and sends notes over USB-MIDI; the FM-1 plays them on eight tracks (kick, snare, clap, hats,
-  bass, acid and two voice tracks) with TAWA's sounds and keeps the live controls: tap a white key to mute a track,
-  hold it to edit its four knobs, hold black keys for filters, echo throws, kills, breakdown, fill and blackout.
-  Sixteen scenes store mutes, track knobs and effects. OCT- and OCT+ send a section number and ALGORITHM sends a
-  variation number back to Strudel as MIDI controllers. Without Strudel, PLAY starts SOLO, TAWA's generator, until the
-  first Strudel note arrives. A browser page records or loads up to sixteen short voice samples and sends them to the
-  FM-1, and a small JavaScript kit and two templates show how to write Strudel code for it. The manual is in French.
-  It is a firmware of its own in the TAWA repository, with its own build, package identity (FM-1_2556), screens and saved
-  data, and it shares the installer page with TAWA, which offers both. It shares TAWA's drum, bass and acid code,
-  and is built on the same base as TAWA.
+  Since 2.0 the firmware has no sound engine of its own. Strudel plays the sound on the computer, and a small JavaScript
+  kit loaded with one line at the top of the Strudel code puts a console strip on each track's orbit and on the master,
+  so the FM-1's controls act at once on the sound already playing; the author measured 3 to 17 ms. Every control goes
+  out as a MIDI controller. The pages are MIX, PISTE, MOTIFS, PADS, MACROS, FX and SET, with eight variations per track
+  latched at the bar line, sixteen scenes and a morph between two, and the black keys for low-pass and high-pass
+  filters, echo throw, rolls, tape stop, kills and a blackout. The screen shows the names, meters and the beat of
+  what plays. Before 2.0 the FM-1 played notes from Strudel with TAWA's drum, bass, acid and voice sounds and a
+  recorder page for voice samples; that page and the old kit are gone. The manual is in French. It is a firmware of
+  its own in the TAWA repository, with its own build, package identity (FM-1_2556), screens and saved data, and it
+  shares the installer page with TAWA, which offers both. It is built on the same base as TAWA.
 status: active
 authors:
 - name: gothfeetenjoyer
@@ -34,8 +35,13 @@ install_notes: >-
   warns that an interrupted write has no proven recovery and asks you to keep M-VAVE's stock firmware file at hand; a
   unit that fails to start twice comes up in a safe mode the installer can reach. TAWA and ALL NIGHTER keep separate saves.
 brick_risk: false
-tags: [midi, usb-midi, drums, sequencer, generative, performance, techno, acid, sampler]
+tags: [controller, midi, usb-midi, live-coding, performance]
 versions:
+- version: main @ a4c7db9
+  date: 2026-12-19
+  url: https://github.com/gothfeetenjoyer/TAWA-for-the-FM-1/commit/a4c7db9d30296da96070998724e6322bb811d08c
+  notes: >-
+    No tagged releases; this is the latest commit of the shared repository. Since the previous row ALL NIGHTER 2.0 drops the sound engine and makes the FM-1 a controller for Strudel, and kit 2.1 makes variations and sections land on the bar line on strudel.cc too.
 - version: main @ dfb2a63
   date: 2026-12-16
   url: https://github.com/gothfeetenjoyer/TAWA-for-the-FM-1/commit/dfb2a63

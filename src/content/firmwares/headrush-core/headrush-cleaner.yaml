@@ -1,0 +1,31 @@
+device: headrush-core
+also_devices: [headrush-prime, headrush-flex-prime]
+kind: tool
+name: HeadRush Cleaner
+summary: Experimental Node.js script that finds impulse responses, amp clones and NAM models that no rig or saved block preset uses on a HeadRush unit, and deletes them after confirmation.
+description: >-
+  The script reads every rig and saved block preset on the unit's USB drive or a copy of it, lists the .wav, .ac and
+  .nam files that nothing refers to, and asks before deleting each category. Deletion is permanent, with no backup or
+  undo. Factory IR and clone folders are left alone, and the console messages are in Italian.
+
+  The project names no model and does not guarantee any. It is filed here because the Amp Clones and Neural Amp
+  Modeler folders it reads belong to the newer units; treat all of them as untested.
+status: active
+authors:
+  - name: dfeltrin
+    url: https://github.com/dfeltrin
+source: https://github.com/dfeltrin/headrush-cleaner
+source_status: open
+license: unspecified
+license_notes: The repository has no LICENSE file or license statement.
+distribution: source-only
+install_notes: >-
+  Needs Node.js 22 or Docker. Make a full copy of the unit's contents first, then run node cleaner.js --data with the
+  path of the mounted HeadRush volume. Nothing is flashed.
+brick_risk: false
+tags: [utility, ir, nam, cli, file-manager]
+versions:
+  - version: main @ b2b106a
+    date: 2026-10-22
+    url: https://github.com/dfeltrin/headrush-cleaner/commit/b2b106a
+    notes: No tagged releases; this is the latest commit.

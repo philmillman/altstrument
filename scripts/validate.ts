@@ -22,6 +22,9 @@
  *   - every device slug is a hardware registry id or alias (the pinned
  *     `instrument-firmware` package), a row in src/data/registry-map.yaml, or
  *     listed there as unmapped; rows must point at records the registry has
+ *   - `skip_releases` names no release that `versions` also lists, and none twice
+ *   - no line in public/_redirects starts from the page of an existing device or
+ *     firmware file, which would hide that page
  *   - `based_on` entry refs exist, are not the entry itself, and form no cycle
  *   - GitHub sources missing from the metrics snapshot, and a snapshot older
  *     than 30 days (warnings; `pnpm metrics:fetch --missing` / `--full` fix them)
@@ -49,6 +52,7 @@ import { parse, type ParseOptions, type SchemaOptions } from 'yaml';
 import { deviceSchema, firmwareBaseSchema, manufacturerSchema, refineFirmware } from '../src/content/schema';
 import { slugify } from '../src/lib/slug';
 import { youtubeOembedUrl } from '../src/lib/media';
+import { listed as releaseListed, skippedOnPurpose } from './lib/releases';
 import { isStale, newestDate } from '../src/lib/stale';
 import { makeUrlMatcher } from '../src/lib/url-match';
 import { EXCLUSIONS_FILE, loadExclusions, type Exclusion } from '../src/lib/exclusions';
@@ -382,6 +386,11 @@ for (const dir of deviceDirs) {
       list.push({ file, summary: fw.summary });
       filesBySource.set(fw.source, list);
     }
+    const versionRows = fw.versions.map((v) => ({ version: v.version, url: v.url }));
+    fw.skip_releases.forEach((tag, i) => {
+      if (releaseListed(versionRows, tag)) fail(file, `skip_releases names "${tag}", which versions[] lists`);
+      if (skippedOnPurpose(fw.skip_releases.slice(0, i), tag)) fail(file, `skip_releases names "${tag}" more than once`);
+    });
     if (fw.kind === 'firmware' && fw.versions.length === 0 && fw.status !== 'announced') {
       warn(file, 'no versions listed');
     }
@@ -420,6 +429,19 @@ for (const dir of deviceDirs) {
     if (!firmwareSlugsByDevice.has(fw.device)) firmwareSlugsByDevice.set(fw.device, new Set());
     firmwareSlugsByDevice.get(fw.device)!.add(fwSlug);
   }
+}
+
+// A project that was removed and later listed again leaves its old redirect behind, and a
+// redirect wins over the page: the entry is in the catalog but nobody can open it.
+const REDIRECTS_FILE = join(ROOT, 'public/_redirects');
+if (existsSync(REDIRECTS_FILE)) {
+  readFileSync(REDIRECTS_FILE, 'utf8').split('\n').forEach((line, i) => {
+    const from = line.trim().split(/\s+/)[0].replace(/\/$/, '');
+    const [, section, device, fw] = /^\/(firmware|devices)\/([^/]+)(?:\/([^/]+))?$/.exec(from) ?? [];
+    const hidden =
+      section === 'firmware' && fw ? firmwareSlugsByDevice.get(device)?.has(fw) : section === 'devices' && !fw && deviceSlugs.has(device);
+    if (hidden) fail(REDIRECTS_FILE, `line ${i + 1} redirects ${from}, which hides the page of an existing file; remove the line`);
+  });
 }
 
 // based_on: entry refs must exist and must not loop. Repo URLs are not checked here.

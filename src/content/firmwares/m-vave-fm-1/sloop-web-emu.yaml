@@ -1,0 +1,31 @@
+device: m-vave-fm-1
+name: SLOOP web emulator
+kind: tool
+summary: >-
+  Browser emulator of the FM-1 that compiles the SLOOP and Felucca firmware sources to WebAssembly, with screen,
+  knobs, keys, LEDs, audio, saved flash and MIDI keyboard input.
+description: >-
+  The unmodified firmware sources are compiled with a browser stand-in for the FM-1 hardware, so the sound,
+  sequencer, screens and LEDs come from the firmware's own code rather than a model of the chip. A switch at the top
+  of the page changes between SLOOP and Felucca, each keeping its own flash image in the browser. The keys map to a
+  computer keyboard, the controls work by mouse or touch and a connected MIDI keyboard plays in. The hardware
+  calibration screen should not be entered, and USB audio, the SysEx editor and sample upload are stubbed out.
+  Building it needs clang with a wasm32 target, lld, Python and a copy of the SLOOP sources.
+status: active
+authors:
+- name: sabliran
+  url: https://github.com/sabliran
+source: https://github.com/sabliran/sloop-web-emu
+source_status: open
+license: GPL-3.0-only
+license_notes: The LICENSE file is GPL version 3 and the wrapper sources carry GPL-3.0-only headers, matching the firmware they embed.
+homepage: https://sabliran.github.io/sloop-web-emu/
+distribution: browser-installer
+install_notes: Open the hosted page; nothing is written to an FM-1 and no device is needed.
+brick_risk: false
+tags: [emulator, web, sequencer, groovebox]
+versions:
+- version: main @ bbfd8e5
+  date: 2026-10-07
+  url: https://github.com/sabliran/sloop-web-emu/commit/bbfd8e5
+  notes: No tagged releases; this is the latest commit.

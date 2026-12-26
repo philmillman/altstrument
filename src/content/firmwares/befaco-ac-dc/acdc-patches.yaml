@@ -1,0 +1,32 @@
+device: befaco-ac-dc
+name: acdc-patches
+summary: >-
+  OWL patches for the AC/DC: a triple tanh waveshaper, a long allpass chain that acts as delay, phaser and resonator, and a port of
+  the Plateau plate reverb, with a browser patch loader.
+description: >-
+  Tanh3 saturates three channels with 4x oversampling and mixes them on output 4. Schliere sends a mono input through 61 or 160
+  allpass stages to a stereo output. Plateau ports the reverb from Valley's VCV Rack modules to four knobs, with a morph CV, a
+  freeze gate and an energy CV. The source also has a limiter for outputs 1 and 2 and a canceller for the module's own input noise.
+  The loader page runs a patch from memory or stores it in a slot over Web MIDI, and saves the old patch before replacing it. The
+  patches were tested on one module, and the author had not finished listening tests at the first release.
+status: active
+authors:
+  - name: m9dfukc
+    url: https://github.com/m9dfukc
+source: https://github.com/m9dfukc/acdc-patches
+source_status: open
+license: GPL-3.0-or-later
+license_notes: The README states GPL-3.0-or-later, the licence of OwlProgram, which every built patch links against.
+homepage: https://m9dfukc.github.io/acdc-patches/
+distribution: download
+install_notes: >-
+  Download a .bin or .syx from the release, open the patch loader page in a Chromium-based desktop browser, connect the module over
+  USB and choose Run from RAM or Store in slot. The page cannot change the firmware or bootloader. Plateau needs about 600 KB of
+  patch memory and has only been run on the author's v22.4.r-fx9a firmware fork.
+brick_risk: false
+tags: [effects, distortion, phaser, reverb, owl, eurorack]
+versions:
+  - version: v1.0.0
+    date: 2026-11-27
+    url: https://github.com/m9dfukc/acdc-patches/releases/tag/v1.0.0
+    notes: First release, with ready-built Tanh3, SchliereS, SchliereL and Plateau.

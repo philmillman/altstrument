@@ -1,0 +1,30 @@
+device: yamaha-seqtrak
+name: seqtrak-docs
+kind: tool
+summary: English reference for the SEQTRAK's MIDI and SysEx protocol, with every parameter address, the preset, waveform and effect tables as CSV, and notes on what was checked on a real unit.
+description: >-
+  Markdown documents cover the SysEx framing and checksum, the address map by zone (system, live state, project, sound, elements, FM, sequencer), writing notes into patterns,
+  USB, Bluetooth LE, TRS and Wi-Fi transports, bulk dumps and file transfer, the firmware update channel, track re-typing, song mode and the front panel.
+  The data folder holds a merged table of 1,753 parameter addresses and tables of the 2,424 presets, 2,024 waveforms, 95 effect types and their parameters. Each claim is marked as verified on hardware,
+  taken from Yamaha's Data List, read from app traffic, taken from the official app untested or found in the firmware file by static analysis. Python extractors, a cross-check script and
+  hardware probe scripts are included. The README is written for LLM readers, with an AGENTS.md that says which file answers which question.
+status: active
+authors:
+  - name: Jaeger
+    url: https://github.com/jaeggerr
+source: https://github.com/jaeggerr/seqtrak-docs
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License, copyright Jaeger. The README says Yamaha's two PDFs are not redistributed and that only names, addresses and value ranges are transcribed.
+  The firmware chapter describes the structure of the official OS 2.00 update file, which is not in the repository.
+distribution: source-only
+requires_stock: "2.00"
+install_notes: It is a reference and writes nothing to the device. The hardware probe scripts include write tests; the README says the two zones it wrote to during testing were restored afterwards.
+brick_risk: false
+tags: [research, sysex, documentation, midi, usb-midi, python]
+versions:
+  - version: main @ 7bcc3d2
+    date: 2026-11-24
+    url: https://github.com/jaeggerr/seqtrak-docs/commit/7bcc3d287966a3447f0e116980cb3f2aa4fc3405
+    notes: No tagged releases; this is the latest commit. It documents which key ranges make a user waveform play.

@@ -4,14 +4,11 @@ summary: >-
   Dub techno chord firmware for the FM-1: one chord voice made for the offbeat stab, with a four-line routable delay, reverb,
   chorus and tape stage, plus optional drums, a sub-bass and a loop recorder.
 description: >-
-  Built on the platform of Tessera as a separate firmware with its own identity. The voice has VA, FM, ORGAN, PHASE and
-  RESON engines and chord types from m7 to quartal with voicings and inversions. The delay has four lines with their own
+  Built on the platform of Tessera as a separate firmware with its own identity. The voice has VA, FM, ORGAN, PHASE, RESON and wavetable engines and chord types from m7 to quartal with voicings and inversions. The delay has four lines with their own
   time, feedback, level and pan, hold and reverse, six routings, tape, resample and digital time-change characters, and a
   filter and drive in the feedback path. Around it are a reverb, chorus, tape wow and flutter, and a limiter. Four light
   drum voices on pattern maps, a Markov sub-bass line, a groove page and a quantised loop that records the chord roots
-  are described, along with seven presets, MIDI learn for CCs and a day and night screen. The README calls it a test
-  build, and its builds come from main as a rolling dev release that is replaced at every merge. Its roadmap lists
-  more work and says a browser version is an idea, not yet decided.
+  are described, along with seven presets, MIDI learn for CCs and a day and night screen. From 1.1, with USB HOST on, it can drive a monome crow and through it Just Friends and W/. A browser simulator runs the whole firmware. Version 1.0 is the first numbered release; newer builds from main come as a rolling dev release that is replaced at every merge and is not yet tested on the FM-1.
 status: active
 authors:
 - name: Rastapopolix
@@ -24,24 +21,44 @@ license_notes: >-
   source of ideas only, with no design or code taken.
 homepage: https://rastapopolix.github.io/soft-wax/
 based_on: m-vave-fm-1/tessera
-distribution: download
+distribution: browser-installer
 install_notes: >-
-  Download softwax.fwsc from the rolling dev release, which is not a numbered release, and install it as a local file with
-  Tessera's web installer in Chrome or Edge. The project's install page covers the newest build. The FM-1 shows the
-  build number at power-on and on the PRESETS page. A save of a preset cuts the sound for a moment, and the README warns
-  that a power cut during a save can lose the presets.
+  Open the project's install page in Chrome or Edge to install the release, or load softwax-1.3.fwsc from it as a local
+  file in Tessera's web installer. Tessera installs back over it the same way. The FM-1 shows the build number at
+  power-on and on the PRESETS page. A save of a preset cuts the sound for a moment, and the README warns that a power
+  cut during a save can lose the presets.
 brick_risk: false
 tags: [chords, delay, reverb, oscillator, fm, arpeggiator, looper, drums, ambient, fx]
+video:
+  url: https://www.youtube.com/watch?v=oNbP4YoLAOc
+  title: "Soft Wax 1.0: dub techno firmware for the M-Vave FM-1 (from the maker of Tessera)"
+  credit: Māris Dainis
+  first_party: true
+  found_via: https://github.com/Rastapopolix/soft-wax#readme
+  version: "1.0"
 versions:
-- version: main @ ec9dd27
-  date: 2026-12-19
-  url: https://github.com/Rastapopolix/soft-wax/commit/ec9dd272de78b626ad34b1fee2c4433d396dd5ae
-  notes: No tagged releases; this is the latest commit. CI rebuilds a rolling dev release at every merge. Since the previous row the commits add MIDI out per part (bass, pad and drums each to Soft Wax's own sound, MIDI or both, up to four devices), a BSTEP bass that plays the note where the key sits, bass phrases that copy existing bars when lengthened, and share the work with the second core.
-- version: main @ ac1f735
-  date: 2026-12-18
-  url: https://github.com/Rastapopolix/soft-wax/commit/ac1f735e49603a9bd46924e459d4d0aa3fdec7c5
-  notes: No tagged releases; this is the latest commit. CI rebuilds a rolling dev release at every merge. Since the previous row the commits add a PAD part, a HOME mixer page for stabs, drums, bass and pad, a loop quantise setting, a BAR mode for the bass follow and a bass that ducks under each kick.
-- version: main @ 13136f9
-  date: 2026-12-17
-  url: https://github.com/Rastapopolix/soft-wax/commit/13136f9
-  notes: No tagged releases; this is the latest commit. CI rebuilds a rolling dev release at every merge.
+- version: "1.3"
+  date: 2026-12-25
+  url: https://github.com/Rastapopolix/soft-wax/releases/tag/v1.3
+  notes: >-
+    The bass moves to the ARP button and the drums to the LFO button.
+- version: 1.2.1
+  date: 2026-12-25
+  url: https://github.com/Rastapopolix/soft-wax/releases/tag/v1.2.1
+  notes: >-
+    Fixes the delay's line D being silent on the MULTI routing.
+- version: "1.2"
+  date: 2026-12-25
+  url: https://github.com/Rastapopolix/soft-wax/releases/tag/v1.2
+  notes: >-
+    The pad can play on Just Friends and W/ over USB host, each with its own octave setting.
+- version: "1.1"
+  date: 2026-12-24
+  url: https://github.com/Rastapopolix/soft-wax/releases/tag/v1.1
+  notes: >-
+    Adds monome crow, Just Friends and W/ support over USB host, a tunable kick, fader control of the dub moves, a chord volume CC and a longer page display time.
+- version: "1.0"
+  date: 2026-12-22
+  url: https://github.com/Rastapopolix/soft-wax/releases/tag/v1.0
+  notes: >-
+    First numbered release, with the chord voice, the four-line delay, drums, sub-bass, pad and loop, installable from the project's install page.

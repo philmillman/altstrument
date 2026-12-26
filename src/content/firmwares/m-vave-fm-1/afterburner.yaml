@@ -1,0 +1,94 @@
+device: m-vave-fm-1
+name: AFTERBURNER
+summary: >-
+  Six-part groovebox for the FM-1 built on Felucca 1.6.1 with a C port of Strudel's pattern language: each part has its
+  own pattern length, instruments follow chord progressions, drum rows, rhythm generators, stacked effects and modulation.
+description: >-
+  Writes patterns with the keys instead of a step grid. Six parts share eight voices, and each part keeps a pattern text of
+  up to 2,000 bytes inside an 8,000-byte project budget, with its own loop length so that parts drift against each other.
+  Notes can be split, alternated or picked at random, and a melodic part can follow a root and chord progression. Kit
+  parts have separate kick, snare and hat rows, rhythm generators turn into editable steps, each pattern has a stack of
+  effects and modulation, and four knobs can be assigned to performance controls. The pattern engine is a subset of
+  Strudel written in C. The 0.1.0 release says it was tried on one physical FM-1: it installed from Felucca, returned to M-VAVE's
+  V15 and installed again, and that the round trip through V15 cleared the saved pattern sets, settings and user samples on
+  that unit. SLOOP projects do not load, Felucca step sequences and song chains stay silent, and the build reads the third
+  user sample but cannot upload to it. The README says AI-assisted coding, testing and documentation were used. Releases before 0.9.0 are marked as pre-releases, and the repository was created on 2026-12-21.
+status: active
+authors:
+- name: kink80
+  url: https://github.com/kink80
+source: https://github.com/kink80/afterburner-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The firmware is GPL-3.0-only as a whole. The pattern engine in firmware/strudel is AGPL-3.0 because it ports Strudel's
+  pattern code, the engines in firmware/engines are MIT, and a few DSP files are MIT or Apache-2.0 ports. LICENSING.md
+  and CREDITS.md list the sound sources, and the bundled sample banks are under assets/samples-cc0.
+based_on: m-vave-fm-1/felucca
+homepage: https://github.com/kink80/afterburner-fm1
+distribution: download
+requires_stock: Felucca or M-VAVE V15
+install_notes: >-
+  Download the .fwsc from the latest release and install it over USB with the installer described in docs/DEVICE.md
+  (product ID FM-1_681019). Back up projects, presets and samples first, because AFTERBURNER shares flash sectors with
+  other firmware and saving can replace what they stored. To return to stock, install M-VAVE's V15 package, linked from
+  the README, with the same installer; reinstalling firmware does not restore user data.
+brick_risk: false
+tags: [groovebox, sequencer, synth-engine, drums, generative, fx, chords, fork]
+image:
+  url: https://raw.githubusercontent.com/kink80/afterburner-fm1/main/docs/images/strudel-composer.png
+  alt: >-
+    Six FM-1 screen captures of the pattern editor: an ACID part with ARP, SEQ, FX and SCL, an 8-step note grid, note
+    grouping, a 16-step drum kit, closed hat steps and a low-pass sine LFO sweep
+  credit: kink80
+  source_url: https://github.com/kink80/afterburner-fm1
+  first_party: true
+versions:
+- version: 0.9.1
+  date: 2026-12-25
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.9.1
+  notes: Global Harmony chords can last 1 to 15 beats as well as bars, in progressions of up to 48 chords. Projects that use this need 0.9.1 or later.
+- version: 0.9.0
+  date: 2026-12-23
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.9.0
+  notes: >-
+    First release not marked as a pre-release. Notes inside a step can be split, stacked or alternated in place, and the mixer page uses each track's own Home knobs.
+- version: 0.8.0
+  date: 2026-12-22
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.8.0
+  notes: >-
+    Pre-release. Adds RIB, which repeats a cycle of a random melody on the panel, with knobs for range, shift, steps and cycle. Saved RIB tracks load empty on 0.7.0.
+- version: 0.7.0
+  date: 2026-12-22
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.7.0
+  notes: >-
+    Pre-release. Every accepted pattern opens in the panel editor and the read-only CODE view is gone; tracks that showed CODE load empty.
+- version: 0.6.0
+  date: 2026-12-22
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.6.0
+  notes: >-
+    Pre-release. Adds 13 methods for uploaded patterns, for swing and groove, slicing and note repeats; projects that use them need this version.
+- version: 0.5.0
+  date: 2026-12-22
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.5.0
+  notes: >-
+    Pre-release. Uploaded patterns can loop part of a random melody (ribbon) and place hits on a grid (beat).
+- version: 0.4.0
+  date: 2026-12-22
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.4.0
+  notes: >-
+    Pre-release. Adds PITCH, VIBRATO and UNISON effects and a DETUNE set per hit. Existing SUPER patterns that use DETUNE may sound narrower.
+- version: 0.3.0
+  date: 2026-12-21
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.3.0
+  notes: >-
+    Pre-release. Played steps can be grouped afterwards in the Notes, Drums, ADD and PAT views.
+- version: 0.2.0
+  date: 2026-12-21
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.2.0
+  notes: >-
+    Pre-release. Adds weighted groups, STRUCT rhythms and ADD patterns to the pattern language.
+- version: 0.1.0
+  date: 2026-12-21
+  url: https://github.com/kink80/afterburner-fm1/releases/tag/v0.1.0
+  notes: Preview release, called experimental and tried on one FM-1, with the six-part Strudel groovebox, drum rows, rhythm generators, stacked effects and four assignable knobs. The release holds the .fwsc package, checksums and a source archive.

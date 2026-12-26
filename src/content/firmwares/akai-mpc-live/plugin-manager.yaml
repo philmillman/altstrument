@@ -1,8 +1,10 @@
 device: akai-mpc-live
 name: OpenMPC Plugin Manager
-summary: On-device VST2 plugin manager for MPC OS 3.x, a fork of poloq's Plugin Manager for MPC with Gen1 and Gen2 builds, that installs, updates and removes catalog plugins from the MPC itself with rollback. Called Plugin Manager G2 before v1.1.0.
+summary: On-device plugin manager for MPC OS, a fork of poloq's Plugin Manager for MPC, that installs, updates and removes catalog plugins from the MPC itself with rollback. A launcher app on MPC OS 3.11 since 3.0, a VST2 plugin up to 2.6.1. Formerly Plugin Manager G2.
 description: >-
-  Runs as an instrument plugin with its own touchscreen skin and reads the
+  Version 3.0 is a launcher app for MPC OS 3.11 or later with a tile in the mode menu; it covers plugins, add-ins,
+  launcher apps and controller scripts, and can open over MPC through a small display add-in. Up to 2.6.1, which
+  MPC OS 3.10.1 stays on, it runs as an instrument plugin with its own touchscreen skin. It reads the
   mpc-vst-plugins catalog over the device's network. Tabs list plugins to
   discover, installed ones and updates, with search, filter and sort. Changes
   are queued and applied together with one MPC restart. Before MPC is stopped
@@ -11,7 +13,7 @@ description: >-
   in SynthContentLocations or, on MPC OS 3.10.1, into VST2 Plugins. A failed install puts the plugin folder and
   MPC.settings back. It also takes local zips, registers hand-copied plugin
   folders, handles addins and has a light and dark theme. Since v2.0.0 the screen shows install progress while MPC is stopped, and each step is journalled so that an update interrupted by switching off is finished or undone at the next start. Since v1.0.0 it supports
-  MPC OS 3.10.1, serves a web page on the local network without a password and moves
+  MPC OS 3.10.1, serves a web page on the local network without a password (since v2.6.0 laid out like the catalog site, with the whole catalog on it) and moves
   plugins from the old location with a Move button. It started as a fork
   of poloq's Plugin Manager for MPC and keeps that project's history. v0.1.9
   was Gen2 only; v0.2.0 ships a 32-bit armv7 zip for Gen1 devices (Force, Live,
@@ -34,18 +36,15 @@ license_notes: >-
 homepage: https://open-mpc.github.io/
 based_on: akai-mpc-live/mpc-vst-manager
 distribution: download
-requires_stock: MPC OS 3.10.0 or later for 2.5.2 (2.3.1 is the last version for 3.9.1 and earlier)
+requires_stock: MPC OS 3.11 or later for 3.0; 3.10.1 stays on 2.6.1
 install_notes: >-
-  Download the zip for your device (mpc-armv7 for Gen1, mpc-aarch64 for Gen2),
-  copy the folder to the device over root SSH and run install.sh with -t and a
-  Synths folder listed in SynthContentLocations in MPC.settings. It stops MPC,
-  backs up MPC.settings and starts MPC again. The scripted install needs a modded
-  unit with root access. Since v0.9.0 there is also a USB stick, written from the
-  project's install page in Chrome or Edge, that installs the manager without SSH
-  on MPC OS 3.9.1 and earlier; the stick runs a script as root once the prompt is
-  confirmed, and the project says MPC OS 3.10 is not supported by it. The device
-  needs a network connection for the catalog. Applying changes restarts MPC, so
-  save the project first.
+  On MPC OS 3.11 or later, download Plugin-Manager-Launcher-3.0.1-mpc.zip, copy its plugin-manager folder into a
+  Launchers folder at the root of an SD card, USB drive or the internal drive, turn on Enable Enhancements and
+  External Plugin Support under Preferences, then tap the Plugin Manager tile in the mode menu. The first tap copies
+  the app to internal storage. The first run offers a display add-in that restarts MPC once and changes how MPC
+  starts; without it MPC stops while the Manager is open, so save first. From a 2.x Manager, install Plugin Manager 3
+  under Addins. On MPC OS 3.10.1 use the 2.6.1 release, following the README at that tag. The device needs a network
+  connection for the catalog.
 brick_risk: false
 tags: [loader, utility, platform, ui]
 image:
@@ -55,6 +54,46 @@ image:
   source_url: https://github.com/open-mpc/plugin-manager
   first_party: true
 versions:
+  - version: plugin-manager-app-v3.0.1
+    date: 2026-12-26
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v3.0.1
+    notes: >-
+      Fixes installing from a USB stick or SD card and counting more than 256 installed plugins, and puts all filters on one screen.
+  - version: plugin-manager-app-v3.0.0
+    date: 2026-12-26
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v3.0.0
+    notes: >-
+      Becomes a launcher app with its own tile in the mode menu for MPC OS 3.11 or later, no longer a plugin on a track, with a redesigned front page. MPC OS 3.10.1 stays on 2.6.1.
+  - version: plugin-manager-g2-v2.6.1
+    date: 2026-12-21
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-g2-v2.6.1
+    notes: >-
+      Add-in updates use the newer installer library, and the web page refreshes when the installed plugins change behind it.
+  - version: plugin-manager-app-v2.6.1
+    date: 2026-12-21
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v2.6.1
+    notes: >-
+      App build released with Plugin Manager 2.6.1.
+  - version: plugin-manager-g2-v2.6.0
+    date: 2026-12-20
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-g2-v2.6.0
+    notes: The manager's web page now uses the catalog site's layout, with Manage and Discover sections, a plugin's own files and the whole catalog on one page. It loads from open-mpc.github.io and falls back to the built-in page offline. On a Force the manager offers to move plugins into VST2 Plugins.
+  - version: plugin-manager-app-v2.6.0
+    date: 2026-12-20
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v2.6.0
+    notes: App build released with Plugin Manager 2.6.0, with the same new web page; the MPC screen looks as before.
+  - version: plugin-manager-g2-v2.5.4
+    date: 2026-12-19
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-g2-v2.5.4
+    notes: Removing a plugin, add-in or the app now leaves nothing behind, and APPLY empties MPC's image cache in /var/tmp/filmstrips. A plugin copied by hand under its own folder name now shows as installed, and on 3.11 the app starts its web page and screen at once.
+  - version: plugin-manager-app-v2.5.4
+    date: 2026-12-19
+    url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v2.5.4
+    notes: App build released with Plugin Manager 2.5.4, with the same clean-up and hand-copied plugin fixes. It now has a Gen1 armv7 zip as well as the Gen2 one.
+  - version: g2-stick-v2.5.4
+    date: 2026-12-19
+    url: https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v2.5.4
+    notes: USB stick package that installs Plugin Manager 2.5.4 on MPC OS 3.x without SSH or a network connection; the release says the stick was not tried on hardware.
   - version: plugin-manager-app-v2.5.3
     date: 2026-12-19
     url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v2.5.3
@@ -95,6 +134,10 @@ versions:
     date: 2026-12-13
     url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v2.4.0
     notes: App build released with Plugin Manager 2.4.0, with its closed-source plugin listing and new thumbnails. The Gen1 armv7 zip was not tried on a Gen1 device.
+  - version: g2-stick-v2.4.0
+    date: 2026-12-13
+    url: https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v2.4.0
+    notes: USB stick package that installs Plugin Manager 2.4.0 on MPC OS 3.x up to 3.9.1 without SSH or a network connection; the release says the stick was not tried on hardware.
   - version: plugin-manager-g2-v2.3.1
     date: 2026-12-04
     url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-g2-v2.3.1
@@ -103,6 +146,10 @@ versions:
     date: 2026-12-04
     url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v2.3.1
     notes: App build released with Plugin Manager 2.3.1, with its full-drive fixes, light and dark screens and the Turn on button. The Gen1 zip was tested on a Force.
+  - version: g2-stick-v2.3.1
+    date: 2026-12-04
+    url: https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v2.3.1
+    notes: USB stick package that replaces the withdrawn 2.3.0 stick and installs Plugin Manager 2.3.1 on MPC OS 3.x, with the full-drive fixes.
   - version: plugin-manager-app-v2.3.0
     date: 2026-12-03
     url: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v2.3.0

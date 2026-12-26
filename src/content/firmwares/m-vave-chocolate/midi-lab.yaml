@@ -1,0 +1,38 @@
+device: m-vave-chocolate
+also_devices: [m-vave-tank-pro]
+kind: tool
+name: Midi Lab
+summary: >-
+  Web panel in Portuguese for setting up a Chocolate Plus and mapping a Tank Pro, published with two unofficial patched Chocolate firmware packages that bridge MIDI transports.
+description: >-
+  Rights warning: the page embeds two complete patched firmware packages built from vendor images, one of them on top of
+  dtnprt's modified build. The panel shows the four switches by page, edits PC, CC, note and SysEx actions, learns
+  incoming MIDI, maps Tank Pro functions, offers a second expression pedal from a Chocolate and reads and writes the
+  Chocolate Plus configuration over USB MIDI, with parts that run simulated without hardware. Package 71 for the
+  original Chocolate adds TRS and Bluetooth routes; package 150 for the Chocolate Plus adds USB and Bluetooth routes.
+  The patch tooling is not published. The page reports both flashed and working, while the notes file downloaded with
+  them says neither was tested on hardware, so treat them as experimental.
+status: active
+authors:
+  - name: Pedro
+    url: https://github.com/tim3aa
+source: https://github.com/tim3aa/midi-lab
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT and covers the project's own work. The FootCtrl_071 and FootCtrlPlus_150 packages embedded in
+  the page and kept in downloads/ are modified M-VAVE firmware, which the license cannot grant; 150 is derived from
+  dtnprt's chocolate-plus-re build 142, which states no license.
+homepage: https://tim3aa.github.io/midi-lab/
+distribution: download
+install_notes: >-
+  The panel needs Chrome or Edge with Web MIDI. The packages are flashed with SincoOTA or M-UPGRADE and are specific to
+  one model each; the project's notes say the updater may reject them, ask for a charged pedal and a saved .fcp, and name
+  the stock 051 image (original) or dtnprt's 142 build (Plus) as the rollback.
+brick_risk: false
+tags: [editor, patch, midi, usb-midi, ble-midi, web, research]
+versions:
+  - version: main @ 689bc85
+    date: 2026-12-17
+    url: https://github.com/tim3aa/midi-lab/commit/689bc85
+    notes: No tagged releases; this is the latest commit.

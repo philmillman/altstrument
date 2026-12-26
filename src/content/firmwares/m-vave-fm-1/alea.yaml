@@ -1,0 +1,56 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37, erok-mke-p37]
+name: "ALEA"
+summary: >-
+  Stochastic synth after Iannis Xenakis for the FM-1: a wave of 3 to 12 points that take random steps each
+  cycle, a cloud arpeggiator, a three-track Markov sequencer and three parallel effects.
+description: >-
+  One cycle of the wave is a handful of points joined by straight lines, and each cycle every point takes a
+  random step, with controls for step size, the walls the points bounce between, point count and timing drift.
+  Six distributions decide where the points go, each with its own sound. The CLOUD arpeggiator scatters notes
+  around the held keys, and the MARKOV sequencer learns from what was recorded on its three tracks and
+  improvises with those odds. There are grain, random-walk echo and hall effects, one to six voices, an ADSR, an
+  LFO, 55 scales including seven Xenakis sieves, 8 sounds and 8 user slots. From Dinghy it has MIDI clock sync,
+  MIDI in and out, USB audio, FM-1 Mirror and a backup page. Releases also carry packages for the SMK-37 in Pro,
+  Elite and MKE variants.
+status: active
+authors:
+  - name: "Eric St-Jacques"
+    url: https://github.com/jaak-stjaaques
+source: https://github.com/jaak-stjaaques/Alea
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE and LICENSING.md give GPL-3.0-only. Dinghy's platform files keep their upstream notices, and
+  LICENSING.md lists separately licensed assets including the IBM Plex Mono font and the MIT-licensed screen
+  mirror code.
+homepage: https://github.com/jaak-stjaaques/Alea
+based_on: m-vave-fm-1/dinghy
+distribution: download
+install_notes: >-
+  Each release has an FM-1 package and three SMK-37 packages with a SHA256SUMS file. The README gives no install
+  steps beyond the build (sh build.sh, with the JieLi toolchain and three AC79 SDK files, through Docker on
+  macOS). It says it was tested on a real FM-1 and to use it at your own risk. Dinghy keeps a USB rescue mode
+  and an install that can be repeated if cut off.
+brick_risk: false
+tags: [synth-engine, generative, sequencer, arpeggiator, fx, granular, scales, midi, usb-audio, experimental]
+image:
+  url: https://raw.githubusercontent.com/jaak-stjaaques/Alea/main/docs/screenshots/home.png
+  alt: "ALEA home page: a wave of six points between their walls, C4, CAUCHY, with WILD 70%, WALLS 80%, 6 POINTS and SWAY 46%"
+  credit: "Eric St-Jacques"
+  source_url: https://github.com/jaak-stjaaques/Alea
+  first_party: true
+versions:
+  - version: 0.0.4
+    date: 2026-12-24
+    url: https://github.com/jaak-stjaaques/Alea/releases/tag/v0.0.4
+    notes: >-
+      REC now overdubs while the tracks loop, and holding SEL while recording erases the steps the playhead passes.
+  - version: "0.0.3"
+    date: 2026-12-22
+    url: https://github.com/jaak-stjaaques/Alea/releases/tag/v0.0.3
+    notes: "Each of the six distributions now behaves as its own instrument, with a better random number generator and level matching."
+  - version: "0.0.2"
+    date: 2026-12-22
+    url: https://github.com/jaak-stjaaques/Alea/releases/tag/v0.0.2
+    notes: "Makes the distributions sound more distinct, turns ALGORITHM into a note-chance control and adds a choice of 1 to 6 voices."

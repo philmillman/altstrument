@@ -1,0 +1,34 @@
+device: m-vave-blackbox
+name: BlackBox V23 Recovery (RP2040)
+kind: tool
+summary: >-
+  Unbricks a Blackbox stuck in PD40 boot recovery or running the wrong firmware, using an RP2040 board and three
+  wires to reach the chip's ROM bootloader and write the stock V23 application back.
+description: >-
+  An RP2040-Zero, wired to the pedal's USB data and ground lines, sends the key that opens the JieLi ROM download
+  mode and loads the flash loader. A Python script then reads the whole flash twice, compares it with the official
+  V23 package, writes only the sectors that differ and verifies them, leaving the bootloader, settings and user
+  presets alone. M-VAVE's firmware is not included; the user supplies the V23 .fwsc, which is checked by SHA-256.
+  The RP2040 firmware is based on FM-1-transporter. The guide is in Portuguese and English.
+status: active
+authors:
+- name: luanantony
+  url: https://github.com/luanantony
+source: https://github.com/luanantony/mvave-blackbox-recovery
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The scripts are GPL-3.0; the RP2040 firmware source in rp2040-firmware-src/ keeps FM-1-transporter's MIT licence.
+distribution: download
+requires_stock: A Blackbox with the V23 bootloader
+install_notes: >-
+  Cut a USB-C cable, solder D+, D- and ground to GP0, GP1 and GND (never connect 5 V), copy the .uf2 to the RP2040,
+  put the official V23 .fwsc in firmware_blackbox/ and run the restore script on Windows, or the Python file on
+  Linux or macOS. The pedal is not opened. The script stops if the boot area differs from V23's.
+brick_risk: false
+tags: [recovery, flasher, python]
+versions:
+- version: main @ 94bba9a
+  date: 2026-12-22
+  url: https://github.com/luanantony/mvave-blackbox-recovery/commit/94bba9a
+  notes: No tagged releases; this is the latest commit.

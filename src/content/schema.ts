@@ -92,6 +92,7 @@ export const LICENSES = [
   'Unlicense',
   'WTFPL',
   'CC0-1.0',
+  'CC-BY-2.0',
   'CC-BY-4.0',
   'CC-BY-SA-4.0',
   'CC-BY-NC-4.0',
@@ -380,6 +381,13 @@ export const firmwareBaseSchema = z.object({
   brick_risk: z.boolean().default(false),
   tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).default([]),
   versions: z.array(versionSchema).default([]),
+  /**
+   * Release tags of the source repo that are left out of `versions` on purpose, e.g.
+   * a release with no file for this entry's device in a repo shared by several
+   * entries. The /discover sweep and `pnpm releases:sync` never offer them. Not shown
+   * on the site.
+   */
+  skip_releases: z.array(z.string().min(1)).default([]),
   /** The main video, embedded on the page and used as the card thumbnail. */
   video: videoSchema.optional(),
   /**

@@ -1,0 +1,56 @@
+device: m-vave-fm-1
+name: SwapNation
+kind: tool
+summary: >-
+  Stand-alone Raspberry Pi Pico box with an OLED, three keys and an SD card that flashes .fwsc packages to an FM-1
+  without a computer, restores the factory voices, backs up firmware data and power-cycles a hung FM-1.
+description: >-
+  A Pico (RP2040) acts as USB host for the FM-1 through PIO-USB on two GPIOs, and a small transistor board lets it
+  switch the FM-1's 5 V supply. Packages on the SD card are checked completely (CRC, header, file list) and written
+  with M-VAVE's own update protocol; the display shows what is running and warns before one firmware replaces
+  another. It reads which flash chips a package supports and warns before an old-chip-only firmware is flashed to a
+  newer FM-1 with the 0xB36014 chip. Restore voices rewrites the 128 factory voices from an original V15 package you
+  put on the card, flashing V15 first if needed. Back up and restore work for Felucca-family firmwares in the SLOOP
+  editor's JSON format and for FM1-Open firmwares such as Ouroloops. The README marks flashing, the package check,
+  the chip check and VBUS switching as tried on hardware, the voice restore as beta with a sequence taken from FM1
+  Workbench, and the backups as beta and tried only in a simulator. It adds a serial-monitor interface, a build
+  guide with a bill of materials and print-ready case files. No firmware packages are included. The repository was
+  created on 2026-12-20.
+status: active
+authors:
+- name: brotschuh
+  url: https://github.com/brotschuh
+source: https://github.com/brotschuh/swapnation
+source_status: open
+license: CC-BY-NC-SA-4.0
+license_notes: >-
+  LICENSE.md and the README apply CC BY-NC-SA 4.0 to the firmware source, case design, images and documentation, so
+  commercial use, including selling kits or devices, is not allowed. GitHub reports it as NOASSERTION. The arduino-pico
+  core (LGPL-2.1), Adafruit TinyUSB and Pico-PIO-USB (MIT) keep their own licences.
+distribution: download
+requires_stock: V15 package on the SD card for the voice restore
+install_notes: >-
+  Build the box from the bill of materials and build guide (Pico, SSD1306 display, three switches, SD socket, a
+  BC327 and 2N3904 for the VBUS switch). Hold BOOTSEL on the Pico, plug it in and copy swapnation-v1.0.1.uf2 from the
+  release to the RPI-RP2 drive, or compile the Arduino sketch. Copy .fwsc packages to the SD card yourself; none are
+  included. The README says a bad write leaves the FM-1 in boot mode, from which M-VAVE's updater restores the
+  original firmware, and links the Firmware Hub rescue page for recovery after flashing an old-chip-only firmware to
+  a newer unit.
+brick_risk: false
+tags: [flasher, backup, recovery, utility, loader]
+image:
+  url: https://raw.githubusercontent.com/brotschuh/swapnation/main/images/photo_station_with_fm1.jpg
+  alt: A purple 3D-printed box with a small OLED screen and three keys, connected by a USB cable to an M-VAVE FM-1 on a table
+  credit: brotschuh
+  source_url: https://github.com/brotschuh/swapnation
+  first_party: true
+versions:
+- version: 1.0.1
+  date: 2026-12-24
+  url: https://github.com/brotschuh/swapnation/releases/tag/v1.0.1
+  notes: >-
+    Safety fix that writes only to a device identifying itself as an FM-1 or its update loader, so other M-VAVE devices such as the SMK-37 are refused.
+- version: 1.0.0
+  date: 2026-12-20
+  url: https://github.com/brotschuh/swapnation/releases/tag/v1.0.0
+  notes: First public release with SD-card flashing, a package check, the flash chip warning, voice restore and backup (beta), VBUS switching and a three-part printable case. The release holds the .uf2 file.

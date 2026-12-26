@@ -1,0 +1,30 @@
+device: livtra-nexfoot
+kind: tool
+name: Nexfoot MD400 firmware notes
+summary: >-
+  Reverse-engineering notes on the NEXFOOT's JieLi AC632N firmware, with scripts to decrypt, repack and flash images.
+description: >-
+  The documents describe the firmware image format, the ROM UBOOT SCSI commands, the flashing procedure, the MIDI
+  router's queues, USB host limits, the companion app's protocol and a Ghidra workflow. The tools repack an image from a
+  patched application, check that the round trip is byte for byte, and read, erase and write the flash from Windows. The
+  repository holds no firmware image; users work from a dump of their own pedal.
+status: active
+authors:
+  - name: dizplayy
+    url: https://github.com/dizplayy
+source: https://github.com/dizplayy/nexfoot-md400-fw-notes
+source_status: open
+license: MIT
+license_notes: Code is MIT; the documentation in docs/ is CC BY 4.0.
+distribution: source-only
+install_notes: >-
+  The flasher needs a JieLi RAM loader and by default erases and rewrites the whole image, including the first 8 KB that
+  holds the recovery boot. The notes say ROM UBOOT can always be reached by replugging. Livtra says a pedal whose
+  recovery boot is damaged needs JieLi's download tool and hardware access. Keep a full dump first.
+brick_risk: true
+tags: [reverse-engineering, documentation, flasher, python, patcher]
+versions:
+  - version: main @ 06f40dd
+    date: 2026-11-07
+    url: https://github.com/dizplayy/nexfoot-md400-fw-notes/commit/06f40dd
+    notes: No tagged releases; this is the latest commit.

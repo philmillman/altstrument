@@ -1,0 +1,56 @@
+device: yamaha-rs7000
+name: RS7007
+kind: tool
+summary: Plug-in and standalone emulator of the RS7000 that boots the unmodified original firmware on an emulated SH-3 CPU, using ROMs you dump from your own unit.
+description: >-
+  Models the RS7000's tone generator, LCD, front panel, MIDI ports, SmartMedia card, SCSI drives and the optional
+  AIEB2 output board, so patterns, styles and sampling run from the real OS. Filters, LFO and output level were
+  matched to recordings of a hardware unit. It adds a piano-roll window, faster loading and saving, and an option to
+  speed up the emulated CPU in the plug-in. In a DAW it can follow the host's clock, sample from a track through a
+  side-chain input and keep the whole machine state in the project. Plug-ins are published for Windows, macOS and
+  Linux; the standalone version and an iPad app are built from source. No Yamaha code or data is included, and the
+  author says firmware modifications will not be made.
+status: active
+authors:
+  - name: sneak-thief
+    url: https://github.com/sneak-thief
+  - name: charlesvestal
+    url: https://github.com/charlesvestal
+source: https://github.com/sneak-thief/RS7007
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Bundled S-MU2000 and MAME code is BSD-3-Clause and lunasvg is MIT. Yamaha's firmware, wave ROM and style data are
+  not part of the project or covered by its licence.
+distribution: download
+requires_stock: Program, wave and style ROMs dumped from your own RS7000 (tested with OS 1.22)
+install_notes: >-
+  Bring your own ROMs: the merged program flash (IC37 and IC79), the wave ROM (IC65 and IC68) and the style ROM
+  (IC93). The author's Motif-RS7000 ROM dumper reads them over a serial header inside the unit. Copy the plug-in to
+  your plug-ins folder, load RS7007 as an instrument, choose the ROM files on the Setup page and press Apply and boot.
+  Nothing is written to the hardware.
+brick_risk: false
+tags: [emulator, groovebox, sequencer, sampler, vst3]
+image:
+  url: https://raw.githubusercontent.com/sneak-thief/RS7007/main/images/RS7007-emulator.jpg
+  alt: RS7007 emulator window drawn as the RS7000 front panel, with a green LCD showing a pattern at 130 BPM, knobs, section and track keys and two pads
+  credit: sneak-thief
+  source_url: https://github.com/sneak-thief/RS7007
+  first_party: true
+versions:
+  - version: 0.9.7
+    date: 2026-12-25
+    url: https://github.com/sneak-thief/RS7007/releases/tag/v0.9.7
+    notes: >-
+      Performance work, DAW saving without muting, a multithreading option, automatic card write-back and dropout counts on the Setup page.
+  - version: 0.9.6
+    date: 2026-12-20
+    url: https://github.com/sneak-thief/RS7007/releases/tag/v0.9.6
+    notes: Adds a side-chain audio input to the plug-in, for sampling from a DAW track.
+  - version: 0.9.5
+    date: 2026-12-10
+    url: https://github.com/sneak-thief/RS7007/releases/tag/v0.9.5
+    notes: Adds emulation of the DAC and mute circuit.
+  - version: 0.9.4
+    date: 2026-11-21
+    url: https://github.com/sneak-thief/RS7007/releases/tag/v0.9.4

@@ -1,0 +1,72 @@
+device: akai-mpc-live
+name: Grit
+summary: >-
+  Instrument plug-in for standalone MPCs, a lo-fi sampler that plays one sample through sampler-style converter and
+  filter models, with extra oscillator engines and a companion insert effect, Grit In, that records into it.
+description: >-
+  Grit plays one sample through an emulation of an old sampler's converter and filter. Beside it run a plain oscillator, a wavetable
+  one, an additive one and a resonator and a Morph control to blend them. The sample can be one of 16 built-in synthesized samples,
+  a WAV file or a recording from Grit In, up to 23.8 seconds in mono. 14 machine styles set the sample rate, word length and pitch
+  method, and there are 9 filter models, two LFOs, a mod envelope and eight mod slots. Drive, crusher, lossy-codec and vinyl stages
+  come after the voices. The repository also holds Grit In, an insert effect with Level, Thru and Send that sends a track's audio to
+  Grit. The README says Grit 0.5.0 was tried on an MPC Key 61 with MPC OS 3.11.0.12 and that no 64-bit MPC has been tried. Since
+  0.5.0 the releases also carry a Windows VST2 build that the release notes call untested in a DAW.
+status: active
+authors:
+  - name: GreasyCratez
+    url: https://github.com/GreasyCratez
+source: https://github.com/GreasyCratez/Grit
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright GreasyCratez, for both plug-ins. The README says the built-in samples are
+  synthesized by a script and contain no recordings, and that the repository holds no samples, ROMs, firmware or code
+  from the machines it imitates. It says the Ensoniq-style filter uses the pole arithmetic of MAME's es5506.cpp
+  (BSD-3-Clause) and that other values come from datasheets, schematics and MAME sources, with no code copied. Other
+  sources it lists are the libmd12 netlists (MIT), a published SP-12 modelling paper, facts only from the Mz950
+  project (its AGPL code is not used), the method of Mutable Instruments Rings (MIT, written from the description) and
+  published behaviour of a lossy-codec plug-in. Fonts are under the SIL OFL. Product names belong to their owners.
+homepage: https://greasy.wtf/cratez
+distribution: download
+requires_stock: MPC OS 3.10.1 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Either
+  install Grit and Grit In from the OpenMPC Plugin Manager, or copy the folders GreasyCratez - VST - Grit and
+  GreasyCratez - VST - Grit In from the releases' mpc-sdk zips into a folder named VST2 Plugins at the top of an MPC
+  drive and restart. Grit shows up as an instrument and Grit In among the insert effects. Delete the folders to remove
+  them. Grit writes samples and recordings to a Grit Samples folder on the drive where the plug-in sits, and the two
+  plug-ins pass audio between them in a small file under /dev/shm or /tmp. Grit cannot run on the MPC Sample. Grit In
+  runs there as a Knob FX on firmware 1.4.0 or later with Custom Plug-In Support on, but has nothing to send to
+  without Grit.
+brick_risk: false
+tags: [plug-in, sampler, lo-fi, emulator, wavetable, filter, polyphonic]
+image:
+  url: https://raw.githubusercontent.com/GreasyCratez/Grit/main/docs/screenshots/grit.png
+  alt: >-
+    Grit's main page with a sample waveform, Machine and Filter menus and filter type buttons, beside columns
+    of knobs for sample, filter, grit and amp settings
+  credit: GreasyCratez
+  source_url: https://github.com/GreasyCratez/Grit#readme
+  first_party: true
+versions:
+  - version: v0.5.0
+    date: 2026-12-23
+    url: https://github.com/GreasyCratez/Grit/releases/tag/grit-v0.5.0
+    notes: >-
+      Rebuilds the sampler engine and panel, adds Record Gain, Record Speed, new outputs and four programs, and adds a separate, untested Windows VST2 download. Older projects sound a little brighter and cleaner.
+  - version: v0.3.4
+    date: 2026-12-21
+    url: https://github.com/GreasyCratez/Grit/releases/tag/grit-v0.3.4
+    notes: Adds a Sounds mode tile and a Track Edit icon; sound and parameters unchanged.
+  - version: v0.3.3
+    date: 2026-12-17
+    url: https://github.com/GreasyCratez/Grit/releases/tag/grit-v0.3.3
+    notes: Pan offsets fix six programs that leaned left.
+  - version: v0.3.2
+    date: 2026-12-14
+    url: https://github.com/GreasyCratez/Grit/releases/tag/grit-v0.3.2
+    notes: Choosing a preset now moves the on-screen knobs to its values; sound unchanged.
+  - version: v0.3.0
+    date: 2026-12-05
+    url: https://github.com/GreasyCratez/Grit/releases/tag/grit-v0.3.0
+    notes: Release with 32-bit, 64-bit and SDK-folder archives; the README adds a Morph blend and 337 parameters.

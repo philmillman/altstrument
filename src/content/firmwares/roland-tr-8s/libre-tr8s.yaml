@@ -8,9 +8,9 @@ description: >-
   and the panel sub-CPU, written from the author's own analysis of a firmware file the reader downloads. The code includes
   Python and Rust readers for the backup and pattern container formats, an update-container unpack and repack tool, a SysEx
   helper, and a Unicorn-based emulator that runs parts of the firmware's own code offline. A byte-exact repack of an unchanged
-  update file and a four-byte data change that opened a hidden debug menu on a real unit are reported. Running the author's own
-  code on the unit is still in progress, the patching and device folders hold only a README, and the DSP that makes the
-  sound cannot be replaced. Each change is meant to pass the emulator before it reaches hardware.
+  update file and a four-byte data change that opened a hidden debug menu on a real unit are reported. The first release, usbdiag 0.6, is a flashable image of the
+  author's own code that makes the unit appear as a USB-MIDI device for diagnostics and read-only dumps; the patching and
+  device folders still hold only a README, and the DSP that makes the sound cannot be replaced. Each change is meant to pass the emulator before it reaches hardware.
 status: active
 authors:
   - name: Marek Stodolny
@@ -23,62 +23,19 @@ license_notes: >-
   (src/device and src/patching) is MPL-2.0 and documentation is CC-BY-SA-4.0, with the texts in LICENSES/. The repository
   contains no Roland firmware, samples or disassembly; its .gitignore blocks them and a publishing policy forbids them.
 homepage: https://marekstodolny.github.io/libre-tr8s/
-distribution: source-only
+distribution: download
 requires_stock: Roland's update file, supplied by you (the emulator profile targets v3.00)
 install_notes: >-
-  Download the update file from Roland yourself, place it under artifacts/src and follow QUICKSTART.md to verify its checksum
-  and build the tools. Nothing here writes to a unit yet apart from the author's own tests, and no patched image is published.
-  The README says a unit is recoverable to stock through Roland's normal firmware-update path, so keep an unmodified update
-  file.
+  For the tools, download the update file from Roland yourself, place it under artifacts/src and follow QUICKSTART.md to
+  verify its checksum and build them. The release also carries usbdiag-v0.6.0-635b523.bin, an image of the author's own code
+  with no Roland code in it; check it against SHA256SUMS and flash it through the unit's normal update path (SD card out,
+  hold SHIFT at power-on, connect USB, copy the file as TR8S_UP.BIN). No tool in the repository does the flashing. The default
+  build is limited to RAM writes. The README says a unit is recoverable to stock through Roland's normal firmware-update path,
+  so keep an unmodified update file.
 brick_risk: false
 tags: [research, reverse-engineering, emulator, sysex, python, rust, patcher]
 versions:
-  - version: main @ f92b3c6
-    date: 2026-12-11
-    url: https://github.com/marekstodolny/libre-tr8s/commit/f92b3c6b9505b6cba65bfdba503386a7efa61d43
-    notes: >-
-      No tagged releases; this is the latest commit, a merge. Since the previous entry the commits add a policy that instruction encodings and addresses may be published but Roland's programs may not, tabulate the DSP word encodings and move a multicore census tool into src/analysis.
-  - version: main @ 3ee17dd
-    date: 2026-12-11
-    url: https://github.com/marekstodolny/libre-tr8s/commit/3ee17dde73876801e00872937ca640772dc3bbfb
-    notes: >-
-      No tagged releases; this is the latest commit, a merge. Since the previous entry the commits rewrite and fact-check the DSP voice-framework and instruction-set documentation and redraw its diagrams in Mermaid; no code change is described.
-  - version: main @ 0fa6e7f
-    date: 2026-12-09
-    url: https://github.com/marekstodolny/libre-tr8s/commit/0fa6e7f9e3b1cba71db2073c75721f646b53ca1f
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits add runtime-indexed memory and a wavetable oscillator voice to the DSP framework, packing of two operations per unit, a rejection of multi-bank indexed memory instead of a wrong build, and a dedicated DSP documentation section with credit to the earlier reverse-engineering work.
-  - version: main @ 83174c6
-    date: 2026-12-09
-    url: https://github.com/marekstodolny/libre-tr8s/commit/83174c6f062b32b412b0b9f2e72ebea1122ae15e
-    notes: >-
-      Since the previous entry the commits extend the Python DSP voice framework with a block library (delay, filters, biquad with coefficient design, FIR), a graph compiler, register spilling and denser microcode packing, plus a how-to for writing a voice.
-  - version: main @ 60d5881
-    date: 2026-12-08
-    url: https://github.com/marekstodolny/libre-tr8s/commit/60d588199adfc010c68b62b4e6c2e972a83aa46a
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits add a DSP voice framework in Python (codec, primitives, IR, scheduler, assembler and a bit-exact emulator that renders a sine voice), arithmetic primitives confirmed against the hardware, and roadmap notes.
-  - version: main @ 69714b4
-    date: 2026-12-07
-    url: https://github.com/marekstodolny/libre-tr8s/commit/69714b4
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits are research notes: the DSP load route and what the second core does, a roadmap and a reframed statement of how far image editing can go, plus small fixes to the analysis scripts.
-  - version: main @ a3bb06a
-    date: 2026-12-04
-    url: https://github.com/marekstodolny/libre-tr8s/commit/a3bb06a3b65db5f30fe4e6b0478a64ab54fc1710
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits are research notes: a wider map of the chip's common peripherals, a note that a second ARM module carries DSP payloads, and a description of the file-I/O layer.
-  - version: main @ 211e211
-    date: 2026-12-04
-    url: https://github.com/marekstodolny/libre-tr8s/commit/211e211e632582648cf403de22571426a0cff832
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits are research notes and agent tooling, among them the boot copy and start-up chain, interrupt dispatch, a page of similar Roland reverse-engineering projects and an open question on where the DSP microcode lives.
-  - version: main @ e87229a
-    date: 2026-12-04
-    url: https://github.com/marekstodolny/libre-tr8s/commit/e87229a96d8a642e977e485084c8b21253818533
-    notes: >-
-      No tagged releases; this is the latest commit. Since the previous entry the commits are research tooling and notes, among them a symbol store for address observations and a note that the app's only runtime integrity check targets the 0x10000000 store.
-  - version: main @ fc82dab
-    date: 2026-12-03
-    url: https://github.com/marekstodolny/libre-tr8s/commit/fc82dab387195ae6cfde2567541539f7f2b922b1
-    notes: No tagged releases; this is the latest commit.
+  - version: usbdiag-v0.6.0
+    date: 2026-12-21
+    url: https://github.com/marekstodolny/libre-tr8s/releases/tag/usbdiag-v0.6.0
+    notes: First release and first flashable image, a standalone diagnostic and dumper firmware for the TR-8S made only of the author's own code. It appears as a USB-MIDI device and offers diagnostics, read-only dumps of the stored data and a passive listener on the panel input. Writes are limited to RAM in this build.

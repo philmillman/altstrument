@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: Tiny Waves
+summary: >-
+  Side-scrolling flight game for the FM-1 with an adaptive synthesized score, six bird characters with their own calls, and the 27 keys playable as a pentatonic keyboard that follows the backing chords.
+description: >-
+  A bird glides over a rolling sea that the player dives into and releases at the bottom of each wave, a game in the style of Tiny Wings. Sprint mode lasts 60 seconds and scores distance, notes and landings, and Free mode has no timer. Four soundtracks (Bloom, Tidal, Ember and Orbit) follow the changing scenery through seven arrangements, and the tempo, bass and a high part respond to speed, height and clean landings. The piano keys play a pentatonic scale based on the current chord, up to six notes at once, and the key LEDs show the flight and the melody. USB MIDI notes 53 to 79 play the same keyboard in the RemoteFM1 build. Birds, scenery and sounds are drawn and synthesized by the code, with no samples or imported graphics. Board support and build scripts are adapted from the author's Simurgh. A browser player and a RemoteFM1 module are included with the release. The README says v1.0.0 was installed on a physical FM-1 and that v1.1.0 was checked offline only.
+status: active
+authors:
+- name: du-song
+  url: https://github.com/du-song
+source: https://github.com/du-song/fm1-tinywaves
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  AGPL-3.0-only covers the game, preview and rendering code. The board support files (bsp/, src/device.c, src/app.ld) are MPL-2.0, adapted from felucca-bsp; the build tools tools/lz4blk.py and tools/package.py stay GPL-3.0-only from Felucca; firmware packages include three Apache-2.0 JieLi AC79 SDK files. CREDITS.md says the landscapes, sprites, calls and music are original and procedural.
+homepage: https://github.com/du-song/fm1-tinywaves#readme
+distribution: download
+install_notes: >-
+  Download tiny-waves.fwsc and SHA256SUMS from the release, check the hash, and install the package with an FM-1 updater that supports custom firmware. The package identity is FM-1_740004. It keeps scores and settings in RAM only and cannot read projects or samples from other firmware, so back up the whole unit first. The release page also offers Tiny-Waves.html, an offline browser player, and a RemoteFM1 module (.rfm1) that needs no hardware. To go back, install your known working package or M-VAVE's V15 with the same updater; the author tested installing and returning on a unit with v1.0.0.
+brick_risk: false
+tags: [game, ambient, generative, synth-engine, chords, emulator, web]
+image:
+  url: https://raw.githubusercontent.com/du-song/fm1-tinywaves/main/doc/media/scenes.png
+  alt: Six pixel-art screens of Tiny Waves, from a title screen with a puffin on a sea at sunrise to flights past green islands, snowy peaks, a volcanic sunset and northern lights
+  credit: du-song
+  source_url: https://github.com/du-song/fm1-tinywaves#readme
+  first_party: true
+versions:
+- version: 1.1.0
+  date: 2026-12-21
+  url: https://github.com/du-song/fm1-tinywaves/releases/tag/v1.1.0
+  notes: Adds a golden wake on clean landings with terns by day and a constellation at night, redraws the birds and title, and sends only changed parts of the screen, about 28 percent of the earlier data volume in a replay. Hardware checks of this version are not done.
+- version: 1.0.1
+  date: 2026-12-21
+  url: https://github.com/du-song/fm1-tinywaves/releases/tag/v1.0.1
+  notes: Adds the RemoteFM1 module; the firmware package, browser player and bundle are identical to 1.0.0.
+- version: 1.0.0
+  date: 2026-12-20
+  url: https://github.com/du-song/fm1-tinywaves/releases/tag/v1.0.0
+  notes: First release, with seven coastal scenes, six birds, four soundtracks and the playable keyboard; the author installed it on a physical FM-1 and went back.

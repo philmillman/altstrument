@@ -145,9 +145,11 @@ import { BOT_USER_AGENT, CONTACT_EMAIL, REPO_URL, REQUEST_PATH } from '@/lib/con
 
     <section aria-labelledby="api">
       <h2 id="api">Data and API</h2>
-      <p>The whole catalog is available as static files, rebuilt on every change:</p>
+      <p>The whole catalog is available as files, rebuilt on every change:</p>
       <ul class="mt-2 list-disc pl-5">
-        <li><a href="/api/catalog.json">/api/catalog.json</a>: every manufacturer, device, firmware and version as JSON. An entry that targets several devices is listed under each of them with the same <code>id</code>, and its <code>also_devices</code> names the others.</li>
+        <li><a href="/api/devices.json">/api/devices.json</a>: every manufacturer and device as JSON, without entries. Each device's <code>data_url</code> points to its own file.</li>
+        <li><code>/api/devices/&lt;id&gt;.json</code>: one device with its firmware, tools and versions, for example <a href="/api/devices/m-vave-smk-37.json">/api/devices/m-vave-smk-37.json</a></li>
+        <li><a href="/api/catalog.json">/api/catalog.json</a>: every manufacturer, device, firmware and version in one large file. Use the per-device files if you don't need all of it. An entry that targets several devices is listed under each of them with the same <code>id</code>, and its <code>also_devices</code> names the others.</li>
         <li><a href="/api/stats.json">/api/stats.json</a>: device, firmware and tool counts</li>
         <li><a href="/feed.xml">/feed.xml</a>: RSS feed of the most recent dated versions</li>
         <li><a href="/sitemap-index.xml">/sitemap-index.xml</a>: every page on the site</li>

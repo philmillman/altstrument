@@ -1,0 +1,54 @@
+device: m-vave-fm-1
+name: Haze
+summary: >-
+  Unofficial copy of Demake with sequence lengths in multiples of 4 and 6 for 3/4 timing, a metronome while recording, a
+  bank of the author's own longer samples with a script to build your own, and USB output at full volume.
+description: >-
+  A copy of the Demake source (not a GitHub fork) with a handful of changes made between 2026-12-15 and 2026-12-20. The
+  README lists four: sequence lengths in multiples of 4 and 6, which allows 3/4 timing, a metronome during recording, a
+  new sample bank of longer sounds built by tools/gen_mysamples.py from a mysamples folder, and USB output at full volume.
+  The script cuts, loops and encodes WAV files into the firmware's sample header, so the bank can be replaced by your own
+  recordings; the bank committed in the repository is the author's, with no source or licence stated for the recordings.
+  The rest of the README, the web player and the committed web/firmware packages are Demake's own, so the install page
+  and release it mentions belong to Demake, not to Haze. The README says to use it at your own risk and that Demake is
+  known to crash on some units. Commits on 2026-12-21 change the screen colours and title font. The repository has no releases or tags and was created on 2026-12-20.
+status: active
+authors:
+- name: jsmonzani
+  url: https://github.com/jsmonzani
+source: https://github.com/jsmonzani/haze-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text, which is Demake's, and the README of the original says the project is
+  GPL-3.0-only. Notices for Felucca and the Geist and Terminus fonts are kept in LICENSES. The bundled sample recordings
+  have no stated licence.
+based_on: m-vave-fm-1/demake
+distribution: source-only
+install_notes: >-
+  No Haze package is published. Build it as Demake is built, with tools/fm1/build.py (Python and the JieLi toolchain), and
+  install the resulting .fwsc with an FM-1 updater. It carries Demake's update loader and identity FM-1_969, so it
+  installs over and is replaced by other firmware as Demake is. Like Demake it saves songs and sounds in the FM-1's data
+  area at 0xB0000 to 0xC0000, where other firmware may also keep data. Holding OCT- while switching on starts the update
+  loader and waits for a package over USB.
+brick_risk: false
+tags: [sampler, sequencer, synth-engine, fx, fork]
+versions:
+- version: "main @ 10a1758"
+  date: 2026-12-25
+  url: https://github.com/jsmonzani/haze-fm1/commit/10a17581306ee3057a8f0e510b04acf492ca17b8
+  notes: "No tagged releases; this is the latest commit. Since the previous row the commits adjust the drum kits and samples, enlarge the track display and drop the holo effect from numbers changed with the knobs."
+- version: main @ 0071bc1
+  date: 2026-12-24
+  url: https://github.com/jsmonzani/haze-fm1/commit/0071bc190883bd33175d9c822480c7978473d96e
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row the commits add drum kit
+    samples to the built-in bank and remove a font to save space.
+- version: main @ 78df0c1
+  date: 2026-12-21
+  url: https://github.com/jsmonzani/haze-fm1/commit/78df0c1cbf2eaef66a962e2096cbb2c0ad6dd958
+  notes: "No tagged releases; this is the latest commit. Since the previous row the commits change the screen colours and title font and adjust the sample bank."
+- version: main @ a529488
+  date: 2026-12-20
+  url: https://github.com/jsmonzani/haze-fm1/commit/a5294885edbe5fd61de614bb82b107c15ba2dab7
+  notes: No tagged releases; this is the latest commit.

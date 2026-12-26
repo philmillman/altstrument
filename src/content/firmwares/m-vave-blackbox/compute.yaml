@@ -1,21 +1,27 @@
 device: m-vave-blackbox
 name: COMPUTE
 summary: >-
-  Alpha replacement firmware for the Blackbox with a low-latency 48 kHz engine, over 110 hot-loadable LLFX effect modules,
-  40 presets with four scenes each, a browser Migration Tool and editor, and an LLFX SDK.
+  Alpha replacement firmware for the Blackbox with a low-latency 48 kHz engine, over 120 hot-loadable LLFX effect modules, serial
+  or split signal paths, 40 presets with four scenes each, a browser Migration Tool and editor, and an LLFX SDK.
 description: >-
-  The engine routes audio through a serial chain of up to 16 slots or a two-slot parallel route, and loads each effect as
-  a native LLFX module that can be installed, updated or removed without reflashing the firmware. The module catalog has
-  over 110 entries and a 29-module Basic Pack, among them amp, drive, pitch, glitch, granular, spectral resynthesis,
-  reverb and cabinet effects, plus an experimental Neural Amp Modeler player for A2-Lite captures. A unified library
-  store gives 540 KiB of on-device space for up to 144 modules, NAM captures, impulse responses and micro presets on both
-  hardware layouts, and a module can optionally run analysis or synthesis on the chip's second core. Presets and scenes
-  are recalled from the footswitches or MIDI, and the six panel keys jump straight to chain slots. A redesigned,
-  responsive browser editor and a Copilot performance view work over Web MIDI, and the README reports 0.792 ms analog
-  input-to-output latency from one preliminary measurement with three effects. The repository includes the LLFX SDK,
-  module sources, a two-core emulator and tests. The README calls the 0.5.0 build, now 0.5.0-blefix, a development preview: NAM playback, MIDI
-  and USB Audio under load, BLE pairing and firmware recovery still need hardware qualification. It carries code from
-  OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed in NOTICE.md, and says it is not an M-VAVE product.
+  The engine routes audio through up to 16 slots, in series or split into two parallel paths, and loads each effect as a
+  native LLFX module that can be installed, updated or removed without reflashing the firmware. The module catalog has
+  127 modules and an optional Basic Pack of 48, among them amp, drive, pitch, glitch, granular, spectral resynthesis,
+  reverb and cabinet effects, plus an experimental Neural Amp Modeler player for A2-Lite captures. Several drive, amp
+  and modulation modules are adjustable models fitted to circuit diagrams and measurements of real gear: the author's
+  one-off Ampere Distortion pedal, the OD1 channel of a Marshall JVM, a hand-built bucket-brigade chorus whose delay
+  sweep and treble loss were measured over a full cycle, a modified Timmy and a Red Llama. A unified library store gives
+  540 KiB of on-device space for modules, NAM captures, impulse responses and micro presets, and a module can run
+  analysis or synthesis on the chip's second core. Presets and scenes are recalled from the footswitches or MIDI. Since
+  0.7.0 global MIDI commands select scenes and presets, tap the tempo and open the tuner, each preset holds eight MIDI
+  assignments with ranges, and single effects can take a foot control number. There is a global master EQ and no factory
+  preset bank yet. A browser editor and a Copilot performance view work over Web MIDI, a demo editor runs without a
+  pedal, and a separate Chocolate Editor sets up the M-VAVE Chocolate Plus footswitch. The README reports 0.792 ms
+  analog input-to-output latency from a preliminary measurement with three effects. The repository includes the LLFX
+  SDK, module sources, a two-core emulator and tests. The README gives 0.8.3-fix as the current release but calls
+  COMPUTE a development preview: NAM playback, MIDI and USB Audio under load, BLE pairing and firmware recovery still
+  need hardware qualification. It carries code from OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed
+  in NOTICE.md, and says it is not an M-VAVE product.
 status: active
 authors:
   - name: Alex Knip
@@ -42,7 +48,7 @@ install_notes: >-
   factory V20 or V23, fetching the M-VAVE package from its original source rather than bundling it. Restore Stock can
   also move a pedal between the V20 and V23 boot layouts; the README reports both directions verified on the author's
   pedal without an earlier backup, but warns that this step is not power-loss safe and that no backup helps if a damaged
-  bootloader no longer exposes MIDI or the ROM. An interrupted COMPUTE update is finished by reconnecting and resuming
+  bootloader no longer exposes MIDI or the ROM. For an update that keeps user data, leave Clean install off and clear Install basic modules. An interrupted COMPUTE update is finished by reconnecting and resuming
   with the matching package. The repository also documents an engineering USB ROM recovery, whose entry after damage to
   the boot area is marked untested. Going from COMPUTE straight to OpenPocket is not supported; restore stock V20 first.
 brick_risk: false
@@ -54,11 +60,47 @@ image:
   source_url: https://github.com/alexknip-volgastimme/compute-blackbox#readme
   first_party: true
 versions:
+  - version: main @ 8e0d913
+    date: 2026-12-26
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/8e0d9132c2656d2af25e29b37d28275c2c64106b
+    notes: >-
+      The latest commit; 0.8.3-fix is now the current build, with 0.8.4-dma and 0.8.5-lib6-proxy offered as trials,
+      none with a GitHub release. It separates footswitch navigation from effect holds. The module library adds HARD
+      GATE, MULTIGATE, CRUNCH 88, several amp drives and CABINET v5, and withdraws DOUBLETRACK for now.
+  - version: main @ 1afa10d
+    date: 2026-12-25
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/1afa10d139897e111a7505656a09a32aa4b09f83
+    notes: The latest commit; 0.8.1 is still the recommended build, and 0.8.2-dma is offered as an opt-in adaptive DMA experiment, neither with a GitHub release. The module library adds amp, drive and fuzz models, ENV SHAPER, DOUBLETRACK, H910, TRANSPOSE v2 and FRAMERATE, and the Sound Editor gets fixes for its controls over USB.
+  - version: main @ 2f843fc
+    date: 2026-12-24
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/2f843fc288d6b9ac37454ac79c4741e46f0fdbbf
+    notes: >-
+      The latest commit; 0.8.1 is offered by the installer as the recommended build, without a GitHub release. It supports LLFX UI 3 menus, and the 0.8.0-alpha line restores two-stage bypass and Replace FX; the library adds QUADRAMASCHINE and PV52 amp and distortion modules, and the Sound Editor needs 0.8.0-alpha or newer.
+  - version: main @ 0a54b1d
+    date: 2026-12-23
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/0a54b1d2064721a0cf2577763a3b41bd530a77e5
+    notes: >-
+      The latest commit; 0.7.9 is offered by the installer as the recommended build, without a GitHub release. It lets preset recall free the outgoing chain's memory in a muted transition and adds recall diagnostics over Bluetooth, and replaces 0.7.8, which was withdrawn. The module library also gains spring and reverb effects, new delays and a Blues Driver model.
+  - version: main @ c98ae53
+    date: 2026-12-22
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/c98ae534679f7e1017bca7073468d180c8bb8027
+    notes: >-
+      The latest commit; 0.7.5 to 0.7.7 are offered by the installer without GitHub releases. 0.7.6 is the recommended build and adds Bluetooth radio calibration; 0.7.5 shows four scene squares and a mark for unsaved edits; 0.7.7-memory is experimental and not yet tested on a pedal.
+  - version: 0.7.4
+    date: 2026-12-21
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/releases/tag/0.7.4
+    notes: >-
+      Pre-release, a development preview. Recall Scene chooses between always scene A and the last scene used for each preset, Live FSW can switch with a BLE MIDI connection, and smaller LCD font storage frees application space. An update that keeps LIB5 needs no clean install; BLE reconnection and sustained audio were still untested.
+  - version: main @ 55962f9
+    date: 2026-12-21
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/55962f9cd5f950a4ff14fab9362a53f1579c56e5
+    notes: >-
+      The latest commit; the firmware builds are published through the installer and the repository rather than as GitHub releases, and COMPUTE 0.7.2 is the recommended one for Legacy and Modern pedals. Since 0.5.1-memory the commits publish 0.5.2 with new DMA handling, split and merge routing (0.6.1), a reworked chain screen (0.6.3), global MIDI commands, expression ranges and per-effect foot control (0.7.0), a USB audio fix (0.7.1) and scrolling MIDI lists (0.7.2). New modules include measured models of the Ampere Distortion, Tommy OD, JVM OD1 and a BBD chorus, along with PLATFORM, MEGADRIVE, CABINET and MIC PRE. Older firmware may reject presets that use the new routes or MIDI assignments, so back up first.
   - version: 0.5.1-memory
     date: 2026-12-18
     url: https://github.com/alexknip-volgastimme/compute-blackbox/releases/tag/0.5.1-memory
     notes: >-
-      Pre-release and the first GitHub release, an experimental build for hardware testing made on 0.5.0-blefix for Legacy and Modern Black Boxes. The release notes, in Russian, keep 0.5.0-blefix as the recommended version and say moving to or from its LIB5 library needs a Clean Install, which removes user modules, NAM, IR, LLP and micro presets. The packages are in the repository, not attached to the release. The rows below it are earlier commits; the repository head has moved on without a further release.
+      Pre-release and the first GitHub release, an experimental build for hardware testing made on 0.5.0-blefix for Legacy and Modern Black Boxes. The release notes, in Russian, keep 0.5.0-blefix as the recommended version and say moving to or from its LIB5 library needs a Clean Install, which removes user modules, NAM, IR, LLP and micro presets. The packages are in the repository, not attached to the release. The rows below it are earlier commits.
   - version: main @ abd766b
     date: 2026-12-17
     url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/abd766bfa3127f7ac91224ee9578cdd8afa266fe

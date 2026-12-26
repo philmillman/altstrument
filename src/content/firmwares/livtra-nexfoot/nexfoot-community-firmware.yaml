@@ -1,0 +1,33 @@
+device: livtra-nexfoot
+kind: firmware
+name: Nexfoot community firmware
+summary: >-
+  Livtra's published community firmware for the NEXFOOT, with its source, device SDK, widget API, build tools and USB
+  updater.
+description: >-
+  The firmware handles USB and Bluetooth MIDI, presets and the on-screen display. The repository adds a widget API for
+  building display pages, a Python SDK for DAW integrations, the SysEx protocol used by editors and the source of the
+  protected recovery boot. It builds a .nexfoot package with the JieLi q32s toolchain. It is a community build under
+  version 1.0.1-community, not the signed package Livtra ships, and no compiled release is published.
+status: active
+authors:
+  - name: Livtra
+    url: https://github.com/LIVTRA-Audio
+source: https://github.com/LIVTRA-Audio/Nexfoot
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  Built on the JieLi AC63 Bluetooth SDK and fw-Bootloader, both Apache-2.0; other dependencies keep their own terms.
+distribution: source-only
+install_notes: >-
+  Build the package, hold the power button for two seconds at startup to enter UBOOT, run the community updater in its
+  preflight mode, then repeat with --yes. The updater saves a backup first and leaves the recovery boot in the first
+  8 KB alone, so an interrupted update can be retried from UBOOT. The project says the updater still needs hardware
+  qualification for general use, and that a build writing below the application area can destroy recovery.
+brick_risk: false
+tags: [official, midi, controller, usb-midi, ble-midi, sdk]
+versions:
+  - version: main @ de56777
+    date: 2026-11-27
+    url: https://github.com/LIVTRA-Audio/Nexfoot/commit/de56777
+    notes: No tagged releases; this is the latest commit. The commit names it community firmware 1.0.1.

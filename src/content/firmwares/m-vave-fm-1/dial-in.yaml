@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: DIAL-IN
+summary: >-
+  Sound-design trainer for the FM-1: it plays a target sound and you match it with the knobs, then check. Sixteen challenges in four chapters (basics, cutoff, resonance, envelope) with hints and stars, plus a free-play synth. Untested on hardware.
+description: >-
+  Each challenge brings in one control: waveform, filter cutoff, resonance or the envelope, with later ones mixing them. The keys play either the TARGET or YOURS, the knobs set the challenge's controls, and PLAY runs a short demo of both. REC checks the match. A pass gives three, two or one stars by attempt, and a miss shows each control as yours against the target, marks the wrong ones and says which way to go, such as too dark or rings too long. The first challenges of a chapter show values as bars and later ones are by ear only. A challenge is one row in the lessons file, so the course can be edited. The teaching synth is one oscillator (sine, triangle, saw or square, the last two band-limited), a resonant low-pass filter and an ADSR, in integer maths. ARP opens free play on the whole synth. Notes, pitch bend, sustain and CC 7 arrive over USB or TRS MIDI, and progress and the free-play patch are kept in flash under their own store tag. It grew from Khoomei and runs on Dinghy. The README says it builds and passes the host tests but has not been played on a real FM-1, and the installer page says the same.
+status: active
+authors:
+- name: chughes87
+  url: https://github.com/chughes87
+source: https://github.com/chughes87/synth-tutor-fm1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSING.md state GPL-3.0-only and the LICENSE file is the GPL-3.0 text. LICENSING.md keeps the upstream notices and lists the screen mirror (MIT), the Terminus font (SIL OFL 1.1) and a Freeverb-derived reverb file that is not built in yet. The JieLi SDK files are read from the builder's own checkout. The committed package is the project's own build, not a stock M-VAVE image.
+homepage: https://chughes87.github.io/synth-tutor-fm1/install/
+based_on: m-vave-fm-1/khoomei
+distribution: browser-installer
+install_notes: >-
+  Open the installer page in Chrome or Edge with the FM-1 connected by USB, or run tools/fm1_install.py on the package, docs/install/dialin.fwsc in the repository. The README calls it a first build that is not released yet, so there is no GitHub release or tag. The release workflow builds SMK-37 packages as well when a version tag is pushed, but none exists, so this entry covers the FM-1 only. The README warns that installing firmware is at your own risk and says to hold OCT- while switching on for the USB rescue, where another build can be installed; the installer page also points to the Firmware Hub's rescue tools for a unit that shows only a WL82 UBOOT1.00 disk. The README says it has not been played on a real FM-1.
+brick_risk: false
+tags: [ear-training, synth-engine, filter, utility, game, midi, usb-midi, experimental]
+image:
+  url: https://raw.githubusercontent.com/chughes87/synth-tutor-fm1/main/docs/screen.png
+  alt: "DIAL-IN screen: BASICS 2/16, the challenge SHAPES with the hint sine is pure, saw is buzzy, K1 WAVE SAW, and PASSED with three stars"
+  credit: chughes87
+  source_url: https://github.com/chughes87/synth-tutor-fm1
+  first_party: true
+versions:
+- version: main @ 0a07b5a
+  date: 2026-12-19
+  url: https://github.com/chughes87/synth-tutor-fm1/commit/0a07b5af75d81984b917c27813bd3a773206aa05
+  notes: No tagged releases; this is the latest commit.

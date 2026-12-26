@@ -1,0 +1,43 @@
+device: noise-engineering-gamut-repetitor
+name: open-gamut
+kind: tool
+summary: >-
+  Noise Engineering's open-source framework for writing custom Gamut Repetitor firmware, with a hardware access layer, two example firmwares and Node.js build, flash and debug scripts.
+description: >-
+  Published by Noise Engineering, the module's maker, alongside equivalent frameworks for the Univer Inter, Legio and Versio. It is a narrow extract of the company's
+  internal embedded library, lacerti, and holds a bare-metal hardware layer and scripts that download the ARM GCC toolchain, build, flash over
+  USB and stream a debug log over USB without a probe. Two example firmwares are included: chords builds four-note chords from a scale, with
+  the voicing, inversion and stacking on the knobs and switches, and ringing is a sequencer for English change ringing with 3 to 12 bells
+  and the Stedman, Plain Bob and Grandsire methods. It does not contain the Gamut Repetitor's own firmware. The repository also carries instruction files for coding agents.
+status: active
+authors:
+  - name: Noise Engineering
+    url: https://noiseengineering.us
+source: https://github.com/noiseeng/open-gamut
+source_status: open
+license: MIT
+license_notes: >-
+  Per LICENSE.md, copyright 2019-2026 Noise Engineering.
+community:
+  - label: Noise Engineering Discord
+    url: https://discord.gg/QZsTDJGnmD
+distribution: source-only
+install_notes: >-
+  Needs Node 24 or newer. Fork and clone the repository, run npm i and npm run setup to fetch the toolchain, then npm run build
+  and npm run flash -- chords (or ringing). For the first flash, or when a firmware has stopped, power off and unplug the module, hold the small white button on the
+  back while connecting USB, and release it. On Windows the bootloader needs the WinUSB driver, installed with Zadig. A build replaces the module's
+  own firmware and its saved settings; the original firmware can be put back at any time from Noise Engineering's firmware
+  page, but not the settings. Modifying the hardware or changing option bytes voids the warranty.
+brick_risk: false
+tags: [official, sdk, framework, cpp, stm32]
+image:
+  url: https://raw.githubusercontent.com/noiseeng/open-gamut/main/images/gamut.webp
+  alt: Black Gamut Repetitor panel drawing with four knobs, three switches, a reset button and four rows of five jacks
+  credit: Noise Engineering
+  source_url: https://github.com/noiseeng/open-gamut#readme
+  first_party: true
+versions:
+  - version: main @ 265aed9
+    date: 2026-12-15
+    url: https://github.com/noiseeng/open-gamut/commit/265aed9
+    notes: No tagged releases; this is the latest commit, which adds start, stop, window and tower controls to the ringing example. The framework was first published on 2026-12-08.

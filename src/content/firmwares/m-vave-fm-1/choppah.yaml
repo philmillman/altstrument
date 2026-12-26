@@ -1,32 +1,26 @@
 device: m-vave-fm-1
 name: CHOPPAH
 summary: >-
-  Breakbeat chopper for the FM-1: eight classic breaks cut into sixteen slices, effect pads, 16 step-sequenced
-  patterns, a pattern generator, sixteen overlay effects, a four-slot master effects chain, MATHCORE scenes and
-  macros, and a DJ filter.
+  Breakbeat instrument for the FM-1: chops breaks into sixteen slices, layers loops and one-shots from sound packs,
+  adds a six-engine mono bass, records sessions of up to 128 bars and runs it all through effects on four buses.
 description: >-
-  Rights warning: since 0.13 the firmware's eight breaks are two-bar cuts of commercial records, among them The Winstons'
-  "Amen, Brother", James Brown's "Funky Drummer" and "Cold Sweat" and the Incredible Bongo Band's "Apache". The
-  repository's breaks folder says the rights belong to the labels and artists and that the owner chose to publish them.
-  Built on charlesvestal's fm1-base, with Felucca's board support code underneath. The ALGORITHM knob steps through the eight
-  breaks; versions up to 0.12 instead had seventeen, five played by a small drum synth and twelve recorded Amen loops. Holding
-  a slice loops it and the four knobs set its length, pitch, start and mode. The black-key pads cover rolls, reverse,
-  freeze, tape stop, gate, random, a filter throw and a dub delay. The generator rearranges the break as it plays, the
-  ARP key turns the white keys into sixteen overlay effects (dive, rise, radio, wah, crush, wobble, jet and others) that
-  sound while held up to 1.1, and from 1.2 leaves the white keys playing slices and makes each black key a held effect slot
-  from the FX library, four sounding at once, and the FX page holds a master chain of four slots in any order (filter, crunch, drive, punch,
-  flanger, ring modulator, tremolo, reverb, delay, EQ, tape saturation, multiband compressor and clipper), with further
-  effects per slice. From 0.60 each effect has MAIN, MORE and MOD parts, with extra knobs and a modulator, and a live
-  view, and MB COMP has a page of its own. Since 0.32 the firmware has 16 patterns with a step sequencer and recording: 32 break steps, plus
-  kick, snare and hat lanes of 16 steps each, with MIDI notes for the slices and drums, and from 1.2.1 MIDI notes 64 to 74 press the black-key pads. Up to 1.5.4 the kick is a four-layer
-  synthesized gabber kick and the snare and hat have their own design page; from 1.5.5 the kick, snare and hat lanes play the break's own hits and the synthesised drums and their MIXER faders are gone. From 1.5.5 EDIT is MATHCORE, with eleven ready scenes on the black keys and four macros (DENSITY, MATH, SPEED, CHAOS), and from 1.5.6 it brings in and leaves the loop on the next bar without stopping. A MIXER page sets the levels, and ENV is a
-  full-screen tap tempo with a metronome click. MIDI clock in and out and Bluetooth MIDI are included, as was Bluetooth
-  audio out to headphones or a speaker, which the README says ran 150 to 300 ms late and was for listening, until 1.5 removed it to make room for the split of two breaks in one loop. The README
-  calls it an early 0.x release: the looper and a song mode are next, and since 1.4 a web page sends breaks of your
-  own over USB, up to sixteen from 1.6 within about 344 KB of flash, listed ahead of the eight built in. Left alone, the screen runs a demo of animated scenes. Units sold since late 2026 carry a UC25HQ80 flash
-  chip instead of the Puya P25Q80, and from 0.69 the firmware accepts both. The 0.86 notes report an install on a real
-  FM-1 over the official V15 and over another firmware, with another firmware installing again afterwards. A browser
-  emulator and a manual are published on the project site.
+  Rights warning: the firmware's built-in breaks are cuts of commercial records, among them The Winstons' "Amen,
+  Brother", James Brown's "Funky Drummer" and the Incredible Bongo Band's "Apache", and the project's installer
+  adds a free Classic Breaks pack with more such cuts to an FM-1 that has no pack of its own. The repository's
+  breaks folder says the rights belong to the labels and artists and that the owner chose to publish them. Built on
+  charlesvestal's fm1-base, with Felucca's board support code underneath. Since 2.0 four breaks are built in (AMEN,
+  DRUMMER, THINK and APACHE). The split plays two breaks in one bar in five modes, pads cover rolls, glitch, half,
+  double and stretch speeds, tape stop with a scratch mode and random variations, and RESAMPLE keeps the pitch
+  across tempo changes. Packs made on the project site can carry breaks, loops, one-shots, a key map for the black
+  keys, effects, slice settings and patterns. EDIT plays a bass voice with SUB, 808, REESE, ACID, FM and FOLD
+  engines, SEQ records takes into a session of 128 bars that can be edited down to one hit, and six effects sit on
+  four buses that the break, bass, loops and shots can each use. USB audio, USB MIDI, Bluetooth MIDI, clock sync
+  and backup and restore of the unit from the browser are included. Updating from 1.6 starts the 16 patterns empty,
+  and the MATHCORE scenes of 1.5 and 1.6 are gone. Versions 0.13 to 1.6 had eight built-in breaks cut from records,
+  and versions up to 0.12 used a small drum synth and recorded Amen loops instead. The README says the 2.0
+  acceptance record on a physical unit is still open. Units sold since late 2026 carry a UC25HQ80 flash chip
+  instead of the Puya P25Q80, and from 0.69 the firmware accepts both. A browser emulator and a manual are
+  published on the project site.
 status: active
 authors:
 - name: Laurens Profittlich (profikid)
@@ -36,11 +30,10 @@ source_status: open
 license: MPL-2.0
 license_notes: >-
   MPL-2.0 (LICENSE). The ten classic breaks in breaks/classics/ are commercial recordings whose rights belong to the
-  labels and artists (breaks/README.md); the firmware has used eight of them since 0.13 and they are not covered by the
-  repository licence. The Amen loops in breaks/cw/ and breaks/huge/ are Cyberworm's collections from rhythm-lab.com, which
+  labels and artists (breaks/README.md); the firmware used eight of them from 0.13 to 1.6 and builds in four since 2.0, more are offered as a sound pack, and they are not covered by the repository licence. The Amen loops in breaks/cw/ and breaks/huge/ are Cyberworm's collections from rhythm-lab.com, which
   the collection's info file describes as royalty free; they were the firmware's breaks up to 0.12. No M-VAVE stock
   image is bundled.
-homepage: https://profikid.github.io/fm1-break-choppah/
+homepage: https://choppah.app/
 distribution: browser-installer
 requires_stock: M-VAVE stock firmware or another Felucca / fm1-base build; not FM1 Open
 install_notes: >-
@@ -57,6 +50,10 @@ image:
   source_url: https://github.com/profikid/fm1-break-choppah
   first_party: true
 versions:
+- version: "2.0"
+  date: 2026-12-25
+  url: https://github.com/profikid/fm1-break-choppah/releases/tag/v2.0
+  notes: A rework into a sample performance instrument with loop and one-shot packs, a six-engine bass, a 128-bar session recorder and six effects on four buses. Four breaks are built in. MATHCORE, FREEZE and the TAPE effect are removed, and the 16 patterns from 1.6 start empty.
 - version: '1.6'
   date: 2026-11-23
   url: https://github.com/profikid/fm1-break-choppah/releases/tag/v1.6

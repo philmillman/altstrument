@@ -1,0 +1,43 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: SMK-37 Elite emulator
+kind: tool
+summary: >-
+  Command-line emulator that runs SMK-37 Elite firmware packages unchanged on a computer, plays them, checks them against
+  scripted test cases and can stand in as the keyboard for a connected MC-420.
+description: >-
+  Derived from Joakim Eriksson's FM-1 emulator and extended for the SMK-37: its key matrix, encoders, faders, wheels,
+  pad colours, Bluetooth radio, flash behaviour, core write limits and boot through m-bootloader. Test cases drive the
+  controls and judge the sound, lights, screen and MIDI, and runs can add faults such as worn contacts, noise or lost
+  packets. It was built to prove the SMK-420 firmware before anyone flashes it. The documentation records for each part
+  how it is known and how sure it is. The Pro and MKE-P37 are the same keyboard under other names.
+status: active
+authors:
+- name: AnEntrypoint
+  url: https://github.com/AnEntrypoint
+source: https://github.com/AnEntrypoint/smk37-emulator
+source_status: open
+license: MIT
+license_notes: LICENSE is the MIT text of Joakim Eriksson's emulator. No firmware packages are committed.
+based_on: m-vave-fm-1/fm1-emu
+distribution: download
+install_notes: >-
+  Download smk37-x86_64.xz from the rolling tool release (Linux on x86-64, glibc 2.35 or newer), unpack it and run it
+  with a .fwsc package you supply. It writes nothing to a keyboard by being run this way.
+brick_risk: false
+tags: [emulator, testing, midi]
+versions:
+- version: main @ 4aae9c6
+  date: 2026-12-25
+  url: https://github.com/AnEntrypoint/smk37-emulator/commit/4aae9c6e29a1258a950f914e0fb47894c9427535
+  notes: >-
+    Changes to the randomized tests only.
+- version: "main @ b0ce1e8"
+  date: 2026-12-24
+  url: https://github.com/AnEntrypoint/smk37-emulator/commit/b0ce1e8b61e55d3d2dfebfe83670470fdaeb75db
+  notes: >-
+    Changes to the automated test runs, which shrink failing cases and plant a known press to prove each check.
+- version: main @ 5280961
+  date: 2026-12-24
+  url: https://github.com/AnEntrypoint/smk37-emulator/commit/5280961
+  notes: No versioned releases; this is the latest commit. CI rebuilds a rolling tool release from main.

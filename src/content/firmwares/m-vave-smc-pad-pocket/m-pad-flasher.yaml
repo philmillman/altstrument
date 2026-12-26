@@ -1,0 +1,52 @@
+device: m-vave-smc-pad-pocket
+also_devices: [m-vave-fm-1, m-vave-smk-37]
+name: M-Pad-Flasher
+kind: tool
+summary: >-
+  Fork of M-Flasher that adds whole-flash backup and restore for the SMC-PAD Pocket and the Donner Starrypad Mini, and
+  keeps M-Flasher's firmware tools for the FM-1 and SMK-37 Pro and Elite.
+description: >-
+  M-Pad-Flasher 1.0.0 is M-Flasher 0.13.0 with the two pads added. For the pads, which use a different chip (JieLi BR25 with
+  512 KiB of flash) and have no firmware packages, it reads all 128 sectors checked by the chip's CRC32 and writes a backup
+  back, factory firmware included. A backup from another pad leaves this pad's calibration and Bluetooth data alone. It reaches
+  download mode through a DOWNLOAD MODE button over USB MIDI, which needs Pocket Pad FM-1 1.3.0 or later on the pad, since the
+  factory firmware has neither a USB connection to the computer nor a download mode. Firmware itself is installed from Pocket Pad
+  FM-1's own page, and the backup ZIP that page saves can be restored as it is. For the FM-1, the Fame MiniFM and the SMK-37
+  Pro and Elite it keeps M-Flasher's backup, restore, firmware install and m-bootloader install. The release notes say download
+  mode, backup, a write and a restore were tested on a real pad of each kind.
+status: active
+authors:
+  - name: substatica
+    url: https://github.com/substatica
+  - name: Julius Vitkauskas (jvitkauskas)
+    url: https://github.com/jvitkauskas
+source: https://github.com/substatica/m-pad-flasher
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is the MIT text, with copyright lines for Julius Vitkauskas and substatica. Bundled files (data/NOTICE.md): m-bootloader
+  3.1 builds and M-Flasher flash loaders, byte-identical to the m-bootloader release, and the pad flash loaders built from
+  Pocket Pad FM-1, all MIT. No M-VAVE firmware is included.
+distribution: download
+requires_stock: SMC-PAD Pocket or Starrypad Mini running Pocket Pad FM-1 1.3.0 or later for pad support
+install_notes: >-
+  Releases have a Windows zip, a macOS dmg, .deb and .rpm packages and Linux tarballs for x86-64 and ARM64. The builds are
+  unsigned, so Windows and macOS ask for a manual approval at first start. It saves a backup before every write and checks
+  each one. As with M-Flasher, installing m-bootloader or firmware on an FM-1 or SMK-37 writes the flash. For a pad, install
+  Pocket Pad FM-1 from its page first and save the backup it offers; that backup is the only way back to the factory
+  firmware.
+brick_risk: true
+tags: [flasher, backup, loader, utility, fork]
+image:
+  url: https://raw.githubusercontent.com/substatica/m-pad-flasher/main/docs/screenshot.jpg
+  alt: >-
+    M-Flasher window with a green LCD panel reading FM-1 in USB download mode, four operation buttons for backup,
+    restore, firmware and bootloader, and a colour-coded flash map of 256 blocks
+  credit: Julius Vitkauskas
+  source_url: https://github.com/substatica/m-pad-flasher
+  first_party: true
+versions:
+  - version: 1.0.0
+    date: 2026-12-21
+    url: https://github.com/substatica/m-pad-flasher/releases/tag/v1.0.0
+    notes: First release; M-Flasher 0.13.0 plus SMC-PAD Pocket and Starrypad Mini backup and restore.

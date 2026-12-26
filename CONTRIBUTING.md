@@ -264,9 +264,14 @@ versions:
     notes: Adds MIDI clock sync.
   - version: 1.2.0
     url: https://github.com/janedoe/examplefw/releases/tag/v1.2.0
+
+# OPTIONAL. Defaults to []. Releases of the source repo left out of `versions`
+# on purpose, by tag: for example a release with no file for this device, in a
+# repo that several entries share. Say why in a comment. Not shown on the site.
+skip_releases: [v1.2.5]
 ```
 
-When you update an entry whose `source` is a GitHub repo, you don't need to type out new releases. The Release sync workflow runs `pnpm releases:sync` on the firmware files a change touches: it finds GitHub releases (or, for repos without releases, tags) newer than the entry's newest listed version and adds them at the top of `versions[]` with their date and URL. On a branch in this repository it commits the rows to the PR branch. For a PR from a fork it adds them after merge, with a follow-up PR from the bot, and comments on your PR only to say so and to name any entry it will leave alone. It follows the tag style the entry already uses: when your rows link tags with a component prefix, such as `king-ex65-v1.0.0`, only tags with that whole prefix count, so other components of a monorepo are left out and listed as skipped. It skips pre-releases unless the entry already lists one. It leaves an entry alone, and says why, when the top version is a `<branch> @ <sha>` commit or when it can't tell which releases are new. Rows you add by hand are fine too; it only adds what is missing. Add a `notes:` line in your own words if the release notes say something concrete. To run it locally before pushing: `pnpm releases:sync --base origin/main` reports, and `--write` edits the files.
+When you update an entry whose `source` is a GitHub repo, you don't need to type out new releases. The Release sync workflow runs `pnpm releases:sync` on the firmware files a change touches: it finds GitHub releases (or, for repos without releases, tags) newer than the entry's newest listed version and adds them at the top of `versions[]` with their date and URL. On a branch in this repository it commits the rows to the PR branch. For a PR from a fork it adds them after merge, with a follow-up PR from the bot, and comments on your PR only to say so and to name any entry it will leave alone. Other pushes to `main` are not checked, so run it locally before pushing there directly. It follows the tag style the entry already uses: when your rows link tags with a component prefix, such as `king-ex65-v1.0.0`, only tags with that whole prefix count, so other components of a monorepo are left out and listed as skipped. It skips pre-releases unless the entry already lists one. It leaves an entry alone, and says why, when the top version is a `<branch> @ <sha>` commit or when it can't tell which releases are new. To leave a release out for good, name its tag in `skip_releases`: neither this workflow nor the `/discover` sweep offers it again. `pnpm validate` fails when a release is in both `versions` and `skip_releases`. Rows you add by hand are fine too; it only adds what is missing. Add a `notes:` line in your own words if the release notes say something concrete. To run it locally before pushing: `pnpm releases:sync --base origin/main` reports, and `--write` edits the files.
 
 When a release brings its own first-party video, put it in `video` and move the previous one to the top of `videos`. See `m-vave-fm-1/mutable-dreams.yaml`. The same YouTube video may appear only once per entry, whatever the URL form. `pnpm validate` warns when a video's `version` is missing from `versions[]` or when `video` and `videos` are not in the same newest-first order as `versions[]`.
 
@@ -280,7 +285,7 @@ Write a single file when the same build and the same text apply to every device,
 
 Write a separate file per device when the entries differ: different builds or release lines, a different `requires_stock`, different install steps or wiring, or a summary that says something device-specific. Parasites for Clouds and for Warps, ChoralRoot for FM-1 and for SMK-37, and the DS and 3DS NitrousTracker entries are examples. `pnpm validate` warns when two files share a `source` and a `summary`, because that usually means one entry was copied instead of shared.
 
-When an existing copy is merged away, delete its file and add a `301` line to `public/_redirects` from its old URL to the remaining entry.
+When an existing copy is merged away, delete its file and add a `301` line to `public/_redirects` from its old URL to the remaining entry. When a removed project comes back under its old slug, take its line out again: a redirect wins over the page, so `pnpm validate` fails on a line that starts from an existing entry or device.
 
 ## Tools that run as firmware on another device
 
@@ -344,7 +349,7 @@ The served device lists it under Tools, and each `runs_on` device lists it under
 
 The validator warns when `source_status` is `open` and `license` is `unspecified`.
 
-Accepted values: `MIT`, `MIT-0`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `Apache-2.0`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`, `LGPL-2.1-only`, `LGPL-2.1-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `AGPL-3.0-only`, `AGPL-3.0-or-later`, `MPL-2.0`, `Unlicense`, `WTFPL`, `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-NC-4.0`, `CC-BY-NC-SA-4.0`, `CC-BY-SA-3.0`, `CC-BY-NC-SA-3.0`, `CERN-OHL-S-2.0`, `PolyForm-Noncommercial-1.0.0`, `Elastic-2.0`, `proprietary`, `unspecified`.
+Accepted values: `MIT`, `MIT-0`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `ISC`, `Apache-2.0`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`, `LGPL-2.1-only`, `LGPL-2.1-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `AGPL-3.0-only`, `AGPL-3.0-or-later`, `MPL-2.0`, `Unlicense`, `WTFPL`, `CC0-1.0`, `CC-BY-2.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-NC-4.0`, `CC-BY-NC-SA-4.0`, `CC-BY-SA-3.0`, `CC-BY-NC-SA-3.0`, `CERN-OHL-S-2.0`, `PolyForm-Noncommercial-1.0.0`, `Elastic-2.0`, `proprietary`, `unspecified`.
 
 ## Setting brick_risk
 

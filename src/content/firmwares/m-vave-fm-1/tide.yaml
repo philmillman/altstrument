@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: Tide
+summary: >-
+  Four-track FM-1 synth written in the Blood language, with five engines, a step sequencer, delay and reverb. The
+  author has tested it in an emulator only.
+description: >-
+  Tide has 8 voices, 20 presets and ANALOG, FM, PLUCK, ORGAN and DRUM engines, four tracks of up to 64 steps with swing
+  and an arpeggiator, a filter, envelope and LFO per track, and delay and reverb sends. A demo song plays the chant Dies
+  irae, and a fluid simulation of blood runs at startup. Blood handles sound, sequencer, controls and screen on a small
+  Rust shell built on fm1-rust. Saving to flash and MIDI are not there yet, and the README says nobody has run it on a
+  real FM-1.
+status: active
+authors:
+- name: Jonathan Winandy
+  url: https://github.com/ahoy-jon
+source: https://github.com/ahoy-jon/fm1-blood
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE is MIT. The built firmware also links MPL-2.0 drivers from Felucca and felucca-bsp through fm1-rust
+  (LICENSING.md).
+based_on: m-vave-fm-1/fm1-rust
+distribution: source-only
+install_notes: >-
+  No release is published. build.sh makes build/tide.fwsc with Blood, Rust, LLVM 23 and the pi32v2 toolchain. Holding
+  PLAY for 2 seconds enters download mode. The firmware is untested on hardware.
+brick_risk: false
+tags: [synth-engine, sequencer, fm, drums, fx, emulator]
+image:
+  url: https://raw.githubusercontent.com/ahoy-jon/fm1-blood/main/docs/tide.jpg
+  alt: "A drawn FM-1 running Tide in red on black, its screen showing DIES IRAE, the FM engine, four LFO knob values and the step rows, under the heading THE FIRMWARE ITSELF, RUNNING"
+  credit: Jonathan Winandy
+  source_url: https://github.com/ahoy-jon/fm1-blood
+  first_party: true
+versions:
+- version: main @ e9502a7
+  date: '2026-12-24'
+  url: https://github.com/ahoy-jon/fm1-blood/commit/e9502a7
+  notes: No tagged releases; this is the latest commit.

@@ -29,10 +29,9 @@ license_notes: >-
   BSD-3-Clause. The README says the repository holds no Sony code or ROM data.
 homepage: https://yuyoi.github.io/Sony-HR-GP5-Rosetta-OS/
 distribution: patch-your-own
-requires_stock: Ver1.03E
+requires_stock: HR-GP5 Ver1.03 or Ver1.10, or HR-MP5 Ver1.02 or Ver1.11
 install_notes: >-
-  Dump the 128 KB EPROM of your own unit; the tools accept only Ver1.03E and
-  check the MD5. Run the build script, burn the resulting image to a 27C1001
+  Dump the 128 KB EPROM of your own unit; the build script accepts HR-GP5 Ver1.03 and Ver1.10 and HR-MP5 Ver1.02 and Ver1.11 (E or J), checked by the code, and refuses versions it does not list. Run the build script, burn the resulting image to a 27C1001
   or an SST39SF040 (the four-times image), and swap the chip in the stock
   socket with the notch the same way round. Keep your original EPROM, since
   putting it back returns the unit to stock. A second audio input on the HR-GP5
@@ -45,6 +44,16 @@ image:
   source_url: https://github.com/yuyoi/Sony-HR-GP5-Rosetta-OS#readme
   first_party: true
 versions:
+  - version: main @ cf904c3
+    date: 2026-12-22
+    url: https://github.com/yuyoi/Sony-HR-GP5-Rosetta-OS/commit/cf904c3
+    notes: >-
+      Also builds from HR-GP5 Ver1.10 and HR-MP5 Ver1.02 dumps.
+  - version: main @ def35ad
+    date: 2026-12-22
+    url: https://github.com/yuyoi/Sony-HR-GP5-Rosetta-OS/commit/def35ad51e4f87cac1ece6c10f8168976aaf0975
+    notes: >-
+      Rosetta 0.4.9 and 0.4.10 keep PLAY on when VOICES changes, add a DDS LOG readout and address an HR-MP5 freeze with pitch-tracking effects (tested in the emulator only). The build script now takes your dump with --rom, checks the version by its code and accepts HR-MP5 1.11E as well as 1.11J.
   - version: main @ e518528
     date: 2026-11-06
     url: https://github.com/yuyoi/Sony-HR-GP5-Rosetta-OS/commit/e518528

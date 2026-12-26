@@ -1,0 +1,47 @@
+device: preenfm3
+kind: tool
+name: preenFM3 Web Console (official)
+summary: Xavier Hosxe's browser console and editor for the preenFM3 over USB, with patch editing, SD card and sample management, and firmware and bootloader flashing.
+description: >-
+  Built on pvig's PreenFM3 Web Editor, with a USB serial console in place of MIDI. It shows the six timbres with live meters
+  and status, takes console commands and device screenshots, edits patches, user waveforms and envelope curves, manages
+  banks, DX7 SysEx, Scala scales and samples on the SD card, and has a sample editor for the PreenSamp engine. It uploads
+  firmware for the bootloader to flash, dumps the installed firmware and writes the bootloader through the STM32 ROM DFU. The
+  full feature set needs bootloader 1.10 and firmware 2.00 or newer.
+status: active
+authors:
+  - name: Xavier Hosxe
+    url: https://github.com/Ixox
+  - name: pvig
+    url: https://github.com/pvig
+source: https://github.com/Ixox/preen-web-console
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The LICENSE file is the AGPL version 3 text, with no "or later" statement; the README says MIT and points to that file.
+homepage: https://preen-console.ixox.fr/
+based_on: preenfm3/preen-web-ui
+distribution: browser-installer
+requires_stock: preenFM3 firmware 2.00 or newer and bootloader 1.10 or newer for all features
+install_notes: >-
+  Use a desktop Chromium browser, which has Web Serial and WebUSB, turn USB on at the preenFM3 and click Connect. A failed
+  bootloader update can leave the unit unable to start normally; the STM32 ROM DFU, entered with the button or jumper on the
+  board, is the way back.
+brick_risk: false
+tags: [official, editor, flasher, librarian, sample-manager, web]
+image:
+  url: https://raw.githubusercontent.com/Ixox/preen-web-console/main/doc/images/preen-web-console.png
+  alt: preenFM3 web console with six timbre cards, a text console listing bank files on the SD card, a copy of the synth's mixer screen and a firmware status panel
+  credit: Xavier Hosxe
+  source_url: https://github.com/Ixox/preen-web-console#readme
+  first_party: true
+versions:
+  - version: "main @ bf9eb7b"
+    date: 2026-12-26
+    url: https://github.com/Ixox/preen-web-console/commit/bf9eb7b97fb730631a4ce621273136b264badeb4
+    notes: >-
+      Called v2.0.1 in the commit message: firmware and bootloader files with a revision letter, such as 1.99b, are accepted, and the V1 to V2 upgrade uses the newest small firmware image.
+  - version: main @ 49dac8c
+    date: 2026-12-12
+    url: https://github.com/Ixox/preen-web-console/commit/49dac8c
+    notes: No tagged releases; this is the latest commit.

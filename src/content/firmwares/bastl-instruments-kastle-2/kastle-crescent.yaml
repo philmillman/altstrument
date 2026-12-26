@@ -1,9 +1,9 @@
 device: bastl-instruments-kastle-2
 also_devices: [bastl-instruments-citadel]
 name: Kastle Crescent
-summary: Effects firmware for the Kastle 2 and Citadel that brings a selection of Crescent's effects, such as Beady, Cloudy, Ringy, Dryads, Tryads and Bark, to the RP2040 behind an FX Wizard style control layout, with a global reverb on the second core.
+summary: Effects firmware for the Kastle 2 and Citadel that brings a selection of Crescent's effects, such as Beady, Cloudy, Ringy, Dryads, Tryads and Bark, to the RP2040 with a knob layout of its own and a global reverb on the second core.
 description: >-
-  Kastle Crescent is an app built on Bastl's MIT-licensed Kastle 2 SDK that carries a curated set of effects from the author's Crescent firmware for the M-VAVE FM-1. The README lists Beady, Cloudy, Ringy, Dryads, Tryads and Bark as implemented and Sap and Delay as not yet ported. Each effect has a few shades, and the controls follow FX Wizard: Time, Feedback and Amount knobs with modulation attenuverters on the SHIFT layer, extra parameters on SHIFT and Feedback, a one-knob global reverb and a dry/wet control. Because the RP2040 has no floating-point unit, the DSP is rewritten in fixed point and checked against Crescent's float code with host-side tests. The README marks the project as in progress, and only Beady is described as tested on hardware.
+  Kastle Crescent is an app built on Bastl's MIT-licensed Kastle 2 SDK that carries a curated set of effects from the author's Crescent firmware for the M-VAVE FM-1. The README lists Beady, Cloudy, Ringy, Dryads, Tryads and Bark as implemented, with Delay and Sap (five stereo phase and chorus modes) added since. Each effect has a few shades. All six main knobs set effect parameters, with a one-knob global reverb, pitch or speed and dry/wet on the SHIFT layer and the CV modulation attenuverters on the MODE layer. Because the RP2040 has no floating-point unit, the DSP is rewritten in fixed point and checked against Crescent's float code with host-side tests. The README now calls it version 1.0.
 status: active
 authors:
   - name: dr-saff
@@ -17,10 +17,24 @@ based_on: m-vave-fm-1/crescent
 distribution: download
 requires_stock: Any Kastle 2 or Citadel
 install_notes: >-
-  Hold SHIFT while powering on so the unit appears as a USB drive, then copy kastle-crescent.uf2 onto it; the file is in the firmware folder of the repository and on the firmware-latest pre-release, which CI rebuilds on each push. The RP2040 boots from ROM into that mode, so a bad build is replaced the same way, and Bastl's official .uf2 files restore the stock firmware.
+  Connect over USB while holding the BOOT button so the unit mounts as the RPI-RP2 drive, then copy the .uf2 (kastle-crescent-<hash>.uf2) onto it; the file is in the firmware folder of the repository and on the firmware-latest pre-release, which CI rebuilds on each push. The RP2040 boots from ROM into that mode, so a bad build is replaced the same way, and Bastl's official .uf2 files restore the stock firmware.
 brick_risk: false
 tags: [fx, granular, reverb, delay, distortion, physical-modeling, open-source]
 versions:
+  - version: main @ 086a298
+    date: 2026-12-21
+    url: https://github.com/dr-saff/kastle-crescent/commit/086a29835813b52af046a9d64caf7e2ada6681f5
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the commits add the Sap effect with five modes, rewrite the README and docs as version 1.0 (not tagged) and rebuild the firmware. A rolling firmware-latest pre-release is rebuilt on each push.
+  - version: main @ d60f9cf
+    date: 2026-12-21
+    url: https://github.com/dr-saff/kastle-crescent/commit/d60f9cf725e8e24e6979e60a28362292c46bde4b
+    notes: >-
+      No tagged releases; this is the latest commit, a CI rebuild. Since the previous row the commits add a varispeed SPEED control to the Delay (SHIFT + POT_4, plus or minus 24 semitones), make the Delay open on its TAPE shade, turn on pickup mode for all performance-layer knobs, move the sixth effect parameter to NORMAL POT_3, read all seven CV jacks continuously and reset the effect knobs, pitch and CV mod amounts to noon on boot and effect change. A rolling firmware-latest pre-release is rebuilt on each push.
+  - version: main @ ddf5707
+    date: 2026-12-20
+    url: https://github.com/dr-saff/kastle-crescent/commit/ddf570719380e4c7dfb05f58642fdfb69363198d
+    notes: No tagged releases; this is the latest commit. Since the previous row the commits add a Delay effect with Tape Delay and Ping Pong modes, a consistent knob map, a stronger Bark drive, click-free Beady grains and faster Tryads and Dryads. A rolling firmware-latest pre-release is rebuilt on each push.
   - version: main @ e9af194
     date: 2026-12-18
     url: https://github.com/dr-saff/kastle-crescent/commit/e9af19434b6ae16c1c14056345400034207446f5

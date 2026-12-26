@@ -1,0 +1,41 @@
+device: waldorf-m
+name: Waldorf M Tallent Edition
+summary: >-
+  Browser patcher for Waldorf's 1.11 firmware that fixes MIDI clock, arpeggiator, Multi mode and data transfer faults and adds
+  knob pickup modes, NRPN for every sound parameter and USB updates.
+description: >-
+  The arpeggiator follows or ignores MIDI clock as set, instead of running on two clocks at once, and plays the notes of an MPE
+  keyboard. Each part of a Multi keeps its own held notes and pedal, Bank Select in Multi mode loads the right sound, and sounds
+  and wavetables sent one after another arrive complete. New are Jump, Pickup and Scale modes for the knobs, Shift shortcuts
+  through the pages and modulation sources, and a part that can use all 16 voices of an expanded unit. Editors can read and set
+  each part without storing it, as documented in PROTOCOL.md. The sound engine is Waldorf's, unchanged. The repository holds the
+  project's own code and patch data, not Waldorf's firmware.
+status: active
+authors:
+  - name: Brandon Tallent
+    url: https://github.com/brandon-tallent
+source: https://github.com/brandon-tallent/waldorf-m-tallent-edition
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE covers the project's own work. No rights to Waldorf's firmware are granted, and NOTICE.md lists the libraries.
+homepage: https://brandon-tallent.github.io/waldorf-m-tallent-edition/
+distribution: patch-your-own
+requires_stock: Firmware 1.11 (M_FW_1_11.zip)
+install_notes: >-
+  Download the 1.11 zip from Waldorf's download page and select it on the installer page, which saves M_Host_Firmware.dfu. Copy
+  that file to the top level of the SD card, switch the M on with both Bank/Part buttons held and press OK. Later versions install
+  over USB from Chrome, Edge or Firefox. To go back, install Waldorf's own host file from the card; sounds and settings stay. The
+  boot loader is never written, so a stopped update can be repeated from the card.
+brick_risk: false
+tags: [patcher, midi, midi-clock, arpeggiator, mpe, sysex, wavetable]
+versions:
+  - version: 1.1.0
+    date: 2026-12-25
+    url: https://github.com/brandon-tallent/waldorf-m-tallent-edition/releases/tag/v1.1.0
+    notes: >-
+      Adds a per-sound voice limit in Single mode and a setting for the Single/Multi LED, and fixes SysEx over USB, file transfers, NRPN with MPE and the Store page.
+  - version: 1.0.0
+    date: 2026-12-24
+    url: https://github.com/brandon-tallent/waldorf-m-tallent-edition/releases/tag/v1.0.0
+    notes: First public release, for units with firmware 1.11.

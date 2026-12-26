@@ -1,0 +1,37 @@
+device: valeton-gp-150
+also_devices: [valeton-gp-180, valeton-gp-50, sonicake-pocket-master, sonicake-matribox-ii-pro]
+kind: tool
+name: ToneFX VFX Effects SDK
+summary: Python SDK that builds guitar effects written once in C for several multi-effects pedals, tests them against a pedal emulator, previews them as audio and installs them over USB MIDI on pedals running unofficial VFX-capable firmware. Alpha.
+description: >-
+  An effect is compiled into one .vfx file holding a build per pedal, which can also be published to the ToneFX Hub
+  marketplace. Support differs by unit, and every build needs unofficial firmware to load it. The GP-150 is the only
+  unit where effects are reported proven on hardware; the GP-180 shares its target but no test on one is recorded. For the GP-50 (V1.1.0 with
+  a VFX patch) the target is experimental: builds pass a module emulator but have not been tested on a pedal, and only an
+  empty slot 1 in the MOD block can be written. For the Pocket Master with custom firmware CFW1.1 it only builds, with no
+  emulator. For the Matribox II Pro running waveod it builds and emulates, but nothing can be installed yet, because the
+  needed protocol is in no waveod release. It also targets an aarch64 TV box running waveOD, which
+  has no page in this catalog. Native
+  effect code runs with full rights on the pedal, so install only what you trust.
+status: active
+authors:
+  - name: ricardojlrufino
+    url: https://github.com/ricardojlrufino
+source: https://github.com/ricardojlrufino/tonefx-vfx-effects-sdk
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. NOTICE.md lists MIT-licensed parts taken from waveod and example audio clips from TONE3000,
+  and says no firmware or manufacturer material is in the repository.
+distribution: source-only
+install_notes: >-
+  Install with pip from the repository into a Python 3.10 or later environment, developed and tested on Linux only. The
+  pedal needs the matching unofficial firmware first, which the SDK does not supply. The install command asks before
+  writing. The README warns that flashing can brick a pedal and void its warranty, and documents no recovery.
+brick_risk: true
+tags: [sdk, dsp, effects, emulator, usb-midi, guitar]
+versions:
+  - version: main @ 3d442de
+    date: 2026-12-24
+    url: https://github.com/ricardojlrufino/tonefx-vfx-effects-sdk/commit/3d442decb1fe12f2aaf275b3cde6c2d26848e48e
+    notes: No tagged releases; this is the latest commit.

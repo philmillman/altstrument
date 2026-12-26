@@ -1,8 +1,8 @@
 device: m-vave-fm-1
 name: Felucca DCO and 303
 summary: >-
-  Felucca 1.8.5 fork that adds a Juno-106-style DCO engine with a BBD chorus, a TB-303 engine with the TB-3PO
-  pattern generator, an S1Vave-style engine, and a drum pattern generator. Source only; the version string is upstream's, 1.8.5.
+  Felucca 1.8.6 fork that adds a Juno-106-style DCO engine with a BBD chorus, a TB-303 engine with the TB-3PO
+  pattern generator, S1Vave, Prophet-600 and Minimoog-style engines, and a drum pattern generator. Source only; the version string is upstream's, 1.8.6.
 description: >-
   The DCO engine (14) plays up to four voices a track with wave, pulse width, sub, noise, filter and range
   controls, a high-pass filter, a choice of VCA behaviour and 70 presets taken from the Juno-106 factory patches, after the KR-106 emulation
@@ -11,11 +11,10 @@ description: >-
   the ARP key opens TB-3PO, which writes a new 64-step line from density, accent, slide, octave and scale settings
   and can mutate it every few passes while playing. A MODEL page sets the generator to AICD, which draws lines from an
   n-gram model of acid patterns instead of TB-3PO's rules. On drum tracks the ARP key opens two BRAIN pages that
-  write a new pattern from a model of 808 and 909 patterns, in house, breaks or mixed styles. The repository also holds the 303 generator as a standalone C
+  write a new pattern from a model of 808 and 909 patterns, in house, techno, hip hop, breaks or mixed styles. The repository also holds the 303 generator as a standalone C
   library under packages/acidgen. Engine numbers are appended after Felucca's, so existing
   projects load unchanged, but firmware up to 1.6.1 shows projects that use the DCO engine as empty. The S1VAV engine (16) plays
-  the voice of Andrew GG's S1Vave, with drawn and chopped waves and 20 presets; the repository says it has only run in host tests. Upstream's ADPCM
-  engine is not available in this fork. The README says to build it from the branch; there are no releases.
+  the voice of Andrew GG's S1Vave, with drawn and chopped waves and 20 presets; the repository says it has only run in host tests. The FMINI engine (18) is the Minimoog-style voice of FMini-1 Pro. Upstream's ADPCM engine is not available in this fork, and TRIO, GRAIN and the user sample slots are left out of the default build. The README says to build it from the branch; there are no releases.
 status: active
 authors:
 - name: mediaworkbench
@@ -28,7 +27,7 @@ license_notes: >-
   MIT (LICENSING.md, LICENSES/); the TB-3PO generator is a port of X0X's, itself after the Phazerville Hemisphere
   TB_3PO applet. The AICD mode uses the acid line model of Michael Ganss's Aicd (MIT, LICENSES/MIT-Aicd.txt), unchanged
   and turned into flash tables at build time; the patterns it was trained on are not in the repository. The standalone
-  packages/acidgen library is GPL-3.0-only code with that MIT model data. The drum pattern generator uses Michael Ganss's DrumBrain model (MIT, LICENSES/MIT-DrumBrain.txt), turned into flash tables at build time.
+  packages/acidgen library is GPL-3.0-only code with that MIT model data. The drum pattern generator uses Michael Ganss's DrumBrain model (MIT, LICENSES/MIT-DrumBrain.txt), turned into flash tables at build time. Added DrumBrain genre styles are trained partly on U-MA's grooves (CC BY-SA 4.0).
 distribution: source-only
 install_notes: >-
   Build it from the repository as Felucca is built (BUILDING.md) and install with Felucca's tools. Felucca's
@@ -36,6 +35,19 @@ install_notes: >-
 brick_risk: false
 tags: [synth-engine, oscillator, fx, sequencer, generative, fork]
 versions:
+- version: main @ d8c8c97
+  date: 2026-12-22
+  url: https://github.com/mediaworkbench/Felucca/commit/d8c8c97dd15c475d5fd1cc12d9f01acc30cb5fe1
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row the commits merge upstream Felucca 1.8.6, add the FMINI engine (18), more DCO, P600, S1VAV, FM6 and PHASE presets and new DrumBrain styles, remove the A.SAW and A.SQR 303 waves, and leave TRIO, GRAIN and the user sample slots out of the default build.
+- version: main @ 95d3ae5
+  date: 2026-12-21
+  url: https://github.com/mediaworkbench/Felucca/commit/95d3ae59c8b680b65fbe4c384d94ae694718e549
+  notes: No tagged releases; this is the latest commit. Since the previous row the commits add DUCK, where every track ducks under a source track, retune the P600 and S1VAV presets, make SELECT jump the sound engine by engine by default, and leave the A.SAW and A.SQR 303 waves out by default.
+- version: main @ 3630e03
+  date: 2026-12-20
+  url: https://github.com/mediaworkbench/Felucca/commit/3630e0321aa8a7a87a5d33e11781ed7fa54c5b97
+  notes: No tagged releases; this is the latest commit. Since the previous row the commits add a P600 engine (17) with the Prophet-600 voice from Guru-600 and 32 presets, and Bluetooth MIDI that is built in by default and also works beside 2ND CORE.
 - version: main @ b30438a
   date: 2026-12-13
   url: https://github.com/mediaworkbench/Felucca/commit/b30438abecb58d511941da6773a37453ffd5cf73

@@ -1,0 +1,30 @@
+device: m-vave-fm-1
+name: DUB CLASH
+summary: >-
+  Dub-oriented FM-1 firmware on fm1-base: a synthesised dub groove (bass, drums, organ and piano chops, guitar chop, siren), a sound-system clash round state machine, and an optional baked sample bank.
+description: >-
+  A young project, called Soundclash until 2026-12-23, built on fm1-base and felucca-bsp, with its own engine. The groove plays a 16-step bar of synthesised bass and dub drums with a skank or bubble organ, a piano chop, a guitar chop and a siren on top, summed into a dub send.
+  A clash layer runs rounds between two sounds, with reload (pull-up) cues, dubplate stamps and a verdict, and most of it is controlled by MIDI CC (the committed docs list CCs 102 to 123, including a panic). Callouts, stabs and riddim loops can come from a sample bank that you bake yourself from WAV files with tools/bake_riddims.py; no bank is committed and the release packages are built without one, so the groove plays in place of a riddim. The author measures flash, RAM and clipping on an FM-1 and keeps a budget document and about 300 host-simulator checks. The repository now has a DUB CLASH manual in app/docs/MANUAL.md, which also covers features committed after the 0.2.1 release, such as a 32-slot preset bank.
+status: active
+authors:
+  - name: imijes
+    url: https://github.com/imijes
+source: https://github.com/imijes/DUB-CLASH
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The repository has no LICENSE file. MPL-2.0 is the licence stated in each source file's SPDX header, in app/fm1.toml and in firmware.json, and the README names fm1-base and felucca-bsp as MPL-2.0. The author's own notes say not to copy GPL code from FM-Dub or Felucca into the app. Read it as MPL-2.0 until a licence file is added.
+distribution: download
+install_notes: >-
+  Download the .fwsc from the release and install it with fm1-base's tools/fm1_install.py, or build it yourself (clone with submodules, then ./build.sh; it needs the JieLi toolchain and AC79 SDK from base/README.md). Releases come with SHA256SUMS and a firmware.json. The project has no installer page of its own. The README gives no recovery steps; the FM-1's mask-ROM boot mode and fm1-base's installer can restore M-VAVE's firmware.
+brick_risk: false
+tags: [synth-engine, drums, groovebox, fx, midi, sampler, open-source]
+versions:
+  - version: v0.2.1
+    date: 2026-12-19
+    url: https://github.com/imijes/DUB-CLASH/releases/tag/v0.2.1
+    notes: Release page has only a changelog link. Commits since v0.1 add the clash rounds, riddim deck, groove with organ, piano and guitar chops and siren, bank-backed section cues, and a declick on panic.
+  - version: v0.1
+    date: 2026-12-19
+    url: https://github.com/imijes/DUB-CLASH/releases/tag/v0.1
+    notes: First tagged release. The repository's release notes say a local build of the same source ran a 45-minute soak on a device with MIDI and audio checked.

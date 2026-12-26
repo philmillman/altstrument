@@ -1,0 +1,46 @@
+device: headrush-mx5
+also_devices: [headrush-pedalboard]
+name: MX-Edit and MX5 Bridge
+summary: A small add-on to the 2.7 firmware that opens the MX5 to a computer over USB MIDI, plus MX-Edit, a live desktop editor and librarian for Windows, macOS and Linux. Pedalboard support is in beta.
+description: >-
+  A patcher downloads HeadRush's official 2.7 updater and adds MX5 Bridge, which exposes the device's parameters, rig
+  database and files over USB MIDI, optionally together with lolgab's NAM mod. MX-Edit then edits the signal chain,
+  parameters, rigs, setlists, footswitch and pedal assignments, impulse responses, the looper and the tuner while the
+  changes are heard on the pedal, backs everything up and can edit rig files offline. The bridge allows root shell
+  commands over USB MIDI, so it suits trusted computers only. Pedalboard support is beta: the author has no Pedalboard,
+  and setlists are not supported there. A separate testing repository builds the bridge for the Gigboard, where one
+  user reports a normal install but the editor refuses to connect. The macOS and Linux builds are untested by the
+  author.
+status: active
+authors:
+  - name: TicT4x
+    url: https://github.com/TicT4x
+source: https://github.com/TicT4x/MX-Edit
+source_status: open
+license: MIT
+license_notes: >-
+  MIT for the bridge and editor. It does not cover HeadRush firmware, which is not included, the GPL-3.0 NAM mod, which
+  is fetched from its own repository, or the public-domain sqlite3 binary.
+distribution: patch-your-own
+requires_stock: "2.7"
+install_notes: >-
+  Back up rigs, build the updater with the patcher, open Global Settings, Firmware Update on the pedal and install it.
+  To go back, run the official 2.7 updater. If the unit no longer starts, hold footswitches 1 and 2 (MX5) or 1 and 8
+  (Pedalboard) at power-on. On the Gigboard, offered only by the testing patcher, there is no footswitch update mode.
+brick_risk: false
+tags: [editor, librarian, midi, patch]
+image:
+  url: https://raw.githubusercontent.com/TicT4x/MX-Edit/main/docs/editor.png
+  alt: MX-Edit window with a rig list, a signal chain of blocks including a NAM amp, three footswitch buttons and model, input and output controls.
+  credit: TicT4x
+  source_url: https://github.com/TicT4x/MX-Edit#readme
+  first_party: true
+versions:
+  - version: v0.9.6
+    date: 2026-12-20
+    url: https://github.com/TicT4x/MX-Edit/releases/tag/v0.9.6
+    notes: Adds Pedalboard beta support and macOS and Linux builds.
+  - version: v0.9
+    date: 2026-10-01
+    url: https://github.com/TicT4x/MX-Edit/releases/tag/v0.9
+    notes: First public release.

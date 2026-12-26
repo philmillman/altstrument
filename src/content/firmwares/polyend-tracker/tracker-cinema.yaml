@@ -1,0 +1,38 @@
+device: polyend-tracker
+name: Tracker Cinema
+summary: >-
+  Build of Tracker Community Edition 1.1.1 for the original Tracker that adds an AVI video player with audio and can
+  save a marked stretch of a film's sound to the SD card as a WAV sample, with a Windows video converter.
+description: >-
+  Cinema appears as a browser under the File menu and plays AVI files holding 320 by 180 MJPEG video at 10 or 15 frames
+  per second with mono 44.1 kHz PCM audio. Pressing REC and End REC during playback exports that interval as a 16-bit
+  mono WAV while the film keeps running. The Windows converter needs Python and FFmpeg and splits long films into
+  parts. The repository holds incremental patch scripts and sources on top of Polyend's Community Edition v1.1.1 and no
+  films. The author reports video, capture and saving working on one original Tracker; the Tracker+ and Mini are not
+  tested and the README says not to install it on them.
+status: active
+authors:
+  - name: misterbangbang
+    url: https://github.com/misterbangbang
+source: https://github.com/misterbangbang/polyentracker-cinema
+source_status: open
+license: MIT
+license_notes: >-
+  The repository ships Polyend's Community Edition licence, MIT with a Wholesale Commercial Clone Restriction, which
+  bars selling .ptf builds and commercial clones of the whole firmware. The release image is a build of the Community
+  Edition source with the Cinema changes, given away free.
+based_on: polyend-tracker/tracker-ce
+distribution: download
+requires_stock: Tracker CE 1.1.1 /System folder on the SD card
+install_notes: >-
+  Back up the SD card, save the current project and keep a known-good firmware on the card. Make sure the card has the
+  /System folder from the Community Edition v1.1.1 release, copy PolyendTrackerCEe111.ptf from the Cinema release to
+  /Firmware/ and choose Config, Firmware, Firmware update. Do not disconnect power during the update. Polyend's Community
+  Edition README says the bootloader is separate from the application, so a .ptf can be reflashed with the reset button.
+brick_risk: false
+tags: [fork, video, sampler, sampling]
+versions:
+  - version: v0.6
+    date: 2026-12-24
+    url: https://github.com/misterbangbang/polyentracker-cinema/releases/tag/v0.6
+    notes: First release, with AVI playback, REC and End REC capture and WAV export.

@@ -1,0 +1,50 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+name: Claw Chain
+summary: Effect plug-in for standalone MPCs that ducks a track inside a chosen frequency range, only at the frequencies a linked key track is playing, with a live spectrum and optional edge effects.
+description: >-
+  Claw Chain works around the MPC giving insert effects no sidechain input by running as a pair of instances. An instance in Key mode passes its track through and sends it over shared memory to a link number
+  from 1 to 8, and instances in Target mode on the same link push their own track down, one key can feed several targets. A Target splits its signal into 12 bands, and in each band inside the Low to High range
+  the cut follows how loud the key is there. Amount sets the depth, Key Follow sets how closely the cut tracks the key's spectrum, and Threshold, Attack, Release and a Listen mode are included. A MONITOR page
+  draws the live spectrum, and an FX page has Drive, Bloom, Ring and Crush on the edge of the ducked range. The README lists tests on an MPC Live III and an MPC One on MPC OS 3.11.0 and on MPC 3 desktop for Windows,
+  and says other models of the same generations load the same build. On the MPC Sample it runs as a Knob FX with six controls, which was not tested.
+status: active
+authors:
+  - name: Moo
+    url: https://github.com/moo-audio
+source: https://github.com/moo-audio/claw-chain
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Moo. The README adds that it builds on the MPC Plugin SDK (MIT, inMusic Brands) and uses no Steinberg VST SDK code.
+distribution: download
+requires_stock: MPC OS 3.10.1 or later; MPC Sample firmware 1.4.0 or later
+install_notes: >-
+  On the MPC turn on Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support. Install it from the Open MPC catalog, or copy the plug-in folder from the release zip into a VST2 Plugins
+  folder on an MPC drive and restart. Put one instance on the key track in Key mode and one on the track to be ducked in Target mode, with the same Link number. On an MPC Sample it needs firmware 1.4.0 or later
+  and installs through the microSD card. Delete the folder to remove it.
+brick_risk: false
+tags: [plug-in, effect, dynamics, sidechain, fx, open-source]
+image:
+  url: https://raw.githubusercontent.com/moo-audio/claw-chain/main/docs/screenshots/main-target.png
+  alt: Claw Chain's Target page with Amount, Link and Level controls, a band strip from 20 to 630 Hz, an envelope graph, a threshold knob, key and cut meters and a cartoon cat by a speaker
+  credit: Moo
+  source_url: https://github.com/moo-audio/claw-chain#readme
+  first_party: true
+versions:
+  - version: v1.2.1
+    date: 2026-12-20
+    url: https://github.com/moo-audio/claw-chain/releases/tag/v1.2.1
+    notes: Fades program changes, mode switches, Listen changes and Low or High moves so they no longer click; adds a desktop build.
+  - version: v1.2.0
+    date: 2026-12-17
+    url: https://github.com/moo-audio/claw-chain/releases/tag/v1.2.0
+    notes: The key is drawn in one colour on all pages and the spectrum shows the cut that the filters actually make.
+  - version: v1.1.0
+    date: 2026-12-17
+    url: https://github.com/moo-audio/claw-chain/releases/tag/v1.1.0
+    notes: Adds Key Follow and key marks on the spectrum.
+  - version: v1.0.0
+    date: 2026-12-16
+    url: https://github.com/moo-audio/claw-chain/releases/tag/v1.0.0
+    notes: First release.

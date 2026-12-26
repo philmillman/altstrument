@@ -1,0 +1,39 @@
+device: valeton-gp-5
+kind: tool
+name: GP5 Link ESP32
+summary: ESP32-C3 firmware for a guitar-mounted controller that changes Valeton GP-5 presets over Bluetooth LE from two push-push knobs, passes BLE MIDI through from another controller, and has a browser app for editing the preset map.
+description: >-
+  A PlatformIO project for a Seeed XIAO ESP32-C3 board built into a guitar with a 500 mAh battery, where the volume and tone
+  controls are replaced by push-push potentiometers used as momentary switches. The switches step through a map of 12
+  normal and 4 extended groups of up to eight slots each and send preset changes or jumps between groups. The board also
+  acts as a BLE MIDI proxy, forwarding a connected BLE MIDI controller's messages to the GP-5 and the GP-5's replies back,
+  and a Web Bluetooth app edits the map, saves it to the board and reads the pedal's preset names. The README says the
+  tests run against test doubles and that radio behaviour still needs checking with hardware. It sits between GP5 In Guitar
+  Switch and GP5 Link, two other projects by the same author. Nothing is written to the GP-5.
+status: active
+authors:
+  - name: ktemelkov
+    url: https://github.com/ktemelkov
+source: https://github.com/ktemelkov/valeton-gp5-link-ESP32
+source_status: open
+license: MIT
+license_notes: Read from the LICENSE file.
+homepage: https://ktemelkov.github.io/valeton-gp5-link-ESP32/
+distribution: source-only
+install_notes: >-
+  Build the PlatformIO project for the ESP32-C3 board and flash it over USB, after wiring the two switches as the README
+  describes. The GP-5 is not modified and keeps its stock firmware. The preset manager needs a browser with Web Bluetooth,
+  such as Chrome or Edge.
+brick_risk: false
+tags: [controller, ble, ble-midi, esp32, web-bluetooth, pwa, presets, hardware, guitar]
+image:
+  url: https://raw.githubusercontent.com/ktemelkov/valeton-gp5-link-ESP32/master/img/image.png
+  alt: White V-shaped guitar with labels on a volume knob that applies the next preset, the factory pickup selector and a tone knob that changes the preset group
+  credit: ktemelkov
+  source_url: https://github.com/ktemelkov/valeton-gp5-link-ESP32#readme
+  first_party: true
+versions:
+  - version: master @ 4e91025
+    date: 2026-11-10
+    url: https://github.com/ktemelkov/valeton-gp5-link-ESP32/commit/4e9102590f536ddf4ec80f140cb2a9e4ed480fcf
+    notes: No tagged releases; this is the latest commit.

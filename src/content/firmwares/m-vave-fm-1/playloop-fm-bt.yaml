@@ -1,0 +1,49 @@
+device: m-vave-fm-1
+name: PlayLoop FM BT
+summary: >-
+  Fork of PlayLoop FM for the FM-1 that adds Bluetooth audio out to headphones or speakers, a second bank of 16 punch-in effects, per-track punch-ins and a way to update the firmware from a phone over Bluetooth LE.
+description: >-
+  The commit log and the CI workflow describe a personal fork of PlayLoop FM that has been merged with upstream releases up to 2.6.1. It adds a Bluetooth A2DP source on a SETUP page, built on the Bluetooth stack from Optimist as carried by fm1-base, with two builds: one for a computer with USB stems at 44.1 kHz, and one for a phone that offers 48 kHz USB audio. CI also builds Ableton Link versions of both. FX bank B holds 16 more punch-ins, among them grain, gate, pump, scatter, sub, wide, phaser, chorus, comb and dub. A track pad held with a punch-in keeps the effect on that track, and each track gets its own morph. Other changes are a sync offset against an incoming clock, wiping an effect from the pattern lane and a crash screen that shows the return address. The update from a phone over Bluetooth LE is modelled on NUAGE's. The repository's README is still upstream's and does not describe the Bluetooth audio build; the only releases are pre-releases that GitHub Actions rebuilds on each push.
+status: active
+authors:
+- name: debmasta
+  url: https://github.com/debmasta
+source: https://github.com/debmasta/playloop-fm
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0-only, as PlayLoop FM. firmware/bt/NOTICE.md says the Bluetooth files are Henri David's Optimist stack (GPL-3.0-only OR MPL-2.0, taken as GPL-3.0-only), with Android's SBC encoder (Apache-2.0) and micro-ecc (BSD-2-Clause); the radio tables are felucca-bsp's, from M-VAVE's V15 start-up values (Apache-2.0).
+homepage: https://github.com/debmasta/playloop-fm
+distribution: download
+install_notes: >-
+  Download playloop-bta.fwsc, or playloop-bta-tel.fwsc for the phone build, from the rolling bta-dev release and install it with fm1-base's fm1_install.py or another FM-1 updater. Because the release is deleted and recreated on every push to main, the file changes without notice. Back up the library first, as for PlayLoop FM. Recovery is the FM-1's mask-ROM boot mode and M-VAVE's V15 package.
+brick_risk: false
+tags: [drums, drum-machine, sequencer, fx, bluetooth, wifi, usb-audio, fork]
+versions:
+- version: main @ 5326656
+  date: 2026-12-25
+  url: https://github.com/debmasta/playloop-fm/commit/53266562b5de333941f634a8ff3d73dc46e44145
+  notes: >-
+    No tagged releases; this is the latest commit. BTA7 keeps the mix effects played while recording, in 16ths of a
+    step, and the Link build drops to two undo steps.
+- version: main @ fefad70
+  date: 2026-12-24
+  url: https://github.com/debmasta/playloop-fm/commit/fefad70
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row BTA6 shows the battery in the top bar and reports a freeze or supply dip at the next start.
+- version: main @ 1e33622
+  date: 2026-12-24
+  url: https://github.com/debmasta/playloop-fm/commit/1e33622b2e25845e4a53fea2db846f7e262ce1c6
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row the commits reach BTA5, with
+    fixes for crashes during Bluetooth audio, raised core and RAM supply at power-on against bit errors
+    with the radio on, and a crash screen that stays until a key is pressed.
+- version: main @ db02d9a
+  date: 2026-12-23
+  url: https://github.com/debmasta/playloop-fm/commit/db02d9afbc288fc2112273919e2b786113eb06f6
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row the fork merges PlayLoop FM 2.6.1, adds Ableton Link builds alongside the Bluetooth audio ones, and keeps Bluetooth audio running during a save.
+- version: main @ 3bdee07
+  date: 2026-12-20
+  url: https://github.com/debmasta/playloop-fm/commit/3bdee0748990eff46a79887e36fc74e998be8145
+  notes: No tagged releases; this is the latest commit. CI rebuilds a rolling bta-dev pre-release from main.

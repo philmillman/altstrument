@@ -1,0 +1,31 @@
+device: yamaha-seqtrak
+name: SEQTRAK Studio
+kind: tool
+summary: Desktop and browser app with a local MCP service that connects to a SEQTRAK over USB MIDI to show its state, edit patterns, arrange songs and back up projects, with a factory sound catalogue.
+description: >-
+  A Node.js service bridges the unit to a browser page, a macOS desktop launcher and an MCP server that AI agents can call. Studio shows the machine's state, edits patterns, arranges songs, loads and backs up projects and auditions sounds, with lesson content and a hardware-first
+  audition mode. Bluetooth, Wi-Fi and USB audio support are in the platform folder. The factory catalogue lists all 2,424 sounds from Yamaha's Data List, and a skill folder adds analysis files derived from audio previews of those sounds.
+  The audio previews are not in the repository; the generator reads them from a local cache that the Yamaha app fills, and the script is written for the macOS app. The README is in Chinese. The project notes record tests on a real unit over USB only, with Bluetooth, Wi-Fi and some writes tested against a simulated port.
+status: active
+authors:
+  - name: zzliu-coder
+    url: https://github.com/zzliu-coder
+source: https://github.com/zzliu-coder/seqtrak-studio
+source_status: open
+license: proprietary
+license_notes: >-
+  The LICENSE (in Chinese) is a custom non-commercial licence: anyone may use, copy, modify and redistribute the project's own code and documents for non-commercial purposes while keeping the notice and full licence text, and commercial use needs the owner's written permission.
+  It says Yamaha's names, trademarks, factory data and audio material are handled under their own terms. The repository has no Yamaha audio, but factory-catalog.json copies names and numbers from the Data List, and sound-profiles.json and sound-perception.json are
+  per-sound measurements and descriptions made from the Yamaha app's preview audio.
+distribution: source-only
+requires_stock: "2.00"
+install_notes: >-
+  Needs Node.js 22 or newer and Chrome. Start the bridge with node mcp/seqtrak-mcp.js --bridge-only and open the local page, or install the macOS launcher with the install.zsh script. On Windows, install Yamaha's Steinberg USB driver; the README says the Windows flow still needs testing on a target machine.
+  The app reads and writes project data on the unit and writes no firmware.
+brick_risk: false
+tags: [editor, web, midi, usb-midi, sequencer, mcp, ai, desktop, presets]
+versions:
+  - version: main @ 808a0eb
+    date: 2026-12-06
+    url: https://github.com/zzliu-coder/seqtrak-studio/commit/808a0eb31b08a8c803742998774ee9dd03262e3e
+    notes: No tagged releases; this is the latest commit. The VERSION file reads 1.1.1.

@@ -1,0 +1,35 @@
+device: m-vave-chocolate
+also_devices: [zoom-multistomp]
+name: RaspMIDI
+kind: tool
+summary: >-
+  Python web app for a Raspberry Pi that lets a Chocolate Plus switch patches on a Zoom G3X, with a patch and
+  bank editor, stage view and MIDI monitor in the browser.
+description: >-
+  A Flask server listens to the Chocolate Plus and, on a Program Change, loads the patch mapped to it on the G3X
+  over MIDI. The web pages create patches with a state for each of six effects, group them into banks, show a
+  stage display and log incoming and outgoing messages. It falls back to a simulated mode when the input is
+  missing. The repository also carries LCD scripts, many one-off deployment and debugging scripts, and Zoom
+  SysEx code whose comments refer to the MS-50G+. Interface and documentation are in Portuguese.
+status: dormant
+authors:
+  - name: mguande
+    url: https://github.com/mguande
+source: https://github.com/mguande/RaspMIDI
+source_status: open
+license: MIT
+license_notes: >-
+  The README states the project is under the MIT licence and points to a LICENSE file that is not in the
+  repository. It also bundles the DS-Digital fonts, a third-party typeface with its own terms.
+distribution: source-only
+install_notes: >-
+  Install the packages in requirements.txt (python-rtmidi is commented out there and has to be added for real
+  MIDI ports), connect both pedals to the Pi by USB and run run.py, then open port 5000 in a browser. Nothing is
+  flashed.
+brick_risk: false
+tags: [controller, midi, usb-midi, raspberry-pi, python, web]
+versions:
+  - version: main @ 3a4109d
+    date: 2025-07-07
+    url: https://github.com/mguande/RaspMIDI/commit/3a4109d
+    notes: No tagged releases; this is the latest commit.

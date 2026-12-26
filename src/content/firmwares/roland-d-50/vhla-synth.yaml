@@ -1,0 +1,30 @@
+device: roland-d-50
+name: vhla-synth
+kind: tool
+summary: >-
+  FPGA recreation of the Roland D-50 and D-550 in VHDL that runs the original firmware from ROM dumps you supply, on a Trenz TE0890 module with MIDI, an LCD and an I2S audio output.
+description: >-
+  The project rebuilds the digital part of a D-550 from measurements of a real instrument: the CPU, the LA32 sound generator, the reverb and chorus chips, the gate array and the battery-backed memory. It is separate hardware and changes nothing on a D-50. The README says the D-550's own firmware runs on the module with MIDI, the display and sound working; the parts are wired on a breadboard for now, and a carrier board with keys, lights and connectors is in progress. The repository also has an emulator used to check the design, annotations and patches that apply to your own firmware image, and a research document on how the instrument works.
+status: active
+authors:
+  - name: Sascha Ittner
+    url: https://github.com/sittner
+source: https://github.com/sittner/vhla-synth
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  Code and data are GPL-3.0-or-later. The documents are CC-BY-SA-4.0 and the carrier board files CERN-OHL-S-2.0. Parts from Nuked-MT32 are GPL-2.0-or-later and the NEORV32 core is BSD-3-Clause. The README says Roland's firmware, mask ROM, PCM samples and factory data are not in the repository or the bitstream.
+distribution: download
+install_notes: >-
+  Needs a Trenz TE0890 module (Spartan-7 XC7S25), an I2S DAC board and your own dumps of the D-50 or D-550 firmware EPROM, CPU mask ROM and PCM ROMs. Load the bitstream from the release and place the ROM images in the module's flash as the README describes, or build the bitstream with AMD Vivado. Use the source archive attached to the release, because GitHub's own archives leave out the submodules.
+brick_risk: false
+tags: [emulator, fpga, rompler, research, reverse-engineering, midi]
+versions:
+  - version: v0.1.1
+    date: 2026-12-20
+    url: https://github.com/sittner/vhla-synth/releases/tag/v0.1.1
+    notes: Adds the carrier board's unfinished KiCad project with its schematic as a PDF, and a bitstream without the debug port.
+  - version: v0.1.0
+    date: 2026-12-19
+    url: https://github.com/sittner/vhla-synth/releases/tag/v0.1.0
+    notes: First release, with a ready bitstream, the research document and a complete source archive.

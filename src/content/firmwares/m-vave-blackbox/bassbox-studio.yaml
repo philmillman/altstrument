@@ -1,0 +1,41 @@
+device: m-vave-blackbox
+name: BassBox Studio
+summary: >-
+  Bass firmware for the BlackBox, forked from OpenPocket: NAM amp captures, user cabinet IRs, a bass EQ, octave,
+  compressor and a tuner that reads down to low B, with a browser installer, editor and backup page.
+description: >-
+  A GitHub fork of isod89's OpenPocket rebuilt for bass, also called OpenPocket Bass in its documents, with text mostly
+  in Portuguese. The chain is cut to gate, octave, compressor, EQ, amp and cabinet: delay, reverb, chorus, drive, wah and
+  synth blocks are removed. The amp block always plays your own Neural Amp Modeler A2 captures from 16 slots, and the
+  cabinet block plays user impulse responses with a mix and level control. There is a bass parametric EQ, a one-note
+  analogue-style octave and a tuner from 27.6 Hz. The project site has an installer, a preset and model editor, a
+  simulator that runs the firmware in the browser and a page that reads the BlackBox's own amps, IRs and presets into a
+  backup. A separate test image adds Bluetooth audio playback and is documented as not yet run on a pedal. The
+  repository also builds a Pocket X package.
+status: active
+authors:
+- name: VictorAmorim1308
+  url: https://github.com/VictorAmorim1308
+source: https://github.com/VictorAmorim1308/openpocket
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0-only as for OpenPocket. NOTICE.md lists the chip support and update loader as MPL-2.0 (felucca-bsp), the JieLi
+  SDK files as Apache-2.0, Inter as OFL 1.1 and the simulator's guitar loops as CC BY 4.0. No M-VAVE or Donner firmware
+  is committed.
+homepage: https://victoramorim1308.github.io/openpocket/
+distribution: browser-installer
+requires_stock: M-VAVE BlackBox official firmware; restoring your own sounds needs the official V20
+install_notes: >-
+  Installing takes the flash area where M-VAVE keeps the amps, IRs and presets. Open the installer page in Chrome or Edge
+  on a computer, connect the pedal over USB, press Connect and then Install; over the official firmware the page first
+  reads and downloads a backup of those sounds, and installs nothing if the backup fails. To go back, choose your own
+  official .fwsc in step 3; with V20 the page writes the sounds back. The page has a rescue mode for a pedal that
+  restarts in a loop, and docs/RESCUE.md and the flash folder describe recovery from a Mac or an SD card.
+brick_risk: false
+tags: [fx, bass, amp-sim, nam, ir, tuner, editor, simulator, flasher, web, fork]
+versions:
+- version: main @ ae58d96
+  date: 2026-12-22
+  url: https://github.com/VictorAmorim1308/openpocket/commit/ae58d968221d66973ba1fd51609fe38cf5773132
+  notes: No tagged releases; this is the latest commit (v54 on the pedal's screen).

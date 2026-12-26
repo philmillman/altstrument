@@ -1,0 +1,35 @@
+device: m-vave-chocolate
+name: Chocolate Plus x REAPER Guitar Rig
+kind: tool
+summary: >-
+  Python service and tablet page that turn a Chocolate Plus and four Neural DSP amp plug-ins hosted in REAPER
+  into one pedalboard, with patch banks, crossfades between amps, a tuner, stomp mode, wah and a looper.
+description: >-
+  A FastAPI service owns the state of the rig. It takes the Chocolate Plus's Control Changes (20 to 27, plus the
+  expression pedal), sends Program Changes to the plug-ins over loopMIDI ports and drives REAPER's track
+  volumes, effect bypass and tempo over OSC. A tap selects one of four patches; holding a switch opens the
+  tuner, stomp mode, the looper or the expression effect. A browser page on the computer builds banks of four
+  patches from the plug-ins' preset folders, and a second page shows the board on a tablet. It is written around
+  one Windows setup: the plug-in list, track numbers, preset folders and port names are set in config.py, and
+  the included rig.json holds the author's own songs.
+status: active
+authors:
+  - name: Aditosom
+    url: https://github.com/Aditosom
+source: https://github.com/Aditosom/ChocolatyPlus-Reaper-Guitar-Rig
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement.
+distribution: source-only
+install_notes: >-
+  Needs Windows, REAPER with the Neural DSP plug-ins, loopMIDI, a Bluetooth MIDI bridge such as MIDIberry and
+  Python. Edit config.py for your tracks, plug-ins and port names, then start it with start-rig.bat; the README
+  lists the REAPER project setup. Nothing is written to the footswitch.
+brick_risk: false
+tags: [controller, midi, ble-midi, python, windows, web, looper]
+versions:
+  - version: main @ 34d1311
+    date: 2026-06-05
+    url: https://github.com/Aditosom/ChocolatyPlus-Reaper-Guitar-Rig/commit/34d1311
+    notes: No tagged releases; this is the latest commit.

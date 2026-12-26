@@ -1,0 +1,40 @@
+device: m-vave-fm-1
+name: FM-1 Deck
+kind: tool
+summary: >-
+  Linux desktop app that browses FM-1 firmware catalogs, plays their online demos, identifies the connected unit
+  and installs firmware with a verified backup first.
+description: >-
+  Combines The Firmware Hub and FM1 Editor catalogs with search, favourites and sorting, reads the flash chip ID
+  to filter releases by hardware compatibility and shows when an update is available. Installs come from the Hub,
+  a local file or a factory version, with an automatic backup that is verified before writing and can be restored
+  later. The author reports one tested update on an FM-1; restoring a backup on hardware is untested. Built with
+  Rust and Tauri, in English and Russian. No firmware images are bundled.
+status: active
+authors:
+- name: ghostofspirit
+  url: https://github.com/ghostofspirit
+source: https://github.com/ghostofspirit/fm1-deck
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  THIRD_PARTY.md gives credits. The bundled Hub catalog snapshot is CC BY 4.0, and the app bundles M-Flasher for
+  reading the flash chip.
+distribution: download
+install_notes: >-
+  Install the unsigned x86_64 RPM (Fedora 45) or Flatpak from a release and check it against SHA256SUMS. Flashing
+  is marked experimental: it cannot resume an interrupted write or recover a unit stuck in boot mode, so connect
+  one FM-1 and keep power and USB connected.
+brick_risk: false
+tags: [flasher, utility, recovery]
+image:
+  url: https://raw.githubusercontent.com/ghostofspirit/fm1-deck/main/docs/screenshots/en-catalog.png
+  alt: "FM-1 Deck catalog window with a connected FM-1, a Felucca update button and firmware cards for SLOOP, JIANT FM, Skiff and Felucca"
+  credit: ghostofspirit
+  source_url: https://github.com/ghostofspirit/fm1-deck
+  first_party: true
+versions:
+- version: v0.7.1
+  date: 2026-12-22
+  url: https://github.com/ghostofspirit/fm1-deck/releases/tag/v0.7.1
+  notes: Latest of several releases published on 2026-12-22.

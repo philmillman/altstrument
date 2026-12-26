@@ -1,0 +1,40 @@
+device: nintendo-game-boy
+name: Arduinoboy Host Edition
+kind: tool
+summary: RP2040 fork of Arduinoboy that adds a USB MIDI host port for class-compliant keyboards and a USB MIDI device port, for syncing LSDj and nanoloop and playing mGB from a Game Boy link port.
+description: >-
+  This fork of the Arduinoboy sketch runs on a Waveshare RP2040 Zero wired to the Game Boy link port and keeps the original seven modes: LSDj slave and master sync, LSDj keyboard, MIDI to nanoloop, mGB,
+  and the LSDj MIDIMAP and MIDIOUT modes. It adds two USB ports through Arduino-Pico. The built-in port appears to a computer as a USB MIDI device named Game Boy, and two GPIO pins form a PIO-USB host port for
+  class-compliant keyboards and controllers. The repository includes edited copies of the Adafruit TinyUSB and PIO-USB libraries, a schematic, a Mac script that installs them after backing up the user's own copies,
+  and a ready-built UF2 file. The README ties the project to a USB-C host board by the same author. A web editor for settings is linked from the README. The firmware README says the mGB voice lights were tested on
+  hardware and the LSDj modes and the repeated-key fix in LSDj keyboard mode were not yet tested when the file was built.
+
+  The firmware runs on the RP2040 board, not on the Game Boy, so it is listed as a tool.
+status: active
+authors:
+  - name: wozlol
+    url: https://github.com/wozlol
+source: https://github.com/wozlol/arduinoboy-RP2040-USB_MIDI_Host
+source_status: open
+license: GPL-2.0-only
+license_notes: >-
+  LICENSE is the GPL version 2 text, as in the upstream Arduinoboy entry, with no "or later" grant for the sketch itself. Edited copies of Adafruit TinyUSB and PIO-USB in Arduinoboy/libraries keep their own licences.
+distribution: download
+requires_stock: Game Boy link cable and an RP2040 board such as the Waveshare RP2040 Zero, with USB host wiring
+install_notes: >-
+  Hold the board in boot mode by shorting the FIRMWARE pads while plugging in USB-C, then copy Arduinoboy-Host-Edition.uf2 onto the RPI-RP2 drive that appears. The board restarts by itself. To build instead, use
+  the Arduino IDE with arduino-pico 5.6.1 and MIDI Library 5.0.2, after copying the repository's edited libraries over the installed ones. The RP2040's ROM boot mode allows reflashing at any time.
+brick_risk: false
+tags: [midi, sync, interface, usb-midi, rp2040, usb-host]
+image:
+  url: https://raw.githubusercontent.com/wozlol/arduinoboy-RP2040-USB_MIDI_Host/master/ArduinoBoy_USB_HOST_and_Power_MIDI_Keyboard_from_Gameboy_woz.lol.jpeg
+  alt: A green circuit board with an RP2040 chip, two USB-C ports, two MIDI jacks, a mode button and five status LEDs, laid over the back of a translucent green Game Boy
+  credit: wozlol
+  source_url: https://github.com/wozlol/arduinoboy-RP2040-USB_MIDI_Host#readme
+  first_party: true
+versions:
+  - version: v1.3.7
+    date: 2026-12-23
+    url: https://github.com/wozlol/arduinoboy-RP2040-USB_MIDI_Host/tree/v1.3.7
+    notes: >-
+      Git tag; no GitHub release page. Adds the clock direction signals on GPIO2 and GPIO3 for boards with a link buffer chip and a schematic for that board; buffer support is still being tested, and boards without it work too.

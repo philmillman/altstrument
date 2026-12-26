@@ -1,0 +1,39 @@
+device: novation-mininova
+name: GHR MiniNova
+summary: >-
+  Replacement sound firmware for the MiniNova, built from a copy of Novation's 1274 update: six instruments ported from
+  the author's Organelle M patches, a large reverb, a tape-wear effect and 384 new patches.
+description: >-
+  Novation's sound engine and factory sounds give way to six instruments: a felt piano, struck cave objects, conch
+  shells, mallet-played stones, a worn tape flute that can record the microphone, and broken electronic toys. The centre
+  dial picks one of twelve reverb spaces, the mod wheel drives a freezing reverb called SILO, and a second knob row
+  runs a tape-rot effect. The effects use the second core of the MiniNova's DSP, which the author says the stock synth
+  left idle. A patch bank of 384 sounds is sent after the firmware and overwrites every slot. The author says each
+  version is checked in a simulator of the main chip and both DSP cores before going on their own MiniNova, and that
+  no Novation code or firmware is in the repository or the installer page.
+status: active
+authors:
+  - name: GerbilHamsterRecords
+    url: https://github.com/daneguitarist
+source: https://github.com/daneguitarist/ghr-mininova
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE is the GPL version 3 text and installer/README.md states GPL-3.0-only. The README gives the original of
+  the tape effect, under lhr/ref, as MIT.
+homepage: https://daneguitarist.github.io/ghr-mininova/
+distribution: patch-your-own
+requires_stock: "1274"
+install_notes: >-
+  Get Novation's mininova_release_app_1274_and_boot_8003.syx from Novation's help centre and drop it on the installer
+  page, which checks it and saves the GHR firmware file. Hold Page left, Page right and OK while switching the MiniNova
+  on, send the file with a SysEx tool, wait several minutes and power-cycle. Then send the patch bank, after backing up
+  your own patches because it writes every slot. To go back, send Novation's 1274 file the same way. The README says no
+  update file touches the part of the MiniNova that receives updates.
+brick_risk: false
+tags: [synth-engine, fx, reverb, presets, patcher, sampling]
+versions:
+  - version: main @ 93c1d16
+    date: 2026-12-23
+    url: https://github.com/daneguitarist/ghr-mininova/commit/93c1d16
+    notes: No tagged releases; this is the latest commit. The installer offers build 0.30.

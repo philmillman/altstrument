@@ -77,6 +77,7 @@ A news item that mentions a catalog entry is usually a new version of that entry
 Every row of the release sweep is also an update candidate. Work through each one before researching new entries:
 - Confirm the release belongs to this entry. Monorepos publish releases for several components. The sweep marks a tag prefix that no existing version uses as `other component?`, for example `smk-` builds in an FM-1 repo, or `desktop-` and `plugin-` builds. Add only the ones for this entry's build.
 - Skip data, model, CI and test releases, and pre-releases or dated snapshots the entry deliberately leaves out. Follow what the existing `versions[]` already include.
+- When you leave out a release that would otherwise be offered again on every run (one with no file for this device in a shared repo, a sibling's tag the prefix check misses), add its tag to the entry's `skip_releases` with a comment saying why. The sweep and `releases:sync` then stop offering it. Don't use it for a release that is merely waiting for a check.
 - When the release notes or README link a new first-party video for the release, put it in `video` with `version` set and move the old `video` to the top of `videos` (see `m-vave-fm-1/mutable-dreams.yaml`). Drop the old one instead if it no longer matches the firmware, or if it was a third-party video.
 - Add each confirmed release at the top of `versions[]`, newest first, in the entry's existing style. Use the release date and URL, and a short `notes:` line in your own words when the release notes say something concrete.
 - For a moved branch, replace the `<branch> @ <sha>` version's sha, URL and date. Once real releases exist, replace the commit version with them.
@@ -172,7 +173,7 @@ Use the repository URL for GitHub candidates and the article or project URL othe
 
 ## 7. Report and stop
 
-Before the report, sync releases one last time. Projects keep publishing while a run is under way, and the Release sync workflow runs `pnpm releases:sync` on every firmware file a push to `main` changes; whatever it finds becomes a follow-up PR from the bot (#45 and #48 were both releases published between a run's last check and its push). Run the same check locally, against the same base, so the push has nothing left for it:
+Before the report, sync releases one last time. Projects keep publishing while a run is under way (#45 and #48 were both releases published between a run's last check and its push), and the Release sync workflow does not check direct pushes to `main`, only PRs and merged fork PRs. So this is the last check the run's files get until the next sweep:
 
 ```sh
 git fetch origin main

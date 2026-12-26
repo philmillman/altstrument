@@ -1,0 +1,30 @@
+device: yamaha-seqtrak
+name: seqtrak agent
+kind: tool
+summary: Rust command-line tool, MCP server with 15 tools and a prototype web panel that control a SEQTRAK over USB MIDI, including a step recorder that writes patterns into the unit.
+description: >-
+  The st command plays notes, sends control changes by name, changes banks and programs, loads projects, reads and writes SysEx parameters, takes bulk dumps and sends them back, snapshots a project's parameters as TSV, monitors incoming MIDI and starts or stops the sequencer.
+  The st-mcp server exposes the same 15 tools to an AI agent, and a skill file describes the device and the verified address map. There is no SysEx message for writing step notes, so the record helper locks to the unit's MIDI clock and plays
+  notes into the pattern while REC is armed on the panel. The st serve command opens a local web panel that mirrors the hardware; the README calls it a prototype. It needs OS 2.00 or later and was tested on OS 2.00.
+  Prebuilt binaries cover macOS, Linux and Windows, with install scripts and a Homebrew tap. The README is also published in Korean.
+status: active
+authors:
+  - name: epicsagas
+    url: https://github.com/epicsagas
+source: https://github.com/epicsagas/seqtrak-agent
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  The LICENSE file is Apache-2.0. The NOTICE says the protocol data comes from Yamaha's SEQTRAK Data List for OS 2.00 and that the docs/*.tsv files reproduce its wave, sound and effect tables as plain data.
+  The web panel loads the Noto Sans KR font from Google Fonts at run time.
+distribution: download
+requires_stock: "2.00 or later (tested on 2.00)"
+install_notes: >-
+  Install a release with the shell or PowerShell script, with Homebrew, or build with cargo. The tools write parameters, patterns and bulk dumps to the unit but not firmware.
+brick_risk: false
+tags: [cli, mcp, ai, rust, midi, usb-midi, sysex, web-ui, sequencer]
+versions:
+  - version: v0.1.0
+    date: 2026-11-06
+    url: https://github.com/epicsagas/seqtrak-agent/releases/tag/v0.1.0
+    notes: First release, with binaries for macOS, Linux and Windows.

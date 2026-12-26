@@ -1,0 +1,39 @@
+device: valeton-gp-5
+also_devices: [m-vave-chocolate]
+kind: tool
+name: GP-5 WIDI Bridge
+summary: ESP32-S3 sketch that acts as a Bluetooth MIDI receiver for a footswitch such as the M-VAVE Chocolate and passes it to a Valeton GP-5 over USB, turning Program Change into the CC 0 message the GP-5 uses to pick presets.
+description: >-
+  An Arduino sketch for an ESP32-S3 board with USB host support. It advertises as a BLE MIDI device, so a wireless
+  footswitch connects to it, and it drives the GP-5 as a USB MIDI host. Control Change messages are passed on as they are,
+  and each Program Change is sent as CC 0 with the same value. The README says the USB host library shipped with the Arduino
+  ESP32 core does not work with the GP-5, so the repository includes a libusb.a compiled from ESP-IDF 5.5 with changed
+  settings. Nothing is written to the GP-5.
+status: dormant
+authors:
+  - name: ktemelkov
+    url: https://github.com/ktemelkov
+source: https://github.com/ktemelkov/valeton_gp5_widi_bridge
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License; the README also says "Do whatever you need with this code". The included libusb.a
+  is a prebuilt library without source in the repository.
+distribution: source-only
+install_notes: >-
+  Open the sketch in the Arduino IDE with the esp32 board package and the NimBLE-Arduino 1.4.3 and ESP32-BLE-MIDI
+  libraries, replace the package's libusb.a with the one in the repository, and upload. The README says the board's USB-OTG
+  pads have to be soldered so that it can power the GP-5. The GP-5 is not modified and keeps its stock firmware.
+brick_risk: false
+tags: [midi, ble-midi, usb-midi, esp32, controller, hardware]
+image:
+  url: https://raw.githubusercontent.com/ktemelkov/valeton_gp5_widi_bridge/master/image.png
+  alt: An ESP32-S3 board with an antenna wired by two USB cables, one to a Valeton GP-5, with an M-VAVE Chocolate footswitch showing 1A below
+  credit: ktemelkov
+  source_url: https://github.com/ktemelkov/valeton_gp5_widi_bridge#readme
+  first_party: true
+versions:
+  - version: master @ 5ee5ab7
+    date: 2025-11-25
+    url: https://github.com/ktemelkov/valeton_gp5_widi_bridge/commit/5ee5ab747faa4ef23253b9eea5145b6d42a02e7d
+    notes: No tagged releases; this is the latest commit.

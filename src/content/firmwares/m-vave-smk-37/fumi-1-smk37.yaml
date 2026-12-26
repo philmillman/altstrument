@@ -1,0 +1,41 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: "FuMi-1 SMK-37"
+summary: >-
+  Port of Duncan Macneil's FuMi-1, a Shigin accompaniment instrument with koto, sho, shakuhachi, flute and taiko
+  voices, to the SMK-37 Pro, Elite and MKE-P37.
+description: >-
+  Copy of cartesive/fumi-1 with an SMK-37 board layer added for the keys, pads, encoders, faders, wheels, screen
+  and flash map; it is not a GitHub fork. It is based on FuMi-1 1.1.0; upstream has since released 1.1.1. The
+  port's smk37-port.yaml maps the middle 27 keys as on the FM-1, extends the range on the outer ten, plays the
+  white keys from the pads and puts four banks of parameters on the faders. The repository has no SMK-37
+  document of its own, and its README is still the upstream FM-1 text. The release notes report a flash-layout
+  audit script and a boot in an emulated CPU, and the hub marks the port as not tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: Duncan Macneil (cartesive)
+  url: https://github.com/cartesive
+source: https://github.com/andrewrasta/fumi-1
+based_on: m-vave-fm-1/fumi-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository LICENSING.md states GPL-3.0-only, as for upstream FuMi-1.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge and pick the package for your model; the .fwsc
+  files are also on the release page. The hub advises a full 1 MiB flash backup first. Its page says the
+  installer refuses a package built for another model and leaves the bootloader, the calibration and BTIF data,
+  the stock resources and the key table untouched. Holding OCTAVE- and OCTAVE+ for five seconds opens the USB
+  download mode, where a backup or another firmware can be written with M-Flasher.
+brick_risk: false
+tags: [chords, synth-engine, fm, performance]
+versions:
+- version: v1.1.0-smk37.1
+  date: 2026-12-25
+  url: https://github.com/andrewrasta/fumi-1/releases/tag/v1.1.0-smk37.1
+  notes: "First release: FuMi-1 1.1.0 packages for the SMK-37 Pro, Elite and MKE-P37."

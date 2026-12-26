@@ -5,7 +5,7 @@ summary: >-
 description: >-
   The engine is written new for the FM-1, with two scenes per voice that the SCENE knob morphs between. Each voice has two oscillators with sync, FM and ring modulation, VCA feedback, several filter types, a Free EG, a control matrix,
   eight assign knobs, unison, dual and split modes, an arpeggiator and a step sequencer, plus variation, EQ, delay and reverb effects in the style of Yamaha's XG
-  effects. It has 128 built-in voices that the author designed from the AN1x's published parameter meanings, and it receives AN1x voice and pattern SysEx, so voice files you already own can be sent to it. The author fitted the engine's curves against recordings made on their own AN1x and says no Yamaha firmware, code or voice data is committed; the repository's .gitignore excludes .BIN and .syx files. A helper script reads a firmware dump the user supplies. It is built on fm1-base and its Felucca platform layer, and the project's CI builds a package on each push and publishes a web installer, a browser emulator and a manual. The version is the DSP number with a build number (2.5.15-bN at the time of writing).
+  effects. It has 128 built-in voices that the author designed from the AN1x's published parameter meanings, and it receives AN1x voice and pattern SysEx, so voice files you already own can be sent to it. The author fitted the engine's curves against recordings made on their own AN1x and says no Yamaha firmware, code or voice data is committed; the repository's .gitignore excludes .BIN and .syx files. A helper script reads a firmware dump the user supplies. It is built on fm1-base and its Felucca platform layer, and the project's CI builds a package on each push and publishes a web installer, a browser emulator and a manual. The version is the DSP number with a build number (2.5.22-bN at the time of writing).
 status: active
 authors:
   - name: Plieuw
@@ -19,7 +19,7 @@ homepage: https://plieuw.github.io/fm1anx/
 based_on: m-vave-fm-1/fm1-base
 distribution: browser-installer
 install_notes: >-
-  Web installer at the project's site in Chrome or Edge with the FM-1 on USB; the page says it can put M-VAVE's firmware back. The package (fm1anx-2.5.15-bN.fwsc) can also be installed with fm1-base's tools/fm1_install.py. The page asks for an AN1x voice file of your own if you want to load one after the install. To build it, clone with submodules and run the build script for the device (docs/FIRMWARE.md); it needs the JieLi toolchain and the AC79 SDK. The site says to install at your own risk. The engine can use the second core for odd voices, and the footer shows 1C when that core is not running. No GitHub release exists; the site carries the latest CI build.
+  Web installer at the project's site in Chrome or Edge with the FM-1 on USB; the page says it can put M-VAVE's firmware back. The package (fm1anx-2.5.22-bN.fwsc) can also be installed with fm1-base's tools/fm1_install.py. The page asks for an AN1x voice file of your own if you want to load one after the install. To build it, clone with submodules and run the build script for the device (docs/FIRMWARE.md); it needs the JieLi toolchain and the AC79 SDK. The site says to install at your own risk. The engine can use the second core for odd voices, and the footer shows 1C when that core is not running. No GitHub release exists; the site carries the latest CI build.
 brick_risk: false
 tags: [synth-engine, oscillator, fx, arpeggiator, sequencer, emulator, usb-midi]
 image:
@@ -29,6 +29,10 @@ image:
   source_url: https://plieuw.github.io/fm1anx/
   first_party: true
 versions:
+  - version: "main @ 8f8e2eb"
+    date: 2026-12-25
+    url: https://github.com/Plieuw/fm1anx/commit/8f8e2eb724f9176576d3250203a3c841bc8b5145
+    notes: "No tagged releases; this is the latest commit. Since the previous row the commits lower CPU load, level the distortions and compressor, stop VCA feedback from raising a voice's volume and replace the built-in bank A with a new set of 128 voices called Voltwerk."
   - version: "main @ 9d0f7c6"
     date: 2026-12-25
     url: https://github.com/Plieuw/fm1anx/commit/9d0f7c6730bd1704d6f6ae0f59cc54180486f71b

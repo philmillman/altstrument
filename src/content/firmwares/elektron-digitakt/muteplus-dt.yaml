@@ -3,7 +3,16 @@ name: MUTE+
 summary: >-
   Elekloader mod for the Digitakt mk1 (OS 1.54) that sets how tracks ring out when muted: FADE, CUT or FILTER on audio tracks, with quantised mutes, and RING, SHORT, LAST or KILL for delay and reverb tails. A second TRIG page also holds choke groups.
 description: >-
-  Press TRIG again on the Trig Parameters page to open TRIG 2/2 MUTE. Tracks 1 to 8 get STOCK, FADE (the track plays on and fades out over a quarter note to two bars) CUT (silent within about 5 ms, even a note that is playing) or FILTER (a low pass closes over it). IN sets whether a muted track comes back at once or fades in, and QUANT holds a mute or unmute for the next 1/16, beat or bar. Tracks 15 and 16 are the FX tracks of the author's DELAY+ and VERB+ mods and take RING, SHORT, LAST and KILL for the tail, plus an INPUT setting where THROW opens the effect's input only on that track's trigs. Without those two mods the track 15 and 16 types do nothing. The muting itself stays the stock one, and the settings are saved with the pattern. The README says tests ran in the digiemu emulator and that saving and reloading a pattern still needs checking on a unit. Since 0.6, tracks 1 to 8 can also be put in one of four choke groups, where a note on one stops the others. It needs elekloader core 4.4 or later and, since 0.5, seq-events.
+  Press TRIG again on the Trig Parameters page to open TRIG 2/2 MUTE. Tracks 1 to 8 get STOCK, FADE (the track plays on
+  and fades out over a quarter note to two bars) CUT (silent within about 5 ms, even a note that is playing) or FILTER
+  (a low pass closes over it). IN sets whether a muted track comes back at once or fades in, and QUANT holds a mute or
+  unmute for the next 1/16, beat or bar. Tracks 15 and 16 are the FX tracks of the author's DELAY+ and VERB+ mods and
+  take RING, SHORT, LAST and KILL for the tail, plus an INPUT setting where THROW opens the effect's input only on that
+  track's trigs. Without those two mods the track 15 and 16 types do nothing. The muting itself stays the stock one, and
+  the settings are saved with the pattern. The README says tests ran in the digiemu emulator and that saving and
+  reloading a pattern still needs checking on a unit. Since 0.6, tracks 1 to 8 can also be put in one of four choke
+  groups, where a note on one stops the others; 0.7 adds a priority setting for one track of a group. It needs
+  elekloader core 4.4 or later and, since 0.5, seq-events.
 status: active
 authors:
   - name: JohanStache
@@ -16,7 +25,7 @@ license_notes: >-
 distribution: patch-your-own
 requires_stock: "1.54"
 install_notes: >-
-  Download muteplus-dt-0.6.elemod, add it in elekloader together with core 4.4 or later, seq-events and your own official OS 1.54 file, build and send the .syx with Elektron Transfer. The README says built firmware files that include MUTE+ are in the build folders of the DELAY+ and VERB+ repositories; this repository holds none.
+  Download muteplus-dt-0.7.elemod, add it in elekloader together with core 4.4 or later, seq-events and your own official OS 1.54 file, build and send the .syx with Elektron Transfer. The README says built firmware files that include MUTE+ are in the build folders of the DELAY+ and VERB+ repositories; this repository holds none.
 brick_risk: false
 tags: [mute, performance, fx, elekloader]
 image:
@@ -26,6 +35,12 @@ image:
   source_url: https://github.com/JohanStache/muteplus-dt#readme
   first_party: true
 versions:
+  - version: v0.7
+    date: 2026-12-25
+    url: https://github.com/JohanStache/muteplus-dt/releases/tag/v0.7
+    notes: >-
+      Adds a PRIO setting that lets one track in a choke group cut the others without being cut. The notes say 0.5
+      to 0.7 were tested in the emulator only.
   - version: v0.6
     date: 2026-12-24
     url: https://github.com/JohanStache/muteplus-dt/releases/tag/v0.6

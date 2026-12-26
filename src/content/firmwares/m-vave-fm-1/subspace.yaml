@@ -1,0 +1,49 @@
+device: m-vave-fm-1
+name: SubSpace
+summary: >-
+  Generative ambient machine for the FM-1, a port of Charles Vestal's AMB-1 to the SubCore base with a new canvas
+  screen design, playable piano keys and a phrase recorder.
+description: >-
+  An app of the SubFM-1 firmware hub, ported from AMB-1 with its eight pieces, eight modes and seven pages: breathing pad
+  voices, four bell loops of unequal length, a gliding bass, Euclidean drum lanes, plate reverb, a tape loop and a freeze
+  button. The engine is rewritten in fixed-point for SubCore, and the main screen shows a craft travelling over a grid as
+  notes, chords and kicks pass by. From 0.6 the 27 keys play the bell voice and there is a phrase recorder. It is built
+  by CI, tested by host rendering only and not yet verified on real hardware.
+status: active
+authors:
+  - name: "subsubl"
+    url: https://github.com/subsubl
+source: https://github.com/subsubl/SubFM-1
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  app.json and CREDITS.md give GPL-3.0-only for the app. The upstream AMB-1 is MPL-2.0, combined under its
+  secondary-licence clause.
+homepage: https://subsubl.github.io/SubFM-1/app/subspace/
+based_on: m-vave-fm-1/amb-1
+distribution: browser-installer
+install_notes: >-
+  Back up the FM-1 first, then install subspace-0.8.fwsc with the SubFM-1 web flasher (Chrome or Edge) or
+  tools/fm1_install.py. The rescue guide says holding OCT- at power-on enters USB rescue, and a build that crashes
+  twice at boot does so by itself.
+brick_risk: false
+tags: [ambient, generative, drums, fx]
+image:
+  url: https://raw.githubusercontent.com/subsubl/SubFM-1/main/apps/subspace/screen.png
+  alt: "SubSpace screen render: the Garden page in D Dorian, a small craft flying over a neon grid towards a striped sun, with tempo, evolve, motion and drift knobs below"
+  credit: "subsubl"
+  source_url: https://github.com/subsubl/SubFM-1/tree/main/apps/subspace
+  first_party: true
+versions:
+  - version: "0.8"
+    date: 2026-12-25
+    url: https://github.com/subsubl/SubFM-1/releases/tag/subspace-v0.8
+    notes: Lowers CPU load and restores a continuous 36 Hz bass. Beta, tested on the host only.
+  - version: "0.6"
+    date: 2026-12-25
+    url: https://github.com/subsubl/SubFM-1/releases/tag/subspace-v0.6
+    notes: The piano keys play live bells and a phrase recorder is added. Beta, tested on the host only.
+  - version: "0.1"
+    date: 2026-12-25
+    url: https://github.com/subsubl/SubFM-1/releases/tag/subspace-v0.1
+    notes: First release, a beta tested on the host only.

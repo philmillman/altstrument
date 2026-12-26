@@ -1,0 +1,49 @@
+device: m-vave-fm-1
+name: EVI for FM-1
+summary: >-
+  Breath-controlled synth for wind controllers, modelled on the voice of the Steiner-Crumar EVI: one oscillator,
+  a 4-pole low-pass filter and no envelopes.
+description: >-
+  The voice is one oscillator (sawtooth, square, rectangular, or a doubled saw and rectangle), a 4-pole
+  low-pass filter based on the SSM2040 chip and an amplifier, with the breath level, resonance and spectral
+  energy distribution controls of the original. It adds delay and reverb, rate, depth, waveform and pitch
+  tracking settings for the doubled wave, 35 factory and 32 user presets, and preset sharing as a QR code.
+  Breath is read from CC2 unless another controller or aftertouch is chosen, and pitch bend stands in for the
+  original's TM pad. The author had no original EVI, worked from its manual, the SSM2040 datasheet and
+  recordings, and the unit shows which settings were set by ear. A browser version runs the same code without an
+  FM-1. It is a beta, tested on one FM-1 with an Akai EWI USB. It is a fork of FM-1 Windsynth, and the README
+  says it was written with the help of Claude.
+status: active
+authors:
+- name: Alessio Rocchi
+  url: https://github.com/arocchi
+source: https://github.com/arocchi/fm1-evi
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only for the source and firmware as a whole. The EVI voice (evi.c, evi.h) and its
+  tools are also offered under MIT, the instrument layer and the wind code from Windsynth are MPL-2.0, the fonts
+  are SIL OFL 1.1 and three JieLi AC79 SDK files in each package are Apache-2.0. The README links an Internet
+  Archive copy of M-VAVE's V15 FM-1.fwsc for going back to stock; it matches the licensed V15 image.
+homepage: https://arocchi.github.io/fm1-evi/
+based_on: m-vave-fm-1/windsynth
+distribution: browser-installer
+install_notes: >-
+  Install from the project page in Chrome or Edge with the FM-1 on USB, or run tools/fm1_install.py on the
+  release's .fwsc. To go back, an FM-1 that came with V15 uses the install page with M-VAVE's V15 file, and one
+  that came with V16 uses M-VAVE's download and tools/fm1_rescue.sh on macOS or Linux. The README says a unit
+  that fails to start twice comes up in a silent safe mode that accepts another install, and after four
+  failures needs the rescue script.
+brick_risk: false
+tags: [synth-engine, midi, fx, performance, emulator, fork]
+image:
+  url: https://raw.githubusercontent.com/arocchi/fm1-evi/main/docs/img/panel.png
+  alt: "Drawing of the FM-1 panel running EVI: the Synth screen with BR. LEV., RES., S.E.D. and a sawtooth wave selected, breath bars and the note D4"
+  credit: Alessio Rocchi
+  source_url: https://github.com/arocchi/fm1-evi
+  first_party: true
+versions:
+- version: 0.9.0
+  date: 2026-12-26
+  url: https://github.com/arocchi/fm1-evi/releases/tag/v0.9.0
+  notes: First public release, marked beta, with 35 factory and 32 user presets, delay and reverb, QR preset sharing and a browser version; fixes notes that were lost or stuck over the MIDI IN jack.

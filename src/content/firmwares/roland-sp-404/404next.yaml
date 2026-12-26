@@ -1,13 +1,15 @@
 device: roland-sp-404
 name: 404Next
-summary: Custom firmware for the SP-404SX and SP-404A, built on EXTRAfirmware, with varispeed, chromatic and chop modes, mute groups, per-pad pan and an on-device sample browser, plus a Rust emulator of the whole machine.
+summary: Custom firmware for the SP-404SX and SP-404A, built on EXTRAfirmware, with varispeed, chromatic and chop modes, mute groups, per-pad pan, a sample browser, step entry and a sidechain, plus a Rust emulator of the whole machine.
 description: >-
   The firmware is made from Roland's own SP-404SX System Update 1.07 file, which the SP-404A also uses, with a patcher that runs in the browser or as a Python script and checks its result by SHA-256. Features from EXTRAfirmware are
   varispeed on CTRL 3 from half speed to seven semitones up, a chromatic mode that turns a bank into a keyboard for one sample, a chop mode that slices a loop across the pads, mute groups and a pan for every pad. 404Next
   adds a sample browser: it lists folders and WAV or AIFF files from a LIBRARY folder on the card on the pads, previews a file, and loads it onto a pad with Roland's import conversion. The browser's code is a separate
   file on the card.
+  Version 3.10, built on EXTRAfirmware v2.41, puts the browser in a SHIFT + SUB PAD menu together with step entry for patterns, a sidechain, a prototype drum machine compatible with the PO-32 and a render of a pattern onto a pad,
+  and adds resampling while a pattern plays, chords on a chromatic bank and chromatic notes and chop slices in patterns.
 
-  The repository also holds a Rust emulator of the machine with a debugger, and every build is replayed against recorded sessions in it before release. The README says version 3.00 was tested on an SP-404A and
+  The repository also holds a Rust emulator of the machine with a debugger, and every build is replayed against recorded sessions in it before release. The release notes say version 3.10 was tested on an SP-404A and
   that the repository contains no Roland code and asks users not to share the patched update files.
 status: active
 authors:
@@ -27,10 +29,10 @@ distribution: patch-your-own
 requires_stock: SP-404SX System Update 1.07
 install_notes: >-
   Download Roland's SP-404SX System Update 1.07 and drop its sp404sx_up.bin on the web patcher, or run python3 firmware/patch.py on it, then check the output's SHA-256. Copy the result to the root of an SD card the
-  sampler formatted, power on with the AC adaptor and wait for Fin, and never power off while the display shows UPd. Put BROWSER.BIN from the release in a 404NEXT folder for the sample browser. The README says
+  sampler formatted, power on with the AC adaptor and wait for Fin, and never power off while the display shows UPd. Put BROWSER.BIN and the four .PLG files from the release in a 404NEXT folder on the card for the sample browser and the other menu features. The README says
   installing Roland's original update file the same way restores the stock firmware, after turning chop mode off.
 brick_risk: false
-tags: [sampler, varispeed, chromatic, chop, mute-groups, sample-browser, emulator, patch]
+tags: [sampler, sequencer, varispeed, chromatic, chop, mute-groups, sample-browser, emulator, patch]
 image:
   url: https://raw.githubusercontent.com/jeromeboivin/404next/main/firmware/docs/images/sample-browser.png
   alt: Emulator render of a 404Next-branded SP-404 panel with its red display reading P.1 and seven of the twelve pads lit
@@ -38,6 +40,11 @@ image:
   source_url: https://github.com/jeromeboivin/404next#readme
   first_party: true
 versions:
+  - version: v3.10
+    date: 2026-12-26
+    url: https://github.com/jeromeboivin/404next/releases/tag/v3.10
+    notes: >-
+      Built on EXTRAfirmware v2.41. Adds a features menu with step entry, sidechain, a prototype drum machine and pattern render, plus live resampling, chords on a chromatic bank, and fixes for stuck notes. Update the patched file and the card files together.
   - version: v3.00
     date: 2026-12-11
     url: https://github.com/jeromeboivin/404next/releases/tag/v3.00

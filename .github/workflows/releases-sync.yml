@@ -2,7 +2,8 @@ name: Release sync
 
 # Adds GitHub releases (or tags) that are missing from versions[] to the firmware
 # entries a change touches (scripts/releases/sync.ts), so updating an entry for a
-# new release does not mean typing out its version, date and URL.
+# new release does not mean typing out its version, date and URL. The same run records
+# the forge repo id of each touched entry's source in src/data/forge-ids.json.
 #
 #   - PRs from branches in this repo: add the rows and commit them to the PR branch.
 #   - PRs from forks: their code never runs with a write token. A separate
@@ -131,8 +132,8 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
         run: |
-          if git diff --quiet -- src/content/firmwares; then
-            echo "No releases to add."
+          if git diff --quiet -- src/content/firmwares src/data/forge-ids.json; then
+            echo "No releases or repo ids to add."
             exit 0
           fi
           auth() {
@@ -146,7 +147,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           fi
-          git add src/content/firmwares
+          git add src/content/firmwares src/data/forge-ids.json
           git commit -m "Add new releases to updated entries" -m "From GitHub releases, by scripts/releases/sync.ts."
 
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then

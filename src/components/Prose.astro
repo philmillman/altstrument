@@ -1,9 +1,13 @@
 ---
 import { paragraphs } from '@/lib/catalog';
-interface Props { text?: string; class?: string }
-const { text, class: className } = Astro.props;
-const paras = paragraphs(text);
+import { renderAuthorMarkdown } from '@/lib/markdown';
+/** `markdown`: the text is an author's info.yaml description (spec: Markdown), not hand-written plain text. */
+interface Props { text?: string; class?: string; markdown?: boolean }
+const { text, class: className, markdown = false } = Astro.props;
+const html = markdown && text?.trim() ? renderAuthorMarkdown(text) : '';
+const paras = markdown ? [] : paragraphs(text);
 ---
+{html && <div class:list={['prose-md', className]} set:html={html} />}
 {paras.length > 0 && (
   <div class:list={['prose-plain', className]}>
     {paras.map((p) => <p>{p}</p>)}

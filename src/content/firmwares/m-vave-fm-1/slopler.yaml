@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: SLOPLER
+summary: >-
+  Sampler and slicer firmware for the FM-1 that fetches loops from the SloppyLoops loop hub over WiFi, at your
+  tempo and in your key, with a step sequencer, effects and a melody and 808 voice. Pre-release, built from source.
+description: >-
+  A kit of four parts, each playing one sample. White keys play slices or a sample across the keyboard, black keys
+  pick parts and hold rolls, reverse, half speed, tape stop and delay throw, and the sequencer has ratchets, chance
+  and per-step pitch. Loops from the hub arrive already stretched and transposed by the server, and every answer is
+  signed and checked before it is kept, so the library depends on that service. A synthesized demo kit is built in.
+  It sends and receives MIDI over USB and Bluetooth and leaves the SloppyLoops store on the unit intact. Built on
+  fm1-base and felucca-bsp. The README says it is not in the SloppyLoops store catalog yet.
+status: active
+authors:
+  - name: sloppyloops
+    url: https://github.com/sloppyloops
+source: https://github.com/sloppyloops/slopler
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  Signature checks use TweetNaCl's Ed25519 (public domain). Loops fetched from the hub are not part of the
+  repository.
+based_on: m-vave-fm-1/fm1-base
+distribution: source-only
+install_notes: >-
+  No package is published. Clone with submodules (base/ is the sloppyloops fork of fm1-base, branch slopler) and
+  build with fm1-base's toolchain. Browsing loops needs a WiFi network set up through the SloppyLoops site or over
+  USB.
+brick_risk: false
+tags: [sampler, slicer, sequencer, looper, fx, wifi, bluetooth-midi]
+image:
+  url: https://raw.githubusercontent.com/sloppyloops/slopler/main/docs/img/screen-hub.png
+  alt: "SLOPLER home screen at 96 BPM: four part numbers, the waveform of the loop GLASS PAD C, set to LOOP SYNCED, with level, decay, pitch and reverb values"
+  credit: sloppyloops
+  source_url: https://github.com/sloppyloops/slopler
+  first_party: true
+versions:
+  - version: main @ fe5fde2
+    date: 2026-12-26
+    url: https://github.com/sloppyloops/slopler/commit/fe5fde2
+    notes: No tagged releases; this is the latest commit.

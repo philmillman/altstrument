@@ -5,7 +5,9 @@ summary: >-
   Android editor for the Tank-G v2 over Bluetooth, in Portuguese, English and Spanish: reads and live-edits the current and all 36 stored presets, saves with a backup and read-back check, and imports and exports the official app's .tkg and .atkg files.
 description: >-
   Called TankFree until 1.0.7; the repository keeps the old name. Since 2.0.0 there are two interfaces to choose
-  from, and 2.5.0 added an optional translucent look that 2.5.3 removed. The app is written in Kotlin with a Rust
+  from, and 2.5.0 added an optional translucent look that 2.5.3 removed.
+  Since 2.6.0 it has a tuner that uses the phone microphone and can send an imported IR to a cab slot; amp files
+  can be imported but, the README says, not yet sent to the pedal. The app is written in Kotlin with a Rust
   core that holds the 21-byte preset model, the Bluetooth read and write frames and the file formats. It connects to
   the last pedal used and reads the pedal's name and version, the global block, the current preset and the 36 stored
   presets. Amp, mod, delay and reverb controls, amp and cab choices by name, the LED colour of each preset, general
@@ -14,7 +16,7 @@ description: >-
   before committing. The grid can swap, copy, rename (on the phone only) and export presets, and the library imports
   and exports one preset as .tkg, the 21-byte file of the official app, a full set of 36 as .atkg, or the app's own
   JSON. The interface adapts to tablets and offers a normal dark mode and a pure black one. The README says there is
-  no account, cloud or tracker, that the network is used only to check GitHub for an update and to open a Ko-fi
+  no account, cloud or tracker, that the network is used only for the update check through GitHub and for opening the community page or a Ko-fi
   link, and that reading and writing were confirmed on a real pedal on firmware 96. Firmware updates, repair and
   factory restore are left out by design. The project says it has no connection with M-VAVE. PROTOCOLO.md records
   the evidence for the protocol frames.
@@ -29,10 +31,25 @@ homepage: https://github.com/harleybong/tankfree
 distribution: download
 requires_stock: Tank-G v2; the README says it was checked on firmware 96.
 install_notes: >-
-  Download the APK from the release page and install it on an Android phone or tablet; the app can also check GitHub for a newer APK and open the system installer. It writes only presets, never firmware. Before the first write it stores a backup of the 36 presets, which the library can restore.
+  Download the APK from the release page and install it on an Android phone or tablet; the app can also check GitHub for a newer APK and open the system installer. It writes presets and cab IRs, never firmware. Before the first write it stores a backup of the 36 presets, which the library can restore.
 brick_risk: false
 tags: [editor, librarian, presets, backup, android, bluetooth, rust, amp-sim]
 versions:
+- version: 2.6.1
+  date: 2026-12-26
+  url: https://github.com/harleybong/tankfree/releases/tag/v2.6.1
+  notes: >-
+    Moves the tuner to its own tab, with tuning presets and an adjustable A4 reference.
+- version: 2.6.0
+  date: 2026-12-26
+  url: https://github.com/harleybong/tankfree/releases/tag/v2.6.0
+  notes: >-
+    Adds a tuner that listens through the phone microphone, import of IR and amp files, and sending an IR to one of the pedal's eight cab slots.
+- version: 2.5.4
+  date: 2026-12-26
+  url: https://github.com/harleybong/tankfree/releases/tag/v2.5.4
+  notes: >-
+    Fixes in-app updates that downloaded and did not install.
 - version: 2.5.3
   date: 2026-12-25
   url: https://github.com/harleybong/tankfree/releases/tag/v2.5.3

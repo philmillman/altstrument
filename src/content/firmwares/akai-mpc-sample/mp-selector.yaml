@@ -4,15 +4,15 @@ summary: Cover-flow launcher for the MPC Sample that keeps several mods and apps
 description: >-
   A small C program that starts from the card's autorun script on firmware 1.4.0.8 with Developer Mode on. It shows
   one cover per firmware folder in a cover-flow view, with a list view, a favorites view and a star button on the
-  three soft buttons, and the dial browses and opens a cover. The download holds a single cover for the stock Akai
-  app and includes no other firmware: you copy each mod's own release into a folder under firmware/ on the card,
-  with an optional cover image and an akai file that lists the stock versions it runs on. Folders that follow the
+  three soft buttons, and the dial browses and opens a cover. Since 1.4.0 the download holds two covers, the stock
+  Akai app and MP DOOM, and you add other mods by copying each maker's release ZIP into the firmware folder on the
+  card, where it is unpacked at the next start. A cover image can be added to each folder. Folders that follow the
   MP Selector Standard, a short text file and three rules for firmware authors, open as they are and return to the
-  cover flow when you quit. The README lists about eighteen mods that were opened this way on 1.4.0.8, among them
-  Melodee, SampQOL OS, MPC Simple, MINIMOD and Rhythmer OS, and says that mods which patch the stock 1.3 app, such as
-  GRIDZILLA and Am MOD, show a "requires 1.3.0.12" message and do not run on 1.4. When a mod does not start within a
-  minute, the cover flow comes back. A browser page, also saved in the download, copies a mod's release zip onto the
-  card, and a command-line importer does the same.
+  cover flow when you quit. The README lists 24 firmwares that were opened on 1.4.0.8, among them
+  Melodee, SampQOL OS, MPC Simple, MINIMOD and Rhythmer OS, and says that Am MOD, GRIDZILLA 1.4 and some others need a card of
+  their own, and that mods which patch the stock 1.3 app show a "requires 1.3.0.12" message and do not run on 1.4. When a mod does not start within a
+  minute, the cover flow comes back. A browser page tells whether a ZIP opens on 1.4, and a command-line importer
+  copies one onto the card.
 status: active
 authors:
   - name: Phil Woolley
@@ -23,7 +23,10 @@ license: GPL-2.0-or-later
 license_notes: >-
   The README states GPL version 2 or later for the selector's code and the LICENSE file is the GPL-2.0 text. The
   built-in Terminus font is under the SIL Open Font License, and notices for the C library and compiler runtime are
-  in the Licenses folder.
+  in the Licenses folder. The download also bundles MP DOOM 1.0.5, whose engine is GPL version 2 or later, with the
+  DOOM shareware doom.wad (episode one) under id Software's shareware licence, which is included. id Software
+  allows the shareware data to be passed on free of charge; the MP DOOM README says no commercial game data is
+  included.
 homepage: https://philwoolley.com/mpselector/
 distribution: download
 requires_stock: 1.4.0.8
@@ -31,7 +34,7 @@ install_notes: >-
   Unzip the release, copy autorun.sh, autorun and firmware from the SD Card Files folder to the root of an exFAT
   card, save your work, and on the MPC hold Shift and press Pad 8 to switch on Developer Mode under Dev Enhancements.
   Put the card in and answer Yes to the autorun question. Choose the Akai cover to return to the stock app, or switch
-  off and remove the card. Add other firmware by copying its release into its own folder under firmware/. Tested on
+  off and remove the card. Add other firmware by copying its release ZIP into the firmware folder. Tested on
   1.4.0.8 only.
 brick_risk: false
 tags: [launcher, loader, os, ui]
@@ -42,6 +45,11 @@ image:
   source_url: https://github.com/fomoPhil/mpselector#readme
   first_party: true
 versions:
+  - version: v1.4.0
+    date: 2026-12-27
+    url: https://github.com/fomoPhil/mpselector/releases/tag/v1.4.0
+    notes: >-
+      A firmware ZIP copied into the firmware folder is unpacked at the next start, MP DOOM comes in the download, the cover turns while a firmware opens and the tested list grows to 24.
   - version: v1.3.1
     date: 2026-12-05
     url: https://github.com/fomoPhil/mpselector/releases/tag/v1.3.1

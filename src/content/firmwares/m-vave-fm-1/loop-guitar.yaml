@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: LOOP GUITAR
+summary: >-
+  Self-playing ambient firmware for the FM-1 that generates electric guitar notes and phrases and layers them in a long two-machine tape echo loop.
+description: >-
+  Plays by itself from power-on. Slow volume swells, soft picked notes and short phrases go round a loop of three to eight seconds, each pass darker, softer and wobblier, so the layers gather into a chord and thin out. Each piece has its own key, mode and title and moves through two or three chords chosen to agree with what is still in the loop, with an optional low drone and tape hiss. There are 13 presets, knobs set pace, sustain, loop length and tape wear, the keys play into the loop, REC repeats a piece and a Mix page sets guitar, loop, drone and tape. It builds on AMB-1's platform code.
+status: active
+authors:
+- name: ashtonwallen
+  url: https://github.com/ashtonwallen
+source: https://github.com/ashtonwallen/fm1-firmware/tree/main/loop-guitar
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The folder's LICENSING.md and LICENSE give MPL-2.0 file by file, with fm1-base and felucca-bsp as a submodule and the platform glue coming from AMB-1. The Barlow Semi Condensed and Terminus fonts are SIL OFL 1.1 and the JieLi SDK files are read from the builder's checkout.
+based_on: m-vave-fm-1/amb-1
+distribution: source-only
+install_notes: >-
+  There is no release or package yet. Clone the repository with submodules and, in WSL Ubuntu from the loop-guitar
+  folder, run .wsl-setup.sh once, then build.sh --release 1.0, which writes the package to app/build/. Write it with
+  M-Flasher; the repository's own FM-1 Flasher only writes packages listed in its catalog, which does not have this
+  one. The setup script replaces an ~/fw-AC79_AIoT_SDK folder that lacks the SDK files it expects. No hardware test is
+  claimed for this firmware.
+brick_risk: false
+tags: [ambient, generative, synth-engine, delay]
+image:
+  url: https://raw.githubusercontent.com/ashtonwallen/fm1-firmware/main/loop-guitar/docs/img/screen-reels.png
+  alt: "LOOP GUITAR screen: preset Splicing Block, 6.0 s loop, two tape reels around Amaj9 in A major, a band of looping notes between REC and PLAY heads, and knobs PACE, SUSTAIN, LOOP and WEAR"
+  credit: ashtonwallen
+  source_url: https://github.com/ashtonwallen/fm1-firmware/tree/main/loop-guitar
+  first_party: true
+versions:
+- version: main @ bbc7b8f
+  date: 2026-12-05
+  url: https://github.com/ashtonwallen/fm1-firmware/commit/bbc7b8f
+  notes: Version 1.0 in the project's commit message; no release or package yet.

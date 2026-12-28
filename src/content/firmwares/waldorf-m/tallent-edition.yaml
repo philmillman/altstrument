@@ -2,13 +2,15 @@ device: waldorf-m
 name: Waldorf M Tallent Edition
 summary: >-
   Browser patcher for Waldorf's 1.11 firmware that fixes MIDI clock, arpeggiator, Multi mode and data transfer faults and adds
-  knob pickup modes, NRPN for every sound parameter and USB updates.
+  oscillator warps, effects, knob pickup modes, NRPN for every sound parameter and USB updates.
 description: >-
   The arpeggiator follows or ignores MIDI clock as set, instead of running on two clocks at once, and plays the notes of an MPE
   keyboard. Each part of a Multi keeps its own held notes and pedal, Bank Select in Multi mode loads the right sound, and sounds
   and wavetables sent one after another arrive complete. New are Jump, Pickup and Scale modes for the knobs, Shift shortcuts
   through the pages and modulation sources, and a part that can use all 16 voices of an expanded unit. Editors can read and set
-  each part without storing it, as documented in PROTOCOL.md. The sound engine is Waldorf's, unchanged. The repository holds the
+  each part without storing it, as documented in PROTOCOL.md. Version 1.2.0 adds oscillator warps for the Classic and Modern modes, Voice Spread and the Spiral, Crystal, Hall and
+  Room stereo effects, each effect using two of every eight voices. The sound engine is Waldorf's, with the additions
+  and fixes attached to it. The repository holds the
   project's own code and patch data, not Waldorf's firmware.
 status: active
 authors:
@@ -24,12 +26,18 @@ distribution: patch-your-own
 requires_stock: Firmware 1.11 (M_FW_1_11.zip)
 install_notes: >-
   Download the 1.11 zip from Waldorf's download page and select it on the installer page, which saves M_Host_Firmware.dfu. Copy
-  that file to the top level of the SD card, switch the M on with both Bank/Part buttons held and press OK. Later versions install
-  over USB from Chrome, Edge or Firefox. To go back, install Waldorf's own host file from the card; sounds and settings stay. The
-  boot loader is never written, so a stopped update can be repeated from the card.
+  that file to the top level of the SD card, switch the M on with both Bank/Part buttons held and press OK. Then install
+  over USB from Chrome, Edge or Firefox, which adds the DSP file; later versions install over USB. To go back, install
+  both files of the Waldorf zip from the card, the DSP file first; sounds and settings stay. The boot loader is never
+  written, so a stopped update can be repeated from the card.
 brick_risk: false
-tags: [patcher, midi, midi-clock, arpeggiator, mpe, sysex, wavetable]
+tags: [patcher, midi, midi-clock, arpeggiator, mpe, sysex, wavetable, fx]
 versions:
+  - version: 1.2.0
+    date: 2026-12-27
+    url: https://github.com/brandon-tallent/waldorf-m-tallent-edition/releases/tag/v1.2.0
+    notes: >-
+      Adds oscillator warps, Voice Spread, four stereo effects and a bank of 128 sounds, and makes preset loading, storing and SD card functions much faster. It now updates the DSP firmware as well as the host firmware.
   - version: 1.1.0
     date: 2026-12-25
     url: https://github.com/brandon-tallent/waldorf-m-tallent-edition/releases/tag/v1.1.0

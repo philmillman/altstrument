@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: CARAVAN
+summary: >-
+  Self-playing firmware for the FM-1 that follows a desert caravan with oud, ney and frame drums playing written tunes in Arabic maqam modes, quarter tones included.
+description: >-
+  Plays by itself from power-on on its own clock, a day taking about an hour and a half by default. An oud opens alone with slow improvisation-style phrases, walking figures and songs follow with a frame drum at the camels' pace, the full band plays at each oasis and in the evening by the fire, and a single ney plays at night, with occasional sandstorms. Music stays in each route's maqam, such as Hijaz, Bayati, Rast or Saba, and 1.1 rewrote the music and voices of 1.0. Twelve presets called routes keep their own settings and journey, the keys play the oud and a Mix page sets oud, ney, drums and drone. It builds on AMB-1's platform code.
+status: active
+authors:
+- name: ashtonwallen
+  url: https://github.com/ashtonwallen
+source: https://github.com/ashtonwallen/fm1-firmware/tree/main/caravan
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The folder's LICENSING.md and LICENSE give MPL-2.0 file by file, with fm1-base and felucca-bsp as a submodule and the platform glue coming from AMB-1. The Barlow Semi Condensed and Terminus fonts are SIL OFL 1.1 and the JieLi SDK files are read from the builder's checkout.
+based_on: m-vave-fm-1/amb-1
+distribution: source-only
+install_notes: >-
+  There is no release or package yet. Clone the repository with submodules and, in WSL Ubuntu from the caravan folder,
+  run .wsl-setup.sh once, then build.sh --release 1.1, which writes the package to app/build/. Write it with
+  M-Flasher; the repository's own FM-1 Flasher only writes packages listed in its catalog, which does not have this
+  one. The setup script replaces an ~/fw-AC79_AIoT_SDK folder that lacks the SDK files it expects. No hardware test is
+  claimed for this firmware.
+brick_risk: false
+tags: [ambient, generative, synth-engine, microtonal]
+image:
+  url: https://raw.githubusercontent.com/ashtonwallen/fm1-firmware/main/caravan/docs/img/screen-caravan.png
+  alt: "CARAVAN screen: preset Salt Road in Hijaz, a line of camels and riders crossing dunes under a pale sun, D Hijaz ayyub, 09:35 walking day 1, and knobs PACE, DAY, OASES and STORMS"
+  credit: ashtonwallen
+  source_url: https://github.com/ashtonwallen/fm1-firmware/tree/main/caravan
+  first_party: true
+versions:
+- version: main @ 713892d
+  date: 2026-12-12
+  url: https://github.com/ashtonwallen/fm1-firmware/commit/713892d
+  notes: Version 1.1 in the project's commit message; no release or package yet.

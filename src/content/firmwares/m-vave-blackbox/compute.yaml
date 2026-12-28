@@ -18,9 +18,7 @@ description: >-
   preset bank yet. A browser editor and a Copilot performance view work over Web MIDI, a demo editor runs without a
   pedal, and a separate Chocolate Editor sets up the M-VAVE Chocolate Plus footswitch. The README reports 0.792 ms
   analog input-to-output latency from a preliminary measurement with three effects. The repository includes the LLFX
-  SDK, module sources, a two-core emulator and tests. The README gives 0.8.9 as the current build but calls
-  COMPUTE a development preview: NAM playback, MIDI and USB Audio under load, BLE pairing and firmware recovery still
-  need hardware qualification. It carries code from OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed
+  SDK, module sources, a two-core emulator and tests. The project calls COMPUTE a development preview, and its earlier README said that NAM playback, MIDI and USB Audio under load, BLE pairing and firmware recovery still needed hardware qualification. It carries code from OpenPocket, EttoreBox and Pitschmaschine, with the provenance listed
   in NOTICE.md, and says it is not an M-VAVE product.
 status: active
 authors:
@@ -59,7 +57,29 @@ image:
   credit: Alex Knip
   source_url: https://github.com/alexknip-volgastimme/compute-blackbox#readme
   first_party: true
+# v0.9.5 is withdrawn
+skip_releases: [v0.9.5]
 versions:
+  - version: 0.9.6
+    date: 2026-12-28
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/releases/tag/v0.9.6-build.3e565ae0a852
+    notes: >-
+      Effects with 2 to 32 parameters can be edited as a graph on the pedal and in the editors, and
+      PITSCHMASCHINE v16 uses it. The linked build, 3e565ae0a852, is the recommended rebuild of 0.9.6; it
+      switches graph captions inline and lowers some processing overhead.
+  - version: 0.9.5-fix
+    date: 2026-12-27
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/releases/tag/v0.9.5-fix
+    notes: >-
+      Clears leftover Adaptive DMA history at boot; the original 0.9.5 is withdrawn because it could report no
+      compatible DMA when adding effects to an empty preset. The release notes say bench verification is
+      pending.
+  - version: 0.9.4
+    date: 2026-12-27
+    url: https://github.com/alexknip-volgastimme/compute-blackbox/releases/tag/v0.9.4
+    notes: >-
+      Development preview. Preset recall repacks verified effects and resumes after split processing without
+      waiting for the panel timer, and incoming USB MIDI editor messages are paced.
   - version: main @ 3088d65
     date: 2026-12-27
     url: https://github.com/alexknip-volgastimme/compute-blackbox/commit/3088d656a15e00c688202ee1a58fba9334386f49

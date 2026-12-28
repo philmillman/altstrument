@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: SINGING ICE
+summary: >-
+  Self-playing ambient firmware for the FM-1 that plays a frozen lake at night, with tuned cracks, booms and chirps over a soft drone and a high pad.
+description: >-
+  Plays by itself from power-on. Each sound of the ice is tuned: chirps fall from high up onto a note of the scale and ring on, booms land on the chord root and travel across the lake, and groans settle onto a chord tone, often answered by an echo from the far shore. The colder the night gets the more the ice sings. A drone and a shimmering pad follow a fixed chord path, with wind, a passing skater and the odd aurora. There are 13 presets in pentatonic or just-tuned scales without semitones, the keys play chirps and a Mix page sets ice, air, drone and sky. It builds on AMB-1's platform code.
+status: active
+authors:
+- name: ashtonwallen
+  url: https://github.com/ashtonwallen
+source: https://github.com/ashtonwallen/fm1-firmware/tree/main/singing-ice
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The folder's LICENSING.md and LICENSE give MPL-2.0 file by file, with fm1-base and felucca-bsp as a submodule and the platform glue coming from AMB-1. The Barlow Semi Condensed and Terminus fonts are SIL OFL 1.1 and the JieLi SDK files are read from the builder's checkout.
+based_on: m-vave-fm-1/amb-1
+distribution: source-only
+install_notes: >-
+  There is no release or package yet. Clone the repository with submodules and, in WSL Ubuntu from the singing-ice
+  folder, run .wsl-setup.sh once, then build.sh --release 1.0, which writes the package to app/build/. Write it with
+  M-Flasher; the repository's own FM-1 Flasher only writes packages listed in its catalog, which does not have this
+  one. The setup script replaces an ~/fw-AC79_AIoT_SDK folder that lacks the SDK files it expects. No hardware test is
+  claimed for this firmware.
+brick_risk: false
+tags: [ambient, generative, synth-engine, microtonal]
+image:
+  url: https://raw.githubusercontent.com/ashtonwallen/fm1-firmware/main/singing-ice/docs/img/screen-singingice.png
+  alt: "SINGING ICE screen: preset Green Curtain, chord G, a starry sky with green aurora over a dark tree line and cracked ice, G Lydian pentatonic, -22 C, and knobs ICE, PACE, BOOMS and SWEEP"
+  credit: ashtonwallen
+  source_url: https://github.com/ashtonwallen/fm1-firmware/tree/main/singing-ice
+  first_party: true
+versions:
+- version: main @ dfb1890
+  date: 2026-12-11
+  url: https://github.com/ashtonwallen/fm1-firmware/commit/dfb1890
+  notes: Version 1.0 in the project's commit message; no release or package yet.

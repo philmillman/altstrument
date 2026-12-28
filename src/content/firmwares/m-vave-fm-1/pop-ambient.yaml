@@ -1,0 +1,36 @@
+device: m-vave-fm-1
+name: POP AMBIENT
+summary: >-
+  Self-playing ambient firmware for the FM-1 that writes hazy loop pieces from blurred strings, horns, guitar, choir and electric piano over a distant kick.
+description: >-
+  Plays by itself from power-on in the manner of 2000s German micro-house ambient records. Each piece gets its own key, chords and title and runs about six minutes, growing from one short loop that gains or loses a note every few bars, with further loops, a chord bed, slow bass and a muffled kick joining, then breaking down and fading. Grain smearing, tape wow and a filter that opens with each build shape the sound; some presets have no beat. There are 13 presets, EDIT moves to the next piece, REC repeats one, the keys play along and a Mix page sets loops, chords, pulse and haze. It builds on AMB-1's platform code.
+status: active
+authors:
+- name: ashtonwallen
+  url: https://github.com/ashtonwallen
+source: https://github.com/ashtonwallen/fm1-firmware/tree/main/pop-ambient
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The folder's LICENSING.md and LICENSE give MPL-2.0 file by file, with fm1-base and felucca-bsp as a submodule and the platform glue coming from AMB-1. The Barlow Semi Condensed and Terminus fonts are SIL OFL 1.1 and the JieLi SDK files are read from the builder's checkout.
+based_on: m-vave-fm-1/amb-1
+distribution: source-only
+install_notes: >-
+  There is no release or package yet. Clone the repository with submodules and, in WSL Ubuntu from the pop-ambient
+  folder, run .wsl-setup.sh once, then build.sh --release 1.0, which writes the package to app/build/. Write it with
+  M-Flasher; the repository's own FM-1 Flasher only writes packages listed in its catalog, which does not have this
+  one. The setup script replaces an ~/fw-AC79_AIoT_SDK folder that lacks the SDK files it expects. No hardware test is
+  claimed for this firmware.
+brick_risk: false
+tags: [ambient, generative, synth-engine]
+image:
+  url: https://raw.githubusercontent.com/ashtonwallen/fm1-firmware/main/pop-ambient/docs/img/screen-haze.png
+  alt: "POP AMBIENT screen: preset Paternoster, 104 BPM, a piece called Tramlines and parks in G major over blurred circles of light, and knobs TEMPO, DENSITY, TONE and ROOM"
+  credit: ashtonwallen
+  source_url: https://github.com/ashtonwallen/fm1-firmware/tree/main/pop-ambient
+  first_party: true
+versions:
+- version: main @ 9aa09ec
+  date: 2026-12-11
+  url: https://github.com/ashtonwallen/fm1-firmware/commit/9aa09ec
+  notes: Version 1.0 in the project's commit message; no release or package yet.

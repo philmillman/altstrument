@@ -5,7 +5,7 @@ description: >-
   Nineteen modules (amp, bass preamp, cabinet, cab impulse responses, NAM captures, drive, compressors, gate, EQs, modulation,
   bass synth, delay and reverb) can be used in any order and more than once. A module that needs too much processor time is
   switched off instead of letting the sound drop out. The pedal adds level meters, a tuner, assignable footswitches and tap
-  tempo, and over USB works as an audio interface and takes MIDI. The effects are the project's own and do not reproduce
+  tempo, and over USB works as an audio interface and takes MIDI, which it also accepts over Bluetooth. The effects are the project's own and do not reproduce
   Livtra's amp and effect models; ToneCommand control, a looper and expression pedal support are not included.
 status: active
 authors:
@@ -13,16 +13,18 @@ authors:
     url: https://github.com/GhencianTimotei
 source: https://github.com/GhencianTimotei/OpenMOSAIC
 source_status: open
-license: MIT
+license: GPL-3.0-only
 license_notes: >-
-  THIRD_PARTY.md lists the SDK patches (Apache-2.0, with one GPL-2.0-or-later build script), Roboto letter shapes (Apache-2.0)
+  GPL-3.0-only; the README says use in a closed product needs the author's written permission, and that versions up to
+  commit fe7cdaa were published under MIT. THIRD_PARTY.md lists the SDK patches (Apache-2.0, with one GPL-2.0-or-later build script), Roboto letter shapes (Apache-2.0)
   and the Flutter project templates (BSD-3-Clause).
 distribution: download
 install_notes: >-
-  With the pedal on and connected to a Mac over USB, install libusb, pyusb and pyserial and run
-  openmosaic/tools/usb_flash.sh with OpenMOSAIC-firmware.itb from a nightly release. The bootloader is never written, and
-  after three failed starts the pedal returns to update mode by itself. Livtra's ToneCommand app restores the original
-  firmware and erases your impulse responses and captures.
+  Download OpenMOSAIC-firmware.itb and the Mac app from a nightly release, then use the app's Install firmware or
+  Update from file with the pedal connected by USB, or run openmosaic/tools/usb_flash.sh (needs libusb, pyusb and
+  pyserial). The bootloader is never written, and after three failed starts the pedal returns to update mode by itself.
+  Livtra's ToneCommand app restores the original firmware and erases your impulse responses and captures, and can erase
+  presets, so back them up first.
 brick_risk: false
 tags: [fx, nam, usb-audio, usb-midi, presets, tuner]
 image:
@@ -32,6 +34,13 @@ image:
   source_url: https://github.com/GhencianTimotei/OpenMOSAIC#readme
   first_party: true
 versions:
+  - version: main @ 50f08e0
+    date: 2026-12-28
+    url: https://github.com/GhencianTimotei/OpenMOSAIC/commit/50f08e0ebd7d7b5b36d65b6c60d68b7b6989c30a
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the Mac app adds Bluetooth
+      control, preset backup and restore and firmware update from a file, and the licence changes from MIT to
+      GPL version 3.
   - version: main @ fe7cdaa
     date: 2026-12-24
     url: https://github.com/GhencianTimotei/OpenMOSAIC/commit/fe7cdaa

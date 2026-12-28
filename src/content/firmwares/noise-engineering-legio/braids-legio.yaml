@@ -1,0 +1,35 @@
+device: noise-engineering-legio
+name: Braids on Legio
+summary: >-
+  Mutable Instruments' Braids macro oscillator on the Legio, with all 48 models in eight banks, V/Oct, gate, FM and
+  an attack-decay envelope. Source only and not yet flashed to a module.
+description: >-
+  Runs the Braids DSP unchanged at 96 kHz on the Legio's Daisy Seed. The left switch picks the upper or lower four
+  banks and the encoder steps through their models; the knobs set TIMBRE and COLOR, the left audio input is FM, and
+  the right switch gives the encoder a fine tune or attack and decay times. Two LEDs show bank and model, and nothing
+  is kept over a power cycle. It is built on Noise Engineering's open-legio. The README says it compiles and passes a
+  host test of the panel logic but has not been released or flashed to hardware.
+status: active
+authors:
+  - name: David Baghurst (Eight4aWish)
+    url: https://github.com/Eight4aWish
+source: https://github.com/Eight4aWish/eurorack_daisy_patch_init/tree/main/legio_braids
+source_status: open
+license: MIT
+license_notes: >-
+  The repository's LICENSE file is the MIT text. Braids is MIT by Emilie Gillet (Mutable Instruments) and open-legio
+  is MIT from Noise Engineering.
+based_on: mutable-instruments-braids/braids-source
+distribution: source-only
+install_notes: >-
+  Build from source: initialise the deps/open-legio and deps/mutable/eurorack submodules, run make -C legio_braids
+  setup (Node 24 or newer) and then make -C legio_braids. Put the Seed on the back of the module in DFU mode (hold
+  BOOT, tap RESET, release BOOT) and run make -C legio_braids flash or use the Daisy Web Programmer. It replaces the
+  Noise Engineering firmware, which can be put back free from Noise Engineering's firmware page.
+brick_risk: false
+tags: [oscillator, synth-engine, port, open-source]
+versions:
+  - version: main @ a8f0782
+    date: 2026-12-28
+    url: https://github.com/Eight4aWish/eurorack_daisy_patch_init/commit/a8f0782bc64ae769e43d1f29112b35aedfcd96ee
+    notes: No release yet; this is the commit that added the Legio build.

@@ -1,0 +1,43 @@
+device: elektron-analog-four
+name: A4-D05 Mod
+summary: Analog Four MKI mod for OS 1.56 that turns the CV track into a sequencer and editor for a Roland D-05 over MIDI, with envelope graphs, D-05 Sound storage and per-kit patches. Alpha.
+description: >-
+  The mod replaces the normal analog CV controls. TRK6 plays and sequences the D-05, D-05 Edit changes its partials, tone
+  and effects from the encoders and draws the pitch, filter and amp envelopes, and Sounds can be saved to the Sound Pool
+  or +Drive. Kits 1 to 64 can each hold a D-05 patch that is sent when the kit loads. Editor parameters cannot be
+  parameter-locked, and stock project exports leave out the paired D-05 data. The A4-D05 Transfer app converts Roland
+  patches for it. The MKII is not supported.
+status: active
+authors:
+  - name: miker-os
+    url: https://github.com/miker-os
+source: https://github.com/miker-os/A4-D05_mod
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The author also offers a paid licence for closed-source use. The bundled elektron-firmware-tool is MIT. No Elektron
+  firmware is included.
+distribution: patch-your-own
+requires_stock: Analog Four MKI OS 1.56
+install_notes: >-
+  Back up first. Put your own stock OS 1.56 SysEx file in stock/ and run d05-patch, which needs Python 3.10, a C compiler
+  and a ColdFire GCC cross-toolchain, and writes the file only if its hash matches the release. Send it with Elektron
+  Transfer under SYSTEM, OS UPGRADE. The manual does not describe recovery; the Analog Four's startup menu, held FUNC at
+  power-on, takes an OS file over MIDI DIN.
+brick_risk: false
+tags: [midi, sequencer, sysex, editor, patcher]
+image:
+  url: https://raw.githubusercontent.com/miker-os/A4-D05_mod/main/images/d05-editor-overview.png
+  alt: Sheet of D-05 editor screen mockups for the Analog Four, showing filter, oscillator, envelope graph, reverb and chorus pages
+  credit: miker-os
+  source_url: https://github.com/miker-os/A4-D05_mod#readme
+  first_party: true
+versions:
+  - version: v0.1.0-alpha.2
+    date: 2026-12-23
+    url: https://github.com/miker-os/A4-D05_mod/releases/tag/v0.1.0-alpha.2
+    notes: Adds preview from A4-D05 Transfer and fixes a sequencer freeze and missing live recording of CV track notes.
+  - version: v0.1.0-alpha
+    date: 2026-12-18
+    url: https://github.com/miker-os/A4-D05_mod/releases/tag/v0.1.0-alpha
+    notes: First alpha, as source and patcher.

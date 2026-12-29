@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://altstrument.org/schema/x-altstrument/v1.json",
+  "title": "x-altstrument v1",
+  "description": "What an author may write for altstrument (info.yaml spec §3.2). It covers the `x-altstrument` block alone. altstrument's own labels (status, brick risk, quality, concerns, whether an entry is claimed) are never written here: altstrument derives them on its side (§3.3).",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "description": "Marks the block as a public, versioned extension.",
+      "const": "https://altstrument.org/schema/x-altstrument/v1.json"
+    },
+    "maturity": {
+      "description": "The author's own judgment of how ready the project is to use. Shown as the author's statement, next to altstrument's activity status, never in place of it.",
+      "enum": ["experimental", "beta", "stable"]
+    },
+    "featured_video": {
+      "description": "Index into the core `media` list of the video to embed on the page and use as the card thumbnail, when it is not the first video in `media`.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "slug": {
+      "description": "Preferred URL slug for the entry's page, the part after the device (`/firmware/<device>/<slug>`). Used for a new page; an existing page keeps its URL.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80,
+      "errorMessage": "must be lowercase kebab-case, at most 80 characters"
+    }
+  },
+  "additionalProperties": false
+}

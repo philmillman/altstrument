@@ -115,3 +115,34 @@ export async function graphql(items: GqlItem[]): Promise<GqlResult> {
   }
 }
 
+
+/** A GitHub repo's numeric id (REST `id`, GraphQL `databaseId`) and the name it has now. */
+export interface GithubRepoId {
+  repoId: string;
+  /** `owner/repo` as GitHub spells it now; differs from the asked-for name after a rename or transfer. */
+  nameWithOwner: string;
+}
+
+/**
+ * Repo ids for `owner/repo` names, 50 to a GraphQL request. Renamed and transferred
+ * repos resolve through GitHub's redirect to the same id. Each name maps to its id, or to
+ * the error GitHub gave (not found, or private to this token).
+ */
+export async function githubRepoIds(repos: string[], batch = 50): Promise<Map<string, GithubRepoId | string>> {
+  const out = new Map<string, GithubRepoId | string>();
+  for (let i = 0; i < repos.length; i += batch) {
+    const chunk = repos.slice(i, i + batch);
+    const items: GqlItem[] = chunk.map((repo, j) => {
+      const [owner, name] = repo.split('/');
+      return { alias: `r${j}`, vars: { owner, name }, field: (v) => `repository(owner: ${v('owner')}, name: ${v('name')}) { databaseId nameWithOwner }` };
+    });
+    const res = await graphql(items);
+    if (!res.ok) throw new Error(`GitHub: ${res.message}`);
+    chunk.forEach((repo, j) => {
+      const o = asObj(res.data[`r${j}`]);
+      const id = str(o?.databaseId);
+      out.set(repo, id ? { repoId: id, nameWithOwner: str(o?.nameWithOwner) || repo } : (res.errors.get(`r${j}`) ?? 'repository not found'));
+    });
+  }
+  return out;
+}

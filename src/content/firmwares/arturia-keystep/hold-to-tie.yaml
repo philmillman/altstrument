@@ -1,0 +1,34 @@
+device: arturia-keystep
+name: KeyStep mk1 Hold-to-Tie
+summary: >-
+  Patch for the original KeyStep's 1.1.0.28 firmware that sets note length in step recording by how long a key is held.
+description: >-
+  With the mode switched on, holding a note or chord for about two steps saves it as two tied steps, and longer holds add
+  more up to the 64-step limit. The unit starts in normal mode at every power-up, and holding Tap and pressing Stop
+  switches modes. Hold length follows the Rate knob's tempo even when an external clock is in use. A Python script applies
+  the patch to your own copy of Arturia's update file, and the C source of the added code is included. The author tried
+  both step-record modes and the switch on one unit and has not tested CV and gate, DIN MIDI or the pedal.
+status: active
+authors:
+  - name: thedarker1
+    url: https://github.com/thedarker1
+source: https://github.com/thedarker1/Custom-firmwares/tree/main/keystep-mk1-holdtie
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The repository and release contain the patcher and its source, not Arturia's firmware. The author asks that original and
+  patched .led files not be shared.
+distribution: patch-your-own
+requires_stock: "1.1.0.28"
+install_notes: >-
+  Back up sequences and settings in MIDI Control Center. Run the Python script on Arturia's 1.1.0.28 .led file, hold
+  Record, Stop and Play while plugging in USB, and install the new file with MIDI Control Center. The instructions are for
+  macOS. Installing the original .led the same way removes the mod; the author warns that this may not recover a unit after
+  a bad flash.
+brick_risk: false
+tags: [patcher, sequencer, controller, python]
+versions:
+  - version: Keystep_mk1_cfw
+    date: 2026-12-26
+    url: https://github.com/thedarker1/Custom-firmwares/releases/tag/Keystep_mk1_cfw
+    notes: First release.

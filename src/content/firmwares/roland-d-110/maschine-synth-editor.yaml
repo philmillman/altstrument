@@ -1,0 +1,37 @@
+device: roland-d-110
+also_devices: [korg-volca-fm-2, roland-u-110]
+name: Maschine synth editor
+kind: tool
+summary: >-
+  ESP32-S3 firmware that drives a Maschine Mk2 controller as a hardware editor and patch librarian over MIDI for the D-110, U-110, volca fm2 and other synths, with a step sequencer and arpeggiator.
+description: >-
+  An ESP32-S3 board acts as USB host for a Native Instruments Maschine Mk2,
+  whose knobs, buttons and two displays edit a synth over the controller's own
+  DIN MIDI ports. Editors cover the Roland D-110 (tone, patch and rhythm, with
+  reading from and writing to the unit), U-110 and JV-880, the Korg volca fm2
+  (DX7 voices with .syx import), the Korg Wavestation SR and the Plugiator, plus
+  the MOTU MIDI Timepiece AV router. Patches are kept on the board's flash, and
+  there is an eight-track step sequencer and an arpeggiator. Patch libraries and
+  name lists are built on your own computer from files you supply. Reading the
+  Roland units back needs their MIDI OUT connected to the Maschine.
+status: active
+authors:
+  - name: Elmokki
+    url: https://github.com/elmokki
+source: https://github.com/elmokki/maschine-synth-editor
+source_status: open
+license: MIT
+license_notes: Bundled Spleen fonts are BSD-2-Clause. Manuals and factory patch banks are not in the repository.
+distribution: source-only
+install_notes: >-
+  Build with PlatformIO and flash an ESP32-S3 board with a USB OTG port, then
+  plug in the Maschine Mk2 and run MIDI cables from it to the synth. Nothing is
+  written to the synth's firmware. Writing a Wavestation SR wave sequence or
+  saving to a MOTU router Base Setup replaces what was in that slot.
+brick_risk: false
+tags: [editor, librarian, sysex, midi, sequencer, arpeggiator, esp32, controller, open-source]
+versions:
+  - version: master @ 8ccd770
+    date: 2026-12-29
+    url: https://github.com/elmokki/maschine-synth-editor/commit/8ccd770
+    notes: No tagged releases; this is the latest commit.

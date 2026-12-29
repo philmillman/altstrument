@@ -1,0 +1,47 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: Contagion SMK-37
+summary: >-
+  Andrew Rasta's port of Kayman18's Contagion 1.2, an eight-voice wavetable synth with Access Virus factory presets,
+  to the SMK-37 Pro, Elite and MKE-P37, with velocity keys and TRS MIDI out.
+description: >-
+  Rights warning: like upstream Contagion, the repository commits Access Virus factory bank dumps
+  (reference/factory-sysex) and a Virus C ROM dump (reference/virus-c-rom.syx) behind the factory presets. It also
+  holds copies of the scripts and WebAssembly module of a third-party browser emulator (VIROOOS), from which
+  upstream ports or generates parts of the engine; no licence for VIROOOS is given. The port is published as its own
+  repository rather than a GitHub fork. It carries 1,525 presets in 14 banks, filters, LFOs, a modulation matrix,
+  effects and the generative sequencer of 1.2. The 37 keys play with two-contact velocity, the pads play notes and
+  sequencer triggers, and the 3.5 mm TRS jack sends MIDI. The README is upstream's and describes the FM-1. The hub
+  marks the port as not tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: Kayman18
+  url: https://github.com/Kayman18
+source: https://github.com/andrewrasta/Contagion
+source_status: open
+license: unspecified
+license_notes: >-
+  There is no root LICENSE and the README names none, as upstream. The bundled platform sources carry Apache-2.0,
+  GPL-3.0-only and MPL-2.0 notices (base/LICENSES, base/bsp/LICENSES), but nothing says what covers the Contagion
+  engine and app.
+based_on: m-vave-fm-1/contagion
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge, or run base/tools/fm1_install.py from the fork with
+  the package for your model from the release. The hub asks for a full 1 MiB flash backup first and says each
+  package refuses another model. It also says its ports leave the bootloader, the Bluetooth and keybed calibration
+  data, the stock resources and the key_mac sector alone. To recover, hold OCTAVE- and OCTAVE+ for five seconds
+  while a custom firmware runs to reach USB download mode and restore the backup with M-Flasher or jl-uboot-tool, or
+  use the recovery menu of m-bootloader if it is installed (SMK-37 Pro and Elite).
+brick_risk: false
+tags: [synth-engine, oscillator, filter, usb-midi, fork]
+versions:
+- version: v1.2-smk37
+  date: 2026-12-26
+  url: https://github.com/andrewrasta/Contagion/releases/tag/v1.2-smk37
+  notes: >-
+    First release: Contagion 1.2 packages for the SMK-37 Pro, Elite and MKE-P37.

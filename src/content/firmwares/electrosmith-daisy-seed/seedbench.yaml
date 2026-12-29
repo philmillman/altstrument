@@ -5,8 +5,7 @@ summary: Windows workbench that runs compiled Daisy Seed firmware in the Renode 
 description: >-
   Load an ARM ELF built for Seed3 or Seed2 DFM, wire knobs, switches, encoders and LEDs to the pins the program reads, and
   render a 48 kHz stereo WAV through its audio callback. Control sequences can be recorded and replayed against a new build.
-  Other views show flash, RAM and SDRAM use, pin levels, registers and interrupts, and an experimental timing estimate that the
-  project says is not calibrated against hardware. Full bootloader execution, USB enumeration and flashing are not supported.
+  Other views show flash, RAM and SDRAM use, pin levels, registers and interrupts, and an experimental timing estimate that the project has calibrated against a physical Seed3 for selected cases only. Full bootloader execution, USB enumeration and flashing are not supported.
 status: active
 authors:
   - name: aycow
@@ -14,11 +13,12 @@ authors:
 source: https://github.com/aycow/seedbench
 source_status: open
 license: Apache-2.0
-license_notes: Third-party parts keep their own terms; see THIRD_PARTY_NOTICES.md and docs/licensing.md in the repository.
-distribution: source-only
+license_notes: Third-party parts keep their own terms; see THIRD_PARTY_NOTICES.md and docs/licensing.md in the repository. The release notes say the ARM emulator's SoftFloat 2b terms make the user responsible for losses, so they should be read before installing.
+distribution: download
 install_notes: >-
-  Windows 11 x64. Install Python 3.14, Rust, Visual Studio C++ Build Tools, the Windows SDK, Git and GNU Make, then run the
-  bootstrap and desktop scripts; bootstrap downloads Renode and the Arm toolchain.
+  Windows 11 x64. Run SeedBench-<version>-Setup-x64.exe from the release; it is unsigned and needs internet access to
+  download and verify Renode and Python packages, without administrator access. To build from source instead, see
+  docs/development/building.md.
 brick_risk: false
 tags: [emulator, desktop, sdk, research]
 image:
@@ -28,6 +28,12 @@ image:
   source_url: https://github.com/aycow/seedbench#readme
   first_party: true
 versions:
+  - version: v0.1.0-alpha.2
+    date: 2026-12-28
+    url: https://github.com/aycow/seedbench/releases/tag/v0.1.0-alpha.2
+    notes: >-
+      First Windows installer, unsigned, which downloads Renode and Python packages during setup. Adds timing
+      estimates calibrated against a physical Seed3 for selected firmware.
   - version: v0.1.0-alpha.1
     date: 2026-12-25
     url: https://github.com/aycow/seedbench/releases/tag/v0.1.0-alpha.1

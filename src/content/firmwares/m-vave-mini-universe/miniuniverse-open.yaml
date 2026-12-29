@@ -1,0 +1,36 @@
+device: m-vave-mini-universe
+name: miniuniverse-open
+kind: tool
+summary: >-
+  Open base for writing Mini Universe firmware: pin map and control code, a USB serial control demo, an app-area packager and a guarded flasher that backs up the pedal first.
+description: >-
+  The repository records the hardware of the pedal (a JieLi AC7911B8) and gives
+  other firmware a starting point: header-only code for the knobs, rotary
+  selector, footswitch and light, a bootable control demo that reports readings
+  over USB, a packager for the application area, a UBOOT flasher and the
+  measurement captures behind the pin map. It contains no audio engine. The
+  README reports the demo and flasher tested on one reference pedal, with the
+  rotary calibration still open. No vendor firmware is included.
+status: active
+authors:
+  - name: sereneware-releases
+    url: https://github.com/sereneware-releases
+source: https://github.com/sereneware-releases/miniuniverse-open
+source_status: open
+license: MIT
+license_notes: >-
+  apps/control_demo/app.ld is MPL-2.0 and the documentation and capture data are
+  CC BY 4.0. The felucca-bsp submodule is MPL-2.0.
+distribution: source-only
+install_notes: >-
+  Build with make control_demo and flash with tools/uboot_flash.py, which is a
+  dry run unless given --write. It backs up the whole flash, writes only the
+  application area and never the boot head. Once the demo runs, ROM UBOOT is
+  entered from its serial console or by holding the footswitch for 5 seconds.
+brick_risk: false
+tags: [sdk, flasher, research, usb, open-source]
+versions:
+  - version: main @ 623df09
+    date: 2026-11-27
+    url: https://github.com/sereneware-releases/miniuniverse-open/commit/623df09
+    notes: No tagged releases; this is the latest commit.

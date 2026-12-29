@@ -1,7 +1,7 @@
 device: elektron-tools
 name: digikit
 kind: tool
-summary: Patch toolchain and run-time module system that add machines and effects to your own Digitakt II or Digitone II .syx, loaded from the card without reflashing, plus an emulator that runs the real OS (ColdFire control CPU and SHARC+ DSP) with front panel and display.
+summary: Patch toolchain and run-time module system that add machines and effects to your own Syntakt, Digitakt II or Digitone II .syx, loaded from the card without reflashing, plus an emulator that runs the real OS (ColdFire control CPU and SHARC+ DSP) with front panel and display.
 status: active
 authors:
   - name: m-dwyer
@@ -11,15 +11,34 @@ source_status: open
 license: AGPL-3.0-or-later
 license_notes: The LICENSE file is the AGPL v3 text and the README states "or later". NOTICE adds section 7 terms on attribution, origin and use of the digikit name.
 distribution: source-only
-requires_stock: Digitakt II 1.17 and Digitone II 1.12 for patching; the emulator also runs 1.16 and 1.11
+requires_stock: Syntakt 1.42, Digitakt II 1.17 and Digitone II 1.12 for patching; the emulator also runs 1.16 and 1.11
 install_notes: >-
-  Build with mise and uv, and supply your own Elektron .syx files; none are in
-  the repository. The README lists the runtime and the PLUCK machine as running
-  on a Digitakt II (OS 1.17); Digitone II patches are emulator-tested only, and
-  the docs say the recovery menu with a broken OS was shown in the emulator, not
-  on hardware.
+  Patch and flash from the project's site in Chrome or Edge with your own stock .syx file, or build with mise and uv;
+  no Elektron files are in the repository. The README says digikit has run on a real Syntakt, Digitakt II and Digitone
+  II. It never changes the bootloader; the recovery path is the STARTUP menu (hold FUNC at power on) and the stock OS
+  over DIN MIDI.
 tags: [emulator, research]
+# module compiler toolchain releases, not digikit versions
+skip_releases: [module-compiler-60c486a5056d]
 versions:
+  - version: main @ 050e052
+    date: 2026-12-29
+    url: https://github.com/ElekLabs/digikit/commit/050e05285d9c26ff4c90c183372904de0abd711a
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the desktop app gains an
+      Explore page for the firmware and a MIDI controller panel for the emulator, effect routing is saved
+      in the project and modules declare the resources they share.
+  - version: main @ 151b92a
+    date: 2026-12-28
+    url: https://github.com/ElekLabs/digikit/commit/151b92a59fd87e11c5cc03674b6cb7410b0df8dc
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the commits let modules read and
+      set any machine or effect knob, move shortcuts onto the Syntakt's page keys and speed up the emulator.
+  - version: main @ 5fa27e4
+    date: 2026-12-27
+    url: https://github.com/ElekLabs/digikit/commit/5fa27e4ca136b4da8fb6ff3aea5441783fb4ebe6
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the commits let you record and save your own shortcuts, raise the module memory from 512 KiB to 2 MiB, save module settings, add SDK declaration tables for machines, effects, parameters and pages, and keep modules' machines off analog tracks.
   - version: main @ 7804aad
     date: 2026-12-26
     url: https://github.com/ElekLabs/digikit/commit/7804aade92f9912a933f2225eabe39008c915a06

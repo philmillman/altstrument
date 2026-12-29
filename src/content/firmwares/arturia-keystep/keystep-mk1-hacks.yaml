@@ -1,0 +1,34 @@
+device: arturia-keystep
+name: KeyStep Mk1 open firmware
+summary: >-
+  Replacement firmware for the original KeyStep, written from scratch in C, that covers the stock keyboard, sequencer,
+  arpeggiator, MIDI and CV features.
+description: >-
+  The firmware handles the keybed, touch strips, chord mode, eight arpeggiator modes and eight sequences with step and
+  real-time recording, and answers the messages that Arturia's MIDI Control Center uses. It adds fine tempo with Shift
+  and the Rate knob and a way to arm playback to an external clock. The author has checked booting, USB MIDI, keys,
+  aftertouch, arpeggiator, sequencer and saving on a real unit; CV and gate, sync, DIN MIDI and the pedal are covered
+  only by tests on a computer. The repository also documents the hardware and update protocol and holds the tools for
+  packing and uploading images. It is a fork of KeyFreak that does not continue its synth part.
+status: active
+authors:
+  - name: meukmachine
+    url: https://github.com/meukmachine
+source: https://github.com/meukmachine/KeyStep-mk1-hacks/tree/main/Firmware
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL version 3 LICENSE file with no "or later" statement. Arturia's update file is not included.
+distribution: source-only
+requires_stock: "1.1.0.28"
+install_notes: >-
+  Build with arm-none-eabi-gcc, then pack the image using your own copy of Arturia's 1.1.0.28 update file as the
+  template and upload it over USB MIDI with the repository's scripts. The stock bootloader is not touched, so Arturia's
+  update can be installed again from update mode (hold Record, Stop and Play while plugging in USB).
+brick_risk: false
+tags: [open-source, controller, sequencer, arpeggiator, cv, midi]
+versions:
+  - version: main @ df44172
+    date: 2026-11-16
+    url: https://github.com/meukmachine/KeyStep-mk1-hacks/commit/df44172
+    notes: No tagged releases; this is the latest commit.

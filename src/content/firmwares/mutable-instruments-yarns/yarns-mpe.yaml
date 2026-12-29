@@ -1,0 +1,33 @@
+device: mutable-instruments-yarns
+name: yarns-mpe
+summary: >-
+  Yarns firmware that adds MPE to the single-voice layout, following the pitch bend, pressure and slide of the note
+  being played and holding a bent note's pitch through its release.
+description: >-
+  Based on Yarns 1.5. With MPE on, channel 1 is the master channel and channels 2 to 16 carry notes; slide and
+  pressure can be sent to CV outputs 3 and 4, pitch and velocity stay on outputs 1 and 2, and a setting picks whether
+  slide or pressure freezes on release. Controllers that send their bend range set it on the module. With MPE off the
+  bend range goes up to 48 semitones in every layout, and SLIDE (CC 74) is a new source for the assignable CV outputs,
+  so the same CC value can select a different setting than on stock firmware.
+status: active
+authors:
+  - name: Georgios Jason Efstathiou
+    url: https://github.com/efstajas
+source: https://github.com/efstajas/yarns-mpe
+source_status: open
+license: MIT
+license_notes: The LICENSE file is MIT, with copyright to Emilie Gillet (2013) and Georgios Jason Efstathiou (2026).
+based_on: mutable-instruments-yarns/yarns-source
+distribution: download
+install_notes: >-
+  Power the module on with the encoder pressed and send yarns-mpe.syx to its MIDI input with at least 100 ms between
+  packets; the release also has a .mid file of the same firmware to play from a DAW, which the authors have not tried
+  on a module. An interrupted update can be restarted the same way, the original firmware installs by the same route,
+  and saved programs and calibration stay on the module.
+brick_risk: false
+tags: [midi, mpe]
+versions:
+  - version: v1.0.0
+    date: 2026-12-27
+    url: https://github.com/efstajas/yarns-mpe/releases/tag/v1.0.0
+    notes: First release, as yarns-mpe.syx and yarns-mpe.mid.

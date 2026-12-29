@@ -1,0 +1,30 @@
+device: m-vave-fm-1
+name: StopWatch BLE MIDI
+kind: tool
+summary: >-
+  M5Stack StopWatch app that sends six axes of the watch's motion sensor as MIDI CCs over Bluetooth LE to an FM-1
+  running ChordMove, where MIDI LEARN can assign them to any parameter.
+description: >-
+  The watch advertises as a standard BLE-MIDI peripheral and the ChordMove firmware connects to it. Tilt and
+  rotation are sent on CC 71 and 73 to 77, only when a value changes, and axes can be locked with the two buttons
+  or a tap. It is an app for M5Stack's StopWatch user demo firmware and runs on the watch, not on the FM-1.
+status: active
+authors:
+  - name: stefpappas
+    url: https://github.com/stefpappas
+source: https://github.com/stefpappas/m5stopwatch-app-blemidi
+source_status: open
+license: MIT
+license_notes: LICENSE names stefpappas and M5Stack Technology Co Ltd.
+distribution: source-only
+install_notes: >-
+  Copy the app into M5Stack's M5StopWatch-UserDemo, build with ESP-IDF 5.5 and flash the watch, following the
+  README. The README also points to the author's stefpappas/m5stopwatch-firmware repository for a ready image with
+  several apps. Nothing is written to the FM-1.
+brick_risk: false
+tags: [controller, bluetooth-midi, ble-midi, midi, esp32-s3]
+versions:
+  - version: main @ 773e287
+    date: 2026-12-26
+    url: https://github.com/stefpappas/m5stopwatch-app-blemidi/commit/773e287
+    notes: No tagged releases; this is the latest commit.

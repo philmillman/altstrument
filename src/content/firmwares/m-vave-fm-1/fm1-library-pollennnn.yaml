@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: FM1 Library (Pollennnn)
+kind: tool
+summary: >-
+  Native Rust FM-1 instrument and firmware browser for Apple silicon Macs, built on fm1-emu: it plays Felucca
+  offline, imports local packages and fetches community firmware. Nothing is flashed.
+description: >-
+  The FM1 Wizard app runs firmware on the emulated chip, with Felucca 1.8.5 built in. It can fetch The Firmware
+  Hub's catalogue, install packages into a local library, import offline bundles and local .fwsc files, and export
+  portable saves of what was edited inside a firmware. A VST3 build passes Steinberg's validator but still shares
+  identifiers with upstream fm1-emu, and the author asks users to keep it out of their plug-in folders. Windows and
+  Universal Mac builds are unverified and there is no prebuilt release.
+status: active
+authors:
+- name: Pollennnn
+  url: https://github.com/Pollennnn
+source: https://github.com/Pollennnn/fm1-library
+source_status: open
+license: MIT
+license_notes: >-
+  The root LICENSE is MIT, from the emulator it builds on. The bundled Felucca package and its source under
+  assets/ keep Felucca's GPL-3.0 and component licences.
+homepage: https://pollennnn.github.io/fm1-library/
+based_on: m-vave-fm-1/fm1-emu
+distribution: source-only
+install_notes: >-
+  Needs an Apple silicon Mac, Git, the Apple command-line tools, Rust, CMake and Ninja. Clone with
+  --recurse-submodules, run tools/build_wizard.sh and open the app from target/plugin.
+brick_risk: false
+tags: [emulator, librarian, macos, vst, desktop]
+image:
+  url: https://raw.githubusercontent.com/Pollennnn/fm1-library/main/docs/library/setup.png
+  alt: FM1 Wizard setup screen in a text style with choices to play now, choose firmware, download the full collection, import an offline bundle, open a local file or play Felucca
+  credit: Pollennnn
+  source_url: https://github.com/Pollennnn/fm1-library
+  first_party: true
+versions:
+- version: main @ 8d14023
+  date: 2026-12-29
+  url: https://github.com/Pollennnn/fm1-library/commit/8d14023
+  notes: No tagged releases; this is the latest commit.

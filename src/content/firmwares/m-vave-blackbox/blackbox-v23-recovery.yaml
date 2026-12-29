@@ -8,7 +8,8 @@ description: >-
   An RP2040-Zero, wired to the pedal's USB data and ground lines, sends the key that opens the JieLi ROM download
   mode and loads the flash loader. A Python script then reads the whole flash twice, compares it with the official
   V23 package, writes only the sectors that differ and verifies them, leaving the bootloader, settings and user
-  presets alone. M-VAVE's firmware is not included; the user supplies the V23 .fwsc, which is checked by SHA-256.
+  presets alone. A separate repair mode also rewrites part of the bootloader, after a double backup and only if the
+  first 16 KB match V23, and a forced mode writes all of V23 with no backup, erasing settings. M-VAVE's firmware is not included; the user supplies the V23 .fwsc, which is checked by SHA-256.
   The RP2040 firmware is based on FM-1-transporter. The guide is in Portuguese and English.
 status: active
 authors:
@@ -24,10 +25,17 @@ requires_stock: A Blackbox with the V23 bootloader
 install_notes: >-
   Cut a USB-C cable, solder D+, D- and ground to GP0, GP1 and GND (never connect 5 V), copy the .uf2 to the RP2040,
   put the official V23 .fwsc in firmware_blackbox/ and run the restore script on Windows, or the Python file on
-  Linux or macOS. The pedal is not opened. The script stops if the boot area differs from V23's.
+  Linux or macOS. The pedal is not opened. The normal script stops if the boot area differs from V23's; the README explains when to use
+  the repair and forced scripts.
 brick_risk: false
 tags: [recovery, flasher, python]
 versions:
+- version: main @ 755c9b0
+  date: 2026-12-28
+  url: https://github.com/luanantony/mvave-blackbox-recovery/commit/755c9b03d731568abe7ae8750f87e98d77248604
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row it adds a bootloader repair mode and
+    a forced mode that writes all of V23 without a backup and erases settings.
 - version: main @ 94bba9a
   date: 2026-12-22
   url: https://github.com/luanantony/mvave-blackbox-recovery/commit/94bba9a

@@ -2,8 +2,8 @@ device: m-vave-fm-1
 also_devices: [m-vave-smk-37]
 name: m-apps
 summary: >-
-  Build kit and programs for apps that load into RAM on the FM-1 and SMK-37: a hello screen, an SD card launcher, an MP3 player,
-  firmware slots on the card, a mode that shows the SD card to a computer as a USB disk, a WiFi network list, a WiFi card-sharing app and an unbricker app.
+  Build kit and programs for apps that load into RAM on the FM-1 and SMK-37: an SD card launcher, MP3 player, sampler,
+  internet radio, file browser, firmware slots, USB disk mode, WiFi card sharing and an unbricker.
 description: >-
   An app is one file that M-Flasher's run-ram command, a USB MIDI load or the bootloader's SD card item starts from RAM,
   so the firmware in flash is left alone and the unit goes back to download mode or to what started the app when the
@@ -14,13 +14,13 @@ description: >-
   the card and swaps between them, and mp3 plays MP3 files from the card (run on an SMK-37). wifi keeps the networks the unit
   joins in a WIFI.TXT file on the card, and share (Card Share) serves the card over WiFi as a network drive that anyone on the network can read and write, and unbrick, the author's M-Unbricker, repairs a broken FM-1 or SMK-37 from a
   second unit and a USB-C cable by writing a fresh m-bootloader 3.0. The author says hello and usbdisk have run on an FM-1 and an SMK-37
-  and picker on an SMK-37 only. The apps are written in Rust since v0.2, and building needs the author's pi32v2 LLVM toolchain and Rust compiler. The format is defined in
+  and picker on an SMK-37 only. v0.5 adds Sampler, which records USB audio to the card, and v0.6 adds Radio, which plays MP3 internet stations over WiFi, and Files, which browses and plays the card. The apps are written in Rust since v0.2, and building needs the author's pi32v2 LLVM toolchain and Rust compiler. The format is defined in
   m-bootloader's specification, section 11.8. The releases carry each app as a tar to unpack onto the card, and v0.2 adds a zip of a first SD card, which v0.3 updates.
 status: active
 authors:
 - name: Julius Vitkauskas (jvitkauskas)
   url: https://github.com/jvitkauskas
-source: https://github.com/jvitkauskas/m-apps
+source: https://github.com/tidelands/m-apps
 source_status: open
 license: MIT
 distribution: download
@@ -33,19 +33,27 @@ install_notes: >-
 brick_risk: false
 tags: [loader, sdk, utility, usb, platform]
 versions:
+- version: "0.6"
+  date: 2026-12-28
+  url: https://github.com/tidelands/m-apps/releases/tag/v0.6
+  notes: "Adds Radio, an internet radio that can record, and Files, a card browser and player, with a faster launcher and a Sampler fix. Tested on an FM-1, not yet on an SMK-37."
+- version: "0.5"
+  date: 2026-12-27
+  url: https://github.com/tidelands/m-apps/releases/tag/v0.5
+  notes: "Adds a Sampler app that records over USB to the card, makes HOME go back in every app and fixes MP3 Player's Play and Pause buttons. Tested on an FM-1."
 - version: "0.4"
   date: 2026-12-20
-  url: https://github.com/jvitkauskas/m-apps/releases/tag/v0.4
+  url: https://github.com/tidelands/m-apps/releases/tag/v0.4
   notes: Card Share 0.10 sends data at up to 24 Mb/s instead of 1 Mb/s. WiFi 1.2 raises the chip supplies before starting the radio, which fixes Card Share crashes on the FM-1, MP3 Player 1.2 sets volume with the VOL knob on the FM-1, and Slots 1.2 lists every firmware file on the card and installs packages with long names. Card Share has no password, so use it only on a trusted network.
 - version: "0.3"
   date: 2026-12-12
-  url: https://github.com/jvitkauskas/m-apps/releases/tag/v0.3
+  url: https://github.com/tidelands/m-apps/releases/tag/v0.3
   notes: Adds a Card Share app that shares the card over WiFi as a network drive without a password (tested on FM-1, the SMK-37 build needs hardware testing), a list in Slots for installing .fwsc firmware files that makes a slot for each, faster USB Disk writes, better WiFi joining on weak signals, and High Speed card reads at 24 MHz on the FM-1. The starter card now needs m-bootloader 2.3 or newer.
 - version: '0.2'
   date: 2026-11-26
-  url: https://github.com/jvitkauskas/m-apps/releases/tag/v0.2
+  url: https://github.com/tidelands/m-apps/releases/tag/v0.2
   notes: The apps are rewritten in Rust and share one look, with full keys and one build for both units. Adds an Unbricker app that writes m-bootloader 3.0 from the card, a WiFi app that reads networks from /MBOOT/WIFI.TXT, and a JPEG decoder test. The release attaches m-apps-sd-card.zip, a first SD card image for a unit with a card mod and m-bootloader 2.4 or newer.
 - version: '0.1'
   date: 2026-11-09
-  url: https://github.com/jvitkauskas/m-apps/releases/tag/v0.1
+  url: https://github.com/tidelands/m-apps/releases/tag/v0.1
   notes: First release. Packages the hello, tone, usbdisk, slots and mp3 apps and the launcher files for both boards as tars, with SHA256SUMS. Since the earlier commit row it adds a Homebrew Channel-style launcher with apps in folders and icons, and a release workflow.

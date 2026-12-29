@@ -27,14 +27,13 @@ license_notes: >-
 homepage: https://thebigbeat.app/fm1/telegram-101/
 distribution: browser-installer
 install_notes: >-
-  The installer at thebigbeat.app/fm1/telegram-101/install/ runs in desktop Chrome or Edge over WebMIDI and serves only
-  the FM-1 package (identity FM-1_101857); do not install a BB–37 SMK-37 image. The release also carries
-  Telegram-101-FM1-857.fwsc and a zip with the same installer for offline use. Back up your work, close other apps using
-  the MIDI port and keep the USB data cable connected until the page confirms completion. The author says FM-1 flash
-  acceptance currently covers the Puya 0x856014 chip and does not claim UC25HQ80 support. If a transfer is interrupted
-  while the FM-1 is still in its MIDI updater, reconnect it and use Resume install. The guide says a physical return
-  from build 857 to M-VAVE factory V15 is unverified and advises keeping your current firmware if you depend on it. The
-  FM-1's mask-ROM rescue is the fallback.
+  The installer at thebigbeat.app/fm1/telegram-101/install/ runs in desktop Chrome or Edge over WebMIDI and serves only the FM-1 package; do not install a BB–37 SMK-37 image. The release also carries
+  Telegram-101-FM1-871.fwsc and a zip with the same installer for offline use. Back up your work, close other apps using
+  the MIDI port and keep the USB data cable connected until the page confirms completion. Build 871 adds support
+  for the UC25HQ80 flash chip of newer FM-1s, which the author has not tried on such a unit. On one of those still on
+  build 857, hold OCT- and OCT+ together for five seconds to reach the updater, then choose Resume install. Resume
+  install also covers a transfer interrupted while the FM-1 is in its MIDI updater. The FM-1's mask-ROM rescue is the
+  fallback.
 brick_risk: false
 tags: [synth-engine, drums, sequencer, performance, web]
 image:
@@ -44,7 +43,14 @@ image:
   source_url: https://github.com/TexasRADIO/telegram-101-fm1-firmware
   first_party: true
 versions:
+- version: build-871
+  date: 2026-12-26
+  url: https://github.com/TexasRADIO/telegram-101-fm1-firmware/releases/tag/build-871
+  notes: >-
+    Supports the newer flash chip (UC25HQ80) and newer screens, not yet tried on such a unit. A power cut
+    while saving no longer locks the library, the last save can be undone and a normal update can now replace
+    it with other firmware.
 - version: build-857
   date: 2026-11-23
   url: https://github.com/TexasRADIO/telegram-101-fm1-firmware/releases/tag/build-857
-  notes: Build 857, the only release so far, released as Telegram 101 for FM-1 alongside BB–37 Telegram 101 build 851, with Band mode that plays lead, bass and drums together.
+  notes: Build 857, the first release, released as Telegram 101 for FM-1 alongside BB–37 Telegram 101 build 851, with Band mode that plays lead, bass and drums together.

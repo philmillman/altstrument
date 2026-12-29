@@ -5,7 +5,7 @@ kind: tool
 summary: >-
   Runs the open-source Deluge firmware engine headless on an Arduino UNO Q, with an Ableton Push 2 as the front panel, a USB audio interface for sound and an HDMI dashboard. Early, with no release yet.
 description: >-
-  DeluQ is a build of the Synthstrom Deluge community firmware's engine for a small Linux board, with no Deluge hardware involved. The repository holds a mirror of the upstream source at a pinned commit, a short series of marked engine patches, and a host layer that stands in for the Deluge's pads, buttons, encoders and displays. The Push 2's pads, buttons and encoders are mapped to Deluge controls, its display shows the Deluge's OLED screen scaled up, and an Audient EVO 4 carries the audio; the manual says other class-compliant 44.1 kHz USB interfaces work too, so far only in tests. Five further synths are hosted inside the engine: FM1-8P, a 303, MINI and two drum synths, DRUM and RXL. An HDMI kiosk shows the song, the transport, the engine's load and a meter strip for each track. The author says it is early: the Push display, MIDI link and pad colours have run on a real Push 2, and some features pass tests but are not yet tried on the hardware. A nightly job opens a pull request to move the upstream pin. It is unofficial and not affiliated with Synthstrom Audible or Ableton.
+  DeluQ is a build of the Synthstrom Deluge community firmware's engine for a small Linux board, with no Deluge hardware involved. The repository holds a mirror of the upstream source at a pinned commit, a short series of marked engine patches, and a host layer that stands in for the Deluge's pads, buttons, encoders and displays. The Push 2's pads, buttons and encoders are mapped to Deluge controls, its display shows the Deluge's OLED screen scaled up, and an Audient EVO 4 carries the audio; the manual says other class-compliant 44.1 kHz USB interfaces work too, so far only in tests. Six further synths are hosted inside the engine: FM1-8P, a 303, MINI, two drum synths, DRUM and RXL, and M24, a synth of many sound models that is still in progress. HAZE is a texture effect every track can send to. An HDMI kiosk shows the song, the transport, the engine's load and a meter strip for each track. The author says it is early: the Push display, MIDI link and pad colours have run on a real Push 2, and some features pass tests but are not yet tried on the hardware. A nightly job opens a pull request to move the upstream pin. It is unofficial and not affiliated with Synthstrom Audible or Ableton.
 status: active
 authors:
   - name: ericdahl-dev
@@ -29,6 +29,23 @@ image:
   source_url: https://github.com/ericdahl-dev/DeluQ#readme
   first_party: true
 versions:
+  - version: "master @ 4933398"
+    date: 2026-12-29
+    url: https://github.com/ericdahl-dev/DeluQ/commit/49333987b875a6ab4b388cc76c96537e19074c3f
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row damaged songs and presets are
+      refused or load with a warning, the share sync no longer loses saves or edits, and a moved clip
+      counts as unsaved work.
+  - version: "master @ 35d3e7a"
+    date: 2026-12-28
+    url: https://github.com/ericdahl-dev/DeluQ/commit/35d3e7a54a384e6ea05c54aff0e12489284315ae
+    notes: >-
+      Fixes crashes and freezes when launching fill clips, pressing pads while a song loads, deleting overdubs and recording pitch bend or audio, and refuses cut-off preset and sample files instead of overwriting good ones.
+  - version: "master @ a452674"
+    date: 2026-12-27
+    url: https://github.com/ericdahl-dev/DeluQ/commit/a452674ea369b03764ddde195914b9f62ddf4c94
+    notes: >-
+      Adds M24, a sixth hosted synth with many sound models (marked work in progress), and HAZE, a texture effect with freeze that every track can send to, plus fixes to song loading and saving, Mute and Solo and other audio interfaces.
   - version: "master @ 5484883"
     date: 2026-12-26
     url: https://github.com/ericdahl-dev/DeluQ/commit/5484883b251899e65d5d5a39020acb211b4a66af

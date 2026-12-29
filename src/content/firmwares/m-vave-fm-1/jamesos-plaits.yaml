@@ -5,7 +5,7 @@ kind: tool
 summary: >-
   The Plaits sound engines and stmlib as JamesOS runs them on the FM-1 and SMK-37 Pro: 24 models reworked for the units' CPU, with a C interface, profiles and build policy. A library mounted as a submodule of JamesOS.
 description: >-
-  Emilie Gillet's Plaits and stmlib, reworked for the pi32v2 CPU of these units (two cores, code run from flash with a small RAM-code area), plus the C interface JamesOS calls: integer controls in, 16-bit audio out, a resampler to the unit's output rate and a compact state for polyphony. The repository holds the 24 engines, a default port header, a shared FM-1 and SMK-37 Pro device profile and per-file build policy. JamesOS mounts it at firmware/plaits and compiles the sources itself, and the drum kit stays in the JamesOS tree. With JamesOS's switches six engines (Harmonic, Particles, Modal, Kick, Snare and Hi-hat) differ from official Plaits in output, and the other eighteen stay within two steps of the 16-bit output.
+  Emilie Gillet's Plaits and stmlib, reworked for the pi32v2 CPU of these units (two cores, code run from flash with a small RAM-code area), plus the C interface JamesOS calls: integer controls in, 16-bit audio out, a resampler to the unit's output rate and a compact state for polyphony. The repository holds the 24 engines, a default port header, a shared FM-1 and SMK-37 Pro device profile and per-file build policy. JamesOS mounts it at firmware/plaits and compiles the sources itself, and the drum kit stays in the JamesOS tree. The README says Harmonic and Modal are processed in 24-sample chunks and their waveforms can differ from official Plaits, especially while controls move.
 status: active
 authors:
 - name: Aaron Grando
@@ -22,6 +22,19 @@ install_notes: >-
 brick_risk: false
 tags: [synth-engine, sdk, library, oscillator, plaits]
 versions:
+- version: "main @ 56a8a91"
+  date: 2026-12-28
+  url: https://github.com/aarongrando/jamesos-plaits/commit/56a8a91ba45efc792355147613704c8b9b42d8a0
+  notes: >-
+    No tagged releases; this is the latest commit. Since the previous row the commits speed up many of the engines, rebuild more wavetables at startup and pack the factory FM patches and tables into less flash.
+- version: "main @ ffcb044"
+  date: 2026-12-27
+  url: https://github.com/aarongrando/jamesos-plaits/commit/ffcb04447e8739f27cb45b866e9716195614e5cc
+  notes: "No tagged releases; this is the latest commit. It matches Plaits 1.2 across all 24 models and updates the FM-1 timings."
+- version: "main @ 9b94749"
+  date: 2026-12-26
+  url: https://github.com/aarongrando/jamesos-plaits/commit/9b94749beaa6852158605beb6450b39b0c81a2b7
+  notes: "No tagged releases; this is the latest commit. Since the previous row the engines render faster, the six-operator banks are indexed and play at full OSC MIX, and the README measures a whole voice at 65.5% less render time than Plaits 1.2."
 - version: main @ e1a0533
   date: 2026-12-13
   url: https://github.com/aarongrando/jamesos-plaits/commit/e1a05337217a17c0892793acca19df44e094c4e7

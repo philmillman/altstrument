@@ -1,0 +1,35 @@
+device: m-vave-mini-universe
+name: Muni
+summary: >-
+  Early Mini Universe firmware aiming at a bass synth pedal: it tracks the pitch of a bass guitar and plays an internal filtered saw voice. Build-tested only, not yet tried for sound on a pedal.
+description: >-
+  Muni builds on the control and packaging base of miniuniverse-open and adds an
+  audio test image: a reference tone, input level readings, a pitch tracker for
+  about 30 to 459 Hz and a one-voice synth bass with a low-pass filter and
+  envelope, controlled over a USB serial console. The README says the tracker
+  and voice pass tests on a computer, and that neither the audio path nor the
+  tracking has been verified on the physical pedal. Output gain is limited in
+  this test build.
+status: active
+authors:
+  - name: bbmusichun
+    url: https://github.com/bbmusichun
+source: https://github.com/bbmusichun/Muni
+source_status: open
+license: MIT
+license_notes: >-
+  The linker script and the felucca-bsp submodule are MPL-2.0. The JieLi I2S
+  driver is fetched at build time under Apache-2.0.
+distribution: source-only
+install_notes: >-
+  Build with make audio_test and flash build/audio_test_apparea.bin with
+  tools/uboot_flash.py and --write, which backs up the whole flash and writes
+  only the application area. The build keeps the USB serial console used to
+  return to ROM UBOOT. Keep the output at very low volume for a first test.
+brick_risk: false
+tags: [synth-engine, bass, pitch-tracking, usb, open-source]
+versions:
+  - version: main @ c997e06
+    date: 2026-12-02
+    url: https://github.com/bbmusichun/Muni/commit/c997e06
+    notes: No tagged releases; this is the latest commit.

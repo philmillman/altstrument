@@ -1,0 +1,34 @@
+device: elektron-digitakt-ii
+name: PLAITS for digikit
+summary: Fork of digikit that adds a Plaits machine to the Digitakt II, with Mutable Instruments Plaits engines and DX7 banks played through the track's envelope, filter and FX.
+description: >-
+  The fork adds a machine module that ports Plaits' synthesis engines to the Digitakt II's audio processor, built and
+  applied with digikit's patch tools to your own OS 1.17 file. The SRC page holds tune, model, harmonics, timbre, morph
+  and mix, all of which can be parameter locked and modulated by the LFOs; the model knob offers virtual analog,
+  waveshaping, FM, wavetable, chord, speech, string, modal, drum and DX7 engines, among others. The DSP load is high: the
+  module's notes say to trigger no more than one PLAITS track after startup with the current build. A project saved with
+  it loads on stock firmware with that track turned into a one-shot.
+status: active
+authors:
+  - name: spacejam
+    url: https://github.com/spacejam
+source: https://github.com/spacejam/digikit
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  Inherits digikit's AGPL-3.0-or-later with its NOTICE terms. The Plaits engine code is translated from Mutable
+  Instruments' MIT source. A DX7 patch bank of 32 voices, described as the author's favorites, is committed as
+  data/tyler-favorites.syx with no statement of where the patches come from.
+distribution: patch-your-own
+requires_stock: Digitakt II 1.17
+install_notes: >-
+  Build a patched .syx from your own OS 1.17 file with the patchkit command and the machines/plaits-48k module, check it
+  as the module's HARDWARE-TEST.md describes and flash it. The module is marked experimental. If the unit stalls, hold
+  FUNC at power on, press TRIG 4 and send the stock OS over MIDI DIN. No Elektron files are in the repository.
+brick_risk: false
+tags: [machines, synth-engine, port, fm, patcher]
+versions:
+  - version: main @ e48d0a2
+    date: 2026-10-23
+    url: https://github.com/spacejam/digikit/commit/e48d0a2a83f055c549391173247cea02c571927f
+    notes: No tagged releases; this is the latest commit.

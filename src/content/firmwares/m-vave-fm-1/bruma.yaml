@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+name: Bruma
+summary: >-
+  Lullaby firmware for the FM-1: songs over synthesized wind, forest, waterfall, chimes and white noise, with a
+  sleep timer that turns the on-screen scene to night as the music thins out. In Portuguese.
+description: >-
+  Derived from FM1 Open V14 by way of the author's Neblina. PLAY starts the songs, six original ones and two public
+  domain tunes, and REC sets a sleep time from 15 to 90 minutes, during which the song slows to 60 BPM, parts drop
+  out and the nature sounds fade last. The nature sounds are computed on the device, not recorded, and can play on
+  their own. White keys play the song's scale, black keys play harp chords and GLO picks the melody voice. The
+  firmware stores nothing and does not open the projects kept on the unit. The screens and README are in Portuguese.
+  The README says it passes the simulator tests and build checks and has not yet run on a real FM-1.
+status: active
+authors:
+  - name: Kaiofprates
+    url: https://github.com/Kaiofprates
+source: https://github.com/Kaiofprates/fm1-firmewares/tree/main/bruma
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is GPL-3.0-only with M-VAVE's additional permission to link the FM1 binary SDK, inherited from FM1
+  Open. The folder holds sdk/lib/libfm1_engine.a under M-VAVE's separate terms for FM-1 devices, and
+  sdk/firmware/FM-1_015.fwsc, the V15 image M-VAVE publishes under Apache-2.0 (git blob ce49cc15, identical to the
+  one in m-vave/fm1_open). Other parts are listed in THIRD_PARTY.md.
+based_on: m-vave-fm-1/neblina
+distribution: source-only
+install_notes: >-
+  No package is published. Build Bruma-FM1.fwsc with the folder's tools/build-firmware.sh (Linux, with Wine,
+  PowerShell 7 and JieLi's toolchain), make a full backup with M-Flasher, then write it with M-UPGRADE with the unit
+  powered throughout. To go back, write the stock firmware the same way or restore the backup.
+brick_risk: false
+tags: [ambient, generative, sequencer, chords, synth-engine, fork]
+image:
+  url: https://raw.githubusercontent.com/Kaiofprates/fm1-firmewares/main/bruma/art/telas.png
+  alt: "Six Bruma screens: a small creature in a knit cap plays a flute, dances and yawns as the sky goes from afternoon to night, above labels for noise, wind, forest, water and chimes"
+  credit: Kaiofprates
+  source_url: https://github.com/Kaiofprates/fm1-firmewares/tree/main/bruma
+  first_party: true
+versions:
+  - version: "main @ a3d6dab"
+    date: 2026-12-29
+    url: https://github.com/Kaiofprates/fm1-firmewares/commit/a3d6dab860e3a5de02e95b8f6b1eb6f533967423
+    notes: >-
+      No tagged releases; this is the latest commit touching the folder. It adds an optional dedication on the
+      opening and good night screens.

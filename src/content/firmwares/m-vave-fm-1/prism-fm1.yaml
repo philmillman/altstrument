@@ -1,9 +1,9 @@
 device: m-vave-fm-1
 name: PRISM
 summary: >-
-  Chord voice for the FM-1 with seven engines (wavetable, supersaw, VA, FM, additive and two 8-bit chip voices), a 4-voice poly mode, filter, mod matrix, arpeggiator with latch and a 16-step sequencer.
+  Chord voice for the FM-1 with twelve engines (among them wavetable, supersaw, VA, FM, additive, formant, plucked, bowed and blown voices and two 8-bit chip voices), a 4-voice poly mode, six filters, mod matrix, arpeggiator with latch and a 16-step sequencer.
 description: >-
-  One key plays a chord of up to four notes from sixteen chord types through one of seven engines, or the FM-1 becomes a four-voice polysynth with its own envelope and filter per voice. Two timbre knobs change meaning with the engine. From 1.2 each preset can carry a delay, reverb or shimmer effect. A resonant filter, an ADSR, an LFO with seven shapes, a four-route modulation matrix, an arpeggiator with latch and a sequencer with eight patterns of sixteen steps round it out, and eight presets are kept in flash. The CHIP engine is the author's own take on an 8-bit chip sound, with ring and sync waveforms and a chord-as-arpeggio mode. An output switch selects line level or a hotter MOD level for modular rigs. It takes USB and TRS MIDI in, including clock for the sequencer, and sends the keys over USB MIDI. There are no sound files; every sound is computed. It is made with foma on Felucca's platform and has an English and a Japanese manual and a browser version of the same firmware. The README calls it a 0.x beta.
+  One key plays a chord of up to four notes from sixteen chord types through one of twelve engines, or the FM-1 becomes a four-voice polysynth with its own envelope and filter per voice. Two timbre knobs change meaning with the engine. From 1.2 each preset can carry a delay, reverb or shimmer effect. Six resonant filter types with their own envelope, an ADSR, two LFOs, an eight-route modulation matrix, an arpeggiator with latch and a sequencer with sixteen patterns of sixteen steps round it out, and 24 presets are kept in flash. The CHIP engine is the author's own take on an 8-bit chip sound, with ring and sync waveforms and a chord-as-arpeggio mode. An output switch selects line level or a hotter MOD level for modular rigs. It takes USB and TRS MIDI in, including clock for the sequencer, and sends the keys over USB MIDI. There are no sound files; every sound is computed. It is made with foma on Felucca's platform and has an English and a Japanese manual and a browser version of the same firmware. 
 status: active
 authors:
 - name: oasi instruments
@@ -17,16 +17,32 @@ homepage: https://shipbuilding.github.io/prism-fm1/
 based_on: m-vave-fm-1/foma
 distribution: browser-installer
 install_notes: >-
-  Install from The Firmware Hub or from the project page in Chrome or Edge over USB, or run ./fm1 flash from a build; prism-1.2.fwsc is on the release. It keeps the update loader, so any other firmware or M-VAVE's V15 (the page's Rescue tab) can be installed over it, and holding OCT- while switching on starts the USB rescue. Both the Puya P25Q80 and the newer UC25HQ80 flash chips are accepted. Presets are saved in the settings area of Felucca's flash layout, which other firmware may overwrite, so back up first.
+  Install from The Firmware Hub or from the project page in Chrome or Edge over USB, or run ./fm1 flash from a build; prism-2.0.1.fwsc is on the release. It keeps the update loader, so any other firmware or M-VAVE's V15 (the page's Rescue tab) can be installed over it, and holding OCT- while switching on starts the USB rescue. Both the Puya P25Q80 and the newer UC25HQ80 flash chips are accepted. Presets are saved in the settings area of Felucca's flash layout, which other firmware may overwrite, so back up first.
 brick_risk: false
 tags: [synth-engine, chords, arpeggiator, sequencer, fm, wavetable, oscillator, emulator, web, midi]
-image:
-  url: https://raw.githubusercontent.com/shipbuilding/prism-fm1/main/docs/card.png
-  alt: PRISM HOME screen with the title WAVE in blue, a blue wave shape, the page tabs HOME ENV LFO GLO MTX ARP SEQ, and four values MORPH 40, WARP 0, CUTOFF 96 and RESO 30
+video:
+  url: https://www.youtube.com/watch?v=cW9LA9aGmRk
+  title: "PRISM 1.3 for M-VAVE FM-1: 8 Synth Engines, and the New One Talks | Free Firmware"
   credit: oasi instruments
-  source_url: https://github.com/shipbuilding/prism-fm1#readme
   first_party: true
+  found_via: https://github.com/shipbuilding/prism-fm1#readme
+  version: '1.3'
 versions:
+- version: 2.0.1
+  date: 2026-12-29
+  url: https://github.com/shipbuilding/prism-fm1/releases/tag/v2.0.1
+  notes: >-
+    Fixes saves that could be lost: SAVE now writes at once and reports SAVED only after reading the data
+    back.
+- version: "2.0"
+  date: 2026-12-28
+  url: https://github.com/shipbuilding/prism-fm1/releases/tag/v2.0
+  notes: >-
+    Adds the PLUCK, BELL, BOWED and BLOWN engines (12 in all), 24 presets, 16 patterns, six filters, a second LFO, eight matrix routes, six more effects and new sequencer playback options. Data saved by 2.0 cannot be read by 1.3 or older.
+- version: "1.3"
+  date: 2026-12-27
+  url: https://github.com/shipbuilding/prism-fm1/releases/tag/v1.3
+  notes: Adds the FORMANT vowel engine, a pixel character for each engine and new factory presets.
 - version: "1.2"
   date: 2026-12-24
   url: https://github.com/shipbuilding/prism-fm1/releases/tag/v1.2

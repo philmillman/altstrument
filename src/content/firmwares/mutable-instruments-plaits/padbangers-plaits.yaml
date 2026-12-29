@@ -1,18 +1,20 @@
 device: mutable-instruments-plaits
 name: Padbangers Plaits
-summary: Plaits firmware built on Plaits Palette with 32 models in four colour-coded banks, a generative 16-step sequencer, a five-scale quantizer, optional filters in place of the LPG, and LPG colour and decay on the attenuverters.
+summary: Plaits firmware built on Plaits Palette with 32 models in four colour-coded banks, a generative 16-step sequencer or Turing Machine, a seven-scale quantizer, optional filters in place of the LPG, and LPG colour and decay on the attenuverters.
 description: >-
   Models are grouped in four banks (orange, green, red, yellow) and each bank
   remembers its last model. The sequencer runs from an internal clock or from
   TRIG. The attenuverters set LPG colour, decay and pitch range so the four big
   knobs stay playable, and an options menu adds a sub-oscillator on AUX, gate
-  mode, TWIST on MODEL CV and LPG decay on LEVEL CV. A quantizer snaps V/OCT to
-  one of five scales, and the sequencer plays in that scale, or in Hungarian minor with the quantizer off. The options
+  mode, TWIST on MODEL CV and LPG decay on LEVEL CV. Since 2.0 an options menu
+  setting swaps the step sequencer for a Turing Machine that can be locked into a loop. A quantizer snaps to
+  one of seven scales, with the root set by FREQUENCY, and both sequencers play in that scale; with the quantizer
+  off the step sequencer plays in Hungarian minor. The options
   menu can swap the LPG for a ladder, 303-style, high-pass, DJ or comb filter. Octave mode and fine
-  tuning keep the module in tune. Two model sets share the firmware: the
-  standard set has 23 of the 24 original models plus Toy and an orange bank of
-  basic waveforms and wavetables, and alt_sounds has pads, experimental voices,
-  bass, lead and percussion. The repository holds the build recipes and a
+  tuning keep the module in tune. Three sound sets share the same functions: the
+  Original set has 23 of the 24 original models plus Toy and an orange bank of
+  basic waveforms and wavetables, Alt Sounds has pads, experimental voices,
+  bass, lead and percussion, and Techno has models chosen for techno. The repository holds the build recipes and a
   patch against Plaits Palette, not a full source tree, and builds reproducibly
   in Docker. Manuals are in English and German.
 status: active
@@ -31,13 +33,23 @@ homepage: https://padbangers.com/plaits.html
 distribution: download
 requires_stock: Plaits with the audio bootloader
 install_notes: >-
-  Play the firmware WAV from the release into the MODEL input with FREQUENCY at
+  Unzip the set you want from the release and play its firmware WAV into the MODEL input with FREQUENCY at
   12 o'clock, while powering on holding the left button, as for an official
   Plaits update. Calibration is kept. To go back, install the official Plaits
   1.2 firmware the same way.
 brick_risk: false
 tags: [synth-engine, sequencer, wavetable, lpg, generative]
 versions:
+  - version: v2.0
+    date: 2026-12-27
+    url: https://github.com/padbangers/padbangers-plaits/releases/tag/v2.0
+    notes: >-
+      Original, Alt Sounds and a new Techno set now share the same functions, each with the step sequencer and a Turing Machine, seven scales and a root note set by FREQUENCY. Techno replaces the separate Techno Edition.
+  - version: v1.5
+    date: 2026-12-27
+    url: https://github.com/padbangers/padbangers-plaits/releases/tag/v1.5
+    notes: >-
+      Evens out the volume between models, and comes with a separate Techno Edition 1.0 that has a Turing Machine and seven scales.
   - version: v1.4
     date: 2026-12-14
     url: https://github.com/padbangers/padbangers-plaits/releases/tag/v1.4

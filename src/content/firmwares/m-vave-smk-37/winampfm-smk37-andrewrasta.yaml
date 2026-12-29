@@ -1,0 +1,42 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: winampFM SMK-37 (Andrew Rasta)
+summary: >-
+  Andrew Rasta's port of hericdk's winampFM 0.12, a Winamp-style SLOOP fork, to the SMK-37 Pro, Elite and MKE-P37,
+  with pad lights and four fader banks.
+description: >-
+  Fork of hericdk/winampFM with the SMK-37 changes on its smk37 branch. It is based on winampFM 0.12, which runs
+  SLOOP 2.8.4 behind a player window, a sound playlist and full-screen visualizers. The 37 keys play the active
+  synth track or drum lanes with velocity, the 16 pads light the track steps, scale and hits, and the faders switch
+  between level, pan, reverb and delay. This is a separate line from genkigenki's winampFM SMK-37, which is built on
+  winampFM 0.1. The hub marks the port as not tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: hericdk (winampFM)
+  url: https://github.com/hericdk
+source: https://github.com/andrewrasta/winampFM/tree/smk37
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL-3.0 text, as for upstream winampFM; firmware/LICENSING.md, inherited from Felucca,
+  keeps the icon atlas and panel image under separate terms and carries a section 7 additional permission.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge, or run firmware/tools/fm1_install.py from the fork
+  with the package for your model from the release. The hub asks for a full 1 MiB flash backup first and says each
+  package refuses another model. It also says its ports leave the bootloader, the Bluetooth and keybed calibration
+  data, the stock resources and the key_mac sector alone. To recover, hold OCTAVE- and OCTAVE+ for five seconds
+  while a custom firmware runs to reach USB download mode and restore the backup with M-Flasher or jl-uboot-tool, or
+  use the recovery menu of m-bootloader if it is installed (SMK-37 Pro and Elite).
+brick_risk: false
+tags: [ui, looper, fx, performance, fork]
+versions:
+- version: v0.12-smk37.1
+  date: 2026-12-26
+  url: https://github.com/andrewrasta/winampFM/releases/tag/v0.12-smk37.1
+  notes: >-
+    First release: winampFM 0.12 packages for the SMK-37 Pro, Elite and MKE-P37.

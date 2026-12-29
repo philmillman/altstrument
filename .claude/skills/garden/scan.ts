@@ -57,6 +57,7 @@ const CHECKS = [
   'related-variant',
   'based-on-proposal',
   'also-devices-candidate',
+  'also-devices-rebrand',
 ] as const;
 type Check = (typeof CHECKS)[number];
 
@@ -86,6 +87,8 @@ interface Device {
   manufacturer: string;
   platform: string;
   related: string[];
+  /** `sold_as` names that have their own device page. */
+  soldAs: { name: string; device: string }[];
 }
 
 interface Fw {
@@ -145,6 +148,9 @@ function loadDevices(): Device[] {
         manufacturer: asStr(d.manufacturer),
         platform: asStr(d.platform),
         related: asStrArr(d.related),
+        soldAs: (Array.isArray(d.sold_as) ? (d.sold_as as Record<string, unknown>[]) : [])
+          .map((s) => ({ name: asStr(s.name), device: asStr(s.device) }))
+          .filter((s) => s.name && s.device),
       };
     });
 }
@@ -611,6 +617,27 @@ function main() {
           files: [a.file, b.file],
           detail: `${a.manufacturer} ${a.slug} and ${b.slug} share platform "${a.platform}"`,
           confidence: 'suspect',
+        });
+      }
+    }
+  }
+
+  // ---- also-devices-rebrand: names a rebrand that has its own page, without listing it
+  for (const main of devices) {
+    for (const s of main.soldAs) {
+      // "MKE-P37" also matches "MKE P37"; "Starrykey-37 Play" also matches "Starrykey 37 Play".
+      const re = new RegExp(`\\b${s.name.split(/[\s-]+/).map(esc).join('[\\s-]*')}\\b`, 'i');
+      for (const f of fws) {
+        const on = [f.device, ...f.alsoDevices];
+        if (!on.includes(main.slug) || on.includes(s.device)) continue;
+        if (!re.test([f.name, f.summary, f.description, f.installNotes].join(' '))) continue;
+        add({
+          check: 'also-devices-rebrand',
+          key: `${f.ref} + ${s.device}`,
+          files: [f.file],
+          detail: `${f.ref} names the ${s.name} (the ${main.slug} under another brand) but does not list ${s.device}`,
+          confidence: 'suspect',
+          suggestion: `add ${s.device} to also_devices in ${f.file}, if the project supports it`,
         });
       }
     }

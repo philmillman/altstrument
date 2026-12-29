@@ -47,6 +47,7 @@ The scan prints a markdown report and writes `garden-findings.json`. Every findi
 | `duplicate-device` | suspect | Two device files from one maker with the same name |
 | `related-from-based-on`, `related-same-platform`, `related-variant` | suspect | Devices that probably should link each other: cross-device forks, one maker's devices on one platform, model variants (mkII, XL, Pro, +) |
 | `also-devices-candidate` | suspect | The summary names another device that the entry may also run on |
+| `also-devices-rebrand` | suspect | The prose names a rebrand with its own page (a `sold_as` item with `device`) that the entry does not list. Often correct: many say the rebrand is unsupported or untested |
 
 ## 2. Apply the clear catalog-wide fixes
 

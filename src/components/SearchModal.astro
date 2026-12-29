@@ -58,7 +58,7 @@ import { CATEGORIES, CATEGORY_LABELS } from '@/content/schema';
       return h + ' ' + h.replace(/[^a-z0-9\s]/g, '');
     }
     function prep(json) {
-      json.devices.forEach(function (d) { d.l = norm(d.n); d.h = hayOf([d.n, d.m, d.t || '']); });
+      json.devices.forEach(function (d) { d.l = norm(d.n); d.b = hayOf([d.n, d.m, d.t || '']); d.h = d.b + ' ' + hayOf(d.o || []); });
       json.manufacturers.forEach(function (m) { m.l = norm(m.n); m.h = hayOf([m.n]); });
       json.entries.forEach(function (e) {
         e.l = norm(e.n);
@@ -147,6 +147,13 @@ import { CATEGORIES, CATEGORY_LABELS } from '@/content/schema';
       group('Devices', 'ss-g-dev', devs, CAPS.devices, function (a, d) {
         a.appendChild(el('span', 'search-name', d.n));
         a.appendChild(el('span', 'search-meta', d.m));
+        // Name the rebrand when it is what matched, so "MiniFM" explains why the FM-1 is listed.
+        var extra = terms.filter(function (t) { return d.b.indexOf(t) === -1; });
+        var also = extra.length ? (d.o || []).filter(function (o) {
+          var h = hayOf([o]);
+          return extra.some(function (t) { return h.indexOf(t) !== -1; });
+        }) : [];
+        if (also.length) a.appendChild(el('span', 'search-meta', 'also sold as ' + also.join(', ')));
       });
       group('Manufacturers', 'ss-g-mfr', mfrs, CAPS.manufacturers, function (a, m) {
         a.appendChild(el('span', 'search-name', m.n));

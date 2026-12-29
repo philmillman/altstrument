@@ -3,8 +3,7 @@
  * repos listed in src/data/info-yaml-repos.json (`pnpm ifw:sync`) and puts each
  * author's core facts in place of the hand-written ones on the matching entry.
  *
- * Off unless IFW_INFO_YAML=1, while it runs on the preview build of ifw-core#27
- * and the open questions on #77 are settled.
+ * Off unless IFW_INFO_YAML=1, until the open questions on #77 are settled.
  *
  * - Reading the files is ifw-core's: `parseInfo` and `ingest` (resolution against
  *   the `.ifw.yaml` chain and the release list, then the consumer error rules). This
@@ -15,6 +14,8 @@
  *   their ETags. An unchanged repo answers 304; a failed fetch reuses the last copy,
  *   or leaves the entry hand-written. It never fails the build.
  * - An info.yaml no entry matches is reported, not listed (listing them is for later).
+ * - `listing: none` (spec §4.6) takes down every entry its file matches, hand-written
+ *   or not, for as long as the file says so. Nothing about the project is kept.
  * - The spec's schemas moved from the placeholder host to schema.ifw-wg.org
  *   (ifw-working-group/ifw-core#34), and files on either host are the same schema.
  *   Each file's top-level `schema:` is read as the host the installed ifw-core
@@ -22,7 +23,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import type { Loader, LoaderContext } from 'astro/loaders';
-import { computeId, globMatch, ingest, parseInfo } from 'ifw-core-preview/core';
+import { computeId, globMatch, ingest, parseInfo } from 'instrument-firmware/core';
 import { applyAuthorFacts, matchEntries, type Candidate, type FoundEntry, type Problem } from '../lib/ifw-ingest';
 import { repoIdFor } from '../lib/forge-ids';
 import { politeFetch } from '../lib/polite-fetch';
@@ -36,7 +37,7 @@ const META_PREFIX = 'ifw:';
 const SPEC_HOSTS = ['schema.ifw-wg.org', 'instrument-firmware.example'];
 /** The host the installed ifw-core's schemas name in their `$id`s. From the repo root: Astro bundles this module elsewhere. */
 const CORE_HOST = new URL(
-  JSON.parse(readFileSync(`${process.cwd()}/node_modules/ifw-core-preview/schemas/info/v1.json`, 'utf8')).$id as string,
+  JSON.parse(readFileSync(`${process.cwd()}/node_modules/instrument-firmware/schemas/info/v1.json`, 'utf8')).$id as string,
 ).host;
 const SCHEMA_LINE = new RegExp(`^(schema:[ \t]*["']?https://)(${SPEC_HOSTS.map((h) => h.replace(/\./g, '\\.')).join('|')})/`, 'm');
 
@@ -167,13 +168,18 @@ function ingestRepo(repoId: string, inputs: RepoInputs) {
             { files: (path: string) => all.has(`${prefix}${path}`.replace(/\/$/, '')) },
           )
         : undefined;
-    const pinned = (result?.entry as any)?.id;
+    const pinned = (result?.entry as any)?.id ?? result?.optedOut?.id;
     const id = typeof pinned === 'string' ? pinned : computeId('github.com', repoId, dir);
+    // An opted-out result carries nothing about the project, so its name and slug are
+    // read from the file itself, only to find which entries to take down.
+    const raw = result?.optedOut ? (parse(files[0], inputs.files[files[0]]).data as any) : undefined;
+    const matchOn = raw ? { name: raw.name, 'x-altstrument': { slug: raw['x-altstrument']?.slug } } : undefined;
     return {
       dir,
       file: files[0] ?? `${prefix}info.yaml`,
       id,
       result,
+      matchOn,
       problem: files.length > 1 ? 'both info.yaml and info.yml: neither is used (spec §4.1)' : undefined,
     };
   });
@@ -221,10 +227,13 @@ async function claim(ctx: LoaderContext) {
     const found = ingestRepo(repo.repoId, inputs);
     const entries = byRepo.get(repo.repoId) ?? [];
     const candidates: Candidate[] = entries.map((c) => ({ id: c.id, dir: c.dir, name: c.data.name }));
-    const foundEntries: FoundEntry[] = found.map((f) => ({ id: f.id, dir: f.dir, entry: f.result?.entry as any }));
+    const foundEntries: FoundEntry[] = found.map((f) => ({ id: f.id, dir: f.dir, entry: (f.result?.entry ?? f.matchOn) as any }));
     const { pairs, unmatchedFound, unmatchedCandidates } = matchEntries(foundEntries, candidates);
 
-    for (const f of unmatchedFound) logger.info(`${repo.url}: ${f.dir || '.'}/info.yaml (${f.id}) matches no entry; reported, not listed`);
+    for (const f of unmatchedFound) {
+      if (found.find((x) => x.dir === f.dir)?.result?.optedOut) continue;
+      logger.info(`${repo.url}: ${f.dir || '.'}/info.yaml (${f.id}) matches no entry; reported, not listed`);
+    }
     if (found.length) {
       for (const c of unmatchedCandidates) logger.info(`${repo.url}: no info.yaml matched ${c.id}; it stays hand-written`);
     }
@@ -238,6 +247,11 @@ async function claim(ctx: LoaderContext) {
       const full = found.find((x) => x.dir === f.dir)!;
       const together = pairs.filter((p) => p.found === f).map((p) => p.candidate.id);
       const result = full.result;
+      if (result?.optedOut) {
+        store.delete(candidate.id);
+        logger.warn(`${candidate.id}: ${full.file} says listing: none; taken down for this build (remove the hand-written entry too)`);
+        continue;
+      }
       if (!result?.entry) {
         const why = full.problem ?? result?.rejected.map((p) => `${p.pointer || '/'} ${p.reason}`).join('; ');
         logger.warn(`${candidate.id}: ${full.file} was not used: ${why}`);

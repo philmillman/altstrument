@@ -11,7 +11,7 @@
  * project_status, deprecated, version_status, draft), and never `id`, `schema` or an `x-` block.
  * altstrument's description goes in `references`, to be rewritten, never into `fields`.
  */
-import { computeId } from 'ifw-core-preview/core';
+import { computeId } from 'instrument-firmware/core';
 import type { FirmwareData } from '../content/schema';
 import { repoIdFor } from './forge-ids';
 import { parseSource } from './forge-url';

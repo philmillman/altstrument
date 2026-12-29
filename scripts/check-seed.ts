@@ -20,14 +20,14 @@ if (!existsSync(DIR)) {
   process.exit(1);
 }
 
-// ajv is a dependency of ifw-core-preview, not of this site: load it from there.
-const req = createRequire(import.meta.resolve('ifw-core-preview/core'));
+// ajv is a dependency of instrument-firmware, not of this site: load it from there.
+const req = createRequire(import.meta.resolve('instrument-firmware/core'));
 const { Ajv2020 } = req('ajv/dist/2020.js');
 const addFormats = req('ajv-formats');
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 (addFormats.default ?? addFormats)(ajv);
 const core = JSON.parse(
-  readFileSync(fileURLToPath(new URL('../schemas/info/v1.json', import.meta.resolve('ifw-core-preview/core'))), 'utf8'),
+  readFileSync(fileURLToPath(new URL('../schemas/info/v1.json', import.meta.resolve('instrument-firmware/core'))), 'utf8'),
 ) as { $id: string };
 const validate = ajv.compile(core);
 

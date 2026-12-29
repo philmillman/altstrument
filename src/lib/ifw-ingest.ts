@@ -4,13 +4,13 @@
  * imports and no network, so it can be tested and used by scripts.
  *
  * The rules for reading a file (resolution, releases, what is dropped) are
- * ifw-core's (`ingest` from `ifw-core-preview/core`); this module only maps what
+ * ifw-core's (`ingest` from `instrument-firmware/core`); this module only maps what
  * ingest kept onto altstrument's entry schema. altstrument's own judgments stay
  * altstrument's: status, brick_risk, quality, distribution, tags, install notes,
  * requires_stock, the image and a curated video. Where the author says nothing, the
  * hand-written value stays.
  */
-import { sameVersion } from 'ifw-core-preview/core';
+import { sameVersion } from 'instrument-firmware/core';
 import { LICENSES, type License } from '../content/schema';
 import { fromRegistryId, toRegistryIds } from './registry';
 
@@ -93,8 +93,8 @@ const YOUTUBE = /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//;
 export interface ApplyContext {
   /** Repo URL as the forge shows it, for release links. */
   repoUrl: string;
-  /** The entry's releases, newest first (from ingest). */
-  releases: { version: string; tag: string; date?: string }[];
+  /** The entry's releases, newest first (from ingest). Hand-written ones (spec §4.3) have no tag. */
+  releases: { version: string; tag?: string; date?: string }[];
   /** Ids of altstrument device pages, to check mapped hosts against. */
   devices: Set<string>;
   /** The device page the entry is listed under (its `device`). */
@@ -181,7 +181,8 @@ export function applyAuthorFacts(data: Data, author: Data, ctx: ApplyContext) {
 
   // The forge's releases win for the versions they cover. A hand-kept row for the same
   // release keeps its spelling and altstrument's notes (curated release summaries), and
-  // rows the forge doesn't have stay as history. The site sorts the list by date.
+  // rows the forge doesn't have stay as history. The site sorts the list by date. An
+  // author's hand-written version (no tag) links nowhere unless the hand-kept row did.
   if (ctx.releases.length) {
     const repo = ctx.repoUrl.replace(/\/$/, '');
     const bare = (v: string) => v.replace(/^[vV]/, '');
@@ -189,7 +190,7 @@ export function applyAuthorFacts(data: Data, author: Data, ctx: ApplyContext) {
     const tagOf = (v: Data) => String(v.url ?? '').split('/releases/tag/')[1];
     type Release = ApplyContext['releases'][number];
     const tests: ((v: Data, r: Release) => boolean)[] = [
-      (v, r) => [r.tag, encodeURIComponent(r.tag)].includes(tagOf(v)),
+      (v, r) => r.tag !== undefined && [r.tag, encodeURIComponent(r.tag)].includes(tagOf(v)),
       (v, r) => bare(String(v.version)) === bare(r.version),
       (v, r) => sameVersion(String(v.version), r.version),
     ];
@@ -207,7 +208,7 @@ export function applyAuthorFacts(data: Data, author: Data, ctx: ApplyContext) {
       return {
         version: old?.version ?? r.version,
         ...(r.date ? { date: new Date(r.date) } : old?.date ? { date: old.date } : {}),
-        url: `${repo}/releases/tag/${encodeURIComponent(r.tag)}`,
+        ...(r.tag !== undefined ? { url: `${repo}/releases/tag/${encodeURIComponent(r.tag)}` } : old?.url ? { url: old.url } : {}),
         ...(old?.notes ? { notes: old.notes } : {}),
       };
     });

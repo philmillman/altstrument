@@ -2,7 +2,7 @@
 
 What altstrument adds on top of the neutral [`ifw`](https://github.com/ifw-working-group/ifw-core) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
 
-Until plugins ship as their own releases (ifw-working-group/ifw-core#28), point `ifw` at this folder:
+Site plugins are released from ifw-core (`plugins/<name>/`, ifw-working-group/ifw-core#26) and installed with `ifw plugins add altstrument`. This folder is the source; until it is added there and released, point `ifw` at it:
 
 ```bash
 IFW_PLUGIN_PATH=path/to/altstrument/plugin npx instrument-firmware plugins
@@ -71,10 +71,7 @@ https://altstrument.org/seed/{id}.json
 
 Devices with no registry record are left out of `hosts`; when none map, `hosts` is omitted. `scripts/check-seed.ts` checks all of this against the built `dist/seed/` and the core JSON schema.
 
-`seed` is not in `plugin.json` yet: ifw's released manifest checker doesn't know the key. It is added once ifw-core#26 ships.
-
 ## Not yet in v1
 
-- **`seed`**, so `ifw init --for altstrument` starts from the existing altstrument entry (#81). Waits for ifw-working-group/ifw-core#26.
 - **`interface`** was floated in #78 but never defined. Left out; adding a field is a minor version.
 - **Naming**: "plugin" vs "extension" (#78) is ifw-core's call. This folder follows ifw's current word, "plugin".

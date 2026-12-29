@@ -1,0 +1,37 @@
+device: m-vave-smc-mixer
+name: open-smc-mixer
+summary: >-
+  Open firmware for the SMC-Mixer that replaces M-VAVE's: DAW and CC modes, up to eight pages, a Shift layer,
+  device templates, a web editor, USB and Bluetooth MIDI and updates over USB DFU.
+description: >-
+  A fork of open-smc-pad, the open firmware for the SMC-PAD, built on its bootloader, runtime, USB and Bluetooth
+  work. DAW mode keeps the stock Mackie Control layout. In CC mode each strip sends on its own MIDI channel from a
+  profile or a shared template, and any control can be mapped to a CC, note, program change, pitch bend, channel
+  pressure or nothing, per mode and page, with fader pickup and encoder acceleration. A Chrome editor reads and
+  writes the settings over USB and has a simulator. The author describes it as a personal firmware with no
+  maintenance or support and has tested it on Linux.
+status: active
+authors:
+- name: blen2r
+  url: https://github.com/blen2r
+source: https://github.com/blen2r/open-smc-mixer
+source_status: open
+license: MIT
+license_notes: >-
+  Parts derived from the JieLi SDK are Apache-2.0 (fw/NOTICE). The JieLi toolchain is not redistributable and is
+  not in the repository.
+distribution: source-only
+requires_stock: Factory firmware, installed from over USB-MIDI
+install_notes: >-
+  No release binaries; build with the JieLi toolchain and Docker, then run host/install_from_stock.py with
+  --board mixer from Linux or macOS and switch the mixer off and on once. The installer replaces the stock firmware
+  with a USB DFU bootloader, and later updates keep settings. A package that puts the stock firmware back, built
+  from M-VAVE's .fwsc and a dump from your mixer, has only been checked in simulation. Losing power at the wrong
+  moment of the install needs a Raspberry Pi Pico wired to the USB data lines to recover.
+brick_risk: true
+tags: [controller-mode, midi, usb-midi, ble-midi, editor, bootloader]
+versions:
+- version: main @ 45ae04f
+  date: 2026-12-04
+  url: https://github.com/blen2r/open-smc-mixer/commit/45ae04f
+  notes: No releases for this fork; this is the latest commit.

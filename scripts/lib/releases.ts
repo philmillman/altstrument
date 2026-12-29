@@ -50,6 +50,15 @@ export function listed(versions: VersionRow[], tag: string): boolean {
   return versions.some((v) => bare(v.version) === bare(tag) || (v.url !== undefined && inUrl(v.url)));
 }
 
+/**
+ * True when the entry's `skip_releases` names this tag, with or without its leading v:
+ * a release left out on purpose, so neither the sweep nor the sync offers it again.
+ */
+export function skippedOnPurpose(skip: string[], tag: string): boolean {
+  const bare = (v: string) => v.toLowerCase().replace(/^v(?=\d)/, '');
+  return skip.some((s) => bare(s) === bare(tag));
+}
+
 /** The tag a row's release or tree URL points at, decoded; undefined for other URLs. Release tags may hold a slash (`kit/v1.2`). */
 export function tagInUrl(url?: string): string | undefined {
   const raw = (/\/releases\/tag\/([^?#]+?)\/?$/.exec(url ?? '') ?? /\/(?:tag|tree)\/([^/?#]+)\/?$/.exec(url ?? ''))?.[1];

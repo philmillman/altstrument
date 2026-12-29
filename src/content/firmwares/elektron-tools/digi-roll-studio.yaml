@@ -1,14 +1,16 @@
 device: elektron-tools
-also_devices: [elektron-digitakt-ii, elektron-digitone-ii, elektron-analog-four, elektron-syntakt]
+also_devices: [elektron-digitakt-ii, elektron-digitone-ii, elektron-analog-four, elektron-syntakt, elektron-tonverk]
 name: Digi-Roll Studio
 kind: tool
-summary: Native desktop sequencer in Rust that edits patterns for Digitakt II, Digitone II and Analog Four on one shared clock, reads them off the boxes and writes them back with a backup and a byte comparison.
+summary: Native desktop sequencer in Rust that plays Elektron boxes on one shared clock, reads patterns off Digitakt II, Digitone II, Analog Four and Syntakt and writes them back with a backup and a byte comparison, and sequences Tonverk.
 description: >-
   Built from the digi-roll browser piano roll, it takes several boxes into one session, each with its own pattern,
   and plays them from a common clock. A piano roll, a drum step editor, ghost tracks, key and scale tools, a pattern
   generator, a kit builder that browses a box's +Drive sound library, song mode with scenes, live recording from a
   keyboard and Standard MIDI File import are included. A mixer page reads levels, pan and mutes from a Digitone II
-  or Syntakt and sends them back as CC. The SysEx protocol code is ported from elk-herd. Every write to a box
+  or Analog Four, and global mutes on Syntakt audio tracks, and sends changes back. Since 0.7.0 it also plays and records
+  on Tonverk tracks, imports patterns from a saved Tonverk project and exports instruments to it over USB disk mode; it
+  does not write Tonverk patterns or projects. The SysEx protocol code is ported from elk-herd. Every write to a box
   backs up the destination pattern first, checks the OS build against an allowlist, asks for confirmation, changes
   only the bytes that differ and reads the result back. Pattern writes are reported as verified on hardware for
   Digitakt II 1.17, Digitone II 1.12 and Analog Four 1.56. The README calls it beta software, and Syntakt support was
@@ -35,6 +37,11 @@ install_notes: >-
 brick_risk: false
 tags: [sysex, editor, sequencer, midi, piano-roll, rust]
 versions:
+  - version: v0.7.0
+    date: 2026-12-26
+    url: https://github.com/zooloo303/digi-roll-studio/releases/tag/v0.7.0
+    notes: >-
+      Adds Tonverk sequencing, saved-project import and instrument export, a working mixer and MIDI song import across several pattern banks. Save a separate copy of a session first, as Tonverk material needs a newer session format.
   - version: v0.6.1
     date: 2026-11-23
     url: https://github.com/zooloo303/digi-roll-studio/releases/tag/v0.6.1

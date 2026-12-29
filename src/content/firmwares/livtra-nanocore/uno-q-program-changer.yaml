@@ -1,0 +1,30 @@
+device: livtra-nanocore
+name: Uno Q program change controller
+kind: tool
+summary: Two-footswitch preset changer for the NanoCore built on an Arduino Uno Q, which shows the preset number on the board's LED matrix and sends MIDI Program Change over USB. Includes 3D-printable case files.
+description: >-
+  An Arduino sketch reads up and down footswitches, draws the preset number on the built-in LED matrix and passes it over
+  the Arduino bridge to a small Python program on the board's Linux side, which writes the Program Change to the first USB
+  MIDI device on channel 1. The repository describes it as a controller for the NanoCore. The sketch stops at program value 64,
+  although the README describes a general 1 to 128 controller. The repository has STL, 3MF and Fusion files for a two-piece case and setup steps for running the
+  bridge as a service.
+status: active
+authors:
+  - name: Xander-Electronics
+    url: https://github.com/Xander-Electronics
+source: https://github.com/Xander-Electronics/LivtraNanocore
+source_status: open
+license: unspecified
+license_notes: >-
+  There is no LICENSE file. The README says: "This project is open source. Feel free to modify and distribute as needed."
+distribution: source-only
+install_notes: >-
+  Wire footswitches to pins 2 and 3 and ground, upload the sketch and run python/main.py on the Uno Q. The pedal must show
+  up as /dev/snd/midiC0D0.
+brick_risk: false
+tags: [controller, footswitch, arduino, diy, usb-midi]
+versions:
+  - version: main @ 0e7784c
+    date: 2026-10-16
+    url: https://github.com/Xander-Electronics/LivtraNanocore/commit/0e7784c
+    notes: No tagged releases; this is the latest commit.

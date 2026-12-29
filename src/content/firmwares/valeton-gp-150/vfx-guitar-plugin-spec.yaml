@@ -1,0 +1,30 @@
+device: valeton-gp-150
+also_devices: [valeton-gp-180]
+name: VFX Guitar Plugin Spec
+kind: tool
+summary: Specification and Python tools for guitar effects written once in C, packed as one .vfx file and installed over USB MIDI on pedals running VFX-capable firmware, without reflashing. Alpha.
+description: >-
+  The repository defines the source interface, manifest, file and container formats, transport commands and what a
+  firmware has to do, with tools that check an effect on a computer, build it for a pedal and upload it, and three example
+  effects. It contains no code for any one pedal. It reports the GP-150 and GP-180 V1.1.1 firmware as compatible; that
+  firmware is unofficial, is distributed separately and is not part of this repository. An effect is native code that runs
+  without isolation on the pedal.
+status: active
+authors:
+  - name: ricardojlrufino
+    url: https://github.com/ricardojlrufino
+source: https://github.com/ricardojlrufino/vfx-guitar-plugin-spec
+source_status: open
+license: MIT
+distribution: source-only
+install_notes: >-
+  Needs Python 3.10 or later and Zig 0.14, plus a target folder for the pedal, which is kept with effect collections.
+  Installing an effect overwrites the chosen slot. The pedal needs unofficial VFX-capable firmware first. The README warns
+  that flashing it can brick the device and documents no recovery.
+brick_risk: true
+tags: [sdk, dsp, effects, usb-midi, guitar]
+versions:
+  - version: main @ 2bbb562
+    date: 2026-12-27
+    url: https://github.com/ricardojlrufino/vfx-guitar-plugin-spec/commit/2bbb562
+    notes: No tagged releases; this is the latest commit.

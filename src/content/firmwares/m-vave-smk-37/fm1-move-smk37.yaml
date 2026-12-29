@@ -1,0 +1,44 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: "FM1 Move SMK-37"
+summary: >-
+  Port of Nicodesy06's FM1 Move, an eight-track clip-launching groovebox built on SLOOP, to the SMK-37 Pro,
+  Elite and MKE-P37.
+description: >-
+  Copy of Nicodesy06/FM1-MOVE with an SMK-37 board layer added for the keys, pads, encoders, faders, wheels,
+  screen and flash map; it is not a GitHub fork. It is based on FM1 Move 0.3.1. The port's smk37-port.yaml puts
+  steps, drum hits and clips on the 16 pads, track levels, pan and sends on four fader banks, and all 37 keys in
+  play. The upstream README says FM1 Move is experimental and has never run on hardware. The repository has no
+  SMK-37 document of its own, and its README is still the upstream FM-1 text. The release notes report a
+  flash-layout audit script and a boot in an emulated CPU, and the hub marks the port as not tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: Nicodesy06
+  url: https://github.com/Nicodesy06
+source: https://github.com/andrewrasta/FM1-MOVE
+based_on: m-vave-fm-1/fm1-move
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository LICENSING.md states GPL-3.0-only, as for upstream FM1 Move. The tree also holds
+  docs/firmware/sloop-2.6.fwsc, a community SLOOP build, as upstream does.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge and pick the package for your model; the .fwsc
+  files are also on the release page. The hub advises a full 1 MiB flash backup first. Its page says the
+  installer refuses a package built for another model and leaves the bootloader, the calibration and BTIF data,
+  the stock resources and the key table untouched. Holding OCTAVE- and OCTAVE+ for five seconds opens the USB
+  download mode, where a backup or another firmware can be written with M-Flasher. Neither FM1 Move nor the port
+  has been tested on hardware. The port's smk37-port.yaml says data left by other firmware is cleared on the
+  first start.
+brick_risk: false
+tags: [sequencer, performance, ui, drums]
+versions:
+- version: v0.3.1-smk37.1
+  date: 2026-12-25
+  url: https://github.com/andrewrasta/FM1-MOVE/releases/tag/v0.3.1-smk37.1
+  notes: "First release: FM1 Move 0.3.1 packages for the SMK-37 Pro, Elite and MKE-P37."

@@ -1,0 +1,27 @@
+device: headrush-gigboard
+kind: tool
+name: MP-100 to Gigboard MIDI bridge
+summary: Arduino Uno sketch that sits between a Harley Benton MP-100 footswitch and the Gigboard, turning each single CC press into the down-and-up pair the Gigboard expects.
+description: >-
+  The MP-100 sends one control change value per press, while the Gigboard's footswitch and looper commands expect 127
+  followed by 0. The sketch, running on an Uno with a MIDI shield, sends both when it receives 127 and passes other
+  values through. The README lists a custom MP-100 bank for the four Gigboard footswitches, looper record, peel and
+  start or stop, and tap tempo.
+status: dormant
+authors:
+  - name: d-led
+    url: https://github.com/d-led
+source: https://github.com/d-led/hb_mp-100-for-headrush-gb-via-arduino
+source_status: open
+license: MPL-2.0
+distribution: source-only
+install_notes: >-
+  Upload the sketch with the Arduino IDE, the Arduino MIDI library and Arduino_DebugUtils, with the MIDI shield
+  switched off during upload. Neither the footswitch nor the Gigboard is modified.
+brick_risk: false
+tags: [arduino, midi, footswitch, looper, bridge]
+versions:
+  - version: master @ 89a6936
+    date: 2020-10-27
+    url: https://github.com/d-led/hb_mp-100-for-headrush-gb-via-arduino/commit/89a6936
+    notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: MASHINA LOADER
+kind: firmware
+summary: >-
+  Bootloader add-on for the FM-1 that installs .fwsc firmware packages from a USB stick without a computer, taking a full flash
+  backup first.
+description: >-
+  Installed once with M-Flasher over the factory bootloader or m-bootloader, it leaves normal startup as it was. Holding PLAY
+  at power-on opens a menu where a FAT32 stick on a powered OTG adapter is browsed for .fwsc packages. Before writing, the
+  loader saves a numbered full backup to the stick and asks for a second confirmation; unsupported packages are rejected.
+  Restoring a full backup needs a computer and M-Flasher. The author reports tests on FM-1s with the 856014 flash chip; support
+  for the newer B36014 chip is enabled but untested. It builds on m-bootloader and M-Flasher by jvitkauskas and works with
+  packages outside the MASHINA family.
+status: active
+authors:
+- name: Misha Mashina (MishaMashinaMM)
+  url: https://github.com/MishaMashinaMM
+source: https://github.com/MishaMashinaMM/mashina-loader
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README gives GPL-3.0-only for the project source; parts adapted from m-bootloader are MIT, and vendored files keep their
+  upstream notices.
+based_on: m-vave-fm-1/m-bootloader
+distribution: download
+install_notes: >-
+  Back up the unit, then write MASHINA-LOADER.boot from the release zip with M-Flasher in download mode; it replaces the 16 KiB
+  bootloader area. The installation guide warns that an interrupted bootloader write can make hardware recovery necessary, so
+  keep power and USB connected. Copy the zip's USB folder to a FAT32 stick. M-Flasher can put m-bootloader or the factory
+  bootloader back.
+brick_risk: true
+tags: [loader, flasher, backup, utility]
+video:
+  url: https://www.youtube.com/watch?v=G4acHcpsaVQ
+  title: "MASHINA LOADER — Install FM1 Firmwares Directly from USB | Full Tutorial"
+  credit: Misha Mashina
+  first_party: true
+  found_via: https://github.com/MishaMashinaMM/mashina-loader
+versions:
+- version: 0.1.0
+  date: 2026-12-27
+  url: https://github.com/MishaMashinaMM/mashina-loader/releases/tag/v0.1.0
+  notes: First public release, with the bootloader file, the stick contents and a source archive.

@@ -1,0 +1,45 @@
+device: nintendo-game-boy
+name: RP2350B Cartridge
+kind: tool
+summary: >-
+  Open-hardware Game Boy cartridge on an RP2350B that runs a patched mGB with built-in USB and DIN MIDI and a USB audio
+  input into the Game Boy's mixer, and also has emulator, Doom and USB gamepad firmware.
+description: >-
+  The cartridge serves ROMs to the Game Boy from the microcontroller's RAM and acts as its own MIDI interface for
+  trash80's mGB synth, so no Arduinoboy is needed. It takes USB MIDI and TRS DIN MIDI and can present a USB audio
+  speaker that plays through the cartridge VIN pin. Other firmware folders run Game Boy and Game Gear emulators on the
+  cart, a shareware Doom port and a mode that makes the Game Boy a USB game controller. The repository holds the KiCad
+  design, BOM and sources. The hardware is prototype revision A, and the bring-up log reports DIN MIDI into mGB and use
+  on the Analogue Pocket working on the first board. It is built as a board, not sold.
+
+  The firmware runs on the cartridge's RP2350, not on the Game Boy itself, so it is listed as a tool.
+status: active
+authors:
+  - name: catskull
+    url: https://github.com/catskull
+source: https://github.com/catskull/rp2350b-cartridge
+source_status: open
+license: Unlicense
+license_notes: >-
+  The author's own work is under the Unlicense. Derived parts keep their own licences: the Doom video code is
+  GPL-2.0-or-later, the Game Gear emulator build is GPL-3.0, patched mGB ROMs are GPL-2.0, and some KiCad footprints are
+  CC BY or CC BY-SA 4.0. No game ROMs are included; mGB is downloaded at build time.
+distribution: source-only
+requires_stock: A built cartridge with a Waveshare Core2350B2 module
+install_notes: >-
+  Build the board from the KiCad files, then build a firmware folder with build.sh using the Pico SDK, the Arm GNU
+  toolchain and RGBDS. Hold BOOTSEL while plugging in USB, or open the console at 1200 baud, and copy the UF2 to the
+  RP2350 drive.
+brick_risk: false
+tags: [midi, usb-midi, usb-audio, interface, rp2040, hardware, emulator, game]
+video:
+  url: https://www.youtube.com/watch?v=UbpIMMXI1sw
+  title: RP2350B Game Boy Cartridge
+  credit: catskull
+  first_party: true
+  found_via: https://github.com/catskull/rp2350b-cartridge#readme
+versions:
+  - version: master @ 739979b
+    date: 2026-12-23
+    url: https://github.com/catskull/rp2350b-cartridge/commit/739979b
+    notes: No tagged releases; this is the latest commit.

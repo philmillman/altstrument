@@ -1,0 +1,42 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: FM1-GM SMK-37
+summary: >-
+  Andrew Rasta's port of jartificer's FM1-GM General MIDI sound module and 16-track sequencer to the SMK-37 Pro,
+  Elite and MKE-P37.
+description: >-
+  Fork of jartificer/fm1-gm with the SMK-37 changes on its smk37 branch. It is based on FM1-GM 1.2.0: 128 sampled
+  General MIDI programs, a drum kit, a 16-track song sequencer, a song librarian over SysEx, USB MIDI and USB audio
+  out. The keys from F3 to G5 play the active channel and audition the drum kits, and the song store sits in flash
+  sectors chosen to stay clear of the SMK-37's factory data. The README is upstream's and describes the FM-1. The
+  hub marks the port as not tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: jartificer
+  url: https://github.com/jartificer
+source: https://github.com/andrewrasta/fm1-gm/tree/smk37
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSING.md states GPL-3.0-only, as for upstream FM1-GM. The samples come from Fluid R3 GM under the MIT License,
+  with the notice kept in assets/soundfont/LICENSE.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge, or run tools/fm1_install.py from the fork with the
+  package for your model from the release. The hub asks for a full 1 MiB flash backup first and says each package
+  refuses another model. It also says its ports leave the bootloader, the Bluetooth and keybed calibration data, the
+  stock resources and the key_mac sector alone. To recover, hold OCTAVE- and OCTAVE+ for five seconds while a custom
+  firmware runs to reach USB download mode and restore the backup with M-Flasher or jl-uboot-tool, or use the
+  recovery menu of m-bootloader if it is installed (SMK-37 Pro and Elite).
+brick_risk: false
+tags: [sampler, sequencer, midi, usb-midi, usb-audio, fork]
+versions:
+- version: v1.2.0-smk37.1
+  date: 2026-12-26
+  url: https://github.com/andrewrasta/fm1-gm/releases/tag/v1.2.0-smk37.1
+  notes: >-
+    First release: FM1-GM 1.2.0 packages for the SMK-37 Pro, Elite and MKE-P37.

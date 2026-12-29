@@ -1,13 +1,15 @@
 device: yamaha-rs7000
 name: Motif-RS7000 ROM dumper
 kind: tool
-summary: Python scripts that read the program, style and wave ROMs out of your own RS7000 through the serial console on its mainboard.
+summary: A Python script that reads the program, style and wave ROMs out of your own RS7000, over MIDI with a patched OS or through the serial console on its mainboard.
 description: >-
-  Talks to the debug console in the RS7000's OS over three wires soldered to an unfitted header, and only sends
-  commands that read memory. A second script checks the program dump against Yamaha's updater file and cuts the
-  result into one image per chip, including the merged file the RS7007 emulator loads. Dumps resume after an
-  interruption and can be verified by reading the unit again. The RS7000 routines were confirmed on a real unit.
-  Settings for the Motif and Motif ES keyboards are included, but the author has not run them on hardware.
+  There are two ways to dump an RS7000. Over MIDI, the script patches Yamaha's V1.22 OS update, which you supply and flash
+  from a SmartMedia card, then reads the ROMs with no soldering; the boot loader and updater are not touched and the stock
+  OS is flashed back afterwards. Over the serial port, it talks to the debug console in the OS over three wires soldered to
+  an unfitted header and only sends commands that read memory. Both verify the dumps, resume after an interruption and
+  build the merged program ROM that the RS7007 emulator loads. The README says flashing the patch and dumping the RTOS and
+  style ROMs over MIDI work on a real unit, and the serial reads are proven on one. Motif and Motif ES keyboards are covered
+  over serial only and have not been run on hardware.
 status: active
 authors:
   - name: sneak-thief
@@ -18,12 +20,19 @@ license: MIT
 license_notes: The licence covers the scripts only; the dumps contain Yamaha's firmware and samples and are for your own use.
 distribution: download
 install_notes: >-
-  Needs Python 3.8 or newer with pyserial, a USB-to-serial adapter with 3.3 V logic, and soldering inside the unit
-  (header CN23 and the pads for R148 and R149). An RS-232 or 5 V adapter can destroy the CPU's pins. A full program
-  dump takes two to three hours and the wave ROM five to six. Nothing is written to the unit.
+  Needs Python 3 with mido, python-rtmidi and pyserial. The MIDI route needs a SmartMedia card, a MIDI interface connected
+  both ways and Yamaha's V1.22 OS update, and writes the unit's flash; flash Yamaha's original file again when done. The
+  serial route needs a USB-to-serial adapter with 3.3 V logic and soldering inside the unit (header CN23 and the pads for
+  R148 and R149); an RS-232 or 5 V adapter can destroy the CPU's pins. The README puts the MIDI dump at about two hours and
+  the serial one at six to seven.
 brick_risk: false
-tags: [rom-dump, research, serial, python]
+tags: [rom-dump, research, serial, midi, python]
 versions:
+  - version: "main @ e18d705"
+    date: 2026-12-25
+    url: https://github.com/sneak-thief/Motif-RS7000_ROM_dumper/commit/e18d705f3338ec84571cdaeaef5b3d8be8a0a667
+    notes: >-
+      One script, rs7kdump.py, now does everything, and the RS7000 can be dumped over MIDI without soldering by flashing a patched copy of OS 1.22. The README was rewritten.
   - version: main @ 4d3dbf8
     date: 2026-12-20
     url: https://github.com/sneak-thief/Motif-RS7000_ROM_dumper/commit/4d3dbf8

@@ -3,7 +3,7 @@ name: TRIPLE LINK
 summary: >-
   Sequencer and conductor for the VIBE FM that drives three M-VAVE FM-1 units over MIDI out, with three 16-step tracks, a mixer, and transport that follows the DAW, MIDI clock or an Ableton Link session.
 description: >-
-  TRIPLE LINK is a VIBE FM SDK firmware, so it runs on the VIBE FM (in the Playground or the plugin), not on an FM-1. It sends notes, CC 7 and CC 10 to three FM-1 units on the MIDI channel pairs 5/6, 7/8 and 11/12, and sends start, stop and clock to them. It follows or leads the host transport, from the DAW position, external MIDI clock or a Link session. It has three tracks of 16 steps with swing, gate and density per track, a mixer with level, pan, mute, solo and arm per unit, mutations, saved patterns, a DAW editor with a drawable pattern curve, and a three-lane display on the 480 by 320 screen and the 960 by 540 stage. Simple internal voices play each step so the firmware is audible without hardware. The README says the FM voice engine, full pad grids and an audio-in mode are still to come. It is the author's entry in The Firmware Hub's VIBE FM challenge, and the README is in Spanish.
+  TRIPLE LINK is a VIBE FM SDK firmware, so it runs on the VIBE FM (in the Playground or the plugin), not on an FM-1. It sends notes, CC 7 and CC 10 to three FM-1 units on the MIDI channel pairs 5/6, 7/8 and 11/12, and sends start, stop and clock to them. It follows or leads the host transport, from the DAW position, external MIDI clock or a Link session. It has three tracks of 16 steps with swing, gate and density per track, a mixer with level, pan, mute, solo and arm per unit, mutations, saved patterns, a DAW editor with a drawable pattern curve, and a three-lane display on the 480 by 320 screen and the 960 by 540 stage. Simple internal voices play each step so the firmware is audible without hardware. Since 0.3.0 it also drives 8x8 pad grids and can play notes on a selected unit from hits on IN 1; the README says the FM voice engine is still to come. It is the author's entry in The Firmware Hub's VIBE FM challenge, and the README is in Spanish.
 status: active
 authors:
   - name: jokinde
@@ -15,11 +15,16 @@ license_notes: >-
   The README and firmware.json state AGPL-3.0-or-later, and the LICENSE file holds the AGPL-3.0 text. Built with the VIBE FM SDK (Apache-2.0).
 distribution: download
 install_notes: >-
-  Download triple-link.wasm from the v0.2.0 release and drop it onto the device in the VIBE FM Playground. To build a newer commit yourself, use Zig 0.13.0 and the VIBE FM SDK's tools/build.sh, which produces triple-link.wasm and triple-link.zip; the .zip goes onto the VIBE FM VST window in a DAW. The FM-1 units it conducts need nothing installed, only MIDI input on the channels above.
+  Download triple-link.wasm from the v0.3.1 release and drop it onto the device in the VIBE FM Playground. To build a newer commit yourself, use Zig 0.13.0 and the VIBE FM SDK's tools/build.sh, which produces triple-link.wasm and triple-link.zip; the .zip goes onto the VIBE FM VST window in a DAW. The FM-1 units it conducts need nothing installed, only MIDI input on the channels above.
 brick_risk: false
 tags: [sequencer, midi, midi-clock, ableton-link, controller, mixer, generative, sdk, web]
 versions:
+  - version: v0.3.1
+    date: 2026-12-25
+    url: https://github.com/jokinde/triple-link/releases/tag/v0.3.1
+    notes: >-
+      Adds 8x8 pad grid support, a 960 by 540 live stage, a switch for leading the Link session and audio-in strum (0.3.0), and a mute for the internal preview voices. The release carries triple-link.wasm and triple-link.zip.
   - version: v0.2.0
     date: 2026-12-17
     url: https://github.com/jokinde/triple-link/releases/tag/v0.2.0
-    notes: Adds saved patterns, DAW Editor cards with a drawable curve, solo and arm per track, default patterns in natural minor and pad mutations. The release carries triple-link.wasm. The main branch has since moved on to 0.3.1 without a new release.
+    notes: Adds saved patterns, DAW Editor cards with a drawable curve, solo and arm per track, default patterns in natural minor and pad mutations. The release carries triple-link.wasm.

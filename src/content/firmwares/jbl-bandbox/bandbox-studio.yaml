@@ -1,0 +1,30 @@
+device: jbl-bandbox
+kind: tool
+name: BandBox Studio
+summary: Local control panel and MCP server for the JBL BandBox on macOS, covering guitar presets, amp and effect models, mixer levels, drums, metronome, tuner and looper over Bluetooth.
+description: >-
+  A Python server with a browser interface on the Mac talks to the speaker through a Swift CoreBluetooth helper, and the
+  same controller is offered to MCP clients as named tools over stdio. It can list, load, copy, rename and save user
+  presets and edit 44 models across the chain. Writes are read back, and factory reset, preset deletion and firmware
+  flashing are not exposed. The README calls it experimental: built for the Trio, with hardware checks on one Trio and
+  one Solo, and not every model or control tested. The protocol work drew on OpenJBL's notes, inspection of the JBL One
+  app and observation of the speaker.
+status: active
+authors:
+- name: opethlike
+  url: https://github.com/opethlike
+source: https://github.com/opethlike/bandbox-studio
+source_status: open
+license: MIT
+homepage: https://github.com/opethlike/bandbox-studio
+distribution: source-only
+install_notes: >-
+  Needs macOS, Python 3.11 or later and the Xcode Command Line Tools. Clone, run python3 install.py and open BandBox
+  Studio.app; setup also writes an MCP configuration file. Saving a user preset overwrites its previous sound.
+brick_risk: false
+tags: [editor, mcp, ai, macos, python, web, bluetooth, presets]
+versions:
+- version: main @ 5c800f1
+  date: 2026-11-30
+  url: https://github.com/opethlike/bandbox-studio/commit/5c800f1
+  notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,39 @@
+device: valeton-gp-50
+also_devices: [valeton-gp-5, valeton-gp-100]
+name: Valeton English Patch
+summary: PowerShell scripts that replace the Chinese interface text in your own copy of Valeton's firmware with English, for the GP-50 V1.0.5 and, untested, the GP-5 V1.0.6 and GP-100. No firmware is distributed.
+description: >-
+  Each script checks the version string in a firmware file downloaded from Valeton, overwrites the Chinese strings in the
+  string table with English ones kept inside the original byte lengths, and writes a new file to flash with Valeton's
+  updater. The GP-50 script is the primary one. The GP-5 script is included but the README says it has not been tested on
+  hardware. A GP-100 script is also in the repository and is likewise untested. Updating the pedal with a newer official firmware
+  removes the translation.
+status: active
+authors:
+  - name: kosmo-sys
+    url: https://github.com/kosmo-sys
+source: https://github.com/kosmo-sys/valeton-english-patch
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README and LICENSE.md give GNU GPL version 3 with no "or later" statement. Comments inside the scripts name an
+  "OpenCode" licence instead.
+distribution: patch-your-own
+requires_stock: GP-50 V1.0.5, or GP-5 V1.0.6 or the GP-100 firmware its script expects (both untested)
+install_notes: >-
+  Download the official firmware, put it beside the script and run GP-50-PatchToEnglish-v1_0_5.ps1 (or the GP-5 or GP-100 script) with
+  -input and the file name in PowerShell, then flash the output with Valeton's software. The project documents no recovery
+  method and warns that modified firmware can permanently damage the pedal. Keep the official file.
+brick_risk: true
+tags: [patch, powershell, localization]
+image:
+  url: https://raw.githubusercontent.com/kosmo-sys/valeton-english-patch/master/GP-50Modded.jpeg
+  alt: Valeton GP-50 pedal with its screen on the global settings page, showing English text that reads KosmosysMod V1.0.5
+  credit: kosmo-sys
+  source_url: https://github.com/kosmo-sys/valeton-english-patch#readme
+  first_party: true
+versions:
+  - version: master @ b499c65
+    date: 2026-06-15
+    url: https://github.com/kosmo-sys/valeton-english-patch/commit/b499c65
+    notes: No tagged releases; this is the latest commit.

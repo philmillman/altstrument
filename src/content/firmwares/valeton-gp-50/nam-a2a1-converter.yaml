@@ -1,0 +1,45 @@
+device: valeton-gp-50
+also_devices: [valeton-gp-5]
+kind: tool
+name: NAM A2 to A1 Converter
+summary: Desktop app for Windows, macOS and Linux that turns Neural Amp Modeler A2 captures into A1 .nam files for the Valeton GP-50 and GP-5 and other A1-only gear, by training a new A1 model to match the A2 output.
+description: >-
+  A2 and A1 are different network architectures, so the app renders a test signal through the A2 capture and trains an A1
+  model to reproduce it. It opens a page in the browser where you drop one or more captures, pick a training length and
+  download the results, which can then be imported with Valeton Suite, where they become SnapTones. It also runs from the
+  command line. Apple silicon trains on the GPU, and a separate build uses NVIDIA cards; on a processor alone a conversion
+  can take many minutes. The README names the GP-5, GP-50 and GP-150 as targets. The converter does not talk to the pedal.
+status: active
+authors:
+  - name: Andrew Mercurio
+    url: https://github.com/drewmerc302
+source: https://github.com/drewmerc302/nam-a2a1-converter
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README does not state a licence for the converter. It credits Neural Amp
+  Modeler (MIT), and the repository includes a v3_0_0.wav reference signal.
+distribution: download
+install_notes: >-
+  Download the build for your system from the latest release. The macOS app is signed and notarized; the Windows build is
+  unsigned and SmartScreen warns about it. The Linux build needs glibc 2.35 or newer. It can also run from source with
+  Python.
+brick_risk: false
+tags: [converter, nam, python, macos, windows, linux]
+image:
+  url: https://raw.githubusercontent.com/drewmerc302/nam-a2a1-converter/main/docs/screenshot.png
+  alt: NAM A2 to A1 Converter page with a drop area for A2 captures, Draft, Standard and Best training choices, an A1 0.5.x option for GP-5 and GP-50 and a Convert button
+  credit: Andrew Mercurio
+  source_url: https://github.com/drewmerc302/nam-a2a1-converter#readme
+  first_party: true
+versions:
+  - version: v0.4.3
+    date: 2026-08-02
+    url: https://github.com/drewmerc302/nam-a2a1-converter/releases/tag/v0.4.3
+    notes: Ships the macOS build as a proper app bundle so that it opens without a Gatekeeper warning.
+  - version: v0.4.0
+    date: 2026-07-28
+    url: https://github.com/drewmerc302/nam-a2a1-converter/releases/tag/v0.4.0
+  - version: v0.1.0
+    date: 2026-07-24
+    url: https://github.com/drewmerc302/nam-a2a1-converter/releases/tag/v0.1.0

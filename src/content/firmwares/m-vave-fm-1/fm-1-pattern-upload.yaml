@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: FM-1 pattern upload
+kind: tool
+summary: >-
+  Python tool that writes sequencer patterns from JSON into the pattern bank of an FM-1 on stock V16 through the
+  chip's recovery loader. Tested only in an emulator, not yet on a physical unit.
+description: >-
+  Stock V16 has no SysEx command for writing patterns, so the tool reboots the FM-1 into the recovery loader, reads
+  the SEQ64 pattern bank, saves a backup, replaces one pattern, recomputes the checksums, writes and verifies only
+  those sectors and restarts the firmware. Notes, chords, held notes and true rests are supported. A second script
+  records patterns through the stock recorder over MIDI, where rests become a very quiet filler note. The
+  repository also holds notes on the SEQ64 format and on the loader. Its tests run against the fm1-emu emulator and
+  a simulated loader.
+status: active
+authors:
+- name: EternalNooblet
+  url: https://github.com/EternalNooblet
+source: https://github.com/EternalNooblet/fm-1-pattern-upload
+source_status: open
+license: GPL-3.0-only
+distribution: source-only
+requires_stock: V16
+install_notes: >-
+  Needs Python with mido, python-rtmidi and pyusb and permission to open the USB device. The loader file is not
+  bundled; the tool names a third-party repository to fetch it from. The real hardware write is untested, so start
+  with the read-only bank dump and keep it. If a write is interrupted the FM-1 stays in the loader; power-cycle it
+  and restore the saved bank.
+brick_risk: false
+tags: [sequencer, patterns, midi, usb]
+versions:
+- version: main @ 0144e80
+  date: 2026-11-29
+  url: https://github.com/EternalNooblet/fm-1-pattern-upload/commit/0144e80
+  notes: No tagged releases; this is the latest commit.

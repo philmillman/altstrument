@@ -1,0 +1,41 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: "zp12 SMK-37"
+summary: >-
+  Port of Sven Trogus's zp12 12-bit sampling drum machine to the SMK-37 Pro, Elite and MKE-P37, released as
+  installable packages.
+description: >-
+  Copy of zvenson/zp12 with an SMK-37 board layer added for the keys, pads, encoders, faders, wheels, screen and
+  flash map; it is not a GitHub fork. It is based on zp12 3.0, with the upstream 32 pads, filtered channels,
+  songs, swing, punch-in effects and longer sampling. It is separate from the SMK-zp12 port by djStrombo. The
+  repository has no SMK-37 document of its own, and its README is still the upstream FM-1 text. The release
+  notes report a flash-layout audit script and a boot in an emulated CPU, and the hub marks the port as not
+  tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: Sven Trogus (zvenson)
+  url: https://github.com/zvenson
+source: https://github.com/andrewrasta/zp12
+based_on: m-vave-fm-1/zp12
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The repository LICENSING.md states GPL-3.0-only, as for upstream zp12. Assets are covered in LICENSING.md.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge and pick the package for your model; the .fwsc
+  files are also on the release page. The hub advises a full 1 MiB flash backup first. Its page says the
+  installer refuses a package built for another model and leaves the bootloader, the calibration and BTIF data,
+  the stock resources and the key table untouched. Holding OCTAVE- and OCTAVE+ for five seconds opens the USB
+  download mode, where a backup or another firmware can be written with M-Flasher.
+brick_risk: false
+tags: [drums, sampler, sequencer, fx, performance]
+versions:
+- version: v3.0-smk37.1
+  date: 2026-12-25
+  url: https://github.com/andrewrasta/zp12/releases/tag/v3.0-smk37.1
+  notes: "First release: zp12 3.0 packages for the SMK-37 Pro, Elite and MKE-P37."

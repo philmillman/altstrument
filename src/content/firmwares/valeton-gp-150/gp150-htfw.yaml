@@ -1,0 +1,30 @@
+device: valeton-gp-150
+kind: tool
+name: gp150-htfw
+summary: Python tools and notes for Valeton's GP-150 firmware container. They unpack and rebuild an image you download yourself, and a local Studio page replaces its graphics, boot animation and on-screen text.
+description: >-
+  The notes document the HTFW container used by the GP-150 and its siblings: the region checksums, the LZO packing and
+  the image records. The scripts check, unpack and repack an image, list and swap its pictures and boot animation,
+  recolour the interface, move screen widgets, edit text, shrink NAM captures and flash the result through Valeton
+  Suite's own USB library. The author reports that a rebuilt image booted on a real GP-150. Valeton's images, catalogues
+  and artwork are not included. Parts of the Studio interface are in Russian.
+status: active
+authors:
+  - name: egorcipa8-debug
+    url: https://github.com/egorcipa8-debug
+source: https://github.com/egorcipa8-debug/gp150-htfw
+source_status: open
+license: MIT
+distribution: patch-your-own
+requires_stock: A GP-150 firmware image from Valeton; the notes cover V1.0.5 and V1.1.1
+install_notes: >-
+  Needs Python with Pillow. Run python server.py with your own firmware file from the studio folder. Rebuilding a packed
+  image and flashing also need an installed Valeton Suite, on Windows. The notes say the bootloader sits below every
+  region an update writes, so a bad application image can be reflashed. Modified firmware voids the warranty.
+brick_risk: false
+tags: [patch, firmware-analysis, research, graphics, python, nam]
+versions:
+  - version: master @ d6382d5
+    date: 2026-09-06
+    url: https://github.com/egorcipa8-debug/gp150-htfw/commit/d6382d5d86f2bf5d74366026bbd0d9c9cc7bfbe1
+    notes: No tagged releases; this is the latest commit.

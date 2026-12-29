@@ -1,0 +1,39 @@
+device: m-vave-fm-1
+name: FM-1 Native
+kind: tool
+summary: >-
+  VST3, AU and standalone instrument that runs FM-1 firmwares from The Firmware Hub on a computer or Android device, natively where a build exists and on an fm1-emu based emulator otherwise.
+description: >-
+  Rights warning: the ports-macos-arm64 release republishes native builds of 205 Hub firmwares from as many source
+  repositories, which the app downloads; their licences and the right to redistribute them have not been verified.
+  A JUCE app and plugin that draws the FM-1 with the firmware's screen and plays it from host MIDI, on-screen keys or the computer keyboard, with the four knobs as host parameters and host tempo sent as MIDI clock. It downloads firmware from the Hub inside the plugin. A workflow builds Hub firmware as native libraries for Apple Silicon Macs; the Windows and Linux builds run every firmware emulated. The standalone app adds a second FM-1, effects and a four-track tape recorder. It grew out of the ayvatOS program of the same name, which runs the firmware on the RG40XXV handheld.
+status: active
+authors:
+  - name: digitalgoober
+    url: https://github.com/digitalgoober
+source: https://github.com/digitalgoober/fm1-native
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  No LICENSE file. The README says the firmwares and fm1-native's adapter are GPL-3.0, so FM-1 Native is too. The emulator is based on fm1-emu (MIT). The ports-macos-arm64 release holds native builds of other authors' Hub firmwares, listed with repository and commit in its ports.json; their licences and redistribution rights were not checked, so the GPL-3.0 statement is not confirmed for them.
+distribution: download
+install_notes: >-
+  Download the release for Mac (Apple Silicon), Windows x64, Linux x86-64 or arm64 (including a Raspberry Pi 400
+  package) or Android arm64 and follow the INSTALL file inside; the builds are not signed or notarised. Then pick a
+  firmware in the Firmware Hub view. Nothing is written to a real FM-1.
+brick_risk: false
+tags: [emulator, plug-in, desktop, android, midi, recorder]
+versions:
+  - version: "main @ 20e5e11"
+    date: 2026-12-29
+    url: https://github.com/digitalgoober/fm1-native/commit/20e5e1100e44eed1f733b07a3df538458da0b3b7
+    notes: >-
+      Adds Linux arm64 builds and a Raspberry Pi 400 package with its own release downloads.
+  - version: "main @ d3192e9"
+    date: 2026-12-27
+    url: https://github.com/digitalgoober/fm1-native/commit/d3192e94e2c8c184e61ddf60d7c8678b7b09d8ea
+    notes: "No tagged releases; this is the latest commit. Since the previous row a fix for recording glitches."
+  - version: main @ 35bac7e
+    date: 2026-12-27
+    url: https://github.com/digitalgoober/fm1-native/commit/35bac7e9cbb72186c3a55277e54e10438e65b675
+    notes: No tagged releases; this is the latest commit. The releases page carries rolling builds per platform that CI rebuilds.

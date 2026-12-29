@@ -62,6 +62,7 @@ import {
   isoDay,
   listed,
   mentions,
+  skippedOnPurpose,
   SWEEP_SKIP_REPOS,
   versionPrefix,
   type VersionRow,
@@ -813,6 +814,8 @@ interface SweepTarget {
   branch?: string;
   path?: string;
   versions: VersionRow[];
+  /** Tags in `skip_releases`: left out on purpose, never reported. */
+  skip: string[];
   /** Lowercased file text, to tell whether a tag is named outside versions[]. */
   text: string;
 }
@@ -859,7 +862,8 @@ function buildSweepTargets(): SweepTarget[] {
         .map((v) => ({ version: str(v.version), date: str(v.date) || undefined, url: str(v.url) || undefined }))
         .filter((v) => v.version);
       const source = str(fw.source);
-      const base = { file: relative(ROOT, file), name: str(fw.name) || basename(file), device: basename(dir), versions, text: raw.toLowerCase() };
+      const skip = arr(fw.skip_releases).map(str).filter(Boolean);
+      const base = { file: relative(ROOT, file), name: str(fw.name) || basename(file), device: basename(dir), versions, skip, text: raw.toLowerCase() };
       const gh = GITHUB_SOURCE.exec(source);
       // A homepage-only entry with no versions has nothing to compare, and its repo may be a shared index.
       const home = !source && versions.length ? GITHUB_HOMEPAGE.exec(str(fw.homepage)) : null;
@@ -932,6 +936,7 @@ function sweepEntry(t: SweepTarget, data: SweepData, report: (msg: string) => vo
     if (!r.tag) continue;
     // Newest first, so everything after a listed release is older than the catalog's.
     if (listed(t.versions, r.tag)) break;
+    if (skippedOnPurpose(t.skip, r.tag)) continue;
     if (lastDate ? r.date < lastDate : mentions(t.text, r.tag)) continue;
     hits.push({
       kind: 'release',
@@ -975,6 +980,7 @@ function sweepEntry(t: SweepTarget, data: SweepData, report: (msg: string) => vo
   } else if (info.releases.length === 0) {
     for (const name of info.tags) {
       if (listed(t.versions, name)) break;
+      if (skippedOnPurpose(t.skip, name)) continue;
       hits.push({
         kind: 'tag',
         ref: name,
@@ -1351,8 +1357,9 @@ async function runReleasePages(pages: Config['release_pages'], problems: string[
     // The top row is the newest by convention; rows further down may use another numbering (an engine
     // version, a vendor base version), so taking the largest number would hide real releases.
     const newest = versions[0]?.version;
+    const skip = arr(fw?.skip_releases).map(str).filter(Boolean);
     const hits: ReleaseHit[] = found
-      .filter((v) => !listed(versions, v) && (!newest || compareVersions(v, newest) > 0))
+      .filter((v) => !listed(versions, v) && !skippedOnPurpose(skip, v) && (!newest || compareVersions(v, newest) > 0))
       .sort((a, b) => compareVersions(b, a))
       .map((v) => ({ kind: 'release', ref: v, url: p.version_url ? p.version_url.replaceAll('{version}', v) : p.url }));
     if (!hits.length) continue;

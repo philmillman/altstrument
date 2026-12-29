@@ -1,0 +1,36 @@
+device: sonicake-pocket-master
+also_devices: [sonicake-smart-box]
+kind: tool
+name: SonicMaster for iOS (CFW fork)
+summary: Fork of SonicMaster with a native iPhone and iPad app that edits the Pocket Master over Bluetooth LE, plus controls for the community custom firmware such as scenes, global EQ, MIDI maps and the extra IR and Clone slots.
+description: >-
+  Browsers on iOS offer neither Web MIDI nor Web Bluetooth, so this fork adds a native iOS 15+ runner with iPad and
+  iPhone layouts and a demo mode with a virtual pedal. When the connected pedal runs the community custom firmware
+  (CFW), the app also exposes its settings, global EQ, MIDI map editor, DSP load and battery, scenes, EXP assignment,
+  added effect models, ten User IR and ten Clone slots, tuner mirroring and preset moves. The README says the registers
+  were decoded from captures of the CFW's web app and tested on a real pedal with CFW 1.0.2 and 1.0.3, from an iPad.
+  USB MIDI is built in but untested on iOS. TONE3000 downloads and backup and restore are not ported. Not affiliated
+  with Sonicake or the CFW authors.
+status: active
+authors:
+  - name: Gchapolin
+    url: https://github.com/Gchapolin
+source: https://github.com/Gchapolin/SonicMaster
+source_status: open
+license: MIT
+license_notes: >-
+  The upstream MIT licence is kept. THIRD_PARTY_NOTICES.md says the CFW data files come from the Sonicake CFW web app
+  under MIT. The bundled Oswald font is under the SIL Open Font License 1.1.
+distribution: source-only
+install_notes: >-
+  Not on the App Store. On a Mac with Xcode and Flutter, run flutter pub get in app/, open ios/Runner.xcworkspace, set
+  your own signing team and bundle identifier, then run a release build on your device. Saving writes to the pedal's
+  presets, so keep a backup.
+brick_risk: false
+based_on: sonicake-pocket-master/sonicmaster
+tags: [editor, bluetooth, ble-midi, nam, ir, fx, scenes]
+versions:
+  - version: master @ 33a62d1
+    date: 2026-11-28
+    url: https://github.com/Gchapolin/SonicMaster/commit/33a62d1
+    notes: No tagged releases; this is the latest commit.

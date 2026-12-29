@@ -1,27 +1,35 @@
 device: m-vave-fm-1
-name: D.S.B. for FM-1
+name: DSB FM-1
 summary: >-
-  Experimental Foma firmware for the FM-1 that plays a modelled tine electric piano, records a phrase into eight playable chops and runs a drum sequencer with four sampled TR-808 hits. It can take MIDI from an MPC Sample. Not yet tried on hardware.
+  Sampling beat machine for the FM-1, built on Foma. It records 12 seconds over USB, chops the recording across the keys, and adds drums, bass and chords that follow the sample's key.
 description: >-
-  Three sections share the keys and a mixer. Keys is a tine electric piano fitted to measurements of a recorded stage piano, with tone, drive and tremolo controls, an optional Warm Cab voicing in the 0.3-lab build and an arpeggiator that plays four-note chord voicings. Recording takes four seconds of the piano before tremolo, stores it as eight slices with adjustable start, end and pitch, and a chop edit mode enters them into the running pattern. Drums is a step sequencer with swing and tempo that uses four hits (kick, snare, hat, cowbell) from CC0 TR-808 recordings. MIDI channel 2 triggers the chops, channel 10 the drums and other channels the piano with sustain on CC64, and the README says the FM-1 can take MIDI from an MPC Sample and send audio back to its inputs. The firmware lives in the fm1 folder of the HenrySkillz D.S.B. repository for the MPC Sample, is written for Konsumer's Foma and builds a browser test bench from the same C source. The release and the README say it was checked in an emulator and that testing on a physical FM-1 is pending.
+  Beats are built from four patterns and a 16-place song, with an eight-step undo, scratch moves and tube, space and pump effects. The drum kits mix four CC0 TR-808 recordings with sounds synthesised in code. The FM-1 follows MIDI clock over USB or the MIDI jack, including from HS-DSB on the Akai MPC Sample. This is a new firmware in its own repository. The earlier 0.3-lab preview, a tine electric piano with chops and a drum sequencer, lived in the fm1 folder of the author's MPC Sample kit. The release notes say 1.0.1 Beta has run on one FM-1.
 status: active
 authors:
   - name: Henry Skillz
     url: https://www.henryskillz.com
-source: https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/tree/main/fm1
+source: https://github.com/hmukhwana/dsb-fm1
 source_status: open
 license: GPL-3.0-only
 license_notes: >-
-  The fm1 folder carries its own GPL-3.0-only LICENSE, separate from the MIT licence of the MPC Sample kit around it. Its notices file says the piano profile uses measurements of Jeffrey Learman's jRhodes3d recordings, which are not embedded, and the drum ROM derives from Michael Fischer's TR-808 sample set, taken from a CC0 mirror. The D.S.B. artwork comes from the author's own project. Foma's platform licensing is in the corresponding source download.
-homepage: https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/fm1/
+  NOTICE.md lists the parts inside the package: Foma and the projects it builds on, JieLi SDK files under Apache-2.0, the Terminus font under the SIL OFL 1.1 and Michael Fischer's TR-808 recordings under CC0. The DSB name and logo are marks of Henry Skillz and are not covered by the GPL.
+homepage: https://hsdsb.app/fm1/install
 based_on: m-vave-fm-1/foma
-distribution: download
+distribution: browser-installer
 install_notes: >-
-  Download firmware.fwsc from the release or the test bench page and write it with a Foma-compatible installer such as the Install tab of Foma's browser page; the test bench can also be tried first in the browser or from the offline laptop zip. The release marks it a preview and says it has not been run on a physical FM-1.
+  Install from the project's browser page, or write the .fwsc file from the release. Back up projects and samples first: DSB FM-1 cannot read those of other firmwares, and saving a beat overwrites the area they use.
 brick_risk: false
-tags: [synth-engine, drums, sequencer, sampler, midi, physical-modeling, experimental, usb-midi]
+tags: [groovebox, sampler, drums, sequencer, midi, usb-audio, experimental]
 versions:
+  - version: 1.0.1-beta
+    date: 2026-12-25
+    url: https://github.com/hmukhwana/dsb-fm1/releases/tag/v1.0.1-beta
+    notes: Gives the firmware its own device identity, because 1.0 Beta used one that another firmware already has.
+  - version: 1.0-beta
+    date: 2026-12-25
+    url: https://github.com/hmukhwana/dsb-fm1/releases/tag/v1.0-beta
+    notes: First release of the sampling beat machine, in a new repository.
   - version: dsb-fm1-v0.3-lab
     date: 2026-11-23
     url: https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/dsb-fm1-v0.3-lab
-    notes: Pre-release; first public FM-1 preview, adds the Warm Cab voicing in Keys. Verified in emulation only.
+    notes: Pre-release of the earlier electric piano firmware, in the MPC Sample kit's repository. Verified in emulation only.

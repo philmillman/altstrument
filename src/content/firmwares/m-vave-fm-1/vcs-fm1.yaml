@@ -3,28 +3,35 @@ name: VCS-FM1
 summary: >-
   Monophonic synth for the FM-1 inspired by the EMS VCS 3: three oscillators, noise, ring modulator, trapezoid envelope, resonant filter and reverb, patched through a modulation matrix with exponential FM and a virtual joystick.
 description: >-
-  The signal path runs at 88.2 kHz internally. Matrix rows are the three oscillators, noise, the ring modulator, the envelope, the filter and the joystick's two axes, and the columns reach oscillator frequencies, the filter cutoff and input, the output and the level. A page of the screen holds a virtual joystick. The README is two lines, so behaviour is read from the source: the app is an fm1-base build whose comments are in Dutch. The release notes say the package works with both the original Puya flash chip and the newer UC25HQ80 chip. The repository is a copy of the fm1-base tree with the synth in the vcs3 directory.
+  The signal path runs at 88.2 kHz internally. Eight presets sit on the PRESET knob, and position 0 is your own patch. Matrix rows are the three oscillators, noise, the ring modulator, the
+  envelope, the filter and the joystick's two axes, and the columns reach oscillator frequencies, the filter cutoff
+  and input, the output and the level. A page of the screen holds a virtual joystick. The README links an illustrated user manual in English. The app is an fm1-base build whose comments are in Dutch.
+  The changelog says builds from 1.5.1 accept both the original Puya flash chip and the newer UC25HQ80 chip. The repository holds a copy of the fm1-base platform files with the synth beside them.
 status: active
 authors:
 - name: DanielB2810
   url: https://github.com/DanielB2810
-source: https://github.com/DanielB2810/VCS-FM1
+source: https://github.com/DanielB2810/VCS3-FM1
 source_status: open
 license: MIT
 license_notes: >-
-  The LICENSE file is MIT, while vcs3/app.c and vcs3/fm1.toml carry an MPL-2.0 header and the copied fm1-base platform files are MPL-2.0 under that project's licence. The repository states no further breakdown.
-distribution: download
+  The LICENSE file is MIT, while the README says MPL-2.0, app.c carries an MPL-2.0 header, fm1.toml names MPL-2.0, and the copied fm1-base platform files are MPL-2.0 under that project's licence.
+distribution: source-only
 install_notes: >-
-  The README has no install steps. The release attaches VCS3.fwsc, the repository has an fmhub.json for The Firmware Hub, and it carries fm1-base's installer scripts under tools/. The project documents no recovery of its own; the FM-1's chip has a mask-ROM boot mode.
+  No firmware file is published: the v1.10.1 release notes name a .fwsc, but only the user manual is attached. To install it, build from
+  source with the repository's build.sh and use the fm1-base installer scripts under tools/. The project documents no recovery of its own;
+  the FM-1's chip has a mask-ROM boot mode.
 brick_risk: false
 tags: [synth-engine, oscillator, filter, fm, reverb, modulation, midi]
 versions:
+- version: 1.10.1
+  date: 2026-12-28
+  url: https://github.com/DanielB2810/VCS3-FM1/releases/tag/v1.10.1
+  notes: >-
+    The sound engine is reworked after the EMS VCS 3 service schematics, with eight new presets and no start-up patch. The release attaches
+    only the user manual. Release pages and commits for 1.4.0 to 1.5.4 are gone with the repository's earlier history.
 - version: 1.5.1
   date: 2026-12-21
-  url: https://github.com/DanielB2810/VCS-FM1/releases/tag/v1.5.1
+  url: https://github.com/DanielB2810/VCS3-FM1/blob/main/CHANGELOG.md#v151
   notes: >-
-    Called the final version by the author. The knobs respond faster, the start-up patch is new and the ping-pong delay is on at power-on.
-- version: 1.4.0
-  date: 2026-12-15
-  url: https://github.com/DanielB2810/VCS-FM1/tree/v1.4.0
-  notes: Adds independent two-knob joystick control (angle on one knob, forward and back tilt on the other) and a stereo ping-pong delay page on the FX button, using the FM-1 pool memory for its buffers; patches saved in 1.1 and 1.2 still load. The repository's earlier releases (1.0.0 to 1.2.0) and their tags have been deleted, so they are no longer listed here. The 1.4.0 release page has since been removed too, while its tag remains.
+    Called the final version by the author at the time. The knobs respond faster, the start-up patch is new and the ping-pong delay is on at power-on.

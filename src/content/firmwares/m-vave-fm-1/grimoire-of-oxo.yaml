@@ -1,0 +1,46 @@
+device: m-vave-fm-1
+name: GRIMOIRE OF OXO-48K
+summary: >-
+  Port of Kiko Schmellgurd's browser app The Grimoire of OXO-48K to the FM-1: two witches play noughts and crosses
+  and Connect Four, and their games write a 16-step drum and melody loop on a 1-bit beeper.
+description: >-
+  Rights warning: the art, lettering and design come from Kiko Schmellgurd's original app, and the repository records
+  no licence or permission for them. Noughts and crosses writes drum hits into the loop (a win is a beep or a snare, a draw a kick) and Connect Four
+  writes the melody, with the row as the note and the column as the release. SELECT sets the tempo, ALGORITHM how
+  often the players pick a good move, and the knobs the pace of the games and how many hits and notes are kept.
+  GLO freezes the pattern, HOME clears it, and the keys force the next move. OCT switches between the table screen
+  and the sequencer grid with a scope. Built on fm1-base. The README says host tests compare the firmware with the
+  browser app's own engine and that the host, web and device builds are verified. It does not mention a run on a unit.
+status: active
+authors:
+  - name: Gary Burton
+    url: https://github.com/garyburton
+source: https://github.com/garyburton/grimoire-of-oxo
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  There is no LICENSE file; the README and firmware.json give MPL-2.0. The README credits the original app, its art
+  and design to Kiko Schmellgurd; the repository holds a copy of that app and records no licence or permission
+  statement for it. The IM Fell English fonts are under the SIL Open Font License.
+homepage: https://garyburton.github.io/grimoire-of-oxo/
+based_on: m-vave-fm-1/fm1-base
+distribution: browser-installer
+install_notes: >-
+  Use the installer on the project site in Chrome or Edge over USB, or download oxo-0.3.fwsc and run fm1-base's
+  tools/fm1_install.py. The manual says the installer can write M-VAVE's own firmware back, and that after two
+  failed starts the FM-1 comes up in SAFE MODE with USB working.
+brick_risk: false
+tags: [drum-machine, sequencer, generative, game, chiptune]
+image:
+  url: https://raw.githubusercontent.com/garyburton/grimoire-of-oxo/main/app/docs/img/screen-main.png
+  alt: "OXO-48K screen on parchment: two witches at a candlelit table, a noughts and crosses board beside a Connect Four board, and win counters for drum hits and notes"
+  credit: Gary Burton
+  source_url: https://github.com/garyburton/grimoire-of-oxo
+  first_party: true
+versions:
+  - version: main @ 057c8ac
+    date: 2026-12-27
+    url: https://github.com/garyburton/grimoire-of-oxo/commit/057c8ac
+    notes: >-
+      No tagged releases; this is the latest commit (version 0.3). Splits the page into table and pattern screens
+      and mirrors the pattern on the key LEDs.

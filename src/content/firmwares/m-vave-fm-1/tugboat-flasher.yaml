@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
+name: Tugboat Flasher
+kind: tool
+summary: >-
+  Fork of M-Flasher that backs up, restores and installs FM-1 firmware over the chip's USB download mode, with
+  Tugboat's flash map and script options. Not yet run on an FM-1.
+description: >-
+  Julius Vitkauskas's M-Flasher with a flash map that labels Tugboat's modules, wavetables and loops, handling for
+  Tugboat's package so that an update keeps sounds, settings and wavetables, command-line options for scripts
+  including JSON output and dry runs, a macOS session that asks for the administrator password once, a simulated
+  FM-1, a library form and a test bench for a real unit. SMK-37 support comes from M-Flasher. The README says this
+  version has run only on simulated units and points to the original for a tested, signed download.
+status: active
+authors:
+  - name: MysteriousWolf
+    url: https://github.com/MysteriousWolf
+source: https://github.com/tugboat-synth/tugboat-flasher
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Julius Vitkauskas. The bundled m-bootloader builds and flash loaders are MIT
+  (data/NOTICE.md), and the fonts are under the SIL Open Font License.
+distribution: source-only
+install_notes: >-
+  No downloads are published. Build it with cargo build --release and run target/release/tugboat-flasher; Windows asks
+  for administrator rights, macOS for a password, and Linux needs a udev rule. It saves a backup before the first write
+  of a session.
+brick_risk: true
+tags: [flasher, loader, utility, fork]
+image:
+  url: https://raw.githubusercontent.com/tugboat-synth/tugboat-flasher/tugboat/docs/screenshot.png
+  alt: >-
+    Tugboat Flasher window showing a simulated FM-1 in download mode running Tugboat 26.1-beta6, with four operation
+    buttons and a coloured map of the 1 MiB flash
+  credit: MysteriousWolf
+  source_url: https://github.com/tugboat-synth/tugboat-flasher
+  first_party: true
+versions:
+  - version: tugboat @ 185ec86
+    date: 2026-12-27
+    url: https://github.com/tugboat-synth/tugboat-flasher/commit/185ec86
+    notes: >-
+      No releases of its own; this is the latest commit, on top of M-Flasher 0.13.0. The tags in the repository history
+      come from M-Flasher.

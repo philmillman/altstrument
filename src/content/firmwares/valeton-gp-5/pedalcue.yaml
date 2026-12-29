@@ -1,0 +1,45 @@
+device: valeton-gp-5
+kind: tool
+name: PedalCue
+summary: >-
+  Android stage controller for the Valeton GP-5 that switches presets by song part over Bluetooth or USB, with a tone editor, setlists,
+  tuner and NAM capture conversion, plus an optional patched Frost firmware that shows song names on the pedal.
+description: >-
+  PedalCue maps the parts of a song, such as intro, riff and solo, to presets on the pedal and marks one as loaded only after the
+  pedal confirms it. It also has solo boost, tap tempo, preset backup and restore, cabinet IR loading and a practice player with
+  A-B looping. It works with Valeton's stock firmware for preset switching, the tuner and solo boost. Song names on the pedal screen,
+  live tone editing, preset storage and NAM captures need the open firmware: a patch on Frost that CI builds and attaches to the
+  release, which can be installed from the app. The app uses Frost's web editor, preset format and capture converter. The
+  interface is in English, Korean and Chinese. The v1.0.0 release notes warn that its firmware file has passed simulated tests but
+  has not been installed on a real pedal, and the project states it has no connection to Valeton.
+status: active
+authors:
+  - name: asmodeliy
+    url: https://github.com/asmodeliy
+source: https://github.com/asmodeliy/pedalcue
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT for the new code. THIRD_PARTY_NOTICES.md lists the MIT parts from Frost and OpenGP5, command tables from
+  gp5-wc under Apache-2.0 and fonts under the OFL, and states that the repository has no Valeton firmware.
+homepage: https://asmodeliy.github.io/pedalcue/
+based_on: valeton-gp-5/frost
+distribution: download
+install_notes: >-
+  Install PedalCue.apk from the release on Android 8 or newer. To add the optional firmware, back up the presets first, connect the
+  pedal by USB and pick PedalCue-GP5-firmware.bin under Settings, GP-5 firmware in the app or in Frost Studio. After an interrupted
+  install, hold the foot switch and PARA while reconnecting and install again; Valeton's own firmware installs the same way to go
+  back to stock. Frost's guide describes a DSP updater fault on some pedals that only a wired adapter fixes.
+brick_risk: true
+tags: [android, controller, setlist, editor, nam, bluetooth-midi, usb-midi]
+image:
+  url: https://raw.githubusercontent.com/asmodeliy/pedalcue/main/docs/stage.webp
+  alt: PedalCue stage screen for the song Seek & Destroy with preset P45 confirmed on the pedal and buttons for the Intro, Riff and Solo parts
+  credit: asmodeliy
+  source_url: https://github.com/asmodeliy/pedalcue#readme
+  first_party: true
+versions:
+  - version: v1.0.0
+    date: 2026-12-23
+    url: https://github.com/asmodeliy/pedalcue/releases/tag/v1.0.0
+    notes: First public release, with the app and a CI-built firmware file that has not been tried on a pedal.

@@ -1,0 +1,33 @@
+device: valeton-gp-150
+also_devices: [valeton-gp-5, valeton-gp-50]
+kind: tool
+name: Valeton Suite Wine patcher
+summary: Python script that patches a copy of Valeton Suite 2.1.0 for Windows so that it runs under Wine on Linux, by skipping its speech plug-in and switching to CPU rendering. Tested with a GP-150 only.
+description: >-
+  The script accepts one exact Valeton Suite executable, checked by hash, and writes a second copy with a six-byte call
+  removed, plus a launcher that turns off Direct3D 11 for that process. The installed program is left unchanged, and no
+  Valeton files are in the repository. The patch does not change USB or MIDI handling. The author tested it on Ubuntu 24.04
+  with Wine 9.0 and a GP-150; the GP-5 and GP-50 are listed here because they use the same application, and neither has been
+  reported as tested. The README warns against upgrading pedal firmware through Wine, which is untested and could brick the
+  pedal.
+status: active
+authors:
+  - name: ivaniacono
+    url: https://github.com/ivaniacono
+source: https://github.com/ivaniacono/valeton-suite-patcher
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README does not state a licence.
+distribution: patch-your-own
+requires_stock: Valeton Suite 2.1.0 for Windows x64 (the desktop application, not pedal firmware)
+install_notes: >-
+  Install Valeton Suite from Valeton's download under Wine, then run python3 patch_valeton.py on the installed Valeton
+  Suite.exe and start it with the generated run-valeton.sh. Do not update pedal firmware from it.
+brick_risk: false
+tags: [patch, linux, wine, python, cli]
+versions:
+  - version: main @ 5ce6bfe
+    date: 2026-10-27
+    url: https://github.com/ivaniacono/valeton-suite-patcher/commit/5ce6bfe
+    notes: No tagged releases; this is the latest commit.

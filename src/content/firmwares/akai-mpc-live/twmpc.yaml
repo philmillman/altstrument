@@ -1,0 +1,52 @@
+device: akai-mpc-live
+also_devices: [akai-force]
+name: TWMPC
+summary: >-
+  Native VST2 drum machine for the Akai Force and MPCs, a port of trockenmoos' TRAUNWERK: eight voices whose hits are
+  clouds of grains, an 8 x 16 sequencer with generative processes, sample loading and 82 presets.
+description: >-
+  TWMPC is L'Cronx's port of TRAUNWERK, a desktop granular drum machine by trockenmoos (Christoph Campregher), to MPC
+  OS. The README says the original's source files are compiled unchanged and the one window is spread over ten touch
+  pages in English. Each hit has a straight attack layer and a grain cloud, and the sequencer has a sandpile that adds
+  ghost notes, threads that let one voice trigger others, feedback from the kit's own output, voice wear, polymeter and
+  timing effects. Samples can be loaded from the unit's drives and are saved in the MPC project, and 72 presets by
+  L'Cronx join the original ten. Version 0.1.1 was tested on an Akai Force with MPC OS 3.9.1; the README says the
+  builds for 64-bit MPCs and for MPC OS 3.10.1 and later have only run in an emulator.
+status: active
+authors:
+  - name: L'Cronx
+    url: https://github.com/sunskiefer
+  - name: trockenmoos
+    url: https://github.com/trockenmoos-droid
+source: https://github.com/sunskiefer/TWMPC
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The LICENSE file is AGPL version 3, and the release script and the original's README name version 3 without an
+  or-later option. THIRD-PARTY.txt lists TRAUNWERK and JUCE under AGPL-3.0, the mpc-vst-plugins wrapper and tools under
+  MIT, stb as public domain or MIT and Liberation Sans under the SIL Open Font License.
+based_on: https://github.com/trockenmoos-droid/traunwerk
+distribution: download
+requires_stock: MPC OS 3.x
+install_notes: >-
+  Needs root shell access (SSH) on the unit, per the README. Take the armv7 zip for the Force and first-generation MPCs,
+  the aarch64 zip for second-generation MPCs or the sdk zip for MPC OS 3.10.1 and later, copy it to the unit, unzip it
+  and run sh install.sh as root. The installer backs up MPC.settings, adds the plug-in and restarts MPC, so save the
+  project first. sh uninstall.sh removes it.
+brick_risk: false
+tags: [plug-in, drums, granular, sequencer, generative, presets]
+image:
+  url: https://raw.githubusercontent.com/sunskiefer/TWMPC/main/docs/img/1-pattern.png
+  alt: >-
+    TWMPC's PATTERN page: eight drum rows from kick to bell with mute, solo and lock buttons and a sixteen-step grid,
+    some rows shorter than others
+  credit: L'Cronx
+  source_url: https://github.com/sunskiefer/TWMPC#readme
+  first_party: true
+versions:
+  - version: v0.1.1
+    date: 2026-12-23
+    url: https://github.com/sunskiefer/TWMPC/releases/tag/v0.1.1
+    notes: >-
+      First public release: the TRAUNWERK 1.0.0 engine on ten touch pages, a sample browser, 82 presets, and touch and
+      drawing that also work from a remote screen viewer.

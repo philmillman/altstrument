@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: Attractors
+summary: >-
+  Generative synth for the FM-1 after J. C. Sprott's Strange Attractors: each step of a chaotic system becomes sine
+  pitches that fade as a cloud, drawn on screen and sent out as MIDI.
+description: >-
+  Nine algorithms, among them Lorenz, Henon, Rossler, Clifford and Sprott's letter codes, give one sine per axis, up
+  to 192 at once. The attractor is drawn live as a turning 3D view or flat, and REC searches for new chaotic
+  coefficients by their Lyapunov exponent. Range, scales, envelope, an LFO on the coefficients, a free or synced rate,
+  a stereo or ping-pong delay and a long reverb shape the sound. It has 60 factory presets and 32 user slots, takes
+  MIDI and clock over USB and TRS, sends notes or NRPNs out over USB, appears as a 4-channel USB audio input that can
+  carry the screen, and supports the FM-1 Screen Reader. It is built on the Felucca platform as M-Vave-OP1 carries it.
+  The README says it runs on a real FM-1, and there is a browser emulator.
+status: active
+authors:
+- name: R. Luke DuBois
+  url: https://github.com/rev3rend
+source: https://github.com/rev3rend/attractors
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Copyright R. Luke DuBois, with the platform by Leo Kuroshita and the M-Vave-OP1 contributors (LICENSING.md). The
+  repository holds vendor/m-vave/FM-1_015.fwsc, which is the V15 image M-VAVE publishes under Apache-2.0 (git blob
+  ce49cc1595b67347c68a3ac7463017f9fa8c19dd, 699,956 bytes).
+based_on: m-vave-fm-1/felucca
+homepage: https://rev3rend.github.io/attractors/webapp/installer/
+distribution: browser-installer
+install_notes: >-
+  Use the web installer in Chrome or Edge with the FM-1 on a USB data cable, or tools/fm1_install.py with a release
+  .fwsc. The README says there is one firmware bank and no recovery button, and that the platform's boot guard sends
+  the unit to the chip's boot mode after two failed boots (holding OCT- and OCT+ for 5 s does it on purpose). To go
+  back, use the installer's return to official V15, fm1_install.py --stock or M-VAVE's updater.
+brick_risk: false
+tags: [generative, synth-engine, fx, midi, usb-midi, usb-audio, accessibility, emulator]
+versions:
+- version: "1.1"
+  date: 2026-12-27
+  url: https://github.com/rev3rend/attractors/releases/tag/v1.1
+  notes: Removes zipper noise and clicks at high rates, lowers the hiss and smooths the master volume and depth changes.
+- version: "1.0"
+  date: 2026-12-26
+  url: https://github.com/rev3rend/attractors/releases/tag/v1.0
+  notes: First release.

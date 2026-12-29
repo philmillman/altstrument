@@ -1,0 +1,47 @@
+device: novation-a-station
+name: A-Station OS 3.0.05
+kind: firmware
+summary: >-
+  Novation's own OS 2.1.02 with a SysEx monitor added, built in the browser from Novation's update file. A web page then
+  shows the front panel live, reads, saves and stores sounds, and loads DSP voices of its own.
+description: >-
+  Version 3.0.05 keeps Novation's OS 2.1.02, its programs and settings, and adds a small monitor that the web page at the
+  project's address uses. The page makes the update in the browser from Novation's own astat2102.syx (only the author's bytes
+  are in the page) and sends it over MIDI in the unit's update mode. With 3.0.05 on, the page shows the display and lights
+  live, presses the panel's keys and turns its knobs. Its Sounds tab, which works on Novation's OS too, reads the current
+  sound, a program, a bank or all 400 to files, tries a sound from a file, and stores files into the user banks 300 to 499
+  after saving what was there. The Voices tab loads a DSP program of the author's in place of the stock sound engine: brass1,
+  eight voices played from the unit's own panel and MIDI, until power-off or Back to the stock sound. One thing plays
+  differently: the demo song's drum part goes out of MIDI OUT. The repository has the firmware source and brass1's DSP
+  source. The page has a simulated unit to try without hardware. What has been tried on a unit is listed in TESTED.md.
+image:
+  url: https://astatdsp.jamtronix.com/screenshot.png
+  alt: The astatdsp web page with the A-Station's front panel drawn live above the page's tabs
+  credit: Jonno Downes
+  source_url: https://astatdsp.jamtronix.com
+  first_party: true
+status: active
+authors:
+  - name: Jonno Downes
+    url: https://github.com/jonnosan
+source: https://github.com/jonnosan/astatdsp
+source_status: open
+license: MIT
+homepage: https://astatdsp.jamtronix.com
+distribution: patch-your-own
+requires_stock: Novation's own OS 2.1.02 file (astat2102.syx, in a-station-os2.zip from Novation's legacy downloads).
+install_notes: >-
+  Needs a MIDI interface (in and out) and a browser with Web MIDI: installs were tried in Chrome; Firefox has connected and read the unit; Edge is untested. The page makes OS 3.0.05 from
+  Novation's file; hold SELECT (mode) at switch-on, press AUDITION until the display shows SE nd, and send. The unit takes
+  the whole file and checks it before writing, so a send stopped part-way writes nothing (tried). The update writes only the
+  OS update area, never the boot code's update mode or the factory OS copy, which by the boot code starts when the update
+  area fails its check; a power cut during the second or two of writing after the last message has not been tried. The way
+  back is Novation's file unchanged through the same steps. Installed, taken back to 2.1.02 and installed again on one unit.
+  Step by step: INSTALL.md in the repository.
+brick_risk: false
+tags: [sysex, monitor, firmware-patcher, browser, webmidi, editor, librarian, dsp, synth]
+versions:
+  - version: "3.0.05"
+    date: 2026-12-27
+    url: https://github.com/jonnosan/astatdsp/releases/tag/v3.0.05
+    notes: First public release.

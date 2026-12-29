@@ -1,0 +1,36 @@
+device: valeton-gp-5
+also_devices: [sonicake-pocket-master]
+kind: tool
+name: Assistente de Timbres
+summary: Web app in Portuguese for the Valeton GP-5 and Sonicake Pocket Master that suggests tones from a text prompt with Google's Gemini and controls the pedal over USB or Bluetooth MIDI. Its editing SysEx appears unlikely to work.
+description: >-
+  Rights warning: the repository includes the manufacturers' user manuals for the GP-5 and the Pocket Master as PDF files,
+  which the app sends to the AI model with each tone request.
+
+  A React app with a signal chain view, a preset bank list and settings for the guitar in use. A tone is described in text
+  and the server asks Gemini for a chain of models and settings. Over USB or Bluetooth MIDI the app sends Control Change
+  messages for preset selection, block on/off, patch volume and the tuner. Model changes, knob values, chain order and
+  preset reads use a SysEx layout of its own that does not match the one other GP-5 tools use, so those parts are unlikely
+  to reach the pedal. Nothing is flashed. The interface is in Portuguese.
+status: active
+authors:
+  - name: TaveiraDev
+    url: https://github.com/TaveiraDev
+source: https://github.com/TaveiraDev/Assistente-de-Timbres---Valeton-GP5-e-Pocket-Master
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License. The Valeton and Sonicake manuals under public/assets belong to their manufacturers
+  and are not covered by it.
+homepage: https://assistente-de-timbres-valeton-gp-5.vercel.app
+distribution: browser-installer
+install_notes: >-
+  Nothing is flashed. Open the hosted page in a browser with Web MIDI or Web Bluetooth, or run it with npm install and
+  npm run dev and your own Gemini API key in .env.local. Back up presets before using it with the pedal.
+brick_risk: false
+tags: [ai, presets, web-midi, ble-midi, midi, web]
+versions:
+  - version: main @ 645478c
+    date: 2026-12-02
+    url: https://github.com/TaveiraDev/Assistente-de-Timbres---Valeton-GP5-e-Pocket-Master/commit/645478c5af2474f83e32b8ae7fe5330d858383ca
+    notes: No tagged releases; this is the latest commit.

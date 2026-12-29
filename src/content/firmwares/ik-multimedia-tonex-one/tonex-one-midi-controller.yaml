@@ -1,0 +1,28 @@
+device: ik-multimedia-tonex-one
+kind: tool
+name: TONEX ONE Controller (vit3k)
+summary: ESP32-S3 firmware that acts as USB host for the ToneX One and turns MIDI Program Change messages from a DIN-style MIDI input into switching between the pedal's A and B slots.
+description: >-
+  An ESP-IDF project that adds MIDI control to the ToneX One. The board plugs into the pedal's USB port, reads a MIDI
+  input circuit on pin 5 and sends the pedal a command to select slot A or B. The MIDI channel is fixed in the source. The
+  repository also documents the USB protocol the author worked out, updated for pedal firmware 1.2. Nothing is written to
+  the pedal's firmware. A fix/stability branch adds reconnection and parsing fixes that are not yet on the main branch.
+status: active
+authors:
+  - name: vit3k
+    url: https://github.com/vit3k
+source: https://github.com/vit3k/tonex_controller
+source_status: open
+license: MIT
+distribution: source-only
+requires_stock: 1.2 (the protocol was updated for it)
+install_notes: >-
+  Build and flash with ESP-IDF for an ESP32-S3 board and solder a MIDI input circuit to pin 5. Some clone boards need a
+  solder bridge before they work as a USB host.
+brick_risk: false
+tags: [controller, hardware, esp32, midi, research]
+versions:
+  - version: main @ 041d83a
+    date: 2025-08-12
+    url: https://github.com/vit3k/tonex_controller/commit/041d83a
+    notes: No tagged releases; this is the latest commit on the main branch.

@@ -1,0 +1,37 @@
+device: valeton-gp-5
+kind: tool
+name: Valeton Unlocker
+summary: Web app and Python script that set the interface language of a Valeton GP-5 to English, Chinese or both over USB or Bluetooth, for units sold with the menu locked to Chinese. No firmware is flashed.
+description: >-
+  Rights warning: the repository includes pictures of Valeton pedals based on the manufacturer's product images, which its
+  NOTICE file says are not covered by the project licence.
+
+  The app reads the pedal's device ID, builds the activation code that Valeton's own app expects for a language change, sends
+  it and reads the setting back. The method comes from Olegas's reverse engineering of the hidden language dialog in Valeton
+  Suite, whose notes are kept in the repository; they add that a factory reset or a firmware update will probably bring back
+  Chinese. Only the GP-5 on firmware 1.0.6 has been tested, over both connections. The README calls the GP-50 the next
+  candidate to investigate.
+status: active
+authors:
+  - name: flameshikari
+    url: https://github.com/flameshikari
+  - name: Olegas
+    url: https://github.com/Olegas
+source: https://github.com/flameshikari/valeton-unlocker
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, held by Olegas and flameshikari. NOTICE excludes Valeton's names, logos and product imagery.
+homepage: https://vu.hexed.pw
+distribution: browser-installer
+requires_stock: 1.0.6 (the only tested version)
+install_notes: >-
+  Close Valeton Suite, open vu.hexed.pw in Chrome or Edge, connect over USB or by Bluetooth in pairing mode, choose the
+  languages and apply. The release also has local server programs, and tools/valeton_unlocker.py does the same over Windows
+  USB MIDI. Keep a backup of your presets.
+brick_risk: false
+tags: [localization, web-midi, web-bluetooth, sysex, python, web]
+versions:
+  - version: 1.0.0
+    date: 2026-11-24
+    url: https://github.com/flameshikari/valeton-unlocker/releases/tag/1.0.0

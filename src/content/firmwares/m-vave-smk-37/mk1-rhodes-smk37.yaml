@@ -1,0 +1,38 @@
+device: m-vave-smk-37
+name: SMK37 Open MK1 Rhodes
+summary: >-
+  Fork of M-VAVE's SMK37 Open that adds a modelled electric piano, a port of the EP-MK1 design, as a live layer on MIDI
+  channel 1. The built-in DX7 factory bank is removed to make room.
+description: >-
+  Adds up to six voices of an electric piano model (hammer, tone bar, tines and a distorting pickup) after Mike Moreno's
+  EP-MK1 to the official firmware for the SMK-37 Pro and Elite. The keys play it by default, as do external notes on
+  channel 1, and controllers CC 70 to 81 and 85 shape the sound, tremolo and polyphony. It is a live layer only: the
+  sequencer and arpeggiator cannot trigger it, it has no screen page and it is not stored in projects. To fit the flash
+  limit, the 128-voice DX7 factory bank is replaced by the DX7 init voice; user banks and SysEx still work. The added
+  texts are partly in Portuguese. The model was checked on a computer against recordings of the original plugin, and the
+  README says it has not been tested on a real SMK-37.
+status: active
+authors:
+- name: michelcury7-dev
+  url: https://github.com/michelcury7-dev
+source: https://github.com/michelcury7-dev/smk37_open
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The firmware keeps SMK37 Open's GPL-3.0-only with linking permission for the binary SDK; the piano DSP core in
+  mk1-rhodes/src is BSD-3-Clause, after EP-MK1 by Mike Moreno. The stock images in sdk/firmware/ are M-VAVE's licensed
+  SMK37-Pro-V16.fwsc and SMK37-Elite-V16.fwsc (git blobs ad5ff6a and 821236a), and the binary engine library comes from
+  M-VAVE's repository.
+distribution: source-only
+requires_stock: SMK-37 Pro or SMK-37 Elite
+install_notes: >-
+  Download the Pro or Elite artifact from the GitHub Actions run (GitHub login needed), or build with sdk/Build.ps1 on
+  Windows. Flash with the generated browser workbench after backing up projects, voices and samples; the two models'
+  packages are not interchangeable. The workbench's Restore factory V16 option returns to stock.
+brick_risk: false
+tags: [synth-engine, physical-modeling, midi, usb-midi, fork]
+versions:
+- version: main @ 8344e54
+  date: 2026-12-19
+  url: https://github.com/michelcury7-dev/smk37_open/commit/8344e54
+  notes: No releases of the firmware (the only release holds the compiler toolchain); this is the latest commit.

@@ -1,0 +1,33 @@
+device: headrush-mx5
+name: mx5-update
+kind: tool
+summary: Linux flasher and firmware builder for the MX5 2.7 firmware, stock or with the NAM mod and MX5 Bridge, so it can be installed without Windows. The flashing sequence has not been tested on hardware.
+description: >-
+  mx5-update downloads HeadRush's MX5 2.7 updater, verifies it against pinned hashes and writes its images over
+  Fastboot from Linux. With Nix it can also build images with lolgab's NAM mod, TicT4x's MX5 Bridge or both, and a
+  plain Python route covers stock firmware. The flashers check the pedal's USB identity and write only the two splash
+  images and the root filesystem, without a confirmation step or a read-back. The author reports that only read-only
+  device checks have passed: neither the flashing sequence nor the mod combinations have been run on hardware.
+status: active
+authors:
+  - name: paulbovbel
+    url: https://github.com/paulbovbel
+source: https://github.com/paulbovbel/mx5-update
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no licence file or statement. It does not commit HeadRush firmware, which is downloaded from the
+  vendor and built locally.
+distribution: source-only
+requires_stock: "2.7"
+install_notes: >-
+  Back up first, put the MX5 into firmware update mode, run the read-only checks in the runbook, then the flasher. If a
+  write fails, keep the pedal powered in update mode and recover with the official updater. If it no longer starts,
+  hold footswitches 1 and 2 at power-on (2 and 3 is a factory reset that erases rigs).
+brick_risk: false
+tags: [flasher, linux, cli]
+versions:
+  - version: main @ 9eef3bf
+    date: 2026-11-30
+    url: https://github.com/paulbovbel/mx5-update/commit/9eef3bf
+    notes: No tagged releases; this is the latest commit.

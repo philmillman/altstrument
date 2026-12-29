@@ -1,0 +1,37 @@
+device: headrush-mx5
+name: MX5-flex
+summary: Runs the Flex Prime 5.2.0 firmware, including NAM, on the MX5, built on your own computer from HeadRush's two official updaters, with a restore to MX5 2.7. Tested on one MX5.
+description: >-
+  MX5-flex takes the system from HeadRush's Flex Prime 5.2.0 updater, adds the MX5's boot script and device tree from
+  the MX5 2.7 updater, adjusts the control mapping, blocks in-app updates and writes the result to the MX5's system
+  partition only, leaving the bootloader and the owner's data partition alone. It comes as a desktop app for Mac and
+  Windows (a test build) and as a command line tool, and includes a temporary hardware test firmware. There is no
+  Wi-Fi, Bluetooth or cloud support, USB audio and factory reset are untested, and MX5 rigs do not carry over to the
+  Flex system. It is for the MX5 only. The author has tested it on one unit, and users have reported two other MX5s
+  hanging at boot.
+status: active
+authors:
+  - name: japes98
+    url: https://github.com/japes98
+source: https://github.com/japes98/mx5-flex
+source_status: open
+license: GPL-3.0-only
+distribution: patch-your-own
+requires_stock: MX5 2.7 and Flex Prime 5.2.0
+install_notes: >-
+  Run HeadRush's MX5 2.7 updater first, back up rigs, give the app both official updaters, then put the MX5 into update
+  mode (hold footswitches 1 and 2 at power-on) and confirm the flash. The bootloader is never written, so update mode
+  still works after a failed install, and the Revert function writes MX5 2.7 back.
+brick_risk: false
+tags: [port, nam, patch]
+image:
+  url: https://raw.githubusercontent.com/japes98/mx5-flex/main/docs/images/app-01-start.png
+  alt: MX5-flex desktop app start screen with an Upgrade card to install Flex Prime 5.2.0 and a Revert card to restore MX5 2.7.
+  credit: japes98
+  source_url: https://github.com/japes98/mx5-flex/blob/main/docs/INSTALL.md
+  first_party: true
+versions:
+  - version: v7.9
+    date: 2026-12-23
+    url: https://github.com/japes98/mx5-flex/releases/tag/v7.9
+    notes: Fixes a hang on revised MX5 boards and adds a hardware test. The desktop app is published as separate test builds.

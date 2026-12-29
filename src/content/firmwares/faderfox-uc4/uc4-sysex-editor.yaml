@@ -1,12 +1,18 @@
 device: faderfox-uc4
 name: UC4 SysEx Editor
 kind: tool
-summary: Single-page browser editor for all 18 setups of the Faderfox UC4. It edits the full SysEx dump file, with an overview grid, conflict detection, a setup manager, JSON backups and undo, and it runs from one HTML file with no server.
+summary: >-
+  Single-page browser editor for all 18 setups of the Faderfox UC4. It reads from and sends to the unit over Web
+  MIDI, with an overview grid, conflict detection, a setup manager, JSON backups and undo.
 description: >-
-  The page loads the factory defaults and lets you edit every control in all eight groups of each setup, either one control at a time or in an
-  overview grid of all 64 controls per type. It finds duplicate MIDI assignments, copies and swaps whole setups, and keeps labels for them. Setups go out as a
-  100,640 byte .syx file or as JSON. The page works on files, so the .syx dump is moved to and from the unit with a separate SysEx tool. The repository also has two example controller maps.
-status: dormant
+  The page loads the factory defaults and lets you edit every control in all eight groups of each setup, either
+  one control at a time or in an overview grid of all 64 controls per type. It finds duplicate MIDI assignments,
+  copies and swaps whole setups, and keeps labels for them. Setups go out as a 100,640 byte .syx file or as JSON.
+  In Chrome or Edge it can read all setups or one from a UC4 over USB and send one setup or all 18 back, with a
+  backup and a list of changes; each direction also needs a step on the unit. Other browsers import and export the
+  .syx file for a separate SysEx tool. The author reports testing with a real UC4 in Chrome on a Mac. The
+  repository also has two example controller maps.
+status: active
 authors:
   - name: thegdyne
     url: https://github.com/thegdyne
@@ -17,10 +23,19 @@ license_notes: The LICENSE file names no copyright holder.
 homepage: https://thegdyne.github.io/uc4-sysex-editor/
 distribution: browser-installer
 install_notes: >-
-  Open the hosted page, edit, then export the .syx file and send it to the UC4 with a SysEx utility. The README describes it as unofficial and not affiliated with Faderfox.
+  Open the hosted page in Chrome or Edge with the UC4 connected by USB, read the setups (which also saves a
+  backup), edit and send, following the dialogs on the unit. In other browsers, export the .syx file and send it
+  with a SysEx utility. The README describes it as unofficial and not affiliated with Faderfox.
 brick_risk: false
-tags: [editor, librarian, sysex, midi, presets, web]
+tags: [editor, librarian, sysex, midi, presets, web, web-midi]
 versions:
+  - version: main @ 18f610e
+    date: 2026-12-29
+    url: https://github.com/thegdyne/uc4-sysex-editor/commit/18f610e96b98fc9a9a5219062a48364c8e031636
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the page reads from and sends
+      to the UC4 over Web MIDI in Chrome or Edge, shows what will change before a send, and fixes group
+      names and factory reset.
   - version: main @ 5401458
     date: 2026-12-14
     url: https://github.com/thegdyne/uc4-sysex-editor/commit/5401458e91a2eb4274d7095c47a018db79131c03

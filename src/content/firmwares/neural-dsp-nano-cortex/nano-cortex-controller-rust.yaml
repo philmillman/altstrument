@@ -1,0 +1,39 @@
+device: neural-dsp-nano-cortex
+kind: tool
+name: Nano Cortex Controller (Rust)
+summary: Experimental bare-metal Rust firmware for the Waveshare ESP32-S3-Touch-LCD-4.3B that controls the Nano Cortex over Bluetooth, with preset management, effect editing, scenes, a gig view, tuner, expression pedal settings and MIDI learn.
+description: >-
+  The controller browses, renames, moves, copies and deletes presets, edits the amp, cab and effects, and stores six named
+  scenes per Nano preset in its own flash, with a large-button gig view. A Bluetooth MIDI footswitch or controller can be
+  learnt to actions and parameters, and MIDI, scene and screen settings can be edited as files over USB. It supports the
+  effects added in NanOS 2.3.0, but not that release's metronome. The author describes it as experimental and built from
+  reverse engineering; some behaviour is noted in the README as still needing checks on hardware.
+status: active
+authors:
+  - name: Fabio Stoppa
+    url: https://github.com/fabio-stoppa
+source: https://github.com/fabio-stoppa/nano-cortex-controller
+source_status: open
+license: GPL-3.0-only
+license_notes: The README states GNU GPLv3 only.
+based_on: neural-dsp-nano-cortex/nano-cortex-web-editor
+distribution: download
+install_notes: >-
+  Flash the release's bootloader.bin at 0x0, partitions.bin at 0x8000 and nano-cortex-firmware.bin at 0x10000 with
+  esptool.spacehuhn.com in Chrome or Edge, without erasing the chip if you want to keep settings. It is built for the 4.3B
+  board only. Nothing is flashed to the Nano Cortex, but back up presets in Cortex Cloud before writing from it.
+brick_risk: false
+tags: [controller, hardware, esp32, ble, ble-midi, presets]
+versions:
+  - version: v0.4.1
+    date: 2026-11-12
+    url: https://github.com/fabio-stoppa/nano-cortex-controller/releases/tag/v0.4.1
+    notes: Rearranges the gig view's EQ trims and adds double-tap resets on sliders.
+  - version: v0.3.0
+    date: 2026-11-02
+    url: https://github.com/fabio-stoppa/nano-cortex-controller/releases/tag/v0.3.0
+    notes: Bare-metal Rust firmware with scenes, gig view and MIDI learn.
+  - version: v0.2.0
+    date: 2026-10-17
+    url: https://github.com/fabio-stoppa/nano-cortex-controller/releases/tag/v0.2.0
+    notes: Loads and saves presets on the touch screen.

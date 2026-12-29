@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+name: "G1"
+summary: >-
+  Experimental fork of h1 that adds its own file system, 32 saved songs, replaceable sounds and Forth-programmed
+  controls, with an optional FreeRTOS build.
+description: >-
+  Keeps h1's instruments and sequencer and adds a file system (G1FS) that imports an H1 session on first start, up
+  to 32 saved projects, a user sound library that picks engines, knobs and screens, Forth programs for lights,
+  transport and startup, and a read-only flash backup over USB-MIDI. A FreeRTOS scheduler and several other parts
+  are build options. The README is in Spanish and says it has not been validated on a physical FM-1.
+status: active
+authors:
+  - name: salva
+    url: https://github.com/salva
+source: https://github.com/salva/fm1-g1
+source_status: open
+license: MIT
+license_notes: >-
+  The README gives MIT for G1 and H1, and the LICENSE file is h1's MIT text in Jake Handy's name. The base
+  submodule (fm1-base and felucca-bsp) is MPL-2.0. docs/SAMPLES.md lists the recordings as CC0.
+based_on: m-vave-fm-1/h1
+distribution: source-only
+install_notes: >-
+  No package is published, so build it with ./build.sh and the JieLi toolchain. Take a verified full flash dump
+  first. The first boot converts H1 storage to G1FS, and the README says not to go back to H1 to keep editing. The
+  author advises trying it in simulation first.
+brick_risk: false
+tags: [synth-engine, looper, sequencer, fx, midi, fork]
+versions:
+  - version: "main @ e21faea"
+    date: 2026-12-23
+    url: https://github.com/salva/fm1-g1/commit/e21faea
+    notes: >-
+      No tagged releases; this is the latest commit. The README calls the firmware 0.2.0.

@@ -1,0 +1,27 @@
+device: line-6-variax
+kind: tool
+name: Variax Bass Workbench
+summary: >-
+  Editor for the Variax Bass 705 (and, untested, the 700) through the Line 6 Variax USB Interface: builds sounds in the 24 user memories from pickups, bodies, strings, octave strings and synth.
+description: >-
+  Line 6 released no editor for these basses. A Python application reads and writes the user memories U1 to U12 in both colours, with pickup position, angle, width and response, body and string amounts, 8 and 12-string octave effects, synth waveforms, import and export, a backup before every write and a restore of the factory sound. It leaves the factory bank, string calibration and firmware alone, and writing is enabled only on a Bass 705 with firmware 2.01. The protocol and model layout were worked out from the firmware and listening tests. The repository also has Variax500Lab, an experiment tool that changes the live sound of a Variax 500 with firmware 3.10 without storing it.
+status: active
+authors:
+  - name: gtrdrumsplayerduarte
+    url: https://github.com/gtrdrumsplayerduarte
+source: https://github.com/gtrdrumsplayerduarte/Variax-Bass-Workbench
+source_status: open
+license: MIT
+distribution: source-only
+install_notes: >-
+  Needs the Line 6 Variax USB Interface switched to the WinUSB driver with Zadig, after which Line 6 Monkey and
+  Workbench do not see it until the original driver is restored. Run the app with Python 3.10 or newer, pyusb and
+  libusb-package, or build an executable with app/build_exe.bat. Do not unplug while it is saving. Tested on Windows 11
+  with one Bass 705.
+brick_risk: false
+tags: [editor, presets, usb, sysex, python, windows, research]
+versions:
+  - version: main @ ba58376
+    date: 2026-12-24
+    url: https://github.com/gtrdrumsplayerduarte/Variax-Bass-Workbench/commit/ba58376
+    notes: No tagged releases; this is the latest commit.

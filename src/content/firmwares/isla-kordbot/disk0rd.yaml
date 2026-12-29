@@ -1,0 +1,45 @@
+device: isla-kordbot
+name: disk0rd
+kind: firmware
+summary: >-
+  Adds SysEx file sending and capture, a live browser panel and about 50 bug fixes to ISLA's KordBot+ firmware, patched in
+  the browser from your own copy and written over USB.
+description: >-
+  disk0rd keeps ISLA's KordBot+ firmware and changes parts of it. The KordBot can send SysEx files from its SD card to other
+  devices and record dumps onto the card, from its own screen or from the web page. The pattern page shows the bank's name
+  and MIDI channel. The fixes include hanging notes, wrong chords in many Diatonic scales, a tempo that runs slightly fast, a
+  MIDI clock that runs slow, and SD cards that stop the unit from starting; some music sounds different afterwards. The web
+  page shows the KordBot's screen and lights live, works its keys and knobs, copies SysEx files to and from the card, and
+  makes files with named CC knob banks or chord banks, which also load on ISLA's own firmware. It has a demo unit to try
+  without hardware. Every change is listed in the repository, with whether it was tried on a unit.
+status: active
+authors:
+  - name: Jonno Downes
+    url: https://github.com/jonnosan
+source: https://github.com/jonnosan/jtx-disk0rd
+source_status: open
+license: MIT
+homepage: https://jtx-disk0rd.jamtronix.com
+distribution: browser-installer
+requires_stock: KordBot+ firmware of 5 October 2026 (kordbot-combo.bin)
+install_notes: >-
+  Needs Chrome or Edge, a USB cable and a pin. Download ISLA's firmware file and choose it in the page, which checks it by
+  SHA-256 and patches it on your computer. Hold the small button under the unit while plugging it in; the page reads the
+  whole memory for you to save as a backup, writes, and reads back what it wrote. The update mode is in the chip's ROM and is
+  not touched, so a failed write can be repeated. Going back to ISLA's firmware works the same way, or with ISLA's own
+  updater; it has been tried on one unit. ISLA's .upf update files on the SD card no longer work with disk0rd on.
+brick_risk: true
+image:
+  url: https://raw.githubusercontent.com/jonnosan/jtx-disk0rd/main/docs/panel.png
+  alt: The disk0rd web page with a demo KordBot drawn in full, its screen showing a bank of four named knobs, above the knob bank editor
+  credit: Jonno Downes
+  source_url: https://github.com/jonnosan/jtx-disk0rd
+  first_party: true
+tags: [sysex, bugfix, firmware-patcher, browser, webmidi, webusb, editor, librarian, sequencer, chords, midi-clock]
+versions:
+  - version: "1.0"
+    date: 2026-12-26
+    url: https://github.com/jonnosan/jtx-disk0rd/commit/662163bb8d87947b90b794d3231a424a907306f3
+    notes: All changes are listed against ISLA's firmware of 5 October 2026.
+# A tag on the project's web page before its rebuild, not a firmware version.
+skip_releases: [page-before-kit]

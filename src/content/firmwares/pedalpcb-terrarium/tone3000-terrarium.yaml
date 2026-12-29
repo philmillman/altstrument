@@ -4,7 +4,7 @@ based_on: electrosmith-daisy-seed/t3k-diy-pedal
 summary: >-
   Adaptation of the TONE3000 DIY pedal firmware for the PedalPCB Terrarium with a Daisy Seed3, running one Neural Amp Modeler A2-Lite capture per preset with 16 presets chosen on the four toggle switches, an optional cabinet IR, a noise gate and a three-band EQ.
 description: >-
-  The Terrarium's six pots are input, output and gate on the top row and bass, mid and treble on the bottom. The four toggles select a preset as a binary number from 1 to 16, footswitch 1 bypasses the effect and footswitch 2 toggles the preset's cabinet impulse response. Inference uses the A2-Lite engine from tone-3000/embedded and cab IRs use the daisyConvol convolver, both as submodules. The repository adds a local-file web app that edits 16-slot banks and flashes them over WebUSB, and Python scripts that swap one slot or build a whole bank. A table lists the 16 captures the author used, which are downloaded from TONE3000 and are not in the repository. The README says the Terrarium's analog input level has not been measured against the upstream calibration, and the hardware files and kit links are inherited from the upstream pedal.
+  The Terrarium's six pots are input, output and gate on the top row and bass, mid and treble on the bottom. The four toggles select a preset as a binary number from 1 to 16 (an optional 32-slot build uses the second footswitch to pick the bank instead of the cab IR), footswitch 1 bypasses the effect and footswitch 2 toggles the preset's cabinet impulse response. Inference uses the A2-Lite engine from tone-3000/embedded and cab IRs use the daisyConvol convolver, both as submodules. The repository adds a local-file web app that edits 16- or 32-slot banks and flashes them over WebUSB, and Python scripts that swap one slot or build a whole bank. A table lists the 16 captures the author used, which are downloaded from TONE3000 and are not in the repository. The README says the Terrarium's analog input level has not been measured against the upstream calibration, and the hardware files and kit links are inherited from the upstream pedal.
 status: active
 authors:
   - name: tcpoint
@@ -22,6 +22,11 @@ install_notes: >-
 brick_risk: false
 tags: [fx, pedal, amp-sim, nam, ir-loader, webusb]
 versions:
+  - version: "main @ 35f5821"
+    date: 2026-12-24
+    url: https://github.com/tcpoint/tone3000_terrarium/commit/35f582102b45ca216a6de987c05e858d55561cb8
+    notes: >-
+      The web editor can select the FS2 firmware mode and detect which one the pedal runs.
   - version: main @ 48329e9
     date: 2026-12-18
     url: https://github.com/tcpoint/tone3000_terrarium/commit/48329e9e41e4afae5d75f35b954a186d7bfdf656

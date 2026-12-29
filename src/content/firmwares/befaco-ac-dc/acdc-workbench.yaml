@@ -1,0 +1,32 @@
+device: befaco-ac-dc
+name: acdc-workbench
+kind: tool
+summary: >-
+  Python tools for measuring and maintaining an AC/DC: reads out settings and patch slots over MIDI, records test signals,
+  analyses the noise spectrum, and builds and flashes OpenWare reproducibly.
+description: >-
+  Recordings are made with a fixed setup and analysed for known interference lines, with a report in Markdown, JSON and plots.
+  Other scripts look for lost USB audio samples, stress the MIDI send path and compare builds. The build script applies numbered
+  patches to a pinned OpenWare commit and yields the same binary each time. The documentation covers the hardware, the findings and
+  a soldered ground wire that lowered the noise further, partly in German. Everything was measured on one module with macOS.
+status: active
+authors:
+  - name: m9dfukc
+    url: https://github.com/m9dfukc
+source: https://github.com/m9dfukc/acdc-workbench
+source_status: open
+license: MIT
+license_notes: >-
+  LICENSE.md puts the tools and analysis code under MIT, the firmware patches under GPL-2.0 and the documentation under CC BY 4.0.
+distribution: source-only
+install_notes: >-
+  Needs macOS, uv, dfu-util and, for firmware builds, the Arm GNU Toolchain 12.2. Clone the repository, run tools/setup_repo.sh and
+  uv sync. The flash script only accepts the author's own module, whose device ID is written into it; other owners flash with
+  dfu-util by hand after reading their firmware back.
+brick_risk: false
+tags: [audio-analysis, backup, flasher, owl, research, python]
+versions:
+  - version: main @ d0a42be
+    date: 2026-11-27
+    url: https://github.com/m9dfukc/acdc-workbench/commit/d0a42be
+    notes: No tagged releases; this is the latest commit.

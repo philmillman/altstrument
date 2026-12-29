@@ -1,0 +1,29 @@
+device: valeton-gp-150
+name: Valeton GP-150 English UI patch
+summary: Python script that turns your own GP-150 V1.1.1 firmware into a build with English menus on Chinese-market pedals, using the English text already inside it. Experimental and not yet confirmed on hardware.
+description: >-
+  The script checks that the file is Valeton's exact V1.1.1 release, applies a 397-byte binary patch that copies the
+  English language record over the Chinese one and translates two On and Off labels, then verifies the result against
+  a checksum. No Valeton firmware is in the repository. The author reports one flashing attempt that stopped part way,
+  without logs, and asks for reports. An official update removes the change.
+status: active
+authors:
+  - name: Swadesh1997
+    url: https://github.com/Swadesh1997
+source: https://github.com/Swadesh1997/valeton-gp150-english
+source_status: open
+license: MIT
+distribution: patch-your-own
+requires_stock: GP-150 V1.1.1
+install_notes: >-
+  Download the V1.1.1 zip from valeton.net, run python3 make_english_firmware.py on it and follow FLASHING.md, which has
+  you flash the stock file first. Recovery is to power on while holding A + B + PARA and flash the stock file with
+  Valeton Suite. The author took that combination from another developer and asks you to confirm it on your pedal before
+  flashing. The bootloader is below every region an update writes.
+brick_risk: false
+tags: [patch, python, localization]
+versions:
+  - version: main @ ffaa9f9
+    date: 2026-11-23
+    url: https://github.com/Swadesh1997/valeton-gp150-english/commit/ffaa9f92ad91cb1fd0b2e610f41e3ee1607251b9
+    notes: No tagged releases; this is the latest commit.

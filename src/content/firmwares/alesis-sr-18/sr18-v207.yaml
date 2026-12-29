@@ -1,0 +1,47 @@
+device: alesis-sr-18
+name: SR-18 V2.07
+kind: firmware
+summary: >-
+  Alesis' own 1.02 firmware with a SysEx memory monitor added, built in the browser from your own copy of the 1.02
+  update and sent over MIDI from a web page that then drives the unit: live panel, sound-ROM backup, your own samples.
+description: >-
+  V2.07 keeps everything the SR-18 does on 1.02 and adds a small monitor that answers ping, peek, poke and call over
+  SysEx. The web page at the project's address builds V2.07 from the owner's own 1.02 update file in the browser,
+  checking the file and the result by SHA-256, and sends it to a unit held in Download Ready. With V2.07 on, the page
+  shows the front panel live and plays its keys, backs up the 32 MB factory sound ROM with every sector checked against
+  the unit's own hash, lets you browse and audition every sample, sound and Drum Set and save them as WAV, writes your
+  own samples into factory sample slots on a user Drum Set, saves and restores user patterns, songs and Drum Sets, sets
+  each layer's MIDI channel, and rebuilds a damaged sound-ROM sector through the boot loader. Going back to stock 1.02
+  is in the same page, after a check that the sound ROM is factory. Everything can be tried on a simulated unit in the
+  page first. What has been tried on a unit, and how, is listed in the README; the rest is marked untested on the page.
+  The Akai XR20 shares the board and is allowed but untried.
+status: active
+authors:
+  - name: Jonno
+    url: https://github.com/jonnosan
+source: https://github.com/jonnosan/sr18-librarian
+source_status: open
+license: MIT
+homepage: https://sr18.jamtronix.com
+distribution: browser-installer
+requires_stock: Alesis SR-18 firmware 1.02 update file (ld32-app-1.02.syx).
+install_notes: >-
+  In Chrome or Edge with a USB MIDI interface that passes SysEx both ways and two MIDI cables. The page asks for the
+  stock 1.02 update file, builds V2.07 from it and checks it, then walks through holding REC at power-on for Download
+  Ready and the send (about 3½ minutes), then checks every byte of the firmware on the unit against what it built.
+  The boot loader is never written: a send cut part-way, then sent again whole, was tried on a unit. Going back to
+  stock 1.02 is the same path; both ways kept user patterns, songs and Drum Sets byte for byte on a unit. Sample writes change the factory sound ROM: the page requires a full ROM backup first
+  and can put the factory ROM back from it. Step-by-step: INSTALL.md in the repository.
+brick_risk: true
+image:
+  url: https://raw.githubusercontent.com/jonnosan/sr18-librarian/main/docs/panel.png
+  alt: The SR-18 Librarian's Panel connected to an SR-18 on V2.07, its screen live (Rock 1, tempo 130) with keys, dial and pads
+  credit: Jonno
+  source_url: https://github.com/jonnosan/sr18-librarian
+  first_party: true
+tags: [sysex, monitor, firmware-patcher, browser, webmidi, librarian, sampler, drum-machine, backup, editor]
+versions:
+  - version: "1.0.0"
+    date: 2026-12-25
+    url: https://github.com/jonnosan/sr18-librarian/releases/tag/v1.0.0
+    notes: First public release.

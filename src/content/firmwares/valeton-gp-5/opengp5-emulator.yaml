@@ -1,0 +1,30 @@
+device: valeton-gp-5
+also_devices: [valeton-gp-50]
+kind: tool
+name: OpenGP5 Emulator
+summary: Desktop simulator that runs OpenGP5 effects on a computer in a live GP-50 window or from a script, and harnesses that check startup and peripheral behaviour of the stock GP-5 and GP-50 firmware from an update file you supply.
+description: >-
+  The live window runs an OpenGP5 firmware source folder on Linux with SDL2 and JACK, taking a guitar or a WAV file as input,
+  and the scripted mode saves audio and screenshots without them. Separate tools load an official GP-5 V1.0.6 or GP-50 V1.0.5
+  update file into the Andes NDS32 simulator and Unicorn and check modelled startup, display, UART and audio DMA behaviour.
+  Those checks do not run the stock firmware in the live window. The code was taken out of the OpenGP5 repository. No
+  Valeton firmware or demo audio is included.
+status: active
+authors:
+  - name: jopdorp
+    url: https://github.com/jopdorp
+source: https://github.com/jopdorp/OpenGP5-Emulator
+source_status: open
+license: MIT
+distribution: source-only
+install_notes: >-
+  Clone with --recurse-submodules and run python3 tools/simulate.py with an effect name, adding --gp50 --live for the window.
+  The stock checks need the Andes toolchain, installed by a script in the opengp5 submodule, and your own Valeton update
+  file. Nothing is written to a pedal.
+brick_risk: false
+tags: [emulator, sdk, effects, linux, python]
+versions:
+  - version: main @ 8cfe8a4
+    date: 2026-12-19
+    url: https://github.com/jopdorp/OpenGP5-Emulator/commit/8cfe8a4
+    notes: No tagged releases; this is the latest commit.

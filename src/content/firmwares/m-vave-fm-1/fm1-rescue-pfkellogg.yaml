@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: FM-1 Rescue (remote helper)
+kind: tool
+summary: >-
+  Beta Mac and Windows app for reviving a bricked FM-1 with help from someone far away: the owner reads out a code, and the helper diagnoses and repairs the unit over the internet while the owner approves each step.
+description: >-
+  One app serves both sides, joined through a small relay server, and it has a practice mode with a simulated FM-1. A repair reads and saves the whole flash, writes M-VAVE's V15 from 0x4000 on, replaces the start-up part from the same package only if it is damaged, and verifies the result. The unit must appear as the chip's WL82 UBOOT1.00 disk. The chip and USB code comes from M-Flasher. The author says it has passed tests on simulated units and has not been tried on a real bricked one, and that it is only for units that do not start.
+status: active
+authors:
+- name: pfkellogg
+  url: https://github.com/pfkellogg
+source: https://github.com/pfkellogg/fm1-rescue
+source_status: open
+license: MIT
+license_notes: >-
+  M-Flasher code, m-bootloader builds and flash loaders are MIT. app/data/FM-1_015.fwsc is M-VAVE's Apache-2.0 V15 package (git blob ce49cc1595b67347c68a3ac7463017f9fa8c19dd, identical to the one in m-vave/fm1_open).
+homepage: https://aikellogg.com/#/fm1-rescue
+distribution: download
+install_notes: >-
+  Download the Mac zip or Windows exe from the release; neither is signed, so the system asks for approval. Do not unplug during a repair: the README says a half-written unit may not return to rescue mode by itself. If the computer sees nothing, an FM-1 Transporter is needed.
+brick_risk: false
+tags: [flasher, loader, backup, utility]
+video:
+  url: https://www.youtube.com/watch?v=LJB4d6FQ4LI
+  title: "Bricked FM-1? Somebody Can Help You Fix It From Far Away (FM-1 Rescue, free)"
+  credit: AIKellogg
+  first_party: true
+  found_via: https://aikellogg.com/#/fm1-rescue
+versions:
+- version: 0.1.0
+  date: 2026-12-28
+  url: https://github.com/pfkellogg/fm1-rescue/releases/tag/v0.1.0
+  notes: First beta, a prerelease.

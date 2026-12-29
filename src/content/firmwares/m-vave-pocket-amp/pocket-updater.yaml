@@ -13,7 +13,7 @@ description: >-
   RCSP with a Jieli hash-pair step, is marked experimental, and the docs say not to start one without a way to
   recover the same unit. It also has experimental read-only flash backups for the Tank Pro and the Tank-G and Tank-B v2, with no Tank write or restore. The README reports one hardware-tested cross-model update, from a STARRYPAD MINI to an
   SMC-PAD Pocket in 0.3.33, with later versions still awaiting hardware checks. It also edits Pocket .spp RGB presets
-  offline, with bulk LED colours and local animation previews that export timed RGB frames. No firmware is included; packages are supplied by the user or
+  offline, with bulk LED colours and local animation previews that export timed RGB frames. The app includes no firmware; packages are supplied by the user or
   fetched from a GitHub release link the user pastes. Builds come from the repository's CI as ad hoc signed, not
   notarized, macOS zips.
 status: active
@@ -26,16 +26,22 @@ license: GPL-3.0-only
 license_notes: >-
   LICENSE is the GPL-3.0 text and the README says GPL-3.0-only for the updater. Third-party notices for the build
   dependencies are kept in the source and the app bundle. The README says no proprietary device firmware is in the
-  repository, and the tree holds none.
+  repository, and the tree holds none. One GitHub release, stereo-v005-2026-12-20, does attach the vendor's stock V005
+  packages for the Galaxia and Elemental Pro pedals, and its notes state no licence for them.
 distribution: download
 install_notes: >-
-  No release page: download the zip from a successful macOS CI run on the Actions tab, or build it with
+  No app release: download the zip from a successful macOS CI run on the Actions tab, or build it with
   tools/PocketFXSwift/build.sh on a Mac. Back up the device first. The README warns that an accepted package or passing
   CI is no guarantee of flashability. The pad installers are experimental, and the project says physical recovery of a pad is not
   established.
 brick_risk: true
 tags: [flasher, backup, utility]
 versions:
+- version: main @ 045e754
+  date: 2026-12-23
+  url: https://github.com/zentreq/pocket-updater/commit/045e754941caefedc1c5257606ff19644aeaec03
+  notes: >-
+    Since the previous row the commits add a document with the vendor's V005 changelogs and file hashes for the Galaxia and Elemental Pro pedals; the app is unchanged.
 - version: main @ 9870cc6
   date: 2026-12-21
   url: https://github.com/zentreq/pocket-updater/commit/9870cc6b9e6495c9be29d7000f3f3d0f6165973b

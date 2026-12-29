@@ -1,0 +1,33 @@
+device: neural-dsp-nano-cortex
+kind: tool
+name: LUFS Meter
+summary: Mac app that measures the Nano Cortex's sound over USB and says by how many dB the preset being played should be turned up or down to reach a loudness target for its sound type. The documentation is in German.
+description: >-
+  The app reads USB channels 3 and 4, which carry the sound with capture and effects, and after four seconds of playing
+  suggests a change to the capture volume. Targets differ for clean, edge, drive, fuzz and lead sounds and for quiet or
+  rehearsal volume, can be moved to match a preset you like, and each finished measurement goes into a history. It warns
+  when a louder setting would clip. It only suggests and never changes the preset. The author notes the targets come from a
+  model and song analysis, not a listening test. It is the level meter of the author's Nano Cortex Editor as a separate
+  program. The interface is in English and the README in German.
+status: active
+authors:
+  - name: Dominik Schmidt
+    url: https://github.com/DrD85
+source: https://github.com/DrD85/lufs-meter
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and states no licence. The bundled IBM Plex Sans font is under the SIL Open Font
+  License.
+distribution: source-only
+install_notes: >-
+  No build is published. On an Apple silicon Mac with Node.js and the Swift command line tools, run ./build.sh in mac-app.
+  Connect the Nano by USB-C with its LEVEL knob at 10 and allow microphone access. Opening index.html in Chrome only gets
+  the dry channels.
+brick_risk: false
+tags: [usb-audio, macos, utility]
+versions:
+  - version: main @ c32253b
+    date: 2026-11-02
+    url: https://github.com/DrD85/lufs-meter/commit/c32253b
+    notes: No tagged releases; this is the only commit. The package file gives version 1.1.0.

@@ -1,0 +1,43 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: Bigorna SMK-37
+summary: >-
+  Andrew Rasta's port of Nuno Zimas's Bigorna, a six-track groovebox for noise, industrial and IDM, to the SMK-37
+  Pro, Elite and MKE-P37, with pads as the 16 steps and TRS MIDI out.
+description: >-
+  Port of Bigorna build 125, published as its own repository rather than a GitHub fork. It keeps the four machines
+  (4-OP FM, DRUM, WAVY and HIVE), 16 sessions of 16 patterns, the looper and parameter locks, with the storage moved
+  around the SMK-37's factory data. The 16 pads mirror the step sequencer and the pattern and session grid, the six
+  function buttons select tracks, and the 3.5 mm TRS jack sends MIDI. The README is upstream's and describes the
+  FM-1. The hub marks the port as not tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: Nuno Zimas
+  url: https://github.com/nzimas
+source: https://github.com/andrewrasta/bigorna
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL v3 text and LICENSING.md states GPL-3.0-only, with MIT and SIL OFL 1.1 components
+  listed there, as for upstream Bigorna.
+based_on: m-vave-fm-1/bigorna
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge, or run tools/fm1_install.py from the fork with the
+  package for your model from the release. The hub asks for a full 1 MiB flash backup first and says each package
+  refuses another model. It also says its ports leave the bootloader, the Bluetooth and keybed calibration data, the
+  stock resources and the key_mac sector alone. To recover, hold OCTAVE- and OCTAVE+ for five seconds while a custom
+  firmware runs to reach USB download mode and restore the backup with M-Flasher or jl-uboot-tool, or use the
+  recovery menu of m-bootloader if it is installed (SMK-37 Pro and Elite).
+brick_risk: false
+tags: [synth-engine, drums, fm, wavetable, sequencer, looper, chords, fx, generative, fork]
+versions:
+- version: v125-smk37
+  date: 2026-12-26
+  url: https://github.com/andrewrasta/bigorna/releases/tag/v125-smk37
+  notes: >-
+    First release: Bigorna build 125 packages for the SMK-37 Pro, Elite and MKE-P37.

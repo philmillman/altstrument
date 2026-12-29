@@ -1,0 +1,43 @@
+device: m-vave-smk-37
+also_devices: [erok-mke-p37]
+name: "FM-1 Doom SMK-37"
+summary: >-
+  Port of Sven Trogus's FM-1 Doom, one FreeDM arena map with synthesised sound effects, to the SMK-37 Pro, Elite
+  and MKE-P37.
+description: >-
+  Copy of zvenson/fm1doom with an SMK-37 board layer added for the keys, pads, encoders, faders, wheels, screen
+  and flash map; it is not a GitHub fork. The port labels its release 1.0 and SMK-37 DOOM, and is built on
+  upstream 0.5. It plays FreeDM MAP12 on the screen with keys and knobs as controls, with no music. The
+  repository has no SMK-37 document of its own, and its README is still the upstream FM-1 text. The release
+  notes report a flash-layout audit script and a boot in an emulated CPU, and the hub marks the port as not
+  tested on hardware.
+status: active
+authors:
+- name: Andrew Rasta
+  url: https://github.com/andrewrasta
+- name: Sven Trogus (zvenson)
+  url: https://github.com/zvenson
+source: https://github.com/andrewrasta/fm1doom
+based_on: m-vave-fm-1/fm1-doom
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The engine is GPL-2.0-or-later (doomgeneric / Chocolate Doom) and the hardware layer GPL-3.0, so the firmware
+  as a whole is GPL-3.0, as for upstream. The game data is from FreeDM (BSD-3-Clause); no id Software data is
+  used.
+homepage: https://andrewrasta.github.io/smk37/
+distribution: browser-installer
+requires_stock: SMK-37 Pro, Elite or MKE-P37 (the package must match the model)
+install_notes: >-
+  Use the one-click installer at the hub page in Chrome or Edge and pick the package for your model; the .fwsc
+  files are also on the release page. The hub advises a full 1 MiB flash backup first. Its page says the
+  installer refuses a package built for another model and leaves the bootloader, the calibration and BTIF data,
+  the stock resources and the key table untouched. Holding OCTAVE- and OCTAVE+ for five seconds opens the USB
+  download mode, where a backup or another firmware can be written with M-Flasher.
+brick_risk: false
+tags: [game, emulator]
+versions:
+- version: v1.0-smk37.1
+  date: 2026-12-26
+  url: https://github.com/andrewrasta/fm1doom/releases/tag/v1.0-smk37.1
+  notes: "First release: SMK-37 DOOM packages for the SMK-37 Pro, Elite and MKE-P37. The version number is the port's own."

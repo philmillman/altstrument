@@ -1,0 +1,45 @@
+device: livtra-nexfoot
+kind: firmware
+name: CherryPi
+summary: >-
+  Modified NEXFOOT firmware that adds a 64-step sequencer, a bassline generator and a menu, with a web editor that
+  works over Bluetooth and a Windows flasher.
+description: >-
+  Rights warning: the published image was made by patching Livtra's stock NEXFOOT 1.0.0 binary, not by building the
+  source Livtra publishes, and no source for the changes is in the repository.
+
+  CherryPi keeps the stock USB and Bluetooth MIDI, modes and presets and adds a menu on the power button, a 64-step
+  sequencer with a piano roll and 8 pattern slots, accent, ratchet, chance, tie, swing and transpose, a bassline
+  generator that can follow chords held on a keyboard, live and step recording from USB or Bluetooth, and MIDI clock in
+  and out. A web editor edits presets and patterns over Bluetooth or USB, and a browser emulator runs the firmware
+  without a pedal. It is unofficial.
+status: active
+authors:
+  - name: Emerald Moon Labs
+    url: https://github.com/stanleygurvich
+source_status: binary-only
+license: unspecified
+license_notes: >-
+  The repository says CherryPi is a modified version of Livtra's firmware, published under Apache-2.0, and ships that
+  licence and NOTICE. It states no licence for its own changes. The stock 1.0.0 binary it patches is not the published
+  source. The flasher includes a JieLi USB loader (Apache-2.0) and code ported from jl-uboot-tool (MIT).
+homepage: https://stanleygurvich.github.io/NexfootCFW/
+distribution: download
+requires_stock: "1.0.0"
+install_notes: >-
+  On Windows, connect the pedal by USB, run the EML CherryPi Flasher, press Back up, then Flash over USB. The flasher
+  writes an undo file for going back; keep the backup private, as it holds the pedal's Bluetooth keys. If the pedal does
+  not switch over, hold POWER for three seconds with USB connected and use Manual flash. The recovery boot in the first
+  8 KB is not changed.
+brick_risk: false
+tags: [sequencer, controller, generative, midi-clock, ble-midi, web]
+image:
+  url: https://raw.githubusercontent.com/stanleygurvich/NexfootCherryPi_CFW/main/cherrypi/emulator.png
+  alt: "Browser emulator running CherryPi: the MIDI screen with four coloured columns for CC01 to CC04 above a drawing of the NEXFOOT with its four knobs, EDIT and POWER buttons and small display"
+  credit: Emerald Moon Labs
+  source_url: https://github.com/stanleygurvich/NexfootCherryPi_CFW
+versions:
+  - version: main @ 1d7003f
+    date: 2026-11-28
+    url: https://github.com/stanleygurvich/NexfootCherryPi_CFW/commit/1d7003f
+    notes: No tagged releases; this is the latest commit. The firmware image and flasher in the repository are build M9.

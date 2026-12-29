@@ -1,0 +1,50 @@
+device: 1010music-bento
+name: Shokado
+summary: >-
+  Early from-scratch groovebox firmware in Rust that replaces the stock firmware on both of the Bento's chips: eight tracks with sample kits, multisamples, slicing, wavetable and granular synths.
+description: >-
+  Shokado replaces the firmware of both processors and starts as a groovebox. It
+  has eight tracks with a piano roll, sample drum kits and multisamples that
+  stream from the card, a sampler that slices loops, a wavetable synth, a
+  granular engine, chords and an arpeggiator, launch, scene and song pages, a
+  mixer with reverb and delay sends, and two effects per track and on the master.
+  A desktop simulator runs the same screens and engine. It is version 0.0.1:
+  there is no MIDI, no recording from the inputs and no microSD mode over USB,
+  and project files may still change. It has been tried on one unit, the
+  author's. The repository also documents the Bento's hardware and startup.
+status: active
+authors:
+  - name: Aurélien Leblond
+    url: https://github.com/blablack
+source: https://github.com/blablack/shokado-firmware
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  The README gives GPL-3.0-or-later for the project's own code and notes; other
+  works in the firmware, among them parts of Mutable Instruments Clouds (MIT) and
+  the Barlow font (OFL), are listed in THIRD-PARTY-LICENSES.txt. No 1010music
+  code or files are included.
+homepage: https://blablack.github.io/shokado-firmware/
+distribution: source-only
+requires_stock: tried on a unit with firmware 1.7.7 and bootloader 1.0.8
+install_notes: >-
+  There is no release yet: build bento1.bin and bento2.bin with tools/image.py
+  (Linux, Python 3 and Rust). Download the official firmware files from
+  1010music first and keep them, back up the SD card, use an exFAT card, put both
+  files at its top level, hold power about 5 seconds to reach the bootloader
+  screen and press Rec. The same steps with the official files go back, since
+  the bootloader is not touched. The firmware also takes over battery charging,
+  and the project warns that it can break the Bento with no promise of a repair.
+brick_risk: true
+tags: [groovebox, sampler, synth-engine, wavetable, granular, sequencer, rust, open-source]
+image:
+  url: https://blablack.github.io/shokado-firmware/screens/tracks.png
+  alt: Shokado's Tracks page with eight coloured columns, one per track, showing drum kit, multisample, wavetable, granular and sampler tracks with level meters and patterns
+  credit: blablack
+  source_url: https://blablack.github.io/shokado-firmware/
+  first_party: true
+versions:
+  - version: main @ a273443
+    date: 2026-12-29
+    url: https://github.com/blablack/shokado-firmware/commit/a273443
+    notes: No tagged releases; this is the latest commit.

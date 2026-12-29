@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+kind: tool
+name: fm1songbuddy
+summary: >-
+  Fork of fm1buddy for an ESP32-S3 touch screen board that saves what is on an FM-1, firmware and songs together, under
+  a name on an SD card and loads it back without a computer.
+description: >-
+  Saving a song stores the FM-1's songs, sounds, settings and the firmware they were made on; loading it replaces
+  everything on the FM-1, after backing up what was there to the SD card. The README says the boot area is never
+  written, so an interrupted load can be tried again. The fork keeps to songs, firmware, backups and audio recording,
+  with simpler screens than fm1buddy, and leaves out its MIDI routing and sample loading. It adds a printable case and
+  a Windows simulator with a pretend FM-1.
+status: active
+authors:
+  - name: MCMissana
+    url: https://github.com/MCMissana
+source: https://github.com/MCMissana/fm1songbuddy
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says GPL-3.0-only, as fm1buddy, and LICENSE is the GPL-3.0 text; LICENSING.md lists the projects it
+  builds on.
+distribution: source-only
+install_notes: >-
+  Needs a Freenove ESP32-S3 2.8 inch touch board (FNK0104B), a FAT32 microSD card, a USB-C splitter that passes data
+  and power, and a charger. Connect the board to the computer and run pio run -e cyd-s3 -t upload with PlatformIO.
+  Save on the FM-1 before saving to the box, as unsaved work is not included. Do not use fm1buddy's web installer,
+  which installs the original.
+brick_risk: false
+tags: [backup, flasher, songs, hardware, fork]
+image:
+  url: https://raw.githubusercontent.com/MCMissana/fm1songbuddy/main/docs/box-with-fm1.jpg
+  alt: A touch screen box in a red printed case showing a home screen with the last song, cabled to a cream M-VAVE FM-1
+  credit: MCMissana
+  source_url: https://github.com/MCMissana/fm1songbuddy
+  first_party: true
+versions:
+  - version: main @ 382852b
+    date: 2026-12-24
+    url: https://github.com/MCMissana/fm1songbuddy/commit/382852bfe9f7d8923ecd62af78d6566feddb1371
+    notes: No tagged releases; this is the latest commit.

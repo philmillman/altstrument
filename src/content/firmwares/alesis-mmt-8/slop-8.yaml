@@ -1,0 +1,43 @@
+device: alesis-mmt-8
+name: SLOP-8
+summary: Patch for the MMT-8's 1.11 ROM that adds loop recording with overdub, drop in and out, record track changes while recording, bar-synced and stored mutes, one-key part selection and MIDI remote control.
+description: >-
+  SLOP-8 is applied as a BPS patch to your own dump of the original Alesis ROM and written to a 27C256 EPROM. Besides the recording
+  and mute features it asks before erasing memory and fixes a number of faults of the original, some of which can lose songs. Songs stay compatible with the stock system
+  over MIDI and tape in both directions. The author says it was developed with Claude and tested on one real MMT-8 and in an
+  emulator, and the manual lists which functions were checked only in the emulator, among them tape and song editing.
+status: active
+authors:
+  - name: ewanuno
+    url: https://github.com/ewanuno
+source: https://github.com/ewanuno/SLOP-8
+source_status: open
+license: MIT
+license_notes: >-
+  Covers the manual, the patch script and the SLOP-8 changes, not the Alesis firmware, which is not included. The changes are
+  published as a BPS patch.
+homepage: https://ewanuno.github.io/SLOP-8/
+distribution: patch-your-own
+requires_stock: "1.11"
+install_notes: >-
+  Save all songs first, since memory may not survive the change. Make the image from your 1.11 ROM in the browser patcher or with
+  apply_patch.py, write it to a 27C256 EPROM, then open the unit and swap it for the original chip. Keep the original; refitting it
+  returns the unit to stock.
+brick_risk: false
+tags: [eprom, patch, sequencer, looper, midi]
+image:
+  url: https://raw.githubusercontent.com/ewanuno/SLOP-8/main/slop8_display.jpg
+  alt: Orange backlit MMT-8 display reading ALESIS MMT-8 and SLOP-8 2.09 above numbered grey track keys
+  credit: ewanuno
+  source_url: https://github.com/ewanuno/SLOP-8
+  first_party: true
+versions:
+  - version: v2.21
+    date: 2026-12-28
+    url: https://github.com/ewanuno/SLOP-8/releases/tag/v2.21
+    notes: >-
+      Adds erasing old notes by holding ERASE while recording and a warning while a take is stored, and fixes 12 more faults of the original and two of 2.09.
+  - version: v2.09
+    date: 2026-12-27
+    url: https://github.com/ewanuno/SLOP-8/releases/tag/v2.09
+    notes: First GitHub release, with the BPS patch, patch script, manual and lid card.

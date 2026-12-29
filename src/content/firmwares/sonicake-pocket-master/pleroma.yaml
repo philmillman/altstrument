@@ -1,0 +1,41 @@
+device: sonicake-pocket-master
+name: PLEROMA
+summary: Replacement application for the Pocket Master that plays eight self-running generative ambient worlds, each with drone, chords, sparks, weather and effects, mixed in after the pedal's own guitar effects. Not yet run on a real pedal.
+description: >-
+  Rights warning: the source includes one Sonicake factory preset record, taken from the stock firmware, and a linker
+  script and start-up code from MVsilicon's BP10xx SDK, which come with Molecular.
+
+  Each world is a soundscape that plays itself, with a drone, slowly dissolving chords, picked bell, pluck or glass notes and
+  a weather texture, through its own chorus, ping-pong echo and large shimmer reverb. The encoder sets the speed of the
+  whole world like a tape machine or edits volume, density, tone, space and motion, the side buttons change world, freeze
+  the reverb or draw a new key, and each world draws its own particle screen. The guitar still goes through the pedal's own
+  effects. The repository also holds the same engine built for the browser. The author states that it has not run on a real
+  pedal yet and has only been checked with host tests and on a simulated processor. The device layer, drawing code,
+  installer and hardware notes come from Molecular. It is unofficial and not supported by Sonicake.
+status: active
+authors:
+  - name: 2ononen
+    url: https://github.com/2ononen
+source: https://github.com/2ononen/Pleroma
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  GPL-3.0-only per the README and LICENSE file. The hardware notes in docs/hardware are Molecular's, under MIT. The
+  MVsilicon SDK files and the Sonicake preset data keep their owners' terms. The SDK itself is not in the repository.
+homepage: https://2ononen.github.io/Pleroma/
+based_on: sonicake-pocket-master/molecular
+distribution: source-only
+requires_stock: Sonicake Pocket Master; the README names firmware V1.3.3 as the file to go back with
+install_notes: >-
+  No release or image is published. Build pleroma.bin with the Andes nds32 toolchain and MVsilicon's BP10xx SDK, or take it
+  from a GitHub Actions run of the repository, then open tools/install.html in desktop Chrome, Edge or Opera, choose the
+  file and install. Only the application section is sent and Sonicake's loader is never written. To go back, pick a
+  Sonicake firmware file in the same page. If the pedal starts dark, power on holding both side buttons for update mode.
+  Untested on hardware.
+brick_risk: false
+tags: [synth-engine, generative, ambient, drone, fx, reverb, ui, usb-midi]
+versions:
+  - version: main @ 88e00ba
+    date: 2026-12-02
+    url: https://github.com/2ononen/Pleroma/commit/88e00badfabfe20e15e96ac92301a59d81499342
+    notes: No tagged releases; this is the latest commit.

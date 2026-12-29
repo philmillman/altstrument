@@ -1,0 +1,32 @@
+device: sonicake-pocket-master
+also_devices: [sonicake-smart-box, sonicake-matribox-ii-pro, valeton-gp-5, valeton-gp-50, valeton-gp-100, valeton-gp-150, valeton-gp-180, valeton-gp-200, valeton-gp-200lt, hotone-ampero-ii-stomp]
+kind: tool
+name: Hotone-family firmware driver fix
+summary: Windows 11 script that moves Valeton, Hotone and Sonicake pedals to the USB Audio driver, for a pedal the vendor software does not detect or a firmware update stuck at 0 percent.
+description: >-
+  The author traces both faults to Windows 11 attaching its newer MIDI driver to the pedal, both in normal mode and in the
+  separate device that appears in update mode. The batch file finds connected devices with USB vendor ID 84EF and applies the
+  USB audio driver that ships inside Windows, then writes a log. It downloads nothing and leaves other devices alone. A
+  second file only lists what is connected and which driver it uses. The project's device table marks only the GP-180 as
+  confirmed by a user log; the Pocket Master, Smart Box, Matribox II Pro, Ampero II Stomp and the other Valeton models are expected to work
+  but not yet confirmed. The instructions are in English and Portuguese.
+status: active
+authors:
+  - name: Cesar Damien
+    url: https://github.com/cesardamien
+source: https://github.com/cesardamien/hotone-family-firmware-fix
+source_status: open
+license: MIT
+homepage: https://cesardamien.github.io/hotone-family-firmware-fix/
+distribution: download
+install_notes: >-
+  Connect the pedal by USB, double-click FIX-FIRMWARE-DRIVER.bat and allow administrator rights, then run it again with the
+  pedal on the update screen if an update still stops at 0 percent. The script changes the Windows driver for the pedal and
+  also deletes Windows' device installation policy settings from the registry if any exist, so read it first on a managed
+  computer. It writes nothing to the pedal.
+brick_risk: false
+tags: [windows, driver, usb, troubleshooting, multi-effects]
+versions:
+  - version: v1.0.0
+    date: 2026-09-03
+    url: https://github.com/cesardamien/hotone-family-firmware-fix/releases/tag/v1.0.0

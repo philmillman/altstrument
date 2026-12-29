@@ -1,0 +1,34 @@
+device: valeton-gp-5
+kind: tool
+name: Valeton GP-5 preset studio
+summary: Python preset generator for the Valeton GP-5, meant to be driven by Claude Code. Name a song or band, the agent writes a recipe, and scripts build and lint a .prst file to import with Valeton's app.
+description: >-
+  Rights warning: the committed .prst files are built on top of Valeton factory presets, whose data they keep in every slot
+  the recipe does not change.
+
+  Each preset is described by a TOML recipe naming a factory base, the block models and their knob values. Scripts build the
+  507-byte .prst file, check values against a model catalogue, compare two presets and report new Valeton downloads. The
+  repository's agent instructions have Claude Code write the recipe from a song or band name, and mark a preset as tested
+  only after you say you played it. The README states that every preset is untested until then. The generator is for the
+  GP-5 only.
+status: active
+authors:
+  - name: dennyscottjupiter-spec
+    url: https://github.com/dennyscottjupiter-spec
+source: https://github.com/dennyscottjupiter-spec/valeton-suite
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and the README does not state a licence.
+distribution: source-only
+install_notes: >-
+  Needs Python 3.14 and, in a vendor folder that is not committed, the model catalogue and the 100 factory presets from
+  grzmol/VLTN-Tone-Studio at commit 9591679. Open Claude Code in the folder, or run tools/build.py on a recipe. Import the
+  .prst with the Valeton Suite app and save it to a free slot.
+brick_risk: false
+tags: [presets, generator, python, cli, ai]
+versions:
+  - version: main @ c5e40fc
+    date: 2026-10-29
+    url: https://github.com/dennyscottjupiter-spec/valeton-suite/commit/c5e40fc
+    notes: No tagged releases; this is the latest commit.

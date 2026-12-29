@@ -1,0 +1,42 @@
+device: m-vave-smk-37
+name: SMK37 MPC
+summary: >-
+  Fork of SMK37 Open that turns the SMK-37 Pro into an Akai MPC controller, with an MPC controller profile and a
+  screen showing the track, Q-Link values, transport and tempo.
+description: >-
+  M-VAVE's open firmware with an added MPC screen, paired with a controller script for MPC OS 3.11 or newer and
+  for MPC 3 on a computer. Track, Q-Link, volume and transport are handled from the MPC side, pads take the MPC's
+  colours and the link works over USB or Bluetooth. To make room, only the first 32 factory DX7 presets are built
+  in. The author tested it on an SMK-37 Pro with an MPC Live III; the Elite is not built, and other MPC models and
+  the Windows installer are largely untested. The documentation is in Russian.
+status: active
+authors:
+- name: Elpakozaurus
+  url: https://github.com/Elpakozaurus
+source: https://github.com/Elpakozaurus/smk37-mpc
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE.md is M-VAVE's GPL-3.0-only with a section 7 permission to link with the binary SDK, whose engine library
+  is proprietary (THIRD_PARTY.md). The V16 images in sdk/firmware/ are identical by hash to the ones M-VAVE
+  licenses for redistribution in m-vave/smk37_open.
+based_on: m-vave-smk-37/smk37-open
+homepage: https://elpakozaurus.github.io/smk37-mpc/flasher.html
+distribution: browser-installer
+requires_stock: SMK-37 Pro
+install_notes: >-
+  Flash from the browser page in Chrome or Edge over USB with M-VAVE MIDI Suite closed, then copy the profile to
+  the MPC with the Mac or Windows installer; on a standalone MPC, Enhancements and Unverified Controller Scripts
+  must be on. The page can write factory V16 back, but the author has not tested that return, and if the firmware
+  does not start, tools for the chip's download mode are needed.
+brick_risk: false
+tags: [midi, usb-midi, bluetooth, fork]
+versions:
+- version: setup-1.0
+  date: 2026-12-22
+  url: https://github.com/Elpakozaurus/smk37-mpc/releases/tag/setup-1.0
+  notes: Adds Mac and Windows installers for the MPC profile; needs MPC OS 3.11 or newer.
+- version: v1.0
+  date: 2026-12-13
+  url: https://github.com/Elpakozaurus/smk37-mpc/releases/tag/v1.0
+  notes: First working version, over USB and Bluetooth.

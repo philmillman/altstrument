@@ -1,0 +1,38 @@
+device: akai-mpc-live
+also_devices: [akai-force, akai-mpc-sample]
+kind: tool
+name: QEngine
+summary: Runs the unmodified application from inMusic firmware you supply, including Akai MPC, Force and MPC Sample, in QEMU with a virtual panel and host audio, without Akai hardware. It also covers Engine DJ and HeadRush units.
+description: >-
+  A build script takes an update image or desktop updater, detects the family and architecture, and prepares the root
+  filesystem, disks and kernel for a QEMU virtual machine with shim libraries for the display, touch, panel and audio.
+  The project lists first-generation MPC X, X Special Edition, Live, Live II, One, One+, Key 37 and Key 61 booted on
+  3.9.1 to 3.10.0, the second-generation MPCs, MPC XL, Live III and Force on 3.10.0, MPC 2.x on the MPC X identity only,
+  and the MPC Sample on 1.3.0. Booting is not full hardware support: audio inputs are silent, keybeds and some factory
+  content are absent, and audio was only listened to on the MPC One Gen 2 identity and the MPC Sample. The same project
+  runs Engine DJ OS for Denon DJ, Numark and Rane units, HeadRush units, the Sheeran Looper X and Alesis drum modules,
+  none of which has a page in this catalog.
+status: active
+authors:
+  - name: Peyton Cashin
+    url: https://github.com/Peyton-C
+source: https://github.com/Peyton-C/QEngine
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT. The repository holds no firmware images; it includes screenshots of the makers' Engine DJ
+  screens.
+distribution: source-only
+requires_stock: An MPC, Force or MPC Sample update image or desktop updater, which you supply
+install_notes: >-
+  Needs Docker, QEMU, Python 3, e2fsprogs and file. Run scripts/build_scripts/new_instance.sh with an instance name, your
+  update image and, to pick a model, its product code, then scripts/qemu/run_instance.sh. The guides under
+  scripts/build_scripts cover the MPC and MPC Sample limits. The built system has a root login without a password and
+  telemetry blocked. Nothing is written to a physical device.
+brick_risk: false
+tags: [emulator, os, linux, open-source]
+versions:
+  - version: main @ 83a03e5
+    date: 2026-11-19
+    url: https://github.com/Peyton-C/QEngine/commit/83a03e5617c7f693b8d06f152827e0473fc687ae
+    notes: No tagged releases; this is the latest commit on the main branch.

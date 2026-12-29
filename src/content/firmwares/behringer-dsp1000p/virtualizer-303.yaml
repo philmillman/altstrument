@@ -1,0 +1,41 @@
+device: behringer-dsp1000p
+name: virtualizer-303
+summary: >-
+  Replacement firmware that turns the DSP1000P into a TB-303 style bass synth with 606 and 808 style drum kits, a step sequencer and a live input through the synth's filter, played over MIDI. Burned to a new EPROM.
+description: >-
+  Both halves are newly written: the host program for the unit's 8051-family processor and the synth and drum programs for its
+  TMS57002 DSP. Program Change picks a 303 voice with a second oscillator, drive and delay, 303 and drum combinations, an 808
+  or a 606 kit in stereo, or two kits with a MIDI channel and an output each. The input on the left channel can run through the
+  filter, drive and delay, or be gated by notes and the sequencer. There are eight built-in and 127 random patterns each for
+  bass and drums, MIDI clock sync, two LFOs and eight stored setups. The original effects and presets are not available while
+  the chip is in. A web editor at the project's address controls the unit over Web MIDI, runs the firmware on an emulated unit
+  without hardware, and guides through backing up the presets, burning the chip and going back. It can also upload a custom
+  DSP program, one of which can be stored in the unit.
+status: active
+authors:
+  - name: Jonno
+    url: https://github.com/jonnosan
+source: https://github.com/jonnosan/virtualizer-303
+source_status: open
+license: MIT
+license_notes: Files taken from or derived from MAME's TMS57002 core keep their BSD-3-Clause license, listed in THIRD_PARTY.md.
+homepage: https://vp303.jamtronix.com
+distribution: download
+install_notes: >-
+  Burn the image to a 27C512-class chip such as the W27C512 (a 27C256 image is included but not tried on a unit) and fit it in
+  the socket in place of the original EPROM. This means opening a mains-powered unit. Back up the presets over MIDI first: each
+  setup saved with this firmware overwrites some of them. Refitting the original chip
+  brings the original firmware back; overwritten presets come back only from your backup.
+brick_risk: true
+tags: [eprom, rewrite, synth-engine, bass, drum-machine, sequencer, effects, midi, editor, emulator, web]
+video:
+  url: https://www.youtube.com/watch?v=FY6WVmR5HzY
+  title: The VP-303
+  credit: Bodgular
+  first_party: true
+  found_via: https://github.com/jonnosan/virtualizer-303#readme
+versions:
+  - version: "3.03"
+    date: 2026-12-23
+    url: https://github.com/jonnosan/virtualizer-303/releases/tag/v3.03
+    notes: First public release.

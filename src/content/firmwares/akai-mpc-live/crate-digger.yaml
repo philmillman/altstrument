@@ -1,9 +1,9 @@
 device: akai-mpc-live
 also_devices: [akai-force]
 name: Crate Digger for MPC
-summary: Native VST2 instrument for MPC that finds random releases by genre, style, decade, region and country on Discogs, or searches YouTube, and streams them into a track for auditioning and resampling.
+summary: Native VST2 instrument for MPC that digs for records on Discogs, YouTube or the user's own files, streams them into a track, and chops them into eight pads that export as a drum kit.
 description: >-
-  Crate Digger has three pages, PLAY, FILTERS and FIND, in a vintage-sampler look with a green LCD, or in a deck look with a turntable, a record crate and an amp. A search returns up to 16 results in a paged list; tapping one resolves a playable stream, usually from YouTube, and plays it with transport keys, 15-second jumps, a GAIN fader, a level meter and, in the deck look, a pitch fader and 33 or 45 speeds. A SYNC key loads a result and waits silent until MPC's Play, for resampling. Other sources are free-text YouTube search with length limits and random uploads from channels or playlists listed in a channels.txt file. Discogs search needs the user's own free Discogs token in a text file in the plugin folder. It plays audio and makes no MIDI notes. The engine is Charles Vestal's schwung-webstream core, built without fork, and the plugin folder, about 125 MB for 32-bit and 180 MB for 64-bit, bundles yt-dlp, Python and ffmpeg. The streamed recordings belong to their rightsholders and nothing is stored in the repository, but playback depends on yt-dlp working against the linked sources, which the README says break from time to time. Version 2.2 is tested on a Live III; 2.1 and 2.2 are not yet tested on a 32-bit unit.
+  Crate Digger has four pages, PLAY, FILTERS, SOURCES and SAMPLE, in a deck look with a turntable and record crate or a vintage-sampler look with a green LCD. It finds random Discogs releases by genre, style, decade, region and country and streams a playable version, usually from YouTube; it can also search YouTube, dig through channels or playlists listed in a channels.txt file, play music files on the MPC's drives, and keep starred records with their pads. The deck has 15-second jumps, a pitch fader, 33 or 45 speeds and a SYNC key that waits for MPC's Play, for resampling. Since 3.0.0 it detects BPM and key and chops a record into eight pads, which can be played from the MPC's pads and exported as WAV files with a drum kit; 3.1.0 picks the pads by part (drum break, breakdown, bass line, melody, vocal, full mix and two loops). Discogs search needs the user's own free Discogs token in a text file in the plugin folder. The engine is Charles Vestal's schwung-webstream core, built without fork, and the plugin folder, about 125 MB for 32-bit and 180 MB for 64-bit, bundles yt-dlp, Python and ffmpeg. The streamed recordings belong to their rightsholders and nothing is stored in the repository, but playback depends on yt-dlp working against the linked sources, which can break. The 3.0.0 release notes report tests on an MPC Live III and an Akai Force.
 status: active
 authors:
   - name: sd88me
@@ -20,6 +20,16 @@ install_notes: >-
 brick_risk: false
 tags: [sampler, utility, web, platform]
 versions:
+  - version: v3.1.0
+    date: 2026-12-27
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v3.1.0
+    notes: >-
+      AUTO CHOP now sorts the pads by part (break, breakdown, bass line, melody, vocal, full mix and two loops), and tempo detection is fixed for many funk and jazz records that were read too fast.
+  - version: v3.0.0
+    date: 2026-12-27
+    url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v3.0.0
+    notes: >-
+      Becomes a sampler with BPM and key detection, automatic chopping to eight pads and drum kit export, adds local files and a saved crate as sources, and makes the deck the default look.
   - version: v2.2.5
     date: 2026-12-19
     url: https://github.com/sd88me/mpc-vst-cratedigger/releases/tag/cratedigger-vst-v2.2.5

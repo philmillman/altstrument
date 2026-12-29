@@ -1,0 +1,34 @@
+device: m-vave-fm-1
+kind: tool
+name: FM1 Shrub Editor Lite
+summary: >-
+  Desktop app that reads the preset list, patches and CC table from an FM-1 running Shrub and shows which parameter each
+  knob sends. French documentation, early version.
+description: >-
+  An Electron app that talks to Shrub's editor protocol over SysEx. It reads the firmware version, the 128 preset names,
+  the patches and the CC table, loads a preset on the FM-1 when it is clicked without writing anything to memory, and
+  shows incoming CCs next to the parameter they control. Presets read this way are saved to a JSON file for a planned Max
+  for Live device, which is not in the repository yet. The protocol was taken from the fm1buddy project's code, and the
+  author states it is not yet verified on their own hardware. Shrub does not send CC or Program Change until both are
+  turned on under its MIDI OUT settings.
+status: active
+authors:
+  - name: hunterboo
+    url: https://github.com/hunterboo
+source: https://github.com/hunterboo/FM1SchrubLiteEditor
+source_status: open
+license: MIT
+license_notes: >-
+  package.json says MIT. The LICENSE file holds the MIT text with the Electron contributors' copyright lines.
+distribution: source-only
+requires_stock: an FM-1 running the Shrub firmware
+install_notes: >-
+  Run npm install and npm start, after turning on CC and Program under Shrub's MIDI OUT settings. Close the Shrub editor
+  and other MIDI software first. Nothing is flashed.
+brick_risk: false
+tags: [editor, librarian, midi, sysex, desktop]
+versions:
+  - version: main @ 4b3d39b
+    date: 2026-12-26
+    url: https://github.com/hunterboo/FM1SchrubLiteEditor/commit/4b3d39b
+    notes: No tagged releases; this is the latest commit, which contains version 0.1.0.

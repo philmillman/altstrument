@@ -1,0 +1,39 @@
+device: dato-drum
+name: Dato DRUM firmware (official)
+summary: Dato's own open-source firmware for the DRUM, with sample transfer, backup and firmware updates over USB MIDI.
+description: >-
+  This is the firmware the DRUM ships with. It runs the four sample voices, their sequencers and the effects, and accepts
+  samples, settings and patterns over SysEx. The repository also holds the audio library it is built on, a command-line tool
+  for managing samples and the MIDI implementation chart. Version 1.0.0 moved playback into memory to avoid dropouts and
+  added updates over MIDI.
+status: active
+authors:
+  - name: Dato
+    url: https://github.com/datomusic
+source: https://github.com/datomusic/drum-firmware
+source_status: open
+license: MIT
+homepage: https://dato.mu/drum
+distribution: download
+install_notes: >-
+  From 1.0.0 on, update over USB MIDI with Dato's web app at drum.dato.mu or the drumtool script. From 0.9.x, copy the UF2
+  file to the USB bootloader drive once. MIDI updates go to the inactive partition and roll back if the new firmware fails.
+brick_risk: false
+tags: [official, drums, sampler, sequencer, sysex, open-source]
+versions:
+  - version: v1.0.1
+    date: 2026-09-17
+    url: https://github.com/datomusic/drum-firmware/releases/tag/v1.0.1
+    notes: Fixes a duplicate retrigger note on step boundaries and pads sticking as you release them.
+  - version: v1.0.0
+    date: 2026-09-07
+    url: https://github.com/datomusic/drum-firmware/releases/tag/v1.0.0
+    notes: Updates over MIDI, playback from memory, light trails for played hits and more reliable sample transfers.
+  - version: v0.9.9
+    date: 2026-06-12
+    url: https://github.com/datomusic/drum-firmware/releases/tag/v0.9.9
+    notes: Fixes corrupted incoming SysEx and seeds random patterns from hardware.
+  - version: v0.9.7
+    date: 2025-10-22
+    url: https://github.com/datomusic/drum-firmware/releases/tag/v0.9.7
+    notes: Fixes MIDI on Windows.

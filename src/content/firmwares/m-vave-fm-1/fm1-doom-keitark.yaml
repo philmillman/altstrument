@@ -1,0 +1,47 @@
+device: m-vave-fm-1
+name: FM-1 Doom (Keitark)
+summary: >-
+  Doom's E1M1 on the FM-1 with the original DOS OPL music, a switchable synth voice for the soundtrack with knob
+  editing, and a filter effect bank in newer source. Source only: you build it with your own shareware data.
+description: >-
+  A port of the original engine through doomgeneric, drawn at 160x93 with a status bar on the FM-1's screen, with
+  the keys as game controls. Music plays through an emulated OPL chip by default; E4 switches to an eight-voice
+  synth, and the knobs then edit its oscillator, filter, envelope and reverb. Source dated 2026-10-08 adds a
+  second knob bank with a filter and wah effect taken from the author's NES emulator, which has not been flashed.
+  The README says earlier builds ran on an FM-1 with gameplay, menus, firing, music and volume, that the newest
+  candidate is unverified, and that the 30 frames per second target was not met. USB carries diagnostics and audio
+  capture. Separate from the FM-1 Doom, FM-1 Doom E1M1, Doom FM-1 / SMK and DOOMed entries.
+status: active
+authors:
+- name: Keitark
+  url: https://github.com/Keitark
+source: https://github.com/Keitark/fm1-doom
+source_status: open
+license: GPL-2.0-only
+license_notes: >-
+  The LICENSE file is GPL version 2 and the README calls the source GPL-2.0, though some files carry
+  GPL-2.0-or-later notices; the bundled emu8950 OPL emulator is MIT. No WAD or converted game data is committed.
+  The build script downloads Debian's non-free doom-wad-shareware package, or takes your own IWAD, and keeps the
+  result in an ignored build folder.
+distribution: source-only
+install_notes: >-
+  No image or installer is published. On Windows you build a private app.bin with the author's fm1-tracker board
+  project (a separate branch), the JieLi WL82 SDK and PI32 toolchain and the game data (REPRODUCING.md), then
+  write it with a UBOOT writer that accepts an application file. The build does not flash anything. The writes
+  leave the boot code alone, so the chip's USB boot mode remains for recovery; the deployment log records one
+  interrupted write recovered that way. Back up the whole flash first.
+brick_risk: false
+tags: [game]
+image:
+  url: https://raw.githubusercontent.com/Keitark/fm1-doom/main/docs/screenshots/e1m1-gameplay.png
+  alt: >-
+    Desktop-host render of Doom E1M1 at 240x240: a room with a blue pool, the pistol in the centre and the status
+    bar with ammo 50 and health 100%
+  credit: Keitark
+  source_url: https://github.com/Keitark/fm1-doom
+  first_party: true
+versions:
+- version: main @ 3d8a093
+  date: 2026-10-09
+  url: https://github.com/Keitark/fm1-doom/commit/3d8a093
+  notes: No tagged releases; this is the latest commit.

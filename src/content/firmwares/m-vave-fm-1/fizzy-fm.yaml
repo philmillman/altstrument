@@ -1,0 +1,41 @@
+device: m-vave-fm-1
+name: Fizzy-Fm
+summary: >-
+  Eight-note wavetable synth for fm1-dock, as a module or a firmware of its own, with two oscillators, a per-note
+  filter, a modulation matrix, fourteen effects, a sequencer and a browser editor. Not yet played on a real FM-1.
+description: >-
+  Each note has its own filter, three envelopes, two LFOs and pass through an eight-slot modulation matrix. There
+  are 64 generated wavetables plus three imported from WAV files, a sub oscillator and noise, 20 filter types,
+  seven effect slots, an arpeggiator, a four-pattern sequencer, a random sound page, 41 factory and 32 user sounds
+  and Bluetooth MIDI. The editor is a single HTML file that runs the synth's code as WebAssembly and can send
+  sounds and wavetables to the device. The author states it was tested on a computer only, so the processing
+  load on the chip, the sound through its output and Bluetooth are still unchecked.
+status: active
+authors:
+- name: Hugo Gilbert (Tehennete)
+  url: https://github.com/Tehennete
+source: https://github.com/Tehennete/Fizzy-Fm
+source_status: open
+license: GPL-3.0-only
+license_notes: LICENSING.md states GPL-3.0-only; the Inter Tight font is under the SIL Open Font License 1.1.
+based_on: m-vave-fm-1/fm1-dock
+distribution: source-only
+install_notes: >-
+  No release is published yet. Build with ./build.sh (Linux x86-64 or Docker) or the repository's GitHub workflow,
+  which yields a fizzy-fm.dock module for an FM-1 running fm1-dock and a .fwsc package. Holding OCT- at power-on
+  opens fm1-dock's USB rescue. The README asks owners of newer units to check that saving works.
+brick_risk: false
+tags: [synth-engine, wavetable, sequencer, arpeggiator, fx, editor, module]
+image:
+  url: https://raw.githubusercontent.com/Tehennete/Fizzy-Fm/main/docs/editor.png
+  alt: >-
+    Fizzy-Fm browser editor showing the emulated FM-1 screen with the patch SUPER STACK, a keyboard and coloured
+    panels for the oscillators, filter, envelopes, LFOs, arpeggiator and matrix
+  credit: Hugo Gilbert (Tehennete)
+  source_url: https://github.com/Tehennete/Fizzy-Fm
+  first_party: true
+versions:
+- version: main @ 03caa46
+  date: 2026-11-27
+  url: https://github.com/Tehennete/Fizzy-Fm/commit/03caa46
+  notes: No tagged releases; this is the latest commit.

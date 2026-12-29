@@ -1,0 +1,29 @@
+device: teenage-engineering-op-xy
+name: waffle-psoc
+summary: Open firmware for the OP-XY's backplane PSoC, the second processor that runs the power switch, battery charging, USB-C, keys, knobs, lights and motion sensor. Early and experimental.
+description: >-
+  Replaces the application on the Cypress/Infineon PSoC 4200L that reports to the main processor over a serial link, and is
+  written from a functional specification and public datasheets without vendor code. It builds in Docker or with
+  arm-none-eabi-gcc and comes with a host simulator and tests. It is flashed through the companion bootloader waffle-boot. The
+  author says it is under heavy development, has been run only on their own OP-XY and that users probably should not use it
+  yet. It has not been run on an OP-1 Field.
+status: active
+authors:
+  - name: Bag of Waffles
+    url: https://github.com/bagofwaffles
+source: https://github.com/bagofwaffles/waffle-psoc
+source_status: open
+license: MIT
+license_notes: The flashing tools import a script from a waffle-boot checkout, which is GPL-2.0-or-later and not in this repository.
+distribution: source-only
+install_notes: >-
+  Needs waffle-boot. Before flashing, turn on its Start in boot menu, Developer mode and Host link, keep an image known to
+  work on your unit and read docs/recovery-without-swd.md. The PSoC bootloader is kept, but recovering a unit whose
+  application does not run can mean opening it and pulling the XRES pad to ground through a resistor.
+brick_risk: true
+tags: [experimental, open-source, platform]
+versions:
+  - version: main @ 1025394
+    date: 2026-12-24
+    url: https://github.com/bagofwaffles/waffle-psoc/commit/1025394
+    notes: No tagged releases; this is the latest commit, a 0.9.x version.

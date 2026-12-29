@@ -1,0 +1,45 @@
+device: m-vave-fm-1
+runs_on: [akai-mpc-live]
+kind: tool
+name: FM-1 Control for MPC
+summary: >-
+  MPC plug-in that controls an FM-1 running the Baud Girl FM-1+VA firmware over USB and brings its USB audio onto the
+  plug-in's track. Not for M-VAVE's own firmware.
+description: >-
+  The plug-in has pages for the virtual-analogue engine, the FM envelope, two effects pages, a panel with the FM-1's
+  buttons, preset and four knobs, and setup. Controls work both ways, so moving a knob on the FM-1 moves the MPC's
+  screen, and notes on the MPC track play the FM-1. The screen is in French or English and starts in French. The CC
+  numbers come from the Baud Girl manual, and the README says it was made for and tested with firmware version 102.
+  Engine settings with no CC, such as the detail of the six FM operators, are not in the plug-in. The code is adapted
+  from NOXED's MPC USB Bridge. The author tested version 0.2.3 on an MPC Live III with MPC OS 3.11; the 32-bit build
+  for other models compiles and has not been tried on a machine. Not affiliated with M-VAVE, Baud Girl or inMusic.
+status: active
+authors:
+  - name: ABRACADABJA
+    url: https://github.com/benja0496-cmd
+source: https://github.com/benja0496-cmd/fm-1-control
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  NOTICE.md and the README give GPL-3.0-or-later and LICENSE is the GPL-3.0 text. The plug-in derives from NOXED's
+  MPC USB Bridge (GPL-3.0-or-later); the Akai plug-in SDK and NOXED's tools it includes are MIT.
+based_on: akai-mpc-live/noxed-mpc-plugins
+distribution: source-only
+install_notes: >-
+  Needs an FM-1 with the Baud Girl FM-1+VA firmware and MPC OS 3.10.1 or later. On the FM-1 set Send CC and Send Prog
+  Chg to On under GLO > MIDI > MIDI Out. Build with python tools/build.py "plugins/FM-1 Control", then copy the
+  portable folder's content into VST2 Plugins on the MPC's drive and restart the MPC. The README points to release
+  zips, but the repository had no releases on 2026-12-25.
+brick_risk: false
+tags: [controller, editor, usb-midi, usb-audio, plug-in]
+image:
+  url: https://raw.githubusercontent.com/benja0496-cmd/fm-1-control/main/docs/screenshots/fm1-en-va.png
+  alt: The plug-in's Virtual Analog page with knob groups for oscillator, mix, filter and filter modulation
+  credit: ABRACADABJA
+  source_url: https://github.com/benja0496-cmd/fm-1-control
+  first_party: true
+versions:
+  - version: main @ 5706785
+    date: 2026-12-25
+    url: https://github.com/benja0496-cmd/fm-1-control/commit/5706785
+    notes: No tagged releases; this is the latest commit, labelled 0.3.0, which adds the French and English switch.

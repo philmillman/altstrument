@@ -1,0 +1,48 @@
+device: headrush-gigboard
+also_devices: [yamaha-thr-ii, valeton-gp-200, valeton-gp-200lt]
+kind: tool
+name: guitar-modeler-mcp
+summary: MCP server and command line tool that designs guitar presets for several modelers, reading and writing HeadRush Gigboard rigs and setlists, THR-II .thrl6p files and Valeton GP-200 .prst files.
+description: >-
+  Rights warning: the repository commits, and embeds in the program, several hundred HeadRush Gigboard factory block
+  definitions captured from a device backup and a template rig, and it includes two Valeton GP-200 factory presets as
+  test files. These are the makers' data, which the project's licence does not cover.
+
+  An AI assistant, or the command line, picks amps and effects from a catalog for the chosen unit, writes the preset
+  file and prints a report or setup card. For the Gigboard it reads and writes .rig files, with parallel routing and
+  footswitch scenes, and builds setlists. For the THR-II it reads and writes the .thrl6p files of the THR Remote app,
+  and since 0.2.0 it can upload one to the amp's active settings or one of its five user memories over USB MIDI and
+  recall a memory; the USB part is macOS only, and the project's roadmap records a check on a THR10II. For the GP-200
+  and GP-200 LT it reads and writes .prst presets. Presets can be converted between supported units with a report of
+  what did not carry over. The other units it serves have no page in this catalog: Mooer GE100 Pro, GE150, GE150 Pro
+  Li and GE200, BOSS Waza Air and Neural DSP Quad Cortex. The README says to use it at your own risk, as compatibility
+  with every model and firmware is not guaranteed.
+status: active
+authors:
+  - name: d-led
+    url: https://github.com/d-led
+source: https://github.com/d-led/guitar-modeler-mcp
+source_status: open
+license: MPL-2.0
+license_notes: >-
+  The LICENSE file is MPL-2.0. It does not cover the manufacturers' factory block definitions and presets in the
+  repository.
+distribution: download
+install_notes: >-
+  Download the archive for macOS, Windows or Linux from the releases page and run guitar-modeler-mcp mcp install to
+  register it with an AI assistant, or build it with Go. Quit THR Remote before using the USB commands if it holds the
+  amp over Bluetooth. Nothing is flashed.
+brick_risk: false
+tags: [mcp, ai, presets, cli, generator, usb-midi]
+versions:
+  - version: v0.2.0
+    date: 2026-12-19
+    url: https://github.com/d-led/guitar-modeler-mcp/releases/tag/v0.2.0
+    notes: Adds USB MIDI control of the THR-II.
+  - version: v0.1.0
+    date: 2026-12-07
+    url: https://github.com/d-led/guitar-modeler-mcp/releases/tag/v0.1.0
+  - version: v0.0.2
+    date: 2026-08-29
+    url: https://github.com/d-led/guitar-modeler-mcp/releases/tag/v0.0.2
+    notes: Adds THR support.

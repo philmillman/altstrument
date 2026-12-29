@@ -1,0 +1,33 @@
+device: headrush-flex-prime
+kind: tool
+name: headrush-cli
+summary: Dependency-free Python command line for the Flex Prime that previews every change by default, applies JSON tone plans only with a baseline and backup, and reads values back. It includes an agent skill. Tested on the Flex Prime only.
+description: >-
+  It reads the pedal's own schemas, model names and parameter metadata, accepts values in the units shown on the
+  device, and can inspect saved snapshots offline. Edits are dry runs until --apply is given, normal tone editing
+  never saves or deletes rigs, and a scoped restore undoes the properties a change touched. A tone document lists
+  ordered operations that an external AI agent can write; the tool has no model of its own. A SKILL.md playbook for
+  agents is included, with usage notes in Korean.
+
+  Only a Flex Prime on firmware 5.2.0 has been observed, and compatibility with other models is not claimed. The
+  author states that restore is not a full rig backup.
+status: active
+authors:
+  - name: kungbi
+    url: https://github.com/kungbi
+source: https://github.com/kungbi/headrush-cli
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no LICENSE file and no licence statement.
+distribution: source-only
+install_notes: >-
+  Install with uv tool install or pipx from the repository URL (Python 3.10 or newer) and turn on the Remote Editor
+  on the pedal. Pass --host with the pedal's IP address if the .local name does not resolve.
+brick_risk: false
+tags: [cli, python, editor, ai]
+versions:
+  - version: main @ 98d9b44
+    date: 2026-10-18
+    url: https://github.com/kungbi/headrush-cli/commit/98d9b44
+    notes: No tagged releases; this is the latest commit.

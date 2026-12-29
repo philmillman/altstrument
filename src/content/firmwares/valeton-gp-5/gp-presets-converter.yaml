@@ -1,0 +1,39 @@
+device: valeton-gp-5
+also_devices: [valeton-gp-50]
+kind: tool
+name: GP Presets Converter
+summary: Python command-line converter between Valeton GP-5 and GP-50 .prst presets in both directions, recomputing the file checksum so Valeton Suite accepts the result. A fork of targuy's converter with that fix.
+description: >-
+  Rights warning: the examples folders hold presets, NAM captures and guides from a GalTone Studio preset pack that its own
+  guide presents as something customers order.
+
+  The tool detects which pedal a preset came from and rewrites it in the other layout, one file or a folder at a time, with
+  options for the target slot number and for shifting SnapTone slot references. This fork recomputes the checksum byte that
+  the original converter copied unchanged, which made Valeton Suite reject converted files; the author reports importing a
+  converted preset into a GP-5. It also adds a Windows batch file for converting a folder of GP-50 presets. The README says
+  decoding is partial, some effect on/off states may still differ after conversion, and only a small set of examples has
+  been tested.
+status: active
+authors:
+  - name: ezra-svg-alt
+    url: https://github.com/ezra-svg-alt
+  - name: GP Presets Converter Contributors
+    url: https://github.com/targuy
+source: https://github.com/ezra-svg-alt/GP-Presets-Converter
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT with copyright held by GP Presets Converter Contributors. The bundled preset pack carries a
+  GalTone Studio copyright line and is not the project's own work.
+distribution: source-only
+install_notes: >-
+  Needs Python 3.12 or newer. Run pip install -e . and then gp-convert on a .prst file or folder, or on Windows put GP-50
+  presets in a folder named preset and run konversi.bat. Check the result in Valeton Suite.
+brick_risk: false
+based_on: https://github.com/targuy/GP-Presets-Converter
+tags: [converter, presets, python, cli, windows]
+versions:
+  - version: main @ b06c4cb
+    date: 2026-10-10
+    url: https://github.com/ezra-svg-alt/GP-Presets-Converter/commit/b06c4cb
+    notes: No tagged releases; this is the latest commit, which adds the checksum fix.

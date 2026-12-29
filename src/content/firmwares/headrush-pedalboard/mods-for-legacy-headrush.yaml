@@ -1,0 +1,57 @@
+device: headrush-pedalboard
+also_devices: [headrush-mx5, headrush-gigboard]
+name: Mods for Legacy HeadRush
+summary: Installer that patches HeadRush's own 2.7 updater to run Neural Amp Modeler captures on the Pedalboard, MX5 and Gigboard, with optional reverb pedals, a page-turner switch and MX5 remote screen and console mods.
+description: >-
+  A desktop installer for Windows, macOS and Linux that downloads HeadRush's 2.7 updater, checks the firmware inside
+  against a known hash for the model and builds a patched copy. On the Pedalboard it adds NAM and NAM TWO pedals to the
+  Distortion list, so a rig can hold four NAM pedals, with Lite or Full quality per pedal, and optional Reverb pedals
+  with plate, hall, room and spring types. The NAM and Reverb pedals on the MX5 and Gigboard are marked experimental and
+  have not been run on those units. On all three models it can instead make the Anxiety OD pedal run NAM, which the
+  author reports confirmed on real hardware. Optional mods include a USB footswitch page-turner for the Pedalboard, and a
+  USB root console, a remote screen and tempo editing on the tuner screen for the MX5 (the last is experimental on the
+  Gigboard). NAM files go in a NAM folder on the pedal's USB drive.
+status: active
+authors:
+  - name: lolgab
+    url: https://github.com/lolgab
+source: https://github.com/lolgab/mods-for-legacy-headrush
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The patch scripts and installer are GPL-3.0. nam_core is MIT, and other linked libraries keep their own permissive
+  licences, listed in THIRD_PARTY_LICENSES.md. The licence does not cover HeadRush's firmware, which the repository and
+  releases do not contain.
+distribution: patch-your-own
+requires_stock: "2.7"
+install_notes: >-
+  Pick the model in the installer, tick the mods, put the pedal into firmware update mode and run the patched updater it
+  writes (the Linux build writes an image that has to be flashed from Windows or macOS). Keep the stock updater copy it
+  leaves beside it. Recovery: power on holding footswitches 1 and 8 on the Pedalboard, or the first two on the MX5, then
+  flash the stock updater. The Gigboard has no footswitch update mode, and its factory reset does not reinstall
+  firmware, so a Gigboard that does not boot cannot be reflashed this way. A file built for another model will almost
+  certainly brick the pedal.
+brick_risk: true
+tags: [nam, patch, installer]
+image:
+  url: https://raw.githubusercontent.com/lolgab/mods-for-legacy-headrush/main/docs/images/installer.png
+  alt: NAM mod installer window with a choice of Pedalboard, MX5 or Gigboard, a list of optional mods, a risk checkbox and a disabled Install button.
+  credit: lolgab
+  source_url: https://github.com/lolgab/mods-for-legacy-headrush#readme
+  first_party: true
+versions:
+  - version: v0.3.3
+    date: 2026-12-12
+    url: https://github.com/lolgab/mods-for-legacy-headrush/releases/tag/v0.3.3
+  - version: v0.3.0
+    date: 2026-11-27
+    url: https://github.com/lolgab/mods-for-legacy-headrush/releases/tag/v0.3.0
+    notes: Adds Lite, Full and Auto quality per NAM pedal.
+  - version: v0.2.1
+    date: 2026-11-21
+    url: https://github.com/lolgab/mods-for-legacy-headrush/releases/tag/v0.2.1
+    notes: Adds separate NAM pedals on the Pedalboard.
+  - version: v0.1.0
+    date: 2026-08-01
+    url: https://github.com/lolgab/mods-for-legacy-headrush/releases/tag/v0.1.0
+    notes: First release.

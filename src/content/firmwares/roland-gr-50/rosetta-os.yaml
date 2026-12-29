@@ -1,0 +1,47 @@
+device: roland-gr-50
+name: GR-50 Rosetta OS
+summary: Patched GR-50 OS v1.10 with faster note tracking and a working low B in drop B, plus own guitar waves, new effects and an optional ESP32-S3 colour screen and phone page inside the case.
+description: >-
+  A build script patches dumps of your own two OS EPROMs so notes start sooner
+  and the open low B tracks, with a tracking speed per string saved in the
+  patch. Further parts replace the drum wave ROM with new guitar waves, replace
+  the effects program with filter, delay, drive, flanger and other effects, and
+  add an ESP32-S3 with a colour screen in the stock window, a Wi-Fi phone page
+  and patch files. SAM Drop turns a sound file into a patch, and an emulator
+  runs the OS without the unit. The README calls it work in progress on one real
+  unit: OS 0.6 runs on it, while OS 0.8, the newer phone page and effects
+  version 4 have run only on a computer. The author credits Claude, an AI
+  assistant, with the reverse engineering, firmware, emulator and tests.
+status: active
+authors:
+  - name: JunkSmithWizard (yuyoi)
+    url: https://github.com/yuyoi
+source: https://github.com/yuyoi/GR50-Rosetta-OS
+source_status: open
+license: MIT
+license_notes: >-
+  THIRD_PARTY.md lists tools/fx4_emu.c as LGPL-2.1-or-later, guitar recordings
+  as CC BY 4.0 and a screen start-up list as BSD. The README says no Roland code
+  or ROM data is included and asks that dumps and builds are not shared.
+distribution: patch-your-own
+requires_stock: "1.10"
+install_notes: >-
+  Read IC37 and IC36 from your own unit twice and keep the chips. Run
+  tools/build_rosetta.py, burn two W27C512 and swap them; going back is fitting
+  the original chips. The wave and effects chips are soldered in and need
+  sockets, and the effects build also needs a dump of a PRO-E reverb chip. The
+  screen is wired to the board. The panel's Wi-Fi is open unless a password is
+  set. Do not burn OS 0.7, which can lose MIDI bytes.
+brick_risk: false
+tags: [eprom, midi, synth-engine, fx, ui, esp32, emulator, research]
+image:
+  url: https://raw.githubusercontent.com/yuyoi/GR50-Rosetta-OS/main/docs/roland-gr-50-rosetta-colour-screen.jpg
+  alt: Roland GR-50 with its lid off and a colour screen in the front panel reading Rosetta GR-50, a small ESP32 board wired above the circuit board
+  credit: JunkSmithWizard
+  source_url: https://github.com/yuyoi/GR50-Rosetta-OS#readme
+  first_party: true
+versions:
+  - version: main @ 723ab27
+    date: 2026-12-29
+    url: https://github.com/yuyoi/GR50-Rosetta-OS/commit/723ab27
+    notes: No tagged releases; this is the latest commit. OS 0.6 is the version running in the author's unit.

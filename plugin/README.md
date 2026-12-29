@@ -2,18 +2,21 @@
 
 What altstrument adds on top of the neutral [`ifw`](https://github.com/ifw-working-group/ifw-core) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
 
-Site plugins are released from ifw-core (`plugins/<name>/`, ifw-working-group/ifw-core#26) and installed with `ifw plugins add altstrument`. This folder is the source; until it is added there and released, point `ifw` at it:
+The plugin is released from ifw-core. Its source is [`plugins/altstrument/`](https://github.com/ifw-working-group/ifw-core/tree/main/plugins/altstrument) there: `plugin.json`, the manifest, and `x-altstrument.v1.json`, the schema. Each change is a pull request on ifw-core with a bump file, and bumpy publishes it as the `ifw-plugin-altstrument@<version>` GitHub release of ifw-core. Authors install it with:
 
 ```bash
-IFW_PLUGIN_PATH=path/to/altstrument/plugin npx instrument-firmware plugins
+npx instrument-firmware plugins add altstrument
 ```
+
+The first release is [`ifw-plugin-altstrument@0.1.0`](https://github.com/ifw-working-group/ifw-core/releases/tag/ifw-plugin-altstrument%400.1.0) (ifw-working-group/ifw-core#42), for `ifw` 0.2.0 or newer. `ifw plugins update` installs later releases.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `plugin.json` | The manifest: namespace, schema map, publish method |
-| `x-altstrument.v1.json` | The `x-altstrument` v1 schema. The site also serves it at its `$id`, https://altstrument.org/schema/x-altstrument/v1.json (`src/pages/schema/x-altstrument/v1.json.ts`) |
+| `x-altstrument.v1.json` | The copy of the `x-altstrument` v1 schema the site serves at its `$id`, https://altstrument.org/schema/x-altstrument/v1.json (`src/pages/schema/x-altstrument/v1.json.ts`). The plugin ships ifw-core's copy offline, so the two must match: change ifw-core's first, then copy it here. |
+
+The manifest (`plugin.json`) is no longer kept here; change it in ifw-core.
 
 ## What an author may write in `x-altstrument`
 

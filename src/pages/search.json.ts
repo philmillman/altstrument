@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
     m: d.data.manufacturer,
     c: d.data.category,
     ...(d.data.tagline ? { t: d.data.tagline } : {}),
-    ...(d.data.sold_as.length ? { o: d.data.sold_as.map((s) => `${s.manufacturer} ${s.name}`) } : {}),
+    ...(d.data.sold_as.length ? { o: d.data.sold_as.map((s) => `${s.brand} ${s.name}`) } : {}),
     p: d.firmwares.length,
   }));
 

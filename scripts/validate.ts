@@ -10,7 +10,7 @@
  *   - `device` must point at an existing device file
  *   - `related` device slugs must exist
  *   - a `sold_as` name appears once in the catalog; its `device`, when set, exists,
- *     has the same name and manufacturer, and has no `sold_as` of its own
+ *     has the same name with the brand as its manufacturer, and has no `sold_as` of its own
  *   - `also_devices` slugs must exist, differ from `device`, and not collide
  *     with a file of the same name in the other device's directory
  *   - `runs_on` follows the same rules, is only for `kind: tool`, and names no
@@ -242,7 +242,7 @@ const soldAsOwner = new Map<string, string>();
 for (const [slug, names] of deviceSoldAs) {
   const file = join(DEVICES_DIR, `${slug}.yaml`);
   for (const s of names) {
-    const label = `${s.manufacturer} ${s.name}`;
+    const label = `${s.brand} ${s.name}`;
     const key = label.toLowerCase();
     const owner = soldAsOwner.get(key);
     if (owner) fail(file, `sold_as "${label}" is already listed on "${owner}"`);
@@ -254,7 +254,7 @@ for (const [slug, names] of deviceSoldAs) {
     }
     if (s.device === slug) fail(file, `sold_as "${label}" points at this same device`);
     else if (!deviceSlugs.has(s.device)) fail(file, `sold_as device "${s.device}" does not exist`);
-    else if (page !== s.device) fail(file, `sold_as "${label}" does not match the name and manufacturer of "${s.device}"`);
+    else if (page !== s.device) fail(file, `sold_as "${label}" does not match the manufacturer and name of "${s.device}"`);
     else if (deviceSoldAs.has(s.device)) fail(file, `sold_as device "${s.device}" has a sold_as list too; keep it on one main device`);
   }
 }

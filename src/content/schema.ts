@@ -179,17 +179,17 @@ export const manufacturerSchema = z.object({
 
 /**
  * Another name the same product is sold under, listed on the main device only;
- * the site works out the reverse link. See CONTRIBUTING "Rebranded devices".
+ * the site works out the reverse link. It says nothing about which firmware runs
+ * on it: that is for each entry (`also_devices`, `requires_stock`,
+ * `install_notes`). See CONTRIBUTING "Rebranded devices".
  */
 export const soldAsSchema = z.object({
   /** Model name under the other brand, without the brand. */
   name: z.string().min(1),
-  /** The other brand, as printed on the product. */
-  manufacturer: z.string().min(1),
+  /** The other brand, as printed on the product. It may not be who makes it. */
+  brand: z.string().min(1),
   /** Its own device page, when projects build or test for this name separately. */
   device: slug.optional(),
-  /** Which package owners of this version install, in a sentence or two. */
-  install: z.string().min(1).max(200).optional(),
   /** The project or manufacturer page that says it is the same product. */
   source_url: url,
 });

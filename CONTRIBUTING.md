@@ -108,11 +108,9 @@ related: []
 # "Rebranded devices".
 sold_as:
   - name: Sample Synth          # REQUIRED. Model name, without the brand.
-    manufacturer: Other Brand   # REQUIRED.
+    brand: Other Brand          # REQUIRED. The brand on the product.
     # OPTIONAL. Its own device slug, only when it has a page.
     # device: other-brand-sample-synth
-    # OPTIONAL. Up to 200 characters: which package its owners install.
-    install: Takes the Example Synth package.
     # REQUIRED. The page that says it is the same product.
     source_url: https://github.com/example/examplefw
 
@@ -303,11 +301,11 @@ When an existing copy is merged away, delete its file and add a `301` line to `p
 When one product is sold under several brands, pick the main device (the name most projects use) and list the other names in its `sold_as`. The device page shows them and site search finds them. Set it on the main device only; the site adds the link back.
 
 - Give evidence in `source_url`: a project that supports both names, or a manufacturer. A forum guess is not enough, so leave an unconfirmed name out.
-- Say in `install` which package owners need. Many installers check the model name, so "same hardware" does not mean every package installs.
+- `sold_as` does not say that firmware runs on every version. A rebrand may report another model name, which installers check, or lay out its memory differently. What a project supports goes in its own entry: `also_devices` for a rebrand with a page, otherwise `requires_stock` and `install_notes`.
 - A rebrand gets its own device file only when projects build or test for that name separately, like the EROK MKE-P37. Set `device` to its slug, and add it to `also_devices` only on entries whose project supports that name.
 - Products that share a chip or firmware but differ in hardware or packages are not rebrands. Link them with `related`, like the Donner Pocket X and M-VAVE Blackbox.
 
-`pnpm validate` fails when a name is listed twice, or when `device` does not match that file's name and manufacturer.
+`pnpm validate` fails when a name is listed twice, or when `device` does not match that file's manufacturer (the `brand`) and name.
 
 ## Tools that run as firmware on another device
 

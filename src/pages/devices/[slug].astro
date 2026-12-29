@@ -141,11 +141,12 @@ const itemAttrs = (f: FirmwareItem) => ({
             <ul class="flex flex-col gap-1">
               {soldAs.map((s) => (
                 <li>
-                  {s.page ? <a href={s.page}>{s.manufacturer} {s.name}</a> : <span class="font-medium">{s.manufacturer} {s.name}</span>}{s.install ? ': ' : ' '}
-                  <span class="text-muted">{s.install}{s.install && ' '}(<a href={s.source_url} rel="noopener" aria-label={`Source for ${s.manufacturer} ${s.name}`}>source</a>)</span>
+                  {s.page ? <a href={s.page}>{s.brand} {s.name}</a> : <span class="font-medium">{s.brand} {s.name}</span>}{' '}
+                  <span class="text-muted">(<a href={s.source_url} rel="noopener" aria-label={`Source for ${s.brand} ${s.name}`}>source</a>)</span>
                 </li>
               ))}
             </ul>
+            <p class="mt-1 text-muted">The same product, but firmware may not install on every version. Check that the project supports yours.</p>
           </dd>
         </>
       )}
@@ -153,10 +154,10 @@ const itemAttrs = (f: FirmwareItem) => ({
         <>
           <dt class="text-muted">Same hardware as</dt>
           <dd>
-            <a href={sameAs.url}>{sameAs.manufacturer} {sameAs.name}</a>{sameAs.entry.install ? ': ' : ' '}
+            <a href={sameAs.url}>{sameAs.manufacturer} {sameAs.name}</a>{' '}
             <span class="text-muted">
-              {sameAs.entry.install}{sameAs.entry.install && ' '}(<a href={sameAs.entry.source_url} rel="noopener" aria-label={`Source for ${data.name}`}>source</a>)
-              {sameAs.more > 0 && ` The ${sameAs.name} page has ${plural(sameAs.more, 'more entry', 'more entries')} not listed for the ${data.name}.`}
+              (<a href={sameAs.entry.source_url} rel="noopener" aria-label={`Source for ${data.name}`}>source</a>)
+              {sameAs.more > 0 && ` The ${sameAs.name} page has ${plural(sameAs.more, 'more entry', 'more entries')} not listed for the ${data.name}. Check that a project supports yours before installing one.`}
             </span>
           </dd>
         </>

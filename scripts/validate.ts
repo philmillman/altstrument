@@ -272,7 +272,11 @@ let registryUnmapped = 0;
     for (const [from, ids] of Object.entries(map.mapped)) {
       if (!deviceSlugs.has(from)) fail(registryMapFile, `mapped row "${from}" is not a device in src/content/devices`);
       if (unmapped.has(from)) fail(registryMapFile, `"${from}" is both mapped and unmapped`);
-      if (registry.kinds.get(from) === 'device') fail(registryMapFile, `"${from}" is already a registry device slug; remove its mapped row`);
+      if (registry.kinds.get(from) === 'device') {
+        // A row is only needed when the page covers more than the record it shares a slug with.
+        if (ids.every((id) => id === from)) fail(registryMapFile, `"${from}" is already a registry device slug; remove its mapped row`);
+        else if (!ids.includes(from)) fail(registryMapFile, `mapped row "${from}" must list "${from}" too, which is a registry device slug`);
+      }
       if (new Set(ids).size !== ids.length) fail(registryMapFile, `mapped row "${from}" lists a registry id more than once`);
       for (const id of ids) {
         if (!registry.kinds.has(id)) {

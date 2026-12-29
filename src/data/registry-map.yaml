@@ -6,13 +6,15 @@
 # `instrument-firmware` devDependency.
 #
 # A device slug needs no row when it already is a registry device slug, or one of
-# that device's `aliases:`. Every other slug is in exactly one of the two lists
-# below, or `pnpm validate` fails.
+# that device's `aliases:`, and the page covers only that device. Every other slug
+# is in exactly one of the two lists below, or `pnpm validate` fails.
 #
 # mapped:    slug -> the registry slugs it stands for. Several when the altstrument
 #            page covers products the registry splits one record each. A target is
 #            the slug of a device, family or platform record, never an alias (the
-#            alias stays resolvable, but the table names the record).
+#            alias stays resolvable, but the table names the record). A page whose slug
+#            is itself a registry device needs a row only when it covers more devices,
+#            and the row lists its own slug too.
 # unmapped:  pages that have no registry record, so an author cannot name them in
 #            `hosts`. Cross-device tool pages, and products the registry lacks.
 #
@@ -62,6 +64,7 @@ mapped:
     - line-6-jtv-69
     - line-6-jtv-89
   m-vave-smk-37: [m-vave-smk-37-pro, m-vave-smk-37-elite]
+  m5stack-cardputer: [m5stack-cardputer, m5stack-cardputer-v1-1, m5stack-cardputer-adv]
   novation-launchpad: [novation-launchpad-x, novation-launchpad-mini-mk3, novation-launchpad-pro-mk3]
   roland-boutique:
     # unsure: the page says "among others". This lists the Boutique modules the

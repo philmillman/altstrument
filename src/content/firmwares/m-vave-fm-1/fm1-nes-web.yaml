@@ -1,0 +1,35 @@
+device: m-vave-fm-1
+name: FM-1 NES web player
+summary: >-
+  Copy of FM-1 NES that adds a 64 KiB cartridge slot in RAM, filled over USB from a browser page, so another NES
+  ROM can be loaded without rebuilding the firmware.
+description: >-
+  The web page checks iNES files, previews them in a browser emulator, shows the key mapping and sends a ROM to the
+  running firmware over WebSerial, with a WebUSB fallback for Chrome on Android. The ROM stays in RAM and nothing
+  is written to flash; the FM-1 can then be unplugged and played on battery. A GitHub Actions workflow builds the
+  .fwsc package and checks its boot in fm1-emu. There is no release, and no commercial ROM is included. The build
+  guide is written in Traditional Chinese.
+status: active
+authors:
+- name: hwdayan
+  url: https://github.com/hwdayan
+source: https://github.com/hwdayan/fm1nes
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  The licence file is in the fm1-nes/ folder inherited from Keitark's project, which also lists GPL-3.0 and MIT
+  components (THIRD_PARTY.md). There is no licence file at the repository root for the web page.
+homepage: https://hwdayan.github.io/fm1nes/
+based_on: m-vave-fm-1/fm1-nes
+distribution: source-only
+install_notes: >-
+  Run the build workflow in your own copy of the repository and download the .fwsc artifact. The guide installs it
+  with M-Flasher in download mode on a unit that already has m-bootloader, after a flash backup, and suggests
+  trying the package in fm1-emu first. Restore the backup with M-Flasher to go back.
+brick_risk: false
+tags: [emulator, game, fork, web]
+versions:
+- version: main @ afeceb7
+  date: 2026-12-29
+  url: https://github.com/hwdayan/fm1nes/commit/afeceb7
+  notes: No tagged releases; this is the latest commit.

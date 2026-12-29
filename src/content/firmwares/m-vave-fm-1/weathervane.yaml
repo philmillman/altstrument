@@ -20,14 +20,12 @@ license_notes: >-
   files that came from them. The Barlow Semi Condensed and Terminus fonts are SIL OFL 1.1 and the JieLi SDK files
   are read from the builder's checkout.
 based_on: m-vave-fm-1/amb-1
-distribution: source-only
+distribution: download
 install_notes: >-
-  Clone the repository with submodules and, in WSL Ubuntu from the weathervane folder, run .wsl-setup.sh once and
-  then build.sh --release with a version number; the package lands in app/build/. Write it with M-Flasher; the
-  repository's FM-1 Flasher backs up the whole flash and leaves the bootloader alone, but only writes packages
-  listed in its catalog.json, which does not include this one. No release or package has been published, the
-  folder's README reports no hardware test, and the root README says the newest packages have only been tested in
-  the simulator.
+  Download the .fwsc from the release and write it with M-Flasher after backing up the FM-1. The release notes also
+  name the FM-1 Flasher in the same repository, but its catalog.json does not list this package. The release is built
+  on fm1-base 3ae2a65, which supports both flash chips, and says it passes the simulator tests; the repository says
+  its newest packages have only been tested in the simulator.
 brick_risk: false
 tags: [ambient, generative, synth-engine]
 image:
@@ -37,7 +35,7 @@ image:
   source_url: https://github.com/ashtonwallen/fm1-firmware/tree/main/weathervane
   first_party: true
 versions:
-- version: main @ 27c302c
-  date: 2026-12-17
-  url: https://github.com/ashtonwallen/fm1-firmware/commit/27c302c676967b7f85d91a267f7981aaf2a6b076
-  notes: Version 1.0 in the folder's commit history; no release or package yet.
+- version: '1.0'
+  date: 2026-12-29
+  url: https://github.com/ashtonwallen/fm1-firmware/releases/tag/weathervane-1.0
+  notes: First release with a package; built on fm1-base 3ae2a65.

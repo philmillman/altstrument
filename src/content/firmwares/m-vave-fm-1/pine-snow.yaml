@@ -14,13 +14,12 @@ license: MPL-2.0
 license_notes: >-
   The folder's LICENSING.md and LICENSE give MPL-2.0 file by file, with fm1-base and felucca-bsp as a submodule and the platform glue coming from AMB-1. The Barlow Semi Condensed and Terminus fonts are SIL OFL 1.1 and the JieLi SDK files are read from the builder's checkout.
 based_on: m-vave-fm-1/amb-1
-distribution: source-only
+distribution: download
 install_notes: >-
-  There is no release or package yet. Clone the repository with submodules and, in WSL Ubuntu from the pine-snow
-  folder, run .wsl-setup.sh once, then build.sh --release 1.0, which writes the package to app/build/. Write it with
-  M-Flasher; the repository's own FM-1 Flasher only writes packages listed in its catalog, which does not have this
-  one. The setup script replaces an ~/fw-AC79_AIoT_SDK folder that lacks the SDK files it expects. No hardware test is
-  claimed for this firmware.
+  Download the .fwsc from the release and write it with M-Flasher after backing up the FM-1. The release notes also
+  name the FM-1 Flasher in the same repository, but its catalog.json does not list this package. The release is built
+  on fm1-base 3ae2a65, which supports both flash chips, and says it passes the simulator tests; the repository says
+  its newest packages have only been tested in the simulator.
 brick_risk: false
 tags: [ambient, generative, synth-engine]
 image:
@@ -30,7 +29,7 @@ image:
   source_url: https://github.com/ashtonwallen/fm1-firmware/tree/main/pine-snow
   first_party: true
 versions:
-- version: main @ 55ec8f8
-  date: 2026-12-11
-  url: https://github.com/ashtonwallen/fm1-firmware/commit/55ec8f8
-  notes: Version 1.0 in the project's commit message; no release or package yet.
+- version: '1.0'
+  date: 2026-12-29
+  url: https://github.com/ashtonwallen/fm1-firmware/releases/tag/pine-snow-1.0
+  notes: First release with a package; built on fm1-base 3ae2a65.

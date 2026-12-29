@@ -5,12 +5,8 @@ description: >-
   The firmware 1.4 build of GRIDZILLA, which also exists as a separate firmware 1.3 release line. It holds a Grid
   editor and a Melodic piano roll, instruments and banks, a song Arranger, a Mixer with four insert slots per pad and
   on the master, Flex Beat, and the nine insert effects from the Henry Skillz kit (heat, pump, bus compressor, channel
-  strip, para EQ, tube strip, bass focus, crush, saturator). Setup needs Developer Mode and Custom Plug-In Support
-  switched on, a one-time Yes to an autorun prompt, and a restart. The installer then adds a small compiled callback
-  under /data and an audio configuration file on the unit, so later restarts load GRIDZILLA from the card without a
-  prompt; the installation guide describes removing that again. The repository holds only documentation, images and
-  notices, the application source is not published, and the release package is about 800 MB. The author shows newer Mixer, Arranger and articulation screens that are not
-  in the public package.
+  strip, para EQ, tube strip, bass focus, crush, saturator). Since the drag-and-drop release of December 2026, setup is copying three items to the root of a spare card, a one-time Yes to an autorun prompt and a restart, after which GRIDZILLA loads from the card without a prompt. The earlier R3 release was installed from a Mac or Linux computer over SSH and added a compiled callback under /data and an audio configuration file, with its own removal command. The repository holds only documentation, images and
+  notices, the application source is not published, and the release package is about 800 MB. The ZIP includes 196 articulation presets.
 status: active
 authors:
   - name: TechMasterFlex
@@ -25,13 +21,12 @@ homepage: https://github.com/ZootedandRebooted/GRIDZILLA-1.4
 distribution: download
 requires_stock: MPC Sample 1.4.0.8 (d87ac8c12e9)
 install_notes: >-
-  Back up the SD card, switch on Developer Mode and Custom Plug-In Support under Dev Enhancements (Shift and Pad 8),
-  copy the package's WaveGrid folder and autorun.sh to the card root, insert it and accept the one-time autorun
-  prompt, then restart with the card in. The installer deletes its own autorun.sh when it succeeds, and the launcher
-  refuses any other firmware build. To get stock back for one start, remove the card or create a file named
-  DISABLE_AUTOSTART in the WaveGrid folder. To remove the persistent startup callback, copy Recovery/autorun.sh to the
-  card root and accept the removal prompt. The guide warns that deleting the callback payload alone can interfere with
-  audio start-up, so use the removal installer.
+  Save your projects and use a spare SD card. Unzip the official GRIDZILLA-1.4.zip, drag autorun.sh, GRIDZILLA-Setup and
+  WaveGrid to the card root, insert it in the MPC Sample on firmware 1.4.0.8 and press Yes at the autorun prompt. Let
+  setup finish, power off and turn the unit on again with the card in. For stock, power off, remove the card and restart,
+  or place an empty DISABLE_AUTOSTART file in WaveGrid. The new guide does not say what drag-and-drop setup leaves on the
+  unit or how to remove it; the guide for the earlier computer-installed R3 release documents removal with its own
+  installer. Do not flash firmware or erase the card.
 brick_risk: false
 tags: [sequencer, mixer, fx, editor, performance, ui, sampler]
 image:
@@ -41,6 +36,11 @@ image:
   source_url: https://github.com/ZootedandRebooted/GRIDZILLA-1.4#readme
   first_party: true
 versions:
+  - version: v1.4.0-dragdrop
+    date: 2026-12-29
+    url: https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0-dragdrop
+    notes: >-
+      R3 as a single drag-and-drop ZIP with no computer terminal, plus 196 articulation presets with picture previews.
   - version: v1.4.0
     date: 2026-11-27
     url: https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0

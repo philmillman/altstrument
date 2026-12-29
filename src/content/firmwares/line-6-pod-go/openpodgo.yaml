@@ -1,17 +1,17 @@
 device: line-6-pod-go
 kind: tool
 name: openpodgo
-summary: Linux editor and librarian for the POD Go, over the USB vendor protocol, with a visual block chain, snapshots, footswitch assignment and .pgp import and export.
+summary: Linux and macOS editor and librarian for the POD Go, over the USB vendor protocol, with a visual block chain, snapshots, footswitch assignment and .pgp import and export.
 description: >-
   Rights warning: the package ships models.json, controls.json and icon_map.json, which the README says are derived from the
   resources of Line 6's POD Go Edit, describing them as factual mappings of ids, names and parameter ranges. No Line 6
   artwork is included; the interface uses placeholder icons unless you copy the res folder from your own POD Go Edit install.
 
-  It streams and parses all 128 presets as MessagePack, writes parameters and block order back to the pedal, swaps models,
-  and syncs changes made on the pedal into the window in both directions. MIDI helpers go through ALSA amidi. The protocol
-  templates were ported from openhx's HX Stomp XL documentation and adapted to the POD Go. The README says the USB layer was
-  checked against a real pedal, that development tracked POD Go firmware up to 2.01 with other versions untested, and that
-  only Linux is tested.
+  It streams and parses all 128 presets as MessagePack, writes parameters and block order back to the pedal, swaps
+  models, and syncs changes made on the pedal into the window in both directions. MIDI helpers go through ALSA amidi
+  on Linux and CoreMIDI on macOS. The protocol templates were ported from openhx's HX Stomp XL documentation and
+  adapted to the POD Go. The README says the USB layer was checked against a real pedal, that development used POD Go
+  firmware 2.00 to 2.01 and it was checked on 2.50 with other versions untested, and that Windows is untested.
 status: active
 authors:
   - name: agarat
@@ -24,10 +24,11 @@ license_notes: >-
   tools/build_catalog.py can rebuild them from your own install.
 distribution: download
 install_notes: >-
-  Linux with Python 3.10 or newer. Install a release tarball with pip, using the ui extra for the window, and copy 99-podgo.rules
-  to /etc/udev/rules.d for USB access without sudo. Back up your presets first.
+  Linux or macOS with Python 3.10 or newer and libusb. Install a release tarball with pip, using the ui extra for
+  the window. On Linux copy 99-podgo.rules to /etc/udev/rules.d for USB access without sudo; on macOS install
+  libusb with Homebrew. Back up your presets first.
 brick_risk: false
-tags: [editor, librarian, usb, linux, presets]
+tags: [editor, librarian, usb, linux, macos, presets]
 image:
   url: https://raw.githubusercontent.com/agarat/openpodgo/main/docs/img/main-window.png
   alt: The openpodgo window with the factory preset list on the left, a row of coloured blocks from WAH to EQ, and sliders for the selected wah block
@@ -35,6 +36,23 @@ image:
   source_url: https://github.com/agarat/openpodgo
   first_party: true
 versions:
+  - version: 0.3.1
+    date: 2026-12-28
+    url: https://github.com/agarat/openpodgo/releases/tag/v0.3.1
+    notes: >-
+      Keeps the window, the pedal and the stored preset in step, keeps the connection alive while idle and
+      removes delays when writing to the pedal.
+  - version: 0.3.0
+    date: 2026-12-28
+    url: https://github.com/agarat/openpodgo/releases/tag/v0.3.0
+    notes: >-
+      Adds macOS support and fixes preset changes, .pgp import and lost live writes.
+  - version: 0.2.0
+    date: 2026-12-28
+    url: https://github.com/agarat/openpodgo/releases/tag/v0.2.0
+    notes: >-
+      Adds export of a whole setlist as a zip of .pgp files, font scaling and a fix for HX cab and IR
+      block parameters on firmware 2.50.
   - version: 0.1.1
     date: 2026-10-03
     url: https://github.com/agarat/openpodgo/releases/tag/v0.1.1

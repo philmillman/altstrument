@@ -1,9 +1,9 @@
 device: akai-mpc-live
 name: paramBridge
-summary: Add-in for the MPC app on the MPC One G2 that lets plug-ins and a command-line tool set and read MPC parameters of drum, keygroup and plug-in tracks directly, without MIDI Learn.
+summary: Add-in for the MPC app on the MPC One G2 that lets plug-ins and a command-line tool set and read MPC parameters of drum, keygroup and plug-in tracks, and of insert effects, directly, without MIDI Learn.
 description: >-
   A shared library that the MPC app loads, installed over SSH under /data/mpc-addins, together with a command-line tool, pbctl. It reaches pad and
-  program parameters of drum tracks, keygroup parameters and the parameters of VST and built-in plug-ins, and can read or set a value, ramp it over
+  program parameters of drum tracks, keygroup parameters and the parameters of VST and built-in plug-ins, from 0.9.0 including insert effects of tracks, returns, submixes and outputs, and can read or set a value, ramp it over
   time, list tracks and parameters and read the current sequence and its tempo. The plug-ins percSeq, scalaSeq, scalaMPE, gestureSeq, scalaCV, driftMod,
   gestureTwister and tempoDrift from the same repository use it, and it can also be loaded at app start through a loader setting in /run. Parameter tables were read
   from the running app. Since 0.6.0 it works only on MPC OS 3.11.0.12 (0.5.0 and earlier only on 3.10.1.12), and the README says other Gen 2 models are untested. A disabled file
@@ -28,6 +28,11 @@ install_notes: >-
 brick_risk: false
 tags: [platform, utility, midi, sdk]
 versions:
+  - version: v0.9.0
+    date: 2026-12-28
+    url: https://github.com/biomassa/mpc-plugins/releases/tag/paramBridge-v0.9.0
+    notes: >-
+      Adds reading, writing and LEARN for insert effects of tracks, returns, submixes and outputs (API version 10).
   - version: v0.8.0
     date: 2026-12-21
     url: https://github.com/biomassa/mpc-plugins/releases/tag/paramBridge-v0.8.0

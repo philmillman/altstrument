@@ -1,0 +1,47 @@
+device: m-vave-fm-1
+name: KarMAC
+kind: tool
+summary: >-
+  macOS control panel for an FM-1 running the KARMA firmware, with every setting on one screen, a live step
+  sequencer, songs kept on the Mac, WAV recording and backups.
+description: >-
+  Settings synchronise both ways with the unit over USB. It adds random sounds per track, note editing with a MIDI
+  keyboard connected to the Mac, one MIDI clock for both instruments, FM-1 audio through the Mac's speakers,
+  and WAV export of the live sound or one file per track. Because KARMA does not send its screen over USB, the app
+  draws it by running KARMA compiled to WebAssembly. It reports new KARMA releases but never writes firmware. The
+  interface is in French only. The author has tried it on a real FM-1 with KARMA 3.2 and lists what has not been
+  tried on hardware.
+status: active
+authors:
+- name: ThomasHMD
+  url: https://github.com/ThomasHMD
+source: https://github.com/ThomasHMD/KarMAC
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The simulator is built from KARMA, which is GPL-3.0-only; third-party code and fonts are listed in
+  THIRD_PARTY_LICENSES.md.
+homepage: https://dev.thomashammoudi.com/projets/karmac/
+distribution: source-only
+requires_stock: KARMA 3.2 (also used with 3.1.6)
+install_notes: >-
+  Needs KARMA on the FM-1, macOS 15 or later and the Xcode Command Line Tools. Clone the repository with git and
+  run ./installer.sh, which builds the app into ~/Applications and adds a login agent that opens it when the FM-1
+  is plugged in. The app writes settings, sequences and restores to the unit, so back it up first.
+brick_risk: false
+tags: [editor, sequencer, backup, macos, usb-audio, midi]
+image:
+  url: https://raw.githubusercontent.com/ThomasHMD/KarMAC/main/docs/captures/panneau-2560x1280.png
+  alt: KarMAC panel in French with four track cards for acid, Elements, Plaits and drums, effect settings, a step sequencer with notes and a simulated FM-1 screen with buttons
+  credit: ThomasHMD
+  source_url: https://github.com/ThomasHMD/KarMAC
+  first_party: true
+versions:
+- version: v2.1.0
+  date: 2026-12-29
+  url: https://github.com/ThomasHMD/KarMAC/releases/tag/v2.1.0
+  notes: Keeps the FM-1's USB audio at 44.1 kHz to avoid gaps, warns when the processor is overloaded, draws the voice settings in Random and fixes several sync and undo faults.
+- version: v2.0.0
+  date: 2026-12-29
+  url: https://github.com/ThomasHMD/KarMAC/releases/tag/v2.0.0
+  notes: First public release, source only.

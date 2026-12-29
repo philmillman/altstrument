@@ -1,0 +1,46 @@
+device: m-vave-fm-1
+name: FM-1 Companion for macOS
+kind: tool
+summary: >-
+  Native Mac app for the FM-1 that browses community firmware, installs packages over USB MIDI, and backs up and
+  restores the whole flash chip.
+description: >-
+  The library is a snapshot of The Firmware Hub's catalogue with maker, version, licence and SHA-256 for each
+  package. The app bundles 14 community firmware packages and M-VAVE's V15 image, downloads others from their
+  makers' releases and accepts local .fwsc files. Packages are checked against the catalogue before anything is
+  written. Full-flash backup and restore use a bundled M-Flasher helper, which runs on Apple silicon only and asks
+  for an administrator password; restores are checked against the unit ID, model and flash chip first. The
+  author reports that installing and backup and restore have been tried on a physical FM-1.
+status: active
+authors:
+- name: atkinson
+  url: https://github.com/atkinson
+source: https://github.com/atkinson/fm1-companion
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The bundled FM-1_015.fwsc is M-VAVE's Apache-2.0 image from m-vave/fm1_open (git blob ce49cc15). The bundled
+  community packages and the M-Flasher and m-bootloader files keep their own licences (THIRD_PARTY.md). The
+  catalogue snapshot is The Firmware Hub's, CC BY 4.0.
+distribution: download
+install_notes: >-
+  Needs macOS 15 or later and a USB data cable. Unzip the release and move the app to Applications. It is not
+  notarized, so open it with Control-click and Open the first time. Make a full-flash backup before installing;
+  the bundled V15 image is the way back. A restore rewrites the whole chip with the backup's contents.
+brick_risk: false
+tags: [flasher, librarian, backup, recovery, macos, utility]
+image:
+  url: https://raw.githubusercontent.com/atkinson/fm1-companion/main/docs/screens/library-light.png
+  alt: FM-1 Companion library window with a sidebar for device, units and backups beside a list of firmwares, led by the official V15 image and entries such as SLOOP, JIANT FM, Skiff and Felucca
+  credit: atkinson
+  source_url: https://github.com/atkinson/fm1-companion
+  first_party: true
+versions:
+- version: v1.0.1
+  date: 2026-12-29
+  url: https://github.com/atkinson/fm1-companion/releases/tag/v1.0.1
+  notes: Background device scans no longer flicker the Device page or the install sheet.
+- version: v1.0.0
+  date: 2026-12-29
+  url: https://github.com/atkinson/fm1-companion/releases/tag/v1.0.0
+  notes: First release.

@@ -1,9 +1,13 @@
 device: m-vave-fm-1
 name: MiniTraxFM
 summary: >-
-  Cut-down LOOM-8 shaped like a Novation Circuit Tracks: four polyphonic synth tracks and four sample drum tracks, playing songs converted from Circuit Tracks packs.
+  Cut-down LOOM-8 shaped like a Novation Circuit Tracks: four polyphonic synth tracks and four sample drum tracks, playing projects converted from Circuit Tracks packs.
 description: >-
-  The four synth tracks stand in for Synth 1, Synth 2, MIDI 1 and MIDI 2, with up to six voices each and sixteen in all. The four drum tracks stand in for Drum 1 to 4, each a kit of up to eleven samples with one hit at a time. A converted pack's song plays from PLAY, and each part restarts every track from step 1, as a Circuit scene does. LOOM-8's factory sounds and breaks are removed, so the sample bank holds only the pack's samples. A tool in tools/ct2mtx turns a .circuittrackspack file into a backup holding up to three projects and their samples. The README calls the project early: it runs in the host simulator, where converted songs play note for note, and has not yet been built for or run on an FM-1. Its package identity is a placeholder, and some inherited test scenarios fail.
+  The four synth tracks stand in for Synth 1, Synth 2, MIDI 1 and MIDI 2, with up to six voices each and sixteen in all. The four drum tracks stand in for Drum 1 to 4, each a kit of up to eleven samples with one hit at a time. A converted pack's song plays from PLAY, and each part restarts every track from step 1, as a Circuit scene does.
+  LOOM-8's factory sounds and breaks are removed, so the sample bank holds only the pack's samples. A converter, on the
+  web or in tools/ct2mtx, turns a .circuittrackspack file into a backup; the release notes give up to eight projects at a
+  time, with their scenes, patches and samples. The README calls the project early and in testing: it builds for the
+  FM-1, and converted songs play note for note in fm1-base's host simulator.
 status: active
 authors:
 - name: GuinanNo1
@@ -15,21 +19,17 @@ license_notes: >-
   Inherited from LOOM-8: LICENSING.md states that the firmware as a whole is GPL-3.0-only (COPYING), because the acid engine and 909 kit models are GPL-3.0-only, while most other files are MPL-2.0 file by file (LICENSE). Braids ports are MIT and fonts are SIL OFL 1.1.
 homepage: https://guinanno1.github.io/fm1-minitrax/
 based_on: m-vave-fm-1/loom-8
-distribution: source-only
+distribution: browser-installer
 install_notes: >-
-  Build it with fm1-base's tools (BUILDING.md) and install the package over USB with fm1-base's installer. No firmware release is published (the pre-strip release page holds no files) and the README says it has not yet run on a real FM-1. The project site, which has a browser emulator that loads converted packs, has its installer held back and publishes no firmware.
+  Press Install on the project site in Chrome or Edge with the FM-1 on USB, or take the .fwsc from the release. Back up
+  what is on the FM-1 first; MiniTraxFM cannot open other firmwares' projects. The site also has a browser emulator, a
+  quick guide and a screen mirror.
 brick_risk: false
 tags: [groovebox, sequencer, sampler, synth-engine, drums, emulator, fork]
 versions:
-- version: main @ 9e8dc25
-  date: 2026-12-08
-  url: https://github.com/GuinanNo1/fm1-minitrax/commit/9e8dc250af9dada52d83dac42406be7c2cd921d1
-  notes: No versioned releases; this is the latest commit, a handoff note recording that a pre-strip tag was made on GitHub. That tag has a release page with no files and marks the tree before the next strip-down, so it is not listed as a version. Since the previous row SEQ gains a piano roll for the synth tracks, a step grid with velocities for the drum tracks and a Pattern settings page (start, end), ALGORITHM picks only the eight tracks, tracks take Circuit Tracks names, and the quick start covers them. Handoff notes record the UI plan, the flash budget and what to strip next.
-- version: main @ f1f7353
-  date: 2026-11-23
-  url: https://github.com/GuinanNo1/fm1-minitrax/commit/f1f73538508c55abe80a7b20ad5a68767e9d9b0d
-  notes: No tagged releases; this is the latest commit, which keeps installing on the FM-1 on hold in the site build. Since the previous row the repository gains a project site with an emulator that loads converted packs, a quick start, a user guide, backup and screen mirroring, and ct2mtx README notes on real-pack results.
-- version: main @ 9dc1085
-  date: 2026-11-22
-  url: https://github.com/GuinanNo1/fm1-minitrax/commit/9dc1085d611daf078fedc61724c82dcc7b159fea
-  notes: No tagged releases; this is the latest commit.
+- version: v0.9.2
+  date: 2026-12-29
+  url: https://github.com/GuinanNo1/fm1-minitrax/releases/tag/v0.9.2
+  notes: >-
+    First firmware release, marked a test version by its notes. It plays up to eight converted projects and takes its
+    own identity, FM-1_07000902. The SD build is not included, as it has not been tested on an FM-1.

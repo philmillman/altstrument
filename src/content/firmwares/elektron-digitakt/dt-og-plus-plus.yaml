@@ -1,0 +1,43 @@
+device: elektron-digitakt
+name: DT OG++
+summary: Patch-your-own modified Digitakt OS with round-robin slicing, a Poly machine, an FM synth machine, chain recording, portamento and a mod wheel and breath matrix.
+description: >-
+  A build script patches your own Elektron update file; the repository contains no Elektron firmware. The OS 1.54 build,
+  where development happens, adds a round-robin setting to the Slice machine, a Poly machine that lets one Sound play
+  several notes, MIDI tracks that play audio tracks without a cable, chain recording, CFOO (a three-oscillator 8-bit FM
+  synth machine), portamento and legato, velocity to filter envelope depth and filter keytracking, and a modulation matrix
+  for mod wheel and breath controller. An OS 1.52A build with the first three features is on hold. A patched unit still
+  reports the stock version number.
+status: active
+authors:
+  - name: videomusik
+    url: https://github.com/videomusik
+source: https://github.com/videomusik/dt_og_plus_plus
+source_status: open
+license: CC0-1.0
+license_notes: >-
+  The repository's own content is CC0 1.0. A patch for elektron-firmware-tool keeps MIT context lines and
+  scripts/ghidra_ext is Apache-2.0, derived from Ghidra.
+distribution: patch-your-own
+requires_stock: "Digitakt OS 1.54 (1.52A for the earlier build)"
+install_notes: >-
+  Needs Python 3.7 or later, a C compiler and a pinned checkout of elektron-firmware-tool, on macOS, Linux or WSL2. Put
+  your stock .syx in the sysex folder, run the OS folder's build.py and verify.py, and flash only the file the build
+  names. Read SAFETY.md first: some patched code runs at start-up, and if a unit will not start the way back is the
+  STARTUP menu (hold FUNC at power on, TRIG 4) with the stock OS over DIN MIDI. Back up projects before flashing, in
+  either direction.
+brick_risk: false
+tags: [machines, synth-engine, sequencer, sampler, patcher]
+versions:
+  - version: "0.2.5"
+    date: 2026-10-15
+    url: https://github.com/videomusik/dt_og_plus_plus/releases/tag/0.2.5
+    notes: Pre-release with no build files. Adds the modulation matrix for mod wheel and breath controller.
+  - version: "0.2.0"
+    date: 2026-10-09
+    url: https://github.com/videomusik/dt_og_plus_plus/releases/tag/0.2.0
+    notes: Pre-release. Adds the CFOO FM synth machine.
+  - version: "0.1.0"
+    date: 2026-10-09
+    url: https://github.com/videomusik/dt_og_plus_plus/releases/tag/0.1.0
+    notes: Pre-release. First release, with the OS 1.54 build and chain recording.

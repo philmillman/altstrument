@@ -1,0 +1,51 @@
+device: randomwaves-drumboy-pro
+name: Folly
+summary: Drum machine firmware for the Drumboy Pro, built on Nemesis, where ten lanes are played by hand, by steps or by animated rule-based "worlds", with nine sound engines and a browser version.
+description: >-
+  Folly is a modified version of Nemesis that replaces the Drumboy Pro's
+  application. Its ten lanes can be played by hand, from steps, or by worlds:
+  small simulations with their own rules and pictures, such as a sandpile,
+  change ringing, fireflies or falling beads, whose events trigger hits. PRINT
+  turns what a lane just played into steps. It has nine sound engines, presets
+  and sample packs installed on the card, effects per lane and on the whole
+  mix, cards that change one rule of a song, starter songs, undo, and export to
+  WAV, stems or MIDI. The same C++ code runs in a browser on the project's
+  site. The 1.0 release notes say it has been tried on one unit, and that MIDI
+  input, line input and cable sync are untested on hardware.
+status: active
+authors:
+  - name: dralgorhythm
+    url: https://github.com/dralgorhythm
+source: https://github.com/dralgorhythm/folly
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  THIRD_PARTY_NOTICES.md lists parts under their own licences, among them the
+  Drumboy Pro stock board and codec code (MIT, Randomwaves), the STM32 HAL,
+  CMSIS, FatFs, fonts (SIL OFL) and star data (CC BY-SA 4.0). The sample packs
+  are credited there as CC0 or CC BY. Stock firmware is not included.
+homepage: https://fouronthefjord.org/folly/
+based_on: randomwaves-drumboy-pro/nemesis
+distribution: download
+requires_stock: Drumboy Pro with its SD card; the install package is applied through the stock bootloader
+install_notes: >-
+  Back up the whole SD card first. Copy the .bin file and the FOLLY folder from
+  the release zip to the card's top level (FAT32 with a Master Boot Record) and
+  switch on. The stock installer writes the file and deletes the original
+  firmware file from the card, so the backup is the way back: copy the old
+  firmware file to the top level of the card and switch on, or get it from
+  Randomwaves. After a FIRMWARE ERROR message, copy the file again. Songs and
+  drumkits made with the original firmware do not open in Folly.
+brick_risk: false
+tags: [groovebox, drum-machine, sampler, synth-engine, sequencer, generative, fx, midi, browser-version, open-source]
+image:
+  url: https://raw.githubusercontent.com/dralgorhythm/folly/main/docs/readme/folly.gif
+  alt: A drawing of the Drumboy Pro beside a cup of tea, with the Folly title and the firmware's screen showing five owls in scarves on a barn beam
+  credit: dralgorhythm
+  source_url: https://github.com/dralgorhythm/folly
+  first_party: true
+versions:
+  - version: "1.0"
+    date: 2026-12-29
+    url: https://github.com/dralgorhythm/folly/releases/tag/v1.0
+    notes: First release.

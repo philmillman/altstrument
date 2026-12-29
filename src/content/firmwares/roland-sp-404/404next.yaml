@@ -9,7 +9,9 @@ description: >-
   Version 3.10, built on EXTRAfirmware v2.41, puts the browser in a SHIFT + SUB PAD menu together with step entry for patterns, a sidechain, a prototype drum machine compatible with the PO-32 and a render of a pattern onto a pad,
   and adds resampling while a pattern plays, chords on a chromatic bank and chromatic notes and chop slices in patterns.
 
-  The repository also holds a Rust emulator of the machine with a debugger, and every build is replayed against recorded sessions in it before release. The release notes say version 3.10 was tested on an SP-404A and
+  Version 3.20 adds a generator that makes new drum sounds and patterns on the machine with two small trained models.
+
+  The repository also holds a Rust emulator of the machine with a debugger, and every build is replayed against recorded sessions in it before release. The release notes say version 3.20 was tested on an SP-404A and
   that the repository contains no Roland code and asks users not to share the patched update files.
 status: active
 authors:
@@ -29,7 +31,7 @@ distribution: patch-your-own
 requires_stock: SP-404SX System Update 1.07
 install_notes: >-
   Download Roland's SP-404SX System Update 1.07 and drop its sp404sx_up.bin on the web patcher, or run python3 firmware/patch.py on it, then check the output's SHA-256. Copy the result to the root of an SD card the
-  sampler formatted, power on with the AC adaptor and wait for Fin, and never power off while the display shows UPd. Put BROWSER.BIN and the four .PLG files from the release in a 404NEXT folder on the card for the sample browser and the other menu features. The README says
+  sampler formatted, power on with the AC adaptor and wait for Fin, and never power off while the display shows UPd. Put BROWSER.BIN and the .PLG and .MDL files from the release in a 404NEXT folder on the card for the sample browser and the other menu features. The README says
   installing Roland's original update file the same way restores the stock firmware, after turning chop mode off.
 brick_risk: false
 tags: [sampler, sequencer, varispeed, chromatic, chop, mute-groups, sample-browser, emulator, patch]
@@ -40,6 +42,13 @@ image:
   source_url: https://github.com/jeromeboivin/404next#readme
   first_party: true
 versions:
+  - version: v3.20
+    date: 2026-12-28
+    url: https://github.com/jeromeboivin/404next/releases/tag/v3.20
+    notes: >-
+      Adds a generator that makes new drum sounds and patterns on the sampler with two small trained models,
+      putting drums onto pads, and ratchets and probability in step entry. Change the patched file and the
+      card files together.
   - version: v3.10
     date: 2026-12-26
     url: https://github.com/jeromeboivin/404next/releases/tag/v3.10

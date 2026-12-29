@@ -9,8 +9,8 @@ import { withWorkshopComputerCards } from './loaders/workshop-computer';
  * firmwares/<device-slug>/<fw>.yaml    -> id "<device-slug>/<fw>"
  *
  * The firmwares collection also pulls the Music Thing Workshop Computer
- * program cards from the upstream repo at build time, and with IFW_INFO_YAML=1
- * overlays authors' info.yaml facts on the entries they claim (see src/loaders).
+ * program cards from the upstream repo at build time, and overlays authors'
+ * info.yaml facts on the entries they claim (see src/loaders).
  */
 const devices = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/devices' }),
@@ -19,7 +19,7 @@ const devices = defineCollection({
 
 const firmwares = defineCollection({
   // Hand-written entries, then the Workshop Computer cards, then authors' info.yaml
-  // facts over the entries they claim (off unless IFW_INFO_YAML=1, see src/loaders).
+  // facts over the entries they claim (IFW_INFO_YAML=0 turns this off, see src/loaders).
   loader: withInfoYaml(
     withWorkshopComputerCards(glob({ pattern: '*/*.yaml', base: './src/content/firmwares' })),
   ),

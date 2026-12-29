@@ -1,17 +1,19 @@
 ---
 import Base from '@/layouts/Base.astro';
+import AboutNav from '@/components/AboutNav.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import SourceBadge from '@/components/SourceBadge.astro';
 import LicenseBadge from '@/components/LicenseBadge.astro';
 import { STATUSES, SOURCE_STATUSES } from '@/content/schema';
 import { STATUS_INFO, SOURCE_INFO, LICENSE_SENTINELS } from '@/lib/labels';
-import { BOT_USER_AGENT, CONTACT_EMAIL, REPO_URL, REQUEST_PATH } from '@/lib/contact';
+import { ADD_LISTING_PATH, BOT_USER_AGENT, CONTACT_EMAIL, DATA_PATH, REPO_URL, REQUEST_PATH } from '@/lib/contact';
 ---
 <Base
   title="About"
-  description="What altstrument lists, how to reach the maintainer, how data is gathered, how to read the badges, and how to contribute."
+  description="What altstrument lists, how to reach the maintainer, how data is gathered, and how to read the badges."
   editPath="src/pages/about.astro"
 >
+  <AboutNav />
   <h1 class="text-2xl">About</h1>
 
   <div class="mt-4 flex max-w-[68ch] flex-col gap-8 [&_h2]:mb-2 [&_h2]:text-lg [&_p+p]:mt-3">
@@ -134,27 +136,10 @@ import { BOT_USER_AGENT, CONTACT_EMAIL, REPO_URL, REQUEST_PATH } from '@/lib/con
     <section aria-labelledby="contribute">
       <h2 id="contribute">Contributing</h2>
       <p>
-        Not a git user? The <a href={REQUEST_PATH}>request form</a> or an email is all it takes. The catalog itself is
-        plain YAML. To add or correct an entry yourself, open a pull request that adds or edits a file under{' '}
-        <code>src/content</code>: one file per device in <code>devices/</code>, and one per firmware project in{' '}
-        <code>firmwares/&lt;device&gt;/</code>. A validator checks the schema on every build. See{' '}
-        <code>CONTRIBUTING.md</code> in the repository for the field reference and the rules about omitting dates
-        rather than guessing them.
+        Did you write firmware or a tool? <a href={ADD_LISTING_PATH}>Add a listing</a> explains how to add it, or keep its page
+        up to date, from your own repository. Anyone can suggest an addition or a correction with
+        the <a href={REQUEST_PATH}>request form</a>, an email or a pull request.
       </p>
-    </section>
-
-    <section aria-labelledby="api">
-      <h2 id="api">Data and API</h2>
-      <p>The whole catalog is available as files, rebuilt on every change:</p>
-      <ul class="mt-2 list-disc pl-5">
-        <li><a href="/api/devices.json">/api/devices.json</a>: every manufacturer and device as JSON, without entries. Each device's <code>data_url</code> points to its own file.</li>
-        <li><code>/api/devices/&lt;id&gt;.json</code>: one device with its firmware, tools and versions, for example <a href="/api/devices/m-vave-smk-37.json">/api/devices/m-vave-smk-37.json</a></li>
-        <li><a href="/api/catalog.json">/api/catalog.json</a>: every manufacturer, device, firmware and version in one large file. Use the per-device files if you don't need all of it. An entry that targets several devices is listed under each of them with the same <code>id</code>, and its <code>also_devices</code> names the others.</li>
-        <li><a href="/api/stats.json">/api/stats.json</a>: device, firmware and tool counts</li>
-        <li><a href="/feed.xml">/feed.xml</a>: RSS feed of the most recent dated versions</li>
-        <li><a href="/sitemap-index.xml">/sitemap-index.xml</a>: every page on the site</li>
-        <li><a href="/.well-known/api-catalog">/.well-known/api-catalog</a>: the JSON endpoints above as an RFC 9727 API catalog</li>
-      </ul>
     </section>
 
     <section aria-labelledby="thanks">
@@ -179,14 +164,13 @@ import { BOT_USER_AGENT, CONTACT_EMAIL, REPO_URL, REQUEST_PATH } from '@/lib/con
     <section aria-labelledby="license">
       <h2 id="license">Licensing</h2>
       <p>
-        The site code is released under the MIT license. The catalog data is released under{' '}
-        <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>; reuse it with attribution.
-        A full JSON export is listed under <a href="#api">Data and API</a>.
+        The site code is released under the MIT license. The catalog data has its own license, described
+        under <a href={`${DATA_PATH}#reuse`}>Reusing the data</a>.
       </p>
       <p>
         Device images are the manufacturers' own product and press photos, shown with attribution and a link to
         where they are published. They remain the property of their owners and are not covered by the catalog's
-        CC-BY-4.0 license. Where no product image is available, the manufacturer's logo is shown instead; those are
+        license. Where no product image is available, the manufacturer's logo is shown instead; those are
         public-domain wordmarks or brand assets used with permission, and remain trademarks of their owners. If you
         own an image or mark shown here and want it changed or removed, use the <a href={REQUEST_PATH}>request form</a> or
         email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.

@@ -1,0 +1,24 @@
+---
+import { ADD_LISTING_PATH, DATA_PATH } from '@/lib/contact';
+
+// Sub-navigation shared by /about and the pages under it.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const pages = [
+  { href: '/about', label: 'About altstrument' },
+  { href: ADD_LISTING_PATH, label: 'Add a listing' },
+  { href: DATA_PATH, label: 'Data and API' },
+  { href: '/about/quality', label: 'Quality ratings' },
+];
+---
+<nav aria-label="About" class="mb-6 border-b border-line text-sm">
+  <ul class="flex flex-wrap gap-x-5 gap-y-1">
+    {pages.map((p) => (
+      <li>
+        <a
+          href={p.href}
+          class:list={['-mb-px block border-b-2 py-2 no-underline', p.href === path ? 'border-accent font-semibold text-fg' : 'border-transparent text-muted hover:text-fg hover:underline']}
+          aria-current={p.href === path ? 'page' : undefined}>{p.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

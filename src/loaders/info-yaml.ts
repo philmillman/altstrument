@@ -3,7 +3,8 @@
  * repos listed in src/data/info-yaml-repos.json (`pnpm ifw:sync`) and puts each
  * author's core facts in place of the hand-written ones on the matching entry.
  *
- * Off unless IFW_INFO_YAML=1, until the open questions on #77 are settled.
+ * On by default; IFW_INFO_YAML=0 leaves every entry hand-written. With
+ * ALTSTRUMENT_SKIP_REMOTE set nothing is requested: each repo's last copy is used.
  *
  * - Reading the files is ifw-core's: `parseInfo` and `ingest` (resolution against
  *   the `.ifw.yaml` chain and the release list, then the consumer error rules). This
@@ -215,12 +216,19 @@ async function claim(ctx: LoaderContext) {
     const cachedText = meta.get(key);
     const cached = cachedText ? (JSON.parse(cachedText) as RepoInputs) : undefined;
     let inputs: RepoInputs | undefined;
-    try {
-      inputs = await fetchRepo(repo.repoId, repo.ref, cached);
-      meta.set(key, JSON.stringify(inputs));
-    } catch (error) {
+    const restore = (why: string) => {
       inputs = cached?.version === CACHE_VERSION ? cached : undefined;
-      logger.warn(`${repo.url}: ${(error as Error).message}; ${inputs ? 'using the last copy' : 'entries stay hand-written'}`);
+      logger.warn(`${repo.url}: ${why}; ${inputs ? 'using the last copy' : 'entries stay hand-written'}`);
+    };
+    if (process.env.ALTSTRUMENT_SKIP_REMOTE) {
+      restore('ALTSTRUMENT_SKIP_REMOTE set');
+    } else {
+      try {
+        inputs = await fetchRepo(repo.repoId, repo.ref, cached);
+        meta.set(key, JSON.stringify(inputs));
+      } catch (error) {
+        restore((error as Error).message);
+      }
     }
     if (!inputs) continue;
 
@@ -297,7 +305,7 @@ export function withInfoYaml(inner: Loader): Loader {
     name: inner.name,
     async load(ctx) {
       await inner.load(ctx);
-      if (process.env.IFW_INFO_YAML !== '1') return;
+      if (process.env.IFW_INFO_YAML === '0') return;
       await claim(ctx);
     },
   };

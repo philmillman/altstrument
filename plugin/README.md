@@ -2,10 +2,13 @@
 
 What altstrument adds on top of the neutral [`ifw`](https://github.com/ifw-working-group/ifw-core) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
 
+Instructions for authors are on the site: [Add a listing](https://altstrument.org/about/add-a-listing) (`src/pages/about/add-a-listing.astro`). Keep that page in step with this file.
+
 The plugin is released from ifw-core. Its source is [`plugins/altstrument/`](https://github.com/ifw-working-group/ifw-core/tree/main/plugins/altstrument) there: `plugin.json`, the manifest, and `x-altstrument.v1.json`, the schema. Each change is a pull request on ifw-core with a bump file, and bumpy publishes it as the `ifw-plugin-altstrument@<version>` GitHub release of ifw-core. Authors install it with:
 
 ```bash
-npx instrument-firmware plugins add altstrument
+npm install -g instrument-firmware   # installs the ifw command
+ifw plugins add altstrument
 ```
 
 The first release is [`ifw-plugin-altstrument@0.1.0`](https://github.com/ifw-working-group/ifw-core/releases/tag/ifw-plugin-altstrument%400.1.0) (ifw-working-group/ifw-core#42), for `ifw` 0.2.0 or newer. `ifw plugins update` installs later releases.

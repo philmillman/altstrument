@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import SearchModal from '../components/SearchModal.astro';
-import { REPO_URL, REQUEST_PATH } from '../lib/contact';
+import { ADD_LISTING_PATH, REPO_URL, REQUEST_PATH } from '../lib/contact';
 
 interface Props {
   title: string;
@@ -25,8 +25,8 @@ interface Props {
 }
 const { title, description, home = false, image, editPath, editUrl, editLabel, noindex = false } = Astro.props;
 const SITE = 'altstrument';
-// Announcement banner below. Off; set true (and change its storage KEY) for a new announcement.
-const SHOW_BANNER = false;
+// Announcement banner below. Set false to retire it; change its storage KEY for a new announcement.
+const SHOW_BANNER = true;
 const REPO = REPO_URL;
 // Pages generated from the whole catalog (home, recent) have no single file; they link to the repo.
 const edit = editUrl
@@ -51,7 +51,7 @@ const imageUrl = social ? (Astro.site ? new URL(social.src, Astro.site).href : s
 const nav = [
   { href: '/', label: 'devices', match: (p: string) => p === '/' || p.startsWith('/devices') || p.startsWith('/firmware') || p.startsWith('/manufacturers') },
   { href: '/recent', label: 'recent', match: (p: string) => p === '/recent' },
-  { href: '/about', label: 'about', match: (p: string) => p === '/about' },
+  { href: '/about', label: 'about', match: (p: string) => p === '/about' || p.startsWith('/about/') },
   { href: REQUEST_PATH, label: 'request', match: (p: string) => p === REQUEST_PATH },
 ];
 ---
@@ -102,15 +102,15 @@ const nav = [
     <div data-banner class="border-b border-[var(--violet-bd)] bg-[var(--violet-bg)] text-sm text-[var(--violet-fg)]">
       <div class="mx-auto flex w-full max-w-[72rem] items-start justify-between gap-3 px-4 py-2">
         <p>
-          <strong>New:</strong> <a href="/about/quality" class="text-[var(--violet-fg)] underline">quality ratings</a> for devices and their projects.
-          Please share any feedback <a href={`${REPO}/issues/new?template=quality-feedback.yml`} rel="noopener" class="text-[var(--violet-fg)] underline">here</a>.
+          <strong>New for firmware authors:</strong> keep your altstrument listing up to date from your own repo with an <code>info.yaml</code>.{' '}
+          <a href={ADD_LISTING_PATH} class="text-[var(--violet-fg)] underline">Add or update your listing</a>
         </p>
         <button type="button" data-banner-close hidden class="-my-1 shrink-0 rounded px-1.5 text-base leading-none text-[var(--violet-fg)] hover:bg-[var(--violet-bd)]" aria-label="Dismiss announcement" title="Dismiss">×</button>
       </div>
     </div>
     <script is:inline>
       (function () {
-        var KEY = 'altstrument-banner-quality-ratings';
+        var KEY = 'altstrument-banner-info-yaml';
         var banner = document.currentScript.previousElementSibling;
         try {
           if (localStorage.getItem(KEY)) { banner.remove(); return; }

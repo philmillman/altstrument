@@ -4,6 +4,8 @@ Thanks for adding to the catalog. Every entry is a YAML file checked against the
 
 Not writing YAML? Use the [request form](https://altstrument.org/request), which needs no GitHub account, or email [hello@altstrument.org](mailto:hello@altstrument.org). If you use GitHub, [open an issue](https://github.com/philmillman/altstrument/issues/new/choose): there are forms for suggesting a new device or firmware, requesting an update or removal, and reporting a bug on the site.
 
+Wrote the firmware yourself? You don't need to add YAML here. Keep an `info.yaml` in your own repository instead: [Add a listing](https://altstrument.org/about/add-a-listing) explains how.
+
 ## Adding a device
 
 1. Create `src/content/devices/<slug>.yaml`.
@@ -26,6 +28,21 @@ Some entries are not files in this repository. They are fetched from an upstream
 - To correct one, fix the upstream `info.yaml`; the next build picks it up. There is nothing to edit here.
 - To change how fields are mapped (status, license, tags), edit the loader in `src/loaders/workshop-computer.ts`.
 - Builds need network access for these entries. The loader caches on the directory listing's ETag, so an unchanged upstream costs one request. Set `GITHUB_TOKEN` to raise the GitHub API rate limit, or `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store.
+
+### Facts from authors' info.yaml files
+
+Hand-written entries can also take facts from their author. When the repository an entry's `source` points at holds an [ifw](https://github.com/ifw-working-group/ifw-core) `info.yaml`, the loader in `src/loaders/info-yaml.ts` puts the author's facts in place of the hand-written ones at build time. Which fields it replaces is in `src/lib/ifw-ingest.ts`; status, `brick_risk`, quality, tags, install notes and distribution always stay ours. The YAML file here is not changed, and is what the page shows if the author's file can't be used.
+
+- Only GitHub repositories listed in `src/data/info-yaml-repos.json` are read. `pnpm ifw:sync` looks for new ones (GitHub code search, the `instrument-firmware` topic, and `ifw publish altstrument` issues) and reports them; `--write` saves the list. `pnpm ifw:sync --add <repo-url> --write` adds one by hand.
+- **New repositories arrive as a pull request.** `.github/workflows/ifw-sync.yml` runs the sync every day, and as soon as an author sends an `ifw publish:` issue, and opens a pull request from the `ifw-sync` branch when the list changes. Nothing is read from a new repository until you merge it.
+  - Repositories under "Now read by the site" have an entry here. Merge to start reading them.
+  - Repositories under "Need an entry first" have none, and merging lists nothing. Review the project and write its entry as usual, in this pull request or another; a pull request that touches an entry also records its repo id. The next run after it is merged then moves the repository to the ones that are read.
+  - The workflow leaves the pull request alone once someone else has committed to it, and doesn't reopen one you closed until the list changes again. To refuse a project for good, add it to `src/data/exclusions.yaml`.
+  - The run fails when a search fails or finds nothing at all. It never removes a repository because of that; rerun it from the Actions tab.
+- An author's later edits need no pull request, but they only show after the next build, and only a push to `main` starts one.
+- The build log says which entries were claimed, and why a file or a value wasn't used.
+- To correct an author's fact, ask the author to change their `info.yaml`; editing the entry here has no effect on a field they state.
+- `IFW_INFO_YAML=0` builds with the hand-written facts only.
 
 ## Build cache
 

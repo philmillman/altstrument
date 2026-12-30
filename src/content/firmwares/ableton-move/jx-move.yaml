@@ -1,0 +1,48 @@
+device: ableton-move
+name: JX
+summary: >-
+  Schwung sound generator that models the Roland JX-3P polysynth, with six voices, two DCOs per voice, stereo chorus
+  and the original A1 to B16 presets.
+description: >-
+  Rights warning: the source code carries the 32 factory patches of the JX-3P (banks A1 to B16) as a table of
+  parameter values that the project says were read from Roland's program ROM. JX (module id jx-move) models the
+  instrument from service notes, schematics, recordings of real units and the behaviour of its original program,
+  which was read and run in an emulator to measure control laws. It has Unison and Mono modes, sync and metal
+  cross modulation, a four-pole filter with a separate high-pass, one envelope per voice, one LFO and a dual
+  bucket-brigade chorus. Velocity and chorus speed controls are extras that are off by default, and 33 more presets
+  were written for the module. The author states that none of Roland's code is included.
+status: active
+authors:
+  - name: Vincent Fillion (filliformes)
+    url: https://github.com/filliformes
+source: https://github.com/filliformes/jx-move
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. It cannot cover Roland material: src/dsp/jx-move.c holds the settings of
+  Roland's 32 factory patches, described in docs/jx3p-circuit.md as taken from the program ROM and identical to the
+  factory data cassette. The ROM and the program listing used for the study are not in the repository.
+homepage: https://github.com/filliformes/jx-move#readme
+distribution: download
+requires_stock: Schwung installed on the Move
+install_notes: >-
+  Needs Schwung. Download jx-move-module.tar.gz from the releases page and unpack it into
+  /data/UserData/schwung/modules/sound_generators/ on the Move, then power-cycle it. It can also be built with
+  scripts/build.sh (Docker or an aarch64 cross compiler) and copied over with scripts/install.sh.
+brick_risk: false
+tags: [synth-engine, synth, emulator]
+versions:
+  - version: v0.2.1
+    date: 2026-12-28
+    url: https://github.com/filliformes/jx-move/releases/tag/v0.2.1
+    notes: Fixes the Source Mix direction and rebuilds resonance and VCA behaviour from the schematic parts.
+  - version: v0.2.0
+    date: 2026-12-28
+    url: https://github.com/filliformes/jx-move/releases/tag/v0.2.0
+    notes: >-
+      Adds the original A1 to B16 patches in place of earlier reconstructions, control laws taken from the
+      instrument's program, a MODS page and wheel support.
+  - version: v0.1.0
+    date: 2026-12-27
+    url: https://github.com/filliformes/jx-move/releases/tag/v0.1.0
+    notes: First release.

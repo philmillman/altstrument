@@ -1,0 +1,43 @@
+device: m-vave-fm-1
+name: FM-1 Tether
+kind: tool
+summary: >-
+  macOS plugin (AU, VST3, CLAP) and app, forked from FM-1 Emulator, that runs community FM-1 firmwares on the computer and uses a real FM-1 as their panel, screen and lights.
+description: >-
+  With the TETHER Terminal firmware on the unit, the keys, buttons and encoders reach the DAW as MIDI on channel 16
+  and the plugin sends the running firmware's screen and lights back to the FM-1, so each track can hold a different
+  firmware and the hardware follows the selected one. The sound stays on the computer. A firmware browser, in the
+  plugin window and on the FM-1's screen, lists the firmwares that run in the emulator, fetches them and checks
+  packages against The Firmware Hub's SHA-256 where one is given. Without an FM-1 the panel is played with the mouse
+  or another MIDI controller. The README calls it work in progress, tested in Logic Pro on macOS with a real FM-1,
+  with nothing released; one process at a time can claim the FM-1.
+status: active
+authors:
+- name: Vincent Cibelli
+  url: https://github.com/GurYN
+source: https://github.com/GurYN/fm1-emu-tether
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file of FM-1 Emulator, MIT, is kept unchanged. The fork adds dependencies under MIT, Apache-2.0 and MPL-2.0
+  licences. The firmwares it loads belong to their authors and are not in the repository.
+homepage: https://tether.vincidev.com/
+distribution: source-only
+requires_stock: The TETHER Terminal firmware on the FM-1, if a real unit is used as the panel
+install_notes: >-
+  Clone with submodules next to a checkout of fm1-tether, then run tools/build_plugin.sh, which needs Rust, CMake, Ninja
+  and Xcode. It builds, ad-hoc signs and installs the AU, VST3, CLAP and the app. To use a real FM-1, build the TETHER
+  Terminal from fm1-tether, flash it with M-Flasher and pick its controller profile in the plugin.
+brick_risk: false
+tags: [emulator, controller-mode, plugin, daw, usb-midi, macos]
+image:
+  url: https://raw.githubusercontent.com/GurYN/fm1-emu-tether/main/docs/media/tether/window-browser.png
+  alt: "FM-1 Tether window: an on-screen FM-1 panel in black and green running bgirl-fm1, with a searchable list of firmwares and their authors down the right side"
+  credit: Vincent Cibelli
+  source_url: https://github.com/GurYN/fm1-emu-tether
+  first_party: true
+versions:
+- version: main @ fda8a12
+  date: 2026-12-29
+  url: https://github.com/GurYN/fm1-emu-tether/commit/fda8a12
+  notes: No releases of its own; this is the latest commit. The repository's tags are inherited from FM-1 Emulator.

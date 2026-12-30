@@ -1,0 +1,42 @@
+device: m-vave-fm-1
+name: FM-1 Flip (Waveshare 2.06 fork)
+kind: tool
+summary: >-
+  Fork of FM-1 Flip that runs the handheld firmware manager on the Waveshare ESP32-S3-Touch-AMOLED-2.06 watch-style
+  board, with a touch interface and a browser installer.
+description: >-
+  A GitHub fork of FM-1 Flip, which browses Firmware Hub listings, downloads packages and installs them on an FM-1 over
+  USB. The fork adds a build for the Waveshare ESP32-S3-Touch-AMOLED-2.06, a 410 by 502 touch board: lists and buttons
+  worked by touch, an on-screen keyboard for Wi-Fi passwords, hold-to-confirm buttons and control from the two side
+  keys. Saved packages and backups go in 8 MB of the internal flash, and the board needs its own battery. The author
+  says it runs on a real board and reaches the catalogue download, but has not been reported working with an FM-1.
+status: active
+authors:
+- name: merlin1974-ui
+  url: https://github.com/merlin1974-ui
+source: https://github.com/merlin1974-ui/fm1-flip
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  LICENSE is the GPL v3 text and the README says project code is GPL-3.0-only, with imported MIT and other third-party
+  components keeping their licences. The browser installer bundles esptool-js with its Apache-2.0 licence.
+homepage: https://merlin1974-ui.github.io/fm1-flip/flasher/
+distribution: browser-installer
+install_notes: >-
+  Open the web installer in Chrome or Edge, or write fm1-flip-waveshare-206.bin from the firmware/waveshare-206 folder at
+  offset 0x0 with esptool. Either replaces the board's factory firmware. The update image at 0x10000 keeps saved Wi-Fi
+  and favorites. Installing on an FM-1 is untested with this board; the notes suggest making a backup before any
+  install.
+brick_risk: false
+tags: [flasher, backup, handheld, usb-host, fork]
+image:
+  url: https://raw.githubusercontent.com/merlin1974-ui/fm1-flip/main/docs/waveshare-206-screens.png
+  alt: "Eight simulated touch screens of FM-1 Flip: home menu, firmware list, details, Wi-Fi keyboard, install confirmation, writing progress and storage setup"
+  credit: merlin1974-ui
+  source_url: https://github.com/merlin1974-ui/fm1-flip
+  first_party: true
+versions:
+- version: "main @ dd50e3e"
+  date: 2026-12-29
+  url: https://github.com/merlin1974-ui/fm1-flip/commit/dd50e3ea0ede15377186a5db0a16d16b023ec335
+  notes: No tagged releases; this is the latest commit.

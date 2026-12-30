@@ -44,6 +44,8 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
 const isEntry = path.startsWith('/devices/') || path.startsWith('/firmware/');
 const requestHref = (type: 'update' | 'remove') =>
   `${REQUEST_PATH}#${new URLSearchParams({ type, entry: canonical ?? path })}`;
+// Pages with a Markdown version (src/lib/markdown-pages.ts); entries hidden as stale have none.
+const markdown = !noindex && (path === '/' ? '/index.md' : /^\/(recent$|devices\/|firmware\/|manufacturers\/)/.test(path) && `${path}.md`);
 
 const social = image ?? { src: `/og${path === '/' ? '/index' : path}.png`, alt: fullTitle };
 const imageUrl = social ? (Astro.site ? new URL(social.src, Astro.site).href : social.src) : undefined;
@@ -77,6 +79,7 @@ const nav = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="altstrument: recent versions" href="/feed.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta property="og:site_name" content={SITE} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

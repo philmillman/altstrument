@@ -3,13 +3,37 @@
 # RFC 8288 Link headers on the home page point agents at machine-readable resources.
 /
   Link: </.well-known/api-catalog>; rel="api-catalog"
+  Link: </.well-known/ai-catalog.json>; rel="ai-catalog"
   Link: </about/data>; rel="service-doc"
   Link: </sitemap-index.xml>; rel="sitemap"; type="application/xml"
   Link: </feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: </index.md>; rel="alternate"; type="text/markdown"
+
+# Markdown versions (src/lib/markdown-pages.ts), also served at the page's own URL by
+# worker/markdown.ts. The canonical link tells search engines the page is the original.
+/index.md
+  Link: </>; rel="canonical"
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+  Link: </.well-known/ai-catalog.json>; rel="ai-catalog"
+  Link: </about/data>; rel="service-doc"
+  Link: </sitemap-index.xml>; rel="sitemap"; type="application/xml"
+  Link: </feed.xml>; rel="alternate"; type="application/rss+xml"
+/recent.md
+  Link: </recent>; rel="canonical"
+/devices/*.md
+  Link: </devices/:splat>; rel="canonical"
+/firmware/*.md
+  Link: </firmware/:splat>; rel="canonical"
+/manufacturers/*.md
+  Link: </manufacturers/:splat>; rel="canonical"
 
 # No file extension, so the asset server can't infer the type.
 /.well-known/api-catalog
   Content-Type: application/linkset+json
+
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+  Access-Control-Allow-Origin: *
 
 # Social cards (src/pages/og). Names are not content-hashed, so cache for a day only.
 /og/*

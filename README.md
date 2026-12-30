@@ -84,10 +84,11 @@ src/
   lib/polite-fetch.ts         the only way the project requests other sites (robots.txt, Crawl-delay, exclusions)
   data/info-yaml-repos.json   repos whose authors' `info.yaml` the build reads (`pnpm ifw:sync`)
   loaders/                    content loaders for entries and author facts fetched at build time
-  pages/                      Astro pages and endpoints (/api/*.json, /feed.xml, /robots.txt, /.well-known/api-catalog, /request)
+  pages/                      Astro pages and endpoints (/api/*.json, /feed.xml, /robots.txt, /.well-known/*, /request, and <page>.md for agents)
 worker/index.ts               Worker for POST /api/request: Turnstile check, then a GitHub issue
 worker/catalog.ts             Worker for GET /api/catalog.json: joins the parts the build writes
-public/                       favicons, device images, and Cloudflare _headers (Link headers) and _redirects
+worker/markdown.ts            Worker for pages: Markdown for requests that prefer text/markdown, else HTML
+public/                       favicons, device images, the agent skill (.well-known/agent-skills), and Cloudflare _headers (Link headers) and _redirects
 scripts/
   validate.ts                 catalog validator (runs before build and in CI)
   robots-check.ts             `pnpm robots:check <url>`, and the WebFetch hook in .claude/settings.json
@@ -126,7 +127,15 @@ Builds need `SITE_URL` set to the public base URL the site is deployed to (for e
 
 The site is a static build served by Cloudflare Workers at [altstrument.org](https://altstrument.org). Workers Builds runs `pnpm run build` on every push to `main`, then `wrangler deploy` uploads `dist/` as static assets and bundles one small Worker (see `wrangler.jsonc`). `SITE_URL` and `PUBLIC_TURNSTILE_SITEKEY` are set in the Workers Builds environment.
 
-The Worker (`worker/index.ts`) answers two addresses. `GET /api/catalog.json` is streamed from parts in `dist/api/catalog/`, because Cloudflare refuses static files over 25 MiB, so it does not exist under `pnpm dev`; use `/api/devices.json` and `/api/devices/<id>.json` there. `POST /api/request` is the [request form](https://altstrument.org/request): it checks Cloudflare Turnstile, then opens a GitHub issue ("Open public request") or emails the request privately to the maintainer through Cloudflare Email Service ("Email private request", sent from `requests@altstrument.org`). People without a GitHub account can ask for changes either way. Every other path is served from `dist/` without running it. It needs three secrets, set with `wrangler secret put`: `GITHUB_ISSUES_TOKEN` (a fine-grained token for this repository with Issues read/write), `TURNSTILE_SECRET`, and `PRIVATE_REQUEST_TO` (the inbox private requests go to; a verified Email Routing destination, kept out of the repository). To try it locally, copy `.dev.vars.example` to `.dev.vars` (Turnstile testing keys, dry run), then `pnpm build && npx wrangler dev`.
+The Worker (`worker/index.ts`) does three things. `GET /api/catalog.json` is streamed from parts in `dist/api/catalog/`, because Cloudflare refuses static files over 25 MiB, so it does not exist under `pnpm dev`; use `/api/devices.json` and `/api/devices/<id>.json` there. `POST /api/request` is the [request form](https://altstrument.org/request): it checks Cloudflare Turnstile, then opens a GitHub issue ("Open public request") or emails the request privately to the maintainer through Cloudflare Email Service ("Email private request", sent from `requests@altstrument.org`). People without a GitHub account can ask for changes either way. The home, recent, device, firmware and manufacturer pages also go through it, so that a request with `Accept: text/markdown` gets the page's Markdown version. Every other path is served from `dist/` without running it. The form needs three secrets, set with `wrangler secret put`: `GITHUB_ISSUES_TOKEN` (a fine-grained token for this repository with Issues read/write), `TURNSTILE_SECRET`, and `PRIVATE_REQUEST_TO` (the inbox private requests go to; a verified Email Routing destination, kept out of the repository). To try it locally, copy `.dev.vars.example` to `.dev.vars` (Turnstile testing keys, dry run), then `pnpm build && npx wrangler dev`.
+
+### For agents
+
+- **Markdown pages.** The build writes a Markdown version next to each of those pages (`/devices/<id>.md`, and `/index.md` for the home page) from the catalog data in `src/lib/markdown-pages.ts`. When you add a fact to one of these pages, add it there too. Entries hidden as stale, `/about` and `/request` have none and stay HTML.
+- **Skill.** `public/.well-known/agent-skills/altstrument-catalog/SKILL.md` explains the catalog's URLs, fields and safety notes to agents. Update it when the API or the schema enums change. `/.well-known/agent-skills/index.json` is built from it, digest included.
+- **AI catalog.** `/.well-known/ai-catalog.json` lists the skill and the JSON API.
+
+[isitagentready.com](https://isitagentready.com/) checks all three on the live site.
 
 ## Contributing
 

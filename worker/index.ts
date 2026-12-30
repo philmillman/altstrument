@@ -1,7 +1,8 @@
 /**
- * The site is static assets; this Worker only answers POST /api/request and
- * GET /api/catalog.json (catalog.ts; see `run_worker_first` in wrangler.jsonc).
- * Everything else is served from dist/ without running this code.
+ * The site is static assets; this Worker answers POST /api/request and
+ * GET /api/catalog.json (catalog.ts), and picks HTML or Markdown for the pages
+ * that have both (markdown.ts). `run_worker_first` in wrangler.jsonc lists the
+ * paths; everything else is served from dist/ without running this code.
  *
  * /api/request turns the request form (src/pages/request.astro) into a public
  * GitHub issue or, with `channel: "email"`, a private email to the maintainer,
@@ -30,6 +31,7 @@
  */
 
 import { CATALOG_ROUTE, serveCatalog } from './catalog';
+import { isNegotiable, servePage } from './markdown';
 
 interface Env {
   ASSETS: Fetcher;
@@ -404,6 +406,7 @@ export default {
         return json(500, { error: 'the catalog could not be read; try /api/devices.json' });
       }
     }
+    if (isNegotiable(url.pathname)) return servePage(request, env.ASSETS);
     if (url.pathname !== ROUTE) return env.ASSETS.fetch(request);
     try {
       return await handleRequest(request, env, ctx);

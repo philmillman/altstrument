@@ -13,7 +13,8 @@
  *   transferred repo keeps working. GITHUB_TOKEN raises the rate limit.
  * - Each repo's fetched files and releases are kept in the loader meta store with
  *   their ETags. An unchanged repo answers 304; a failed fetch reuses the last copy,
- *   or leaves the entry hand-written. It never fails the build.
+ *   or leaves the entry hand-written. A file that can't be read or mapped is reported
+ *   and its entries stay hand-written. An author's file never fails the build.
  * - An info.yaml no entry matches is reported, not listed (listing them is for later).
  * - `listing: none` (spec §4.6) takes down every entry its file matches, hand-written
  *   or not, for as long as the file says so. Nothing about the project is kept.
@@ -232,11 +233,21 @@ async function claim(ctx: LoaderContext) {
     }
     if (!inputs) continue;
 
-    const found = ingestRepo(repo.repoId, inputs);
     const entries = byRepo.get(repo.repoId) ?? [];
     const candidates: Candidate[] = entries.map((c) => ({ id: c.id, dir: c.dir, name: c.data.name }));
-    const foundEntries: FoundEntry[] = found.map((f) => ({ id: f.id, dir: f.dir, entry: (f.result?.entry ?? f.matchOn) as any }));
-    const { pairs, unmatchedFound, unmatchedCandidates } = matchEntries(foundEntries, candidates);
+    const read = (text: RepoInputs) => {
+      try {
+        const found = ingestRepo(repo.repoId, text);
+        const foundEntries: FoundEntry[] = found.map((f) => ({ id: f.id, dir: f.dir, entry: (f.result?.entry ?? f.matchOn) as any }));
+        return { found, ...matchEntries(foundEntries, candidates) };
+      } catch (error) {
+        logger.warn(`${repo.url}: its info.yaml files could not be read, entries stay hand-written: ${(error as Error).message.split('\n')[0]}`);
+        return undefined;
+      }
+    };
+    const matched = read(inputs);
+    if (!matched) continue;
+    const { found, pairs, unmatchedFound, unmatchedCandidates } = matched;
 
     for (const f of unmatchedFound) {
       if (found.find((x) => x.dir === f.dir)?.result?.optedOut) continue;
@@ -267,34 +278,34 @@ async function claim(ctx: LoaderContext) {
       }
       const existing = store.get(candidate.id)!;
       const device = deviceOf(existing.data);
-      const applied = applyAuthorFacts(existing.data as any, result.entry as any, {
-        repoUrl: inputs.htmlUrl,
-        releases: result.releases,
-        devices: DEVICES,
-        device,
-        siblings: together.filter((id) => id !== candidate.id).map((id) => listing.get(id)!),
-        takesNew: together[0] === candidate.id,
-      });
-      const dropped: Problem[] = result.dropped.map((d) => ({ pointer: d.at ?? d.pointer, reason: d.reason }));
-      const data = {
-        ...applied.data,
-        device,
-        ifw: {
-          id: full.id,
-          file: `${inputs.htmlUrl}/blob/${encodeURIComponent(inputs.ref)}/${full.file}`,
-          ...(result.version ? { version: result.version } : {}),
-          ...((result.entry as any)['x-altstrument']?.maturity ? { maturity: (result.entry as any)['x-altstrument'].maturity } : {}),
-          fields: applied.fields,
-          dropped,
-          unused: applied.unused,
-        },
-      };
       try {
+        const applied = applyAuthorFacts(existing.data as any, result.entry as any, {
+          repoUrl: inputs.htmlUrl,
+          releases: result.releases,
+          devices: DEVICES,
+          device,
+          siblings: together.filter((id) => id !== candidate.id).map((id) => listing.get(id)!),
+          takesNew: together[0] === candidate.id,
+        });
+        const dropped: Problem[] = result.dropped.map((d) => ({ pointer: d.at ?? d.pointer, reason: d.reason }));
+        const data = {
+          ...applied.data,
+          device,
+          ifw: {
+            id: full.id,
+            file: `${inputs.htmlUrl}/blob/${encodeURIComponent(inputs.ref)}/${full.file}`,
+            ...(result.version ? { version: result.version } : {}),
+            ...((result.entry as any)['x-altstrument']?.maturity ? { maturity: (result.entry as any)['x-altstrument'].maturity } : {}),
+            fields: applied.fields,
+            dropped,
+            unused: applied.unused,
+          },
+        };
         const parsed = await parseData({ id: candidate.id, data });
         store.set({ ...existing, data: parsed, digest: generateDigest(data) });
         logger.info(`${candidate.id}: claimed by ${full.file} (${applied.fields.length} field(s) from the author, ${dropped.length} dropped, ${applied.unused.length} unused)`);
       } catch (error) {
-        logger.warn(`${candidate.id}: author facts don't fit the entry schema, kept hand-written: ${(error as Error).message.split('\n')[0]}`);
+        logger.warn(`${candidate.id}: author facts could not be used, kept hand-written: ${(error as Error).message.split('\n')[0]}`);
       }
     }
   }

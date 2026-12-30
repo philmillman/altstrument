@@ -98,7 +98,7 @@ pnpm build      # validates, then builds the static site
 pnpm preview    # serve the built site
 ```
 
-Building fetches the Music Thing Workshop Computer card entries from the upstream repository (see CONTRIBUTING.md, "Entries fetched at build time"). It also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store and metrics.
+Building fetches the Music Thing Workshop Computer card entries from the upstream repository, and M-VAVE FM-1 firmware and fields from The Firmware Hub (see CONTRIBUTING.md, "Entries fetched at build time"). It also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store and metrics.
 
 Builds need `SITE_URL` set to the public base URL the site is deployed to (for example `SITE_URL=https://altstrument.org pnpm build`). It makes canonical, social-image and RSS feed links absolute; the RSS feed refuses to build without it. `pnpm dev` doesn't need it and uses the local server's address.
 
@@ -137,7 +137,7 @@ Each firmware's own code is governed by the license recorded in its entry, not b
 - [Mutable Instruments third-party firmware](https://pichenettes.github.io/mutable-instruments-documentation/third_party_firmware/)
 - [Maxhodges/noise-engineering-firmware-index](https://github.com/Maxhodges/noise-engineering-firmware-index): Noise Engineering alternate firmware
 - [KORG logue SDK unit index](https://korginc.github.io/logue-sdk/unit-index/) and the logue-sdk community: prologue, minilogue xd, NTS-1 and drumlogue units
-- [The FM-1 Firmware Hub](https://thefirmwarehub.com/) and [aroum/fm1-custom-fw](https://github.com/aroum/fm1-custom-fw): M-VAVE FM-1 and SMK-37 firmware
+- [The Firmware Hub](https://thefirmwarehub.com/) and [aroum/fm1-custom-fw](https://github.com/aroum/fm1-custom-fw): M-VAVE FM-1 and SMK-37 firmware. FM-1 entries take its fields where it has them, and firmware with no file here is added from its list ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), fields adapted) at build time
 - [Schwung module catalog](https://github.com/charlesvestal/schwung): Ableton Move modules
 - [Music Thing Modular Workshop Computer](https://github.com/TomWhitwell/Workshop_Computer): program cards, synced at build time (see CONTRIBUTING.md)
 - [themanro/ZoomMultistompZDL](https://github.com/themanro/ZoomMultistompZDL): Zoom MultiStomp tools

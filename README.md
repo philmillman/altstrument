@@ -98,7 +98,7 @@ pnpm build      # validates, then builds the static site
 pnpm preview    # serve the built site
 ```
 
-Building fetches the Music Thing Workshop Computer card entries from the upstream repository, and M-VAVE FM-1 firmware and fields from The Firmware Hub (see CONTRIBUTING.md, "Entries fetched at build time"). It also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store and metrics.
+Building fetches the Music Thing Workshop Computer card entries from the upstream repository, and M-VAVE FM-1 firmware and fields from our daily snapshot of The Firmware Hub's list, on the `firmware-hub` release (see CONTRIBUTING.md, "Entries fetched at build time"). It also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store and metrics.
 
 Builds need `SITE_URL` set to the public base URL the site is deployed to (for example `SITE_URL=https://altstrument.org pnpm build`). It makes canonical, social-image and RSS feed links absolute; the RSS feed refuses to build without it. `pnpm dev` doesn't need it and uses the local server's address.
 

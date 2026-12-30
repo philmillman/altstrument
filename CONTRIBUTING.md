@@ -24,7 +24,7 @@ Some entries are not files in this repository. They are fetched from an upstream
 
 **Music Thing Workshop Computer program cards**, every one of them: the loader reads each card's `info.yaml` from the `releases/` folder of the Workshop_Computer repository and adds one entry per card to the `firmwares` collection, alongside the file-based entries. The only file under `src/content/firmwares/music-thing-workshop-computer/` is the hand-written `program-card-library.yaml`.
 
-**M-VAVE FM-1 firmware from [The Firmware Hub](https://thefirmwarehub.com/)**, as new entries for what has no file here and as the default for many fields of what does: `src/loaders/firmware-hub.ts` reads The Firmware Hub's [`catalog.json`](https://thefirmwarehub.com/kb/#data), which includes each maker's `fmhub.json`.
+**M-VAVE FM-1 firmware from [The Firmware Hub](https://thefirmwarehub.com/)**, as new entries for what has no file here and as the default for many fields of what does: `src/loaders/firmware-hub.ts` reads our daily snapshot of The Firmware Hub's [`catalog.json`](https://thefirmwarehub.com/kb/#catalog), which includes each maker's `fmhub.json`.
 
 - No second entry is added when a file entry has the same repo (also after a rename, by GitHub repo id), links to its page on The Firmware Hub, or has the same name. To replace a synced entry with a researched one, add a file as usual.
 - A repo filed only under another device, such as an SMK-37 firmware with an FM-1 build, does get an FM-1 entry, as on The Firmware Hub.
@@ -32,7 +32,8 @@ Some entries are not files in this repository. They are fetched from an upstream
 - On a file entry, The Firmware Hub's fields are the default on the site: summary, homepage, picture, YouTube video, plus the name and author when the maker set them in `fmhub.json`. Links to a browser player, web editor and cheat sheet are added as `hub_play`, `hub_editor` and `hub_cheat_sheet`; the `hub_` fields are inherited, so never write them in a file. The page says which fields these are and links The Firmware Hub. Everything else is the file's, including the license unless it is `unspecified`. To correct one of these fields, the maker edits `fmhub.json`.
 - A maker's `info.yaml` takes precedence over The Firmware Hub for every field it sets, on file entries and on those added from The Firmware Hub. It is read only when the build sets `IFW_INFO_YAML=1`.
 - A file entry whose `versions` lacks The Firmware Hub's newest release gets a row for it on the site, by the same rules as `pnpm releases:sync`. Once the file lists that release, its own row is used.
-- The Firmware Hub asks for at most one read a day, so the list is cached in `node_modules/.astro/firmware-hub.json` for 24 hours. Delete that file only if you need a fresh read.
+- The Firmware Hub asks for at most one read a day, so builds never request it. `.github/workflows/firmware-hub.yml` reads it once a day, looks up the GitHub repo ids and YouTube titles its entries need, and uploads the result to the `firmware-hub` release as `firmware-hub-v1-<date>.json`. Builds, worktrees and `/discover` download the newest one (no token needed) and keep it in `node_modules/.astro/firmware-hub/`; if they can't, they use the copy they have, or our files alone. A new snapshot reaches the site at its next build.
+- `pnpm hub:snapshot` prints the path of the newest snapshot. `pnpm hub:publish` makes and uploads today's, for when the workflow failed; once today's (UTC) is on the release it does nothing. Don't fetch `catalog.json` any other way.
 - Its list is CC BY 4.0. Keep the credit on the About page and in the README.
 
 For both:

@@ -1,10 +1,10 @@
 /**
  * Build-time content loader for The Firmware Hub's list of M-VAVE FM-1 firmware.
  *
- * Reads https://thefirmwarehub.com/catalog.json, which carries what each maker wrote in
- * their repo's `fmhub.json` plus what The Firmware Hub read from the newest release, and adds a
+ * Reads our daily snapshot of https://thefirmwarehub.com/catalog.json, which carries what
+ * each maker wrote in their repo's `fmhub.json` plus what The Firmware Hub read from the newest release, and adds a
  * `firmwares` entry for every firmware the catalog does not list yet, and The Firmware Hub's
- * version to entries that lack it. Nothing is written to the repo. Format and terms: https://thefirmwarehub.com/kb/#data
+ * version to entries that lack it. Nothing is written to the repo. Format and terms: https://thefirmwarehub.com/kb/#catalog
  *
  * A hand-written entry always wins. A firmware is left out when:
  *   - a file entry on the same device has the same source repo, by URL or by GitHub
@@ -35,40 +35,31 @@
  * Only `firmwares` is read. The Firmware Hub's SMK-37 section has versions and card texts but no
  * names, authors or repos, so there is not enough in it for an entry.
  *
- * Network behaviour:
- *   - The Firmware Hub asks for at most one read a day. The rows used are kept in
- *     node_modules/.astro (which CI and Cloudflare keep between builds) and reused for
- *     24 hours, then revalidated with the ETag.
- *   - One GitHub API call per firmware not matched by URL or a recorded repo id, once
- *     per refresh. GITHUB_TOKEN raises the rate limit.
- *   - ALTSTRUMENT_SKIP_REMOTE=1 uses the cached copy, or adds nothing without one.
- *   - It never fails the build: the hand-written FM-1 entries stand without it. If the
- *     Hub is unreachable the last copy is used, whatever its age.
+ * Network behaviour: this loader requests nothing from The Firmware Hub, GitHub's API or
+ * YouTube. The Firmware Hub asks for at most one read a day, so a daily workflow makes one
+ * snapshot with everything needed here, and every build uses that (see
+ * src/lib/firmware-hub-snapshot.ts). It never fails the build: the hand-written FM-1
+ * entries stand without it.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { readFileSync } from 'node:fs';
 import type { Loader, LoaderContext } from 'astro/loaders';
 import type { DataEntry } from 'astro:content';
 import { parse } from 'yaml';
 import { COMMIT_VERSION, isoDay, listed as hasTag, skippedOnPurpose, versionSpelling } from '../../scripts/lib/releases';
 import { excludedBy } from '../lib/exclusions';
+import { loadHubSnapshot } from '../lib/firmware-hub-snapshot';
 import { repoIdFor } from '../lib/forge-ids';
 import { parseSource } from '../lib/forge-url';
 import { youtubeId } from '../lib/media';
-import { politeFetch } from '../lib/polite-fetch';
 import { fromRegistryId } from '../lib/registry';
 import { slugify } from '../lib/slug';
 import { makeUrlMatcher, type UrlPattern } from '../lib/url-match';
-import { checkDemo, type Demo, httpUrl, isoDate, mapLicense, toSummary } from './workshop-computer';
+import { type Demo, httpUrl, isoDate, mapLicense, toSummary } from './workshop-computer';
 
-const CATALOG_URL = 'https://thefirmwarehub.com/catalog.json';
 const DEVICE = 'm-vave-fm-1';
 const LABEL = 'Firmware Hub';
-// From the repo root: Astro bundles this module elsewhere, so import.meta.url can't find these.
-const CACHE_FILE = `${process.cwd()}/node_modules/.astro/firmware-hub.json`;
+// From the repo root: Astro bundles this module elsewhere, so import.meta.url can't find this.
 const IGNORE_FILE = `${process.cwd()}/.claude/skills/discover/config.yaml`;
-/** Bump when HubRow or the cache's shape changes. */
-const CACHE_VERSION = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const hubPage = (id: string) => `https://thefirmwarehub.com/firmware/${encodeURIComponent(id)}/`;
@@ -111,24 +102,11 @@ interface HubRow {
   ambient: boolean;
 }
 
-/** What GitHub says a repo is now; `gone` when it is deleted or private. */
-type RepoNow = { id: string; name: string } | { gone: true };
-
-interface Cache {
-  version: number;
-  fetchedAt: number;
-  etag?: string;
-  rows: HubRow[];
-  repos: Record<string, RepoNow>;
-  /** oEmbed answers by video URL. */
-  demos: Record<string, Demo>;
-}
-
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v : [v]).map(str).filter((s): s is string => !!s);
 
 /** One catalog.json item, or undefined when it lacks what an entry needs. */
-function toRow(raw: any): HubRow | undefined {
+export function toRow(raw: any): HubRow | undefined {
   const [id, name, author, repo, what] = [raw?.id, raw?.name, raw?.author, raw?.repo, raw?.what].map(str);
   if (!id || !name || !author || !what || !repo || !/^[\w.-]+\/[\w.-]+$/.test(repo)) return undefined;
   // `blocked`: The Firmware Hub does not use this fmhub.json for this firmware.
@@ -161,62 +139,12 @@ function toRow(raw: any): HubRow | undefined {
   };
 }
 
-function readCache(): Cache | undefined {
-  try {
-    const cache = JSON.parse(readFileSync(CACHE_FILE, 'utf8')) as Cache;
-    return cache.version === CACHE_VERSION ? cache : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function writeCache(cache: Cache) {
-  mkdirSync(dirname(CACHE_FILE), { recursive: true });
-  writeFileSync(CACHE_FILE, JSON.stringify(cache));
-}
-
-/** The Firmware Hub's rows, read at most once a day. `fresh` is true when they were just read or revalidated. */
-async function readHub(logger: LoaderContext['logger']): Promise<{ cache: Cache; fresh: boolean } | undefined> {
-  const old = readCache();
-  if (process.env.ALTSTRUMENT_SKIP_REMOTE) return old && { cache: old, fresh: false };
-  if (old && Date.now() - old.fetchedAt < DAY_MS) return { cache: old, fresh: false };
-  try {
-    const res = await politeFetch(CATALOG_URL, {
-      headers: { Accept: 'application/json', ...(old?.etag ? { 'If-None-Match': old.etag } : {}) },
-      timeoutMs: 60_000,
-    });
-    if (res.status === 304 && old) return { cache: { ...old, fetchedAt: Date.now() }, fresh: true };
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const items = ((await res.json()) as { firmwares?: unknown }).firmwares;
-    if (!Array.isArray(items) || !items.length) throw new Error('no firmwares in the response');
-    const rows = items.map(toRow).filter((r): r is HubRow => !!r);
-    if (!rows.length) throw new Error('no usable firmwares in the response; has the format changed?');
-    if (rows.length < items.length) logger.warn(`${LABEL}: ${items.length - rows.length} item(s) without an id, name, author, repo or text`);
-    const cache = { version: CACHE_VERSION, fetchedAt: Date.now(), etag: res.headers.get('etag') ?? undefined, rows, repos: old?.repos ?? {}, demos: old?.demos ?? {} };
-    return { cache, fresh: true };
-  } catch (e) {
-    logger.warn(`${LABEL}: ${CATALOG_URL}: ${(e as Error).message}; ${old ? 'using the last copy' : 'no firmware added'}`);
-    return old && { cache: old, fresh: false };
-  }
-}
-
 /**
  * GitHub repo ids of the entries this loader added, by normalised repo URL. They have no
  * file, so src/data/forge-ids.json doesn't know them; the info.yaml loader needs the id to
  * let their makers claim them.
  */
 export const addedRepoIds = new Map<string, string>();
-
-/** Which repo `owner/repo` is today. GitHub follows renames and transfers. Throws when it can't say. */
-async function lookupRepo(repo: string): Promise<RepoNow> {
-  const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const res = await politeFetch(`https://api.github.com/repos/${repo}`, { headers, timeoutMs: 30_000, robots: false });
-  if (res.status === 404 || res.status === 451) return { gone: true };
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = (await res.json()) as { id: number; full_name: string };
-  return { id: String(json.id), name: json.full_name };
-}
 
 // ---- entry construction ------------------------------------------------------
 
@@ -423,29 +351,22 @@ function listedKeys(store: LoaderContext['store']) {
 }
 
 async function loadHub({ store, logger, parseData, generateDigest }: LoaderContext): Promise<void> {
-  const hub = await readHub(logger);
+  const hub = await loadHubSnapshot(process.cwd(), { warn: (m) => logger.warn(`${LABEL}: ${m}`) });
   if (!hub) return;
-  const { cache, fresh } = hub;
+  const { catalog, repos, demos } = hub.snapshot;
+  const rows = catalog.firmwares.map(toRow).filter((r): r is HubRow => !!r);
+  if (rows.length < catalog.firmwares.length) logger.warn(`${LABEL}: ${catalog.firmwares.length - rows.length} item(s) without an id, name, author, repo or text`);
   const listed = listedKeys(store);
   const isIgnored = ignoredRepos();
-  const repos: Cache['repos'] = {};
   const skipped: string[] = [];
   let already = 0;
   let turnedDown = 0;
   let added = 0;
-  const demos: Cache['demos'] = {};
-  /** oEmbed's answer for a row's YouTube video, asked again at each refresh. */
-  const demoFor = async (row: HubRow): Promise<Demo | undefined> => {
-    if (!row.video || !youtubeId(row.video)) return undefined;
-    const kept = cache.demos[row.video];
-    const demo = (kept && !fresh) || process.env.ALTSTRUMENT_SKIP_REMOTE ? kept : await checkDemo(row.video);
-    if (demo) demos[row.video] = demo;
-    return demo;
-  };
+  const demoOf = (row: HubRow): Demo | undefined => (row.video ? demos[row.video] : undefined);
   /** Hub rows whose repo has entries here. */
   const matched: { row: HubRow; entries: DataEntry[] }[] = [];
 
-  for (const row of cache.rows) {
+  for (const row of rows) {
     const url = repoUrl(row.repo);
     const recorded = repoIdFor(url)?.repoId;
     if (!row.devices.includes(DEVICE)) continue;
@@ -461,19 +382,11 @@ async function loadHub({ store, logger, parseData, generateDigest }: LoaderConte
       continue;
     }
 
-    let now: RepoNow | undefined = cache.repos[row.repo];
-    if ((fresh || !now) && !process.env.ALTSTRUMENT_SKIP_REMOTE) {
-      try {
-        now = await lookupRepo(row.repo);
-      } catch (e) {
-        logger.warn(`${LABEL}: ${row.repo}: ${(e as Error).message}${now ? '; using the last answer' : ''}`);
-      }
-    }
+    const now = repos[row.repo];
     if (!now) {
-      skipped.push(`${row.id}: could not look up ${row.repo}, so it may be listed under another name`);
+      skipped.push(`${row.id}: GitHub gave no answer for ${row.repo}, so it may be listed under another name`);
       continue;
     }
-    repos[row.repo] = now;
     if ('gone' in now) {
       skipped.push(`${row.id}: ${row.repo} is gone or private`);
       continue;
@@ -497,7 +410,7 @@ async function loadHub({ store, logger, parseData, generateDigest }: LoaderConte
       continue;
     }
     try {
-      const entry = await buildEntry(row, now.name, await demoFor(row));
+      const entry = await buildEntry(row, now.name, demoOf(row));
       if ([entry.homepage, entry.generated_from].some((u) => typeof u === 'string' && excludedBy(u))) {
         turnedDown++;
         continue;
@@ -524,7 +437,7 @@ async function loadHub({ store, logger, parseData, generateDigest }: LoaderConte
     const d = entry?.data as any;
     if (!entry || (d.device?.id ?? d.device) !== DEVICE) continue;
     const repo = parseSource(d.source ?? '')?.forge === 'github' ? parseSource(d.source)!.path : row.repo;
-    const applied = applyHub(d, row, repo, await demoFor(row));
+    const applied = applyHub(d, row, repo, demoOf(row));
     // Two projects with one name would be hard to tell apart in the FM-1 list.
     if (applied.name !== d.name && slugify(applied.name) !== slugify(d.name) && listed.names.has(slugify(applied.name))) {
       applied.name = d.name;
@@ -548,9 +461,7 @@ async function loadHub({ store, logger, parseData, generateDigest }: LoaderConte
     }
   }
 
-  // Answers from earlier runs stay until the next refresh, which looks each repo up again.
-  writeCache({ ...cache, repos: fresh ? repos : { ...cache.repos, ...repos }, demos: fresh ? demos : { ...cache.demos, ...demos } });
-  logger.info(`${LABEL}: ${added} added of ${cache.rows.length}, ${filled} filled from it (${newer} with a newer version); ${already} already listed, ${turnedDown} ignored or excluded`);
+  logger.info(`${LABEL}: snapshot of ${hub.day}: ${added} added of ${rows.length}, ${filled} filled from it (${newer} with a newer version); ${already} already listed, ${turnedDown} ignored or excluded`);
   for (const s of skipped) logger.warn(`${LABEL}: skipped ${s}`);
 }
 

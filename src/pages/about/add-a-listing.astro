@@ -31,8 +31,11 @@ listing: none`;
       <h2 id="info-yaml">Describe your project once, in your own repo</h2>
       <p>
         If you write firmware or tools for music hardware, you can add your project here, or take over the facts on a page
-        it already has, by keeping a small file called <code>info.yaml</code> in its repository. It says what the project is, what
+        it already has, by keeping a small file called <code>info.yaml</code> in your own repository. It says what the project is, what
         it runs on and how it installs. Any site that supports the format can read the same file.
+      </p>
+      <p>
+        This way as the author of your project, you can update your metadata in one place and it will naturally update across the web, keeping information about your work accurate and up to date.
       </p>
       <p>
         The format is an open one, kept by the <a href={IFW} rel="noopener">ifw working group</a> rather than by altstrument.
@@ -58,8 +61,8 @@ listing: none`;
       <pre class={pre}>{WRITE}</pre>
       <ul class="list-disc pl-5">
         <li>
-          <code>ifw init</code> fills in what your repository already says. If altstrument lists the project, it can fill gaps from
-          that page, and marks each of those values <code># from altstrument: check</code>.
+          <code>ifw init</code> fills in what your repository already says. If altstrument lists the project, it can also start from
+          that page's values. Check each one, whether it is offered as a default or marked <code># from altstrument: check</code> in the file.
         </li>
         <li>
           Complete any <code>TODO</code> lines, then repeat <code>ifw check</code> until it reports no errors.
@@ -80,11 +83,11 @@ listing: none`;
       <h2 id="next">What happens next</h2>
       <ul class="list-disc pl-5">
         <li>
-          <strong>Your project is already listed.</strong> A maintainer adds your repository to the ones the site reads. From
+          <strong>If your project is already listed:</strong> A maintainer adds your repository to the ones the site reads. From
           then on your facts replace ours, and the page keeps its address.
         </li>
         <li>
-          <strong>Your project is new here.</strong> A maintainer reviews it against
+          <strong>If your project is new here:</strong> A maintainer reviews it against
           the <a href="/about#scope">scope</a> and <a href="/about#policy">policy</a>, and creates its page. This step isn't automatic.
         </li>
       </ul>
@@ -97,7 +100,7 @@ listing: none`;
     <section aria-labelledby="whose">
       <h2 id="whose">What you decide, and what we do</h2>
       <p>
-        <strong>From your file:</strong> name, summary, description, authors, license, homepage, whether it is firmware or a
+        <strong>From your file:</strong> name, summary, description, authors, license (if it's one we list), homepage, whether it is firmware or a
         tool, whether the source is open, the devices it is for, a discussion link, and a YouTube video if the page doesn't have one yet.
         Versions come from your GitHub releases. Anything you leave out keeps the value we have.
       </p>
@@ -110,7 +113,7 @@ listing: none`;
 
     <section aria-labelledby="x-altstrument">
       <h2 id="x-altstrument">Options just for altstrument</h2>
-      <p>These go in an <code>x-altstrument</code> block at the end of the file. All of them are optional.</p>
+      <p>These go in an <code>x-altstrument</code> block at the end of the file. All of them (other than <code>schema:</code>) are optional.</p>
       <pre class={pre}>{BLOCK}</pre>
       <ul class="list-disc pl-5">
         <li><code>featured_video</code>: which item of your <code>media</code> list to embed, counting from 0. Leave it out to use the first video.</li>
@@ -124,7 +127,8 @@ listing: none`;
       <ul class="flex list-disc flex-col gap-2 pl-5">
         <li>
           <strong>Several projects in one repository.</strong> Put an <code>info.yaml</code> in each project's folder, and
-          run <code>ifw init</code> and <code>ifw publish</code> from there. If <code>ifw</code> says there is already an open
+          run <code>ifw init</code> and <code>ifw publish</code> from there. Give each one <code>release_tags</code>, the pattern its
+          release tags follow, so we know which GitHub releases are its own; without it, none are used. If <code>ifw</code> says there is already an open
           issue for the repository, you don't need another: we look at every <code>info.yaml</code> in it.
         </li>
         <li>

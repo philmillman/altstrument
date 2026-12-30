@@ -33,7 +33,7 @@ x-altstrument:
   slug: my-firmware       # preferred page slug, for a new page only
 ```
 
-- **`maturity`** is shown as the author's statement next to altstrument's activity status, never in place of it.
+- **`maturity`** is recorded as the author's statement, separate from altstrument's activity status. Pages don't show it yet.
 - **`featured_video`** picks the embedded video and card thumbnail.
 - **`slug`** names a new page. An entry that already has a page keeps its URL.
 

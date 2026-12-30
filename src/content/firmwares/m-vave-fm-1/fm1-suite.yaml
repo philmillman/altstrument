@@ -1,0 +1,35 @@
+device: m-vave-fm-1
+name: FM-1 suite
+kind: tool
+summary: >-
+  Local web app for the FM-1 that browses and previews firmware, installs it from Chrome or Edge, backs up
+  presets and manages DX7 patches.
+description: >-
+  A Node.js server on your own computer. It lists firmware from The Firmware Hub, previews it in fm1-emu, and
+  downloads each package from its maker's release, accepting it only if the SHA-256 matches the Hub's list. It
+  imports DX7 .syx files, finds duplicates, tags and auditions them and sends 32-voice banks, and backs up
+  what each running firmware can export over USB MIDI. A simulated FM-1 lets you rehearse installs. The author
+  says installing and backing up have only been tested on the simulator, not on a real FM-1.
+status: active
+authors:
+- name: jirisgit
+  url: https://github.com/jirisgit
+source: https://github.com/jirisgit/fm1-manager
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  Vendored updater code from The Firmware Hub and Felucca-WebApp is GPL-3.0-only; the Hub's list is CC BY 4.0.
+  The repository holds no firmware: the app downloads M-VAVE's V15 from m-vave/fm1_open and V16 from M-VAVE's
+  own download server.
+distribution: source-only
+install_notes: >-
+  Needs Node.js 20 or later and Chrome or Edge. Run node server.mjs --open, or Start FM-1 Suite.bat on
+  Windows, and use http://localhost:4316. Keep the official V15 in the library as a way back before installing
+  anything.
+brick_risk: false
+tags: [librarian, flasher, backup, sysex, emulator, desktop]
+versions:
+- version: "main @ 5d7b643"
+  date: 2026-12-29
+  url: https://github.com/jirisgit/fm1-manager/commit/5d7b643111e57a113e928488216f96088babd97d
+  notes: "No tagged releases; this is the latest commit."

@@ -1,0 +1,40 @@
+device: elektron-digitakt
+name: Digitakt MCP
+kind: tool
+summary: >-
+  Local MCP server that lets an AI assistant inspect and change samples, patterns, effects and Song Mode on an
+  Elektron Digitakt over USB MIDI. Tested on the Mk1 with OS 1.51A.
+description: >-
+  Digitakt MCP (package digitakt-mk1-mcp) offers 36 tools over stdio. It previews control changes without sending
+  them, reads local pattern dumps, checks whether a set fits, sends WAV files to a +Drive folder, verifies patterns
+  after writing and writes Song Mode rows into a separate saved project, with a virtual device for rehearsal. The
+  Digitakt keeps the clock, and the server never starts playback or sends MIDI clock. Nothing is flashed. The author
+  marks it as a beta: Digitakt II is unverified and importing offline-built project archives has not been checked
+  with Elektron Transfer. It derives from jamiew's digitakt-digitone-mcp.
+status: active
+authors:
+  - name: antown
+    url: https://github.com/antown
+  - name: jamiew
+    url: https://github.com/jamiew
+source: https://github.com/antown/digitakt-mcp
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is MIT, copyright Jamie Dubs, with a note that the code line began as a fork of a Digitakt II MCP
+  project that has no licence of its own. Separate notices cover the MIT pattern builder and the BSD-2-Clause
+  elk-herd format reference.
+homepage: https://github.com/antown/digitakt-mcp#readme
+distribution: download
+based_on: elektron-tools/digitakt-digitone-mcp
+install_notes: >-
+  Needs Python 3.11 or later and uv. Install the wheel from the release with uv tool install, or run uv sync in a
+  source checkout, then add the digitakt command to an MCP client that runs local stdio servers. Set DIGITAKT_ROOT
+  to a folder for local files. Back up, confirm the active project and stop the sequencer before any write.
+brick_risk: false
+tags: [ai, sample-transfer, sequencer, usb-midi, sysex, python]
+versions:
+  - version: hw-v0.17.0b1
+    date: 2026-12-30
+    url: https://github.com/antown/digitakt-mcp/releases/tag/hw-v0.17.0b1
+    notes: Pre-release (beta) with a wheel and source archive.

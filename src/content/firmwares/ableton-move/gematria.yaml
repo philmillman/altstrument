@@ -1,0 +1,41 @@
+device: ableton-move
+name: Gematria
+summary: >-
+  Schwung audio effect with a tempo-locked echo, a three-mode reverb and a filter, plus a four-slot modulation
+  matrix. The README says the reverb is still being revised.
+description: >-
+  Gematria runs the input through one path of filter, echo, a varispeed platter stage, reverb, a single-knob
+  low-pass and high-pass sweep and a limiter, then blends the result with the dry signal. The echo locks to the
+  host tempo, has thirteen voices and can walk patterns across the bar, and the reverb offers Room, Plate and Hall.
+  Four matrix slots route two LFOs, a sample and hold or an envelope follower to parameters. The README lists open
+  items: the reverb level rebalance is not confirmed on hardware, nine knobs declared in the manifest, among them
+  the matrix depths and the output trim, have no effect in the engine, and parameter locks are untested on
+  hardware. The repository has a PDF manual and tests for the C engine.
+status: active
+authors:
+  - name: elliotmross-max
+    url: https://github.com/elliotmross-max
+source: https://github.com/elliotmross-max/gematria
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text with the copyright holder given as Moongriffin. Schwung's plugin API headers
+  (MIT) are vendored unchanged under vendor/schwung.
+homepage: https://elliotmross-max.github.io/gematria/
+distribution: download
+requires_stock: Schwung installed on the Move
+install_notes: >-
+  Needs Schwung. Take gematria-module.tar.gz from the latest release, or build in Docker with build.sh and run
+  scripts/install.sh. Restart the Move, then add Gematria to a Signal Chain slot; a module that is installed but
+  not placed in a slot gets no audio. The repository's release.json still points at v0.5.0.
+brick_risk: false
+tags: [effect, delay, reverb, filter]
+image:
+  url: https://raw.githubusercontent.com/elliotmross-max/gematria/main/docs/img/chain.png
+  alt: Signal chain diagram running from filter to echo, reverb and dry/wet mix, with a four-slot modulation matrix feeding the first three.
+  credit: elliotmross-max
+  source_url: https://github.com/elliotmross-max/gematria
+versions:
+  - version: v0.7.0
+    date: 2026-12-24
+    url: https://github.com/elliotmross-max/gematria/releases/tag/v0.7.0

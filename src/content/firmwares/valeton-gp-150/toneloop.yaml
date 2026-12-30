@@ -1,0 +1,41 @@
+device: valeton-gp-150
+kind: tool
+name: ToneLoop
+summary: >-
+  Android app that uses a phone as an external effects processor for a GP-150 running OpenGP150, passing the signal
+  through the TONE3000 plug-in over USB at 48 kHz.
+description: >-
+  The pedal's USB FX Loop sends the guitar signal to the phone, the TONE3000 editor processes it, and the result goes
+  back to the pedal, with no computer involved. The app carries nine factory presets and offers input and output channel
+  choice, a 1, 2 or 3 ms USB buffer, automatic level normalisation and background playback. It needs OpenGP150 on the
+  pedal and an ARM64 phone with Android 10 or later and USB host support. MIDI control is disabled in this beta.
+status: active
+authors:
+- name: ivanfedosiuk
+  url: https://github.com/ivanfedosiuk
+source: https://github.com/ivanfedosiuk/ToneLoop
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  The LICENSE is the GNU AGPL version 3 text, with no "or later" statement. The build reuses the compiled plug-in and
+  Android runtime from the aap-juce-tone3000 v0.10.0 APK, which the build script downloads; TONE3000 and AAP core are
+  MIT, with their texts in the licenses folder.
+distribution: download
+requires_stock: GP-150 running the OpenGP150 replacement firmware with USB FX Loop enabled
+install_notes: >-
+  Install the APK from the release on the phone, enable USB FX Loop on the pedal and connect the two with a data cable
+  over USB OTG. It uses the same Android package ID as the upstream AAP port, so a copy signed by someone else cannot be
+  updated in place. Nothing is written to the pedal.
+brick_risk: false
+tags: [android, effects, usb-audio, guitar, plug-in]
+image:
+  url: https://raw.githubusercontent.com/ivanfedosiuk/ToneLoop/main/icon.png
+  alt: ToneLoop app icon, a yellow guitar pick outline with a waveform across it on a black rounded square
+  credit: ivanfedosiuk
+  source_url: https://github.com/ivanfedosiuk/ToneLoop
+  first_party: true
+versions:
+- version: beta-0.1
+  date: 2026-12-30
+  url: https://github.com/ivanfedosiuk/ToneLoop/releases/tag/beta-0.1
+  notes: First public beta, a pre-release with an ARM64 APK.

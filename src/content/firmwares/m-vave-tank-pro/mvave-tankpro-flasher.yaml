@@ -1,0 +1,33 @@
+device: m-vave-tank-pro
+name: M-VAVE Tank Pro Flasher
+kind: tool
+summary: >-
+  Command-line and browser tools that back up the Tank Pro's 8 MiB flash, build and write firmware packages,
+  restore stock V40 from your own files and recover a unit that will not start.
+description: >-
+  Works over direct USB-C in the chip's ROM boot mode on Windows, macOS and Linux, through a Pico Transporter
+  board, or over WebMIDI on a pedal already running custom firmware that supports updates. It does not ship
+  any application firmware or stock files: packages are built on your computer from your own V40 update file
+  or your own pedal. The writers refuse to change the bootloader and stop below the factory calibration area.
+  The repository includes the source of its small flash helper and host tests; the README reports no test on a
+  pedal.
+status: active
+authors:
+- name: wangpy
+  url: https://github.com/wangpy
+source: https://github.com/wangpy/mvave-tankpro-flasher
+source_status: open
+license: MPL-2.0
+distribution: source-only
+requires_stock: V40
+install_notes: >-
+  Update the pedal to M-VAVE's V40 first and take a full backup with tools/tankpro_flash.py. ROM boot mode is
+  reached by holding HOME and SAVE (or FS1 and FS4) while powering on. Follow docs/TANKPRO_FLASHING.md;
+  restore with the backup.
+brick_risk: false
+tags: [flasher, backup, web, usb-midi]
+versions:
+- version: "main @ a21c92a"
+  date: 2026-12-29
+  url: https://github.com/wangpy/mvave-tankpro-flasher/commit/a21c92a4b362f56ba2e08ad95fd4e5a284414794
+  notes: "No tagged releases; this is the latest commit."

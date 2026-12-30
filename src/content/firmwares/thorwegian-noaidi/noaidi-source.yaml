@@ -2,7 +2,7 @@ device: thorwegian-noaidi
 name: Noaidi (official source)
 summary: The maker's published ESP-IDF firmware, FPGA gateware and build tooling for the Noaidi synth.
 description: >-
-  The repository holds the ESP-IDF firmware in app/ (MIDI input over DIN, USB and BLE, voice allocation, the sound engine, TOML preset storage and a serial console) and the SystemVerilog gateware in rtl/, including the control-signal processor that computes envelopes, LFOs, pitch and cutoff for 256 time-multiplexed partials.
+  The repository holds the ESP-IDF firmware in app/ (MIDI input over DIN, USB and BLE, voice allocation, a USB sound card, the sound engine, TOML preset storage and a serial console) and the SystemVerilog gateware in rtl/, including the control-signal processor that computes envelopes, LFOs, pitch and cutoff for 256 time-multiplexed partials.
   A Makefile drives the Verilator simulation, FPGA bitstream build and flashing, and the firmware build and flash. docs/ covers the architecture, memory map and MIDI mapping. The board design lives in the separate noaidi-fpga-synth-kicad repository. The repository has no release builds, so the firmware and bitstream are built from source.
 status: announced
 authors:
@@ -19,6 +19,11 @@ install_notes: >-
 brick_risk: false
 tags: [official, open-source, open-hardware, fpga, esp32-s3, virtual-analog, polyphonic, midi, synth-engine]
 versions:
+  - version: "main @ 7d35883"
+    date: 2026-12-30
+    url: https://github.com/Thorwegian/noaidi-fpga-synth/commit/7d358836017b8dc0643fbee82c5b0852040b3b65
+    notes: >-
+      Adds Poly, Legato and Mono play modes with glide, and makes the USB sound card work in a DAW, playing computer audio and recording the synth.
   - version: "main @ ea02771"
     date: 2026-12-28
     url: https://github.com/Thorwegian/noaidi-fpga-synth/commit/ea02771e9b10a3b2c092f984a3e325b73c471017

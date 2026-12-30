@@ -21,6 +21,11 @@
  * report for a curator: nothing is listed on the site from it (yet). It moves to
  * `repos` once an entry points at it. Repos in src/data/exclusions.yaml are dropped.
  *
+ * One repo can hold several projects, so each repo's info.yaml paths are recorded too, and
+ * a new one is a change to report. The loader doesn't use them: it reads every info.yaml in
+ * a listed repo. They come from the repo's file list, which also shows that a repo named by
+ * a topic or an issue has a file at all; one without is not added.
+ *
  * A search that fails, or code search finding nothing while repos are already listed,
  * never removes anything: what the other sources found is still saved, the problem is
  * reported, and the exit code is 1.
@@ -49,6 +54,8 @@ export interface InfoYamlRepo {
   repoId: string;
   /** Branch or tag to read instead of the default branch. Only for testing a branch before it is merged. */
   ref?: string;
+  /** Its info.yaml files when last looked at. GitHub only. */
+  paths?: string[];
   /** How it was found. */
   via: string[];
 }
@@ -56,7 +63,7 @@ export interface InfoYamlRepo {
 export interface InfoYamlRepos {
   repos: InfoYamlRepo[];
   /** Repos with info.yaml files that no entry here points at. */
-  unmatched: { url: string; via: string[] }[];
+  unmatched: { url: string; paths?: string[]; via: string[] }[];
 }
 
 const args = process.argv.slice(2);
@@ -141,6 +148,34 @@ function publishIssues(): { url: string; number: number }[] {
   });
 }
 
+/** An info.yaml outside dot-directories, which the spec's walk skips (§4.1). No backticks or control characters: paths go into a PR body. */
+const isInfoFile = (path: string) => /(^|\/)info\.ya?ml$/.test(path) && !/(^|\/)\.[^/]*\//.test(path) && !/[`\p{Cc}]/u.test(path);
+
+/**
+ * The info.yaml paths in a GitHub repo, none when it is gone or empty, or undefined when
+ * they could not be read (reported) or the repo is on another forge.
+ */
+function infoPaths(url: string, repoId?: string, ref?: string, before: string[] = []): string[] | undefined {
+  const source = parseSource(url);
+  if (source?.forge !== 'github') return undefined;
+  const repo = repoId ? `repositories/${repoId}` : `repos/${source.path}`;
+  const [listed] = attempt<string[]>(`Listing the files of ${url}`, () => {
+    try {
+      const tree = ghJson<{ truncated: boolean; tree: { path: string; type: string }[] }>([
+        'api', `${repo}/git/trees/${encodeURIComponent(ref ?? 'HEAD')}?recursive=1`,
+      ]);
+      const paths = tree.tree.filter((t) => t.type === 'blob' && isInfoFile(t.path)).map((t) => t.path);
+      // GitHub cuts the list off in a very large repo, so keep what was seen before.
+      return [[...new Set([...paths, ...(tree.truncated ? before : [])])].sort()];
+    } catch (error) {
+      // 404: deleted, private or never there. 409: no commits yet. 451: taken down.
+      if (/HTTP (404|409|451)/.test((error as { stderr?: string }).stderr ?? '')) return [[]];
+      throw error;
+    }
+  });
+  return listed;
+}
+
 const ids = JSON.parse(readFileSync(IDS_FILE, 'utf8')) as Record<string, { forge: string; repoId: string }>;
 const current = JSON.parse(readFileSync(FILE, 'utf8')) as InfoYamlRepos;
 
@@ -190,10 +225,12 @@ const repos = new Map(current.repos.map((r) => [r.url, r]));
 const unmatched = new Map(current.unmatched.map((u) => [u.url, u]));
 const changes: string[] = [];
 /** The same changes for --report, by what a maintainer has to do about them. */
-const report = { read: [] as string[], unmatched: [] as string[], dropped: [] as string[] };
-const describe = (url: string, via: string[]) => {
+const report = { read: [] as string[], more: [] as string[], unmatched: [] as string[], dropped: [] as string[] };
+const describe = (url: string, via: string[], paths: string[] = []) => {
   const issues = askedIn.get(url)?.map((n) => `#${n}`).join(', ');
-  return `- ${url} (${via.join(', ')}${issues ? `: ${issues}` : ''})`;
+  const shown = paths.slice(0, 20).map((p) => `\n  - \`${p}\``);
+  if (paths.length > shown.length) shown.push(`\n  - and ${paths.length - shown.length} more`);
+  return `- ${url} (${via.join(', ')}${issues ? `: ${issues}` : ''})${shown.join('')}`;
 };
 for (const list of [repos, unmatched]) {
   for (const url of [...list.keys()]) {
@@ -203,27 +240,51 @@ for (const list of [repos, unmatched]) {
     report.dropped.push(`- ${url}`);
   }
 }
+// A listed repo is looked at even when no search returned it this time.
+for (const url of repos.keys()) if (!added && !found.has(url)) found.set(url, new Set());
 for (const [url, via] of found) {
   const rec = ids[url];
+  const known = repos.get(url) ?? unmatched.get(url);
+  const isAdded = added !== undefined && url === keyOf(added);
+  const ref = isAdded ? option('--ref') : repos.get(url)?.ref;
+  const listed = infoPaths(url, rec?.repoId, ref, known?.paths);
+  // Not added on a failed or empty listing; one already here is never removed for it.
+  if (!known && parseSource(url)?.forge === 'github' && !listed?.length) {
+    if (listed) {
+      console.log(`skipped: ${url} (${[...via].join(', ')}) has no info.yaml`);
+      if (isAdded) problems.push(`${url} was not added: it has no info.yaml${ref ? ` on ${ref}` : ''}`);
+    }
+    continue;
+  }
+  const paths = listed ?? known?.paths;
+  const fresh = (paths ?? []).filter((p) => !known?.paths?.includes(p));
   if (!rec) {
     const before = unmatched.get(url);
     const merged = [...new Set([...(before?.via ?? []), ...via])].sort();
     if (!before) {
       changes.push(`unmatched: ${url} (${merged.join(', ')})`);
-      report.unmatched.push(describe(url, merged));
+      report.unmatched.push(describe(url, merged, fresh));
+    } else if (fresh.length) {
+      changes.push(`more: ${url} ${fresh.join(', ')}`);
+      report.unmatched.push(describe(url, merged, fresh));
     }
-    unmatched.set(url, { url, via: merged });
+    unmatched.set(url, { url, ...(paths ? { paths } : {}), via: merged });
     continue;
   }
   unmatched.delete(url);
   const before = repos.get(url);
   const merged = [...new Set([...(before?.via ?? []), ...via])].sort();
-  const ref = added && url === parseSource(added)?.key ? option('--ref') : before?.ref;
   if (!before) {
     changes.push(`new: ${url} (${merged.join(', ')})`);
-    report.read.push(describe(url, merged));
-  } else if (ref !== before.ref) changes.push(`ref: ${url} ${before.ref ?? '(default)'} -> ${ref ?? '(default)'}`);
-  repos.set(url, { url, forge: rec.forge, repoId: rec.repoId, ...(ref ? { ref } : {}), via: merged });
+    report.read.push(describe(url, merged, fresh));
+  } else {
+    if (ref !== before.ref) changes.push(`ref: ${url} ${before.ref ?? '(default)'} -> ${ref ?? '(default)'}`);
+    if (fresh.length) {
+      changes.push(`more: ${url} ${fresh.join(', ')}`);
+      report.more.push(describe(url, merged, fresh));
+    }
+  }
+  repos.set(url, { url, forge: rec.forge, repoId: rec.repoId, ...(ref ? { ref } : {}), ...(paths ? { paths } : {}), via: merged });
 }
 
 const next: InfoYamlRepos = {
@@ -232,7 +293,7 @@ const next: InfoYamlRepos = {
 };
 console.log(changes.length ? changes.join('\n') : 'no changes');
 console.log(`${next.repos.length} repo(s) with info.yaml to read, ${next.unmatched.length} unmatched`);
-// A repo found in one more way is not worth a commit on its own.
+// A repo found in one more way, or a file that is gone, is not worth a commit on its own.
 if (flag('--write') && changes.length) writeFileSync(FILE, `${JSON.stringify(next, null, 2)}\n`);
 else if (changes.length) console.log('(dry run: pass --write to save)');
 
@@ -244,6 +305,11 @@ if (reportFile) {
       'Now read by the site',
       "These repos hold an ifw `info.yaml` and have an entry here. Once this is merged, the next build takes the author's facts from it. The build log says which entries were claimed.",
       report.read,
+    ),
+    ...section(
+      'New files in repos already read',
+      'The site already reads these repos, so an entry here whose `source` points at one of these projects takes its facts from the next build on. Check that each project has an entry; if not, review it and add one, or leave it. Merging only records the files as seen.',
+      report.more,
     ),
     ...section(
       'Need an entry first',

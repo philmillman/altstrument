@@ -11,7 +11,9 @@ Wrote the firmware yourself? You don't need to add YAML here. Keep an `info.yaml
 1. Create `src/content/devices/<slug>.yaml`.
 2. The slug is lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), built as `manufacturer-device`, for example `elektron-digitakt`.
 3. Fill in the template below. A device with no firmware entries needs a `notes` value explaining why.
-4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://github.com/ifw-working-group/ifw-core/tree/main/registry) has no record of it. `pnpm exec ifw hardware <name>` searches the registry. `pnpm validate` always uses the copy in the pinned `instrument-firmware` package, not lists you installed with `ifw hardware update`.
+4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://github.com/ifw-working-group/ifw-core/tree/main/registry) has no record of it. `pnpm ifw hardware <name>` searches the registry, in the same lists the site uses.
+
+The registry is ifw's, and this repository keeps no copy of it. `pnpm validate`, and so `pnpm build`, first runs `ifw hardware update` to get the newest lists into `node_modules/.cache/ifw/`; when it can't, the site uses the last download or the copy in the `instrument-firmware` package, whichever is newer. A new release of the lists never fails a build. When one adds or renames a device that `registry-map.yaml` has a row for, `pnpm validate` ends with the rows to tidy, and the site already uses the new record.
 
 ## Adding a firmware
 
@@ -41,7 +43,7 @@ Hand-written entries can also take facts from their author. When the repository 
   - A request for another project in a repository that is already listed changes nothing in the list, so it brings no pull request. Its `ifw publish:` issue is the only notice: write the project's entry from there.
   - The run fails when a search fails or finds nothing at all. It never removes a repository because of that; rerun it from the Actions tab.
 - An author's later edits need no pull request, but they only show after the next build, and only a push to `main` starts one.
-- Device names in an author's file are looked up in the pinned `instrument-firmware` package's hardware lists. Those lists are now released more often than the package, so an author can name a device the build doesn't know yet. The device is then left out, and moving to a newer `instrument-firmware` fixes it once that carries the device.
+- Device names in an author's file are looked up in the newest ifw hardware lists, so a device added there is recognised from the next build, without a change here.
 - The build log says which entries were claimed, why a file wasn't used, and how many of its values weren't. The reasons for those are in the entry's `ifw` field (`dropped` and `unused`) in `/api/devices/<id>.json`.
 - To correct an author's fact, ask the author to change their `info.yaml`; editing the entry here has no effect on a field they state.
 - `IFW_INFO_YAML=0` builds with the hand-written facts only.

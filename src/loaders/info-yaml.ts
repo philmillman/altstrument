@@ -28,6 +28,7 @@ import type { Loader, LoaderContext } from 'astro/loaders';
 import { computeId, globMatch, ingest, parseInfo } from 'instrument-firmware/core';
 import { applyAuthorFacts, matchEntries, type Candidate, type FoundEntry, type Problem } from '../lib/ifw-ingest';
 import { repoIdFor } from '../lib/forge-ids';
+import { hardwareLists } from '../lib/registry';
 import { politeFetch } from '../lib/polite-fetch';
 import repoList from '../data/info-yaml-repos.json';
 
@@ -167,7 +168,7 @@ function ingestRepo(repoId: string, inputs: RepoInputs) {
               releases: inputs.releases,
               entries: dirs.length,
             },
-            { files: (path: string) => all.has(`${prefix}${path}`.replace(/\/$/, '')) },
+            { hardware: hardwareLists(), files: (path: string) => all.has(`${prefix}${path}`.replace(/\/$/, '')) },
           )
         : undefined;
     const pinned = (result?.entry as any)?.id ?? result?.optedOut?.id;

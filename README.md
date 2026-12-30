@@ -95,6 +95,7 @@ scripts/
   build-icons.ts              rasterizes the favicon (`pnpm icons`)
   metrics/                    GitHub metrics fetch, publish, report and based_on proposals
   ifw/sync.ts                 `pnpm ifw:sync`: finds repos with an ifw `info.yaml`
+  ifw/hardware.ts             gets the newest ifw hardware lists; run by validate.ts
   releases/sync.ts            `pnpm releases:sync`: adds new GitHub releases to the entries a branch changes
 plugin/                       schema of the `x-altstrument` block, and notes on the ifw plugin and seeds
 .github/
@@ -119,7 +120,7 @@ pnpm build      # validates, then builds the static site
 pnpm preview    # serve the built site
 ```
 
-Building fetches the Music Thing Workshop Computer card entries from the upstream repository (see CONTRIBUTING.md, "Entries fetched at build time"), and the `info.yaml` files of the repositories in `src/data/info-yaml-repos.json`; set `IFW_INFO_YAML=0` to leave those out. It also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store and metrics.
+Building fetches the Music Thing Workshop Computer card entries from the upstream repository (see CONTRIBUTING.md, "Entries fetched at build time"), and the `info.yaml` files of the repositories in `src/data/info-yaml-repos.json`; set `IFW_INFO_YAML=0` to leave those out. `pnpm validate` and `pnpm build` get the newest ifw hardware lists with `ifw hardware update`, into `node_modules/.cache/ifw/`. Building also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store, metrics and hardware lists.
 
 Builds need `SITE_URL` set to the public base URL the site is deployed to (for example `SITE_URL=https://altstrument.org pnpm build`). It makes canonical, social-image and RSS feed links absolute; the RSS feed refuses to build without it. `pnpm dev` doesn't need it and uses the local server's address.
 

@@ -53,6 +53,8 @@ Never written by the author, and not in this schema (spec §3.3):
 
 `ifw publish altstrument` opens an issue on philmillman/altstrument through the author's own `gh` login. The issue is a pointer ("come look now"): altstrument reads the `info.yaml` from the repo itself, which is what shows the listing comes from the project.
 
+Since `ifw` 0.3.0 an author can send one request per entry, so each project in a monorepo gets its own issue; older versions refused a second one for the same repository. The issue gives the entry's id even when the file doesn't pin one.
+
 ## Seeds
 
 `ifw init --for altstrument` fetches a seed so an author's first `info.yaml` starts from what altstrument already shows on the entry's page:

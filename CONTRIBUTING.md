@@ -11,7 +11,7 @@ Wrote the firmware yourself? You don't need to add YAML here. Keep an `info.yaml
 1. Create `src/content/devices/<slug>.yaml`.
 2. The slug is lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), built as `manufacturer-device`, for example `elektron-digitakt`.
 3. Fill in the template below. A device with no firmware entries needs a `notes` value explaining why.
-4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://github.com/ifw-working-group/ifw-core/tree/main/registry) has no record of it. `pnpm exec ifw hardware <name>` searches the registry.
+4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://github.com/ifw-working-group/ifw-core/tree/main/registry) has no record of it. `pnpm exec ifw hardware <name>` searches the registry. `pnpm validate` always uses the copy in the pinned `instrument-firmware` package, not lists you installed with `ifw hardware update`.
 
 ## Adding a firmware
 
@@ -38,9 +38,11 @@ Hand-written entries can also take facts from their author. When the repository 
   - Repositories under "Now read by the site" have an entry here. Merge to start reading them.
   - Repositories under "Need an entry first" have none, and merging lists nothing. Review the project and write its entry as usual, in this pull request or another; a pull request that touches an entry also records its repo id. The next run after it is merged then moves the repository to the ones that are read.
   - The workflow leaves the pull request alone once someone else has committed to it, and doesn't reopen one you closed until the list changes again. To refuse a project for good, add it to `src/data/exclusions.yaml`.
+  - A request for another project in a repository that is already listed changes nothing in the list, so it brings no pull request. Its `ifw publish:` issue is the only notice: write the project's entry from there.
   - The run fails when a search fails or finds nothing at all. It never removes a repository because of that; rerun it from the Actions tab.
 - An author's later edits need no pull request, but they only show after the next build, and only a push to `main` starts one.
-- The build log says which entries were claimed, and why a file or a value wasn't used.
+- Device names in an author's file are looked up in the pinned `instrument-firmware` package's hardware lists. Those lists are now released more often than the package, so an author can name a device the build doesn't know yet. The device is then left out, and moving to a newer `instrument-firmware` fixes it once that carries the device.
+- The build log says which entries were claimed, why a file wasn't used, and how many of its values weren't. The reasons for those are in the entry's `ifw` field (`dropped` and `unused`) in `/api/devices/<id>.json`.
 - To correct an author's fact, ask the author to change their `info.yaml`; editing the entry here has no effect on a field they state.
 - `IFW_INFO_YAML=0` builds with the hand-written facts only.
 

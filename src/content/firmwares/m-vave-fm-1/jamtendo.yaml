@@ -1,0 +1,47 @@
+device: m-vave-fm-1
+name: Jamtendo
+summary: >-
+  NES player for the FM-1 that keeps several cartridges in flash, loaded from a
+  browser, and turns a game's music into a loop to play along with on the keys.
+description: >-
+  Called FM-1 NES web player until December 2026. It began as a copy of FM-1 NES that loaded one ROM into RAM, and now ships its own firmware built on felucca-bsp
+  with the PeakRacing NES core. The web page takes .nes or .zip files, previews them in a browser emulator and
+  syncs them to the unit over USB MIDI, where they stay after power-off. REC captures a stretch of game audio
+  and loops it, with a slower tempo that keeps the pitch, separate voices and waveforms, and lit keys to follow.
+  The page installs the firmware and puts stock V15 back, and a release named latest carries the .fwsc. No
+  commercial ROM is included. The manual and page are in Traditional Chinese, English and Japanese.
+status: active
+authors:
+- name: hwdayan
+  url: https://github.com/hwdayan
+source: https://github.com/hwdayan/jamtendo
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  The fm1-nes/ folder inherited from Keitark's project has an Apache-2.0 licence file and lists GPL-3.0 and MIT
+  components (THIRD_PARTY.md). The page footer credits felucca-bsp (MPL-2.0) and PeakRacing/nes (Apache-2.0).
+  There is no licence file at the repository root or in the new fm1-nes-multi/ folder.
+homepage: https://hwdayan.github.io/jamtendo/
+based_on: m-vave-fm-1/fm1-nes
+distribution: browser-installer
+install_notes: >-
+  Open the hosted page in desktop or Android Chrome with the FM-1 on USB and use the one-click install, or take
+  the .fwsc from the release named latest. The same page restores M-VAVE's V15. Back up the unit first; the page
+  also links M-Flasher for rescue.
+brick_risk: false
+tags: [emulator, game, fork, web]
+versions:
+- version: "main @ 32f774c"
+  date: 2026-12-31
+  url: https://github.com/hwdayan/jamtendo/commit/32f774c309a57de132c30c2902eb7d214f65f11c
+  notes: "Adds the project's own demo cartridges, Submarine and Fruit Pinball, pairs the latter with Gruniozerca and tidies the page's demo switcher."
+- version: "main @ 6a371cb"
+  date: 2026-12-30
+  url: https://github.com/hwdayan/jamtendo/commit/6a371cbb3bdf76a31cc4e14b4c868f99a00e89aa
+  notes: >-
+    Rebuilt as Jamtendo: several games stored in flash, a JAM page that loops and slows the game music, a
+    one-click web installer with a return to V15 and a redesigned page.
+- version: main @ afeceb7
+  date: 2026-12-29
+  url: https://github.com/hwdayan/jamtendo/commit/afeceb7
+  notes: No tagged releases; this is the latest commit.

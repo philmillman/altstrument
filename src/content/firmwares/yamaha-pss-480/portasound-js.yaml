@@ -1,10 +1,13 @@
 device: yamaha-pss-480
+also_devices: [yamaha-pss-270]
 name: PortaSound JS
 kind: tool
 summary: Browser SysEx editor for the Yamaha PSS-480, with sliders for its two-operator FM voice. The author says it also handles the PSS-580, 680 and 780 and the PortaTone DSR-1000 and DSR-2000. It talks to the keyboard over Web MIDI.
 description: >-
   Rights warning: the repository holds Yamaha product photographs, a screenshot of a Yamaha SysEx specification, a PortaSound logo
-  two DSR-2000 voice dumps and demo MIDI files of existing songs, none of which comes with a stated licence.
+  two DSR-2000 voice dumps demo MIDI files of existing songs and MIDI files of the keyboards' own demo songs extracted from Yamaha's ROMs, none of which comes with a stated licence.
+
+  Commits of 2026-12-30 add editor layouts and factory preset banks for the PSS-140 and PSS-170/270, which use Yamaha OPLL family chips.
 
   The app, written in React, shows the FM voice parameters as sliders and buttons, with algorithm drawings, and sends parameter messages to
   the keyboard as they change. A separate DSR-2000 page and a test bench are included. A built-in software synth compiled to WebAssembly plays the voices in the browser, with an on-screen keyboard and demo songs. The README lists the supported models and the browsers with
@@ -25,6 +28,16 @@ install_notes: >-
 brick_risk: false
 tags: [editor, web-midi, sysex, midi, presets, fm, web]
 versions:
+  - version: "master @ 698a6f1"
+    date: 2026-12-31
+    url: https://github.com/mmontag/portasound-js/commit/698a6f1cae92f3e3eadfd7dd9f4e1487f9e49ba5
+    notes: >-
+      Improves the layout on narrow screens, adds demo songs with rhythm tracks and applies the chosen voice to their melody. Demo songs extracted from the keyboards' ROMs are in the repository but hidden from the song list.
+  - version: "master @ d958d5b"
+    date: 2026-12-30
+    url: https://github.com/mmontag/portasound-js/commit/d958d5bfb4349f101e0ea4adaf6bfd9d474bf318
+    notes: >-
+      Adds PSS-140 and PSS-170/270 editor layouts and preset banks on an OPLL engine, portamento, a shared chorus section and preset stepping.
   - version: master @ 1369072
     date: 2026-12-22
     url: https://github.com/mmontag/portasound-js/commit/13690722146c006eee5fd1c15cdb08904cf2849f

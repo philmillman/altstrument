@@ -1,13 +1,19 @@
 device: akai-mpc-live
+also_devices: [akai-force]
 name: steMPC
-summary: Insert-effect plug-in for Gen2 standalone MPCs that splits samples in the project's pool into up to six stems on the device with downloadable open source models.
+summary: >-
+  Insert-effect plug-in for standalone MPCs that splits samples in the project's pool into up to six stems on
+  the device with downloadable open source models.
 description: >-
-  steMPC runs stem separation on the MPC itself. It is loaded as an insert effect with two tabs: SPLIT picks a sample from
-  the project's pool, previews it and adds the finished stems back to the pool and to a Samples/steMPC folder, and MODELS
-  downloads, selects and removes BS-RoFormer family models from Hugging Face for instruments, vocals or clean-up jobs such
-  as de-reverb and noise removal. The work is done by a background service and engine outside the MPC application, with a
-  controller script that adds the files to the pool. It takes WAV files up to six minutes, and playback stops during a
-  split. The README says it is Gen2 only, tested on an MPC Live III with MPC OS 3.11; a Gen1 port has not run on hardware.
+  steMPC runs stem separation on the MPC itself. It is loaded as an insert effect with two tabs: SPLIT picks a
+  sample from the project's pool, previews it and adds the finished stems back to the pool and to a
+  Samples/steMPC folder, and MODELS downloads, selects and removes BS-RoFormer family models from Hugging Face
+  for instruments, vocals or clean-up jobs such as de-reverb and noise removal. Stems can be merged, and samples
+  removed from the pool. The work is done by a background service and engine outside the MPC application, with a
+  controller script that adds the files to the pool. Playback stops during a split. It is tested on an MPC Live
+  III and, since 0.3.0, an MPC One+, with MPC OS 3.11. Gen1 units (One, One+, Live, Live II, X, Key and Force)
+  use an engine of their own with smaller models, are much slower at about 3 minutes for a 15-second sample with
+  six stems, and only the One+ has been tried.
 status: active
 authors:
   - name: jhirn
@@ -19,12 +25,14 @@ license_notes: >-
   The LICENSE file is MIT, copyright the stempc contributors. The models are not part of the project: they are downloaded
   from Hugging Face, and the manual lists several as non-commercial or with no stated licence.
 distribution: download
-requires_stock: MPC OS 3.11 on a Gen2 (64-bit) MPC, with Enable Enhancements, External Plugin Support and Unverified Controller Scripts switched on
+requires_stock: MPC OS 3.11, with Enable Enhancements, External Plugin Support and Unverified Controller Scripts switched on
 install_notes: >-
-  Back up the MPC first. In Preferences, Enhancements turn on the three settings, then power the MPC off and on. Install
-  from the Open MPC catalog, or copy the jhirn - VST - steMPC folder from the release's portable directory into VST2
-  Plugins on the internal drive and restart. Add steMPC as an insert effect, download a model under MODELS (the default
-  is 350 MB) and restart once more so it can reach the sample pool. Remove it with the Plugin Manager.
+  Back up the MPC first. In Preferences, Enhancements turn on the three settings, then power the MPC off and on.
+  Install from the Open MPC catalog, or copy the jhirn - VST - steMPC folder from the release's portable
+  directory into VST2 Plugins on the internal drive and restart. Gen1 MPCs need the armv7 zip and Gen2 the
+  aarch64 zip. Add steMPC as an insert effect, download a model under MODELS (the default is 350 MB; Gen1
+  converts it and needs more free space meanwhile) and restart once more so it can reach the sample pool. Remove
+  it with the Plugin Manager.
 brick_risk: false
 tags: [plug-in, sampler, sample-management, open-source]
 image:
@@ -34,6 +42,12 @@ image:
   source_url: https://github.com/jhirn/steMPC#readme
   first_party: true
 versions:
+  - version: v0.3.0
+    date: 2026-12-30
+    url: https://github.com/jhirn/steMPC/releases/tag/v0.3.0
+    notes: >-
+      Adds Gen1 MPC support through a new engine, much slower than on Gen2 and tested only on an MPC One+, plus stem
+      merging and removing samples from the pool.
   - version: v0.2.0
     date: 2026-12-29
     url: https://github.com/jhirn/steMPC/releases/tag/v0.2.0

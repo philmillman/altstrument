@@ -1,0 +1,47 @@
+device: behringer-deq2496
+name: deqonstruct0r
+kind: firmware
+summary: >-
+  Adds loudness and true-peak meters, a true-peak limiter, a bass filter for the compressor's detector and mid/side EQ to
+  Behringer's firmware 2.5, installed over MIDI from a web page.
+description: >-
+  Version 2.5-M8 keeps Behringer's 2.5 with its presets and settings, and adds to it. New pages in the unit's METER menu show
+  loudness in LUFS, true peak and correlation, and switch the additions. A look-ahead limiter that also catches peaks between
+  the samples can take the place of the unit's own, a filter keeps the bass out of what the compressor listens to, and the
+  left and right equalizers can work on middle and sides instead. All of these are off after the first install and are
+  remembered at power-off. The firmware also refuses updates that would overwrite the unit's boot loader. The web page makes
+  the update from the owner's own copy of Behringer's file, installs it and goes back. It shows the unit's screen live, works
+  its keys and wheels, shows its meters, and saves presets to a file and puts them back; the screen, the level meters and
+  saving presets work on Behringer's own firmware too. It has a simulated unit to try without hardware. The repository has the
+  firmware source, with the assembler and simulator made for its SHARC code. What has been tried on a unit is listed in
+  TESTED.md.
+status: active
+authors:
+  - name: Jonno Downes
+    url: https://github.com/jonnosan
+source: https://github.com/jonnosan/deqonstruct0r
+source_status: open
+license: MIT
+homepage: https://deqonstruct0r.jamtronix.com
+distribution: patch-your-own
+requires_stock: V2 hardware with firmware 2.5, and Behringer's DEQ2496_2-5.syx (423,776 bytes; not on Behringer's product page, so ask its support).
+install_notes: >-
+  Only for units that show version 2.5 on UTILITY page 1, not 1.x or 3.0. Needs two MIDI cables, a wired MIDI interface and Chrome or Edge; tried in Chrome on macOS only. The page checks Behringer's
+  file by SHA-256, patches it on your computer and sends it to the running unit, about six minutes the first time. Leave the
+  unit on until every block is written; if a send is cut short, send it again before switching off. The boot loader is not
+  written. If the unit does not start, hold UTILITY at power-on: its update mode takes Behringer's file, which was tried on the
+  unit. Installed over 2.5, taken back to 2.5 and installed again on one unit. A power cut half-way through an install has not
+  been tried. Turn the speakers down for the install. Step by step: INSTALL.md in the repository.
+brick_risk: false
+image:
+  url: https://deqonstruct0r.jamtronix.com/screenshot.png
+  alt: The deqonstruct0r web page with a demo DEQ2496, its front panel and amber screen drawn above a row of loudness and true-peak meters
+  credit: Jonno Downes
+  source_url: https://deqonstruct0r.jamtronix.com
+  first_party: true
+tags: [firmware-patcher, browser, webmidi, sysex, monitor, mastering, loudness, limiter, equalizer, mid-side, dsp, editor]
+versions:
+  - version: 2.5-M8
+    date: 2026-12-30
+    url: https://github.com/jonnosan/deqonstruct0r/commit/1ed2866
+    notes: First public release.

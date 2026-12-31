@@ -28,7 +28,7 @@ altstrument is a read-only directory of custom firmware and tools for music hard
 
 ## For firmware authors
 
-Did you write something that is listed here, or should be? Keep an [`info.yaml`](https://github.com/ifw-working-group/ifw-core) in your own GitHub repository and altstrument takes the project's facts from it. With Node 22 or later, in your project's folder:
+Did you write something that is listed here, or should be? Keep an [`info.yaml`](https://ifw-wg.org/) in your own GitHub repository and altstrument takes the project's facts from it. With Node 22 or later, in your project's folder:
 
 ```sh
 npm install -g instrument-firmware   # installs the ifw command
@@ -84,16 +84,18 @@ src/
   lib/polite-fetch.ts         the only way the project requests other sites (robots.txt, Crawl-delay, exclusions)
   data/info-yaml-repos.json   repos whose authors' `info.yaml` the build reads (`pnpm ifw:sync`)
   loaders/                    content loaders for entries and author facts fetched at build time
-  pages/                      Astro pages and endpoints (/api/*.json, /feed.xml, /robots.txt, /.well-known/api-catalog, /request)
+  pages/                      Astro pages and endpoints (/api/*.json, /feed.xml, /robots.txt, /.well-known/*, /request, and <page>.md for agents)
 worker/index.ts               Worker for POST /api/request: Turnstile check, then a GitHub issue
 worker/catalog.ts             Worker for GET /api/catalog.json: joins the parts the build writes
-public/                       favicons, device images, and Cloudflare _headers (Link headers) and _redirects
+worker/markdown.ts            Worker for pages: Markdown for requests that prefer text/markdown, else HTML
+public/                       favicons, device images, the agent skill (.well-known/agent-skills), and Cloudflare _headers (Link headers) and _redirects
 scripts/
   validate.ts                 catalog validator (runs before build and in CI)
   robots-check.ts             `pnpm robots:check <url>`, and the WebFetch hook in .claude/settings.json
   build-icons.ts              rasterizes the favicon (`pnpm icons`)
   metrics/                    GitHub metrics fetch, publish, report and based_on proposals
   ifw/sync.ts                 `pnpm ifw:sync`: finds repos with an ifw `info.yaml`
+  ifw/hardware.ts             gets the newest ifw hardware lists; run by validate.ts
   releases/sync.ts            `pnpm releases:sync`: adds new GitHub releases to the entries a branch changes
 plugin/                       schema of the `x-altstrument` block, and notes on the ifw plugin and seeds
 .github/
@@ -118,7 +120,7 @@ pnpm build      # validates, then builds the static site
 pnpm preview    # serve the built site
 ```
 
-Building fetches the Music Thing Workshop Computer card entries from the upstream repository (see CONTRIBUTING.md, "Entries fetched at build time"), and the `info.yaml` files of the repositories in `src/data/info-yaml-repos.json`; set `IFW_INFO_YAML=0` to leave those out. It also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store and metrics.
+Building fetches the Music Thing Workshop Computer card entries from the upstream repository, M-VAVE FM-1 firmware and fields from our daily snapshot of The Firmware Hub's list, on the `firmware-hub` release (see CONTRIBUTING.md, "Entries fetched at build time"), and the `info.yaml` files of the repositories in `src/data/info-yaml-repos.json`; set `IFW_INFO_YAML=0` to leave those files out. `pnpm validate` and `pnpm build` get the newest ifw hardware lists with `ifw hardware update`, into `node_modules/.cache/ifw/`. Building also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store, metrics and hardware lists.
 
 Builds need `SITE_URL` set to the public base URL the site is deployed to (for example `SITE_URL=https://altstrument.org pnpm build`). It makes canonical, social-image and RSS feed links absolute; the RSS feed refuses to build without it. `pnpm dev` doesn't need it and uses the local server's address.
 
@@ -126,7 +128,15 @@ Builds need `SITE_URL` set to the public base URL the site is deployed to (for e
 
 The site is a static build served by Cloudflare Workers at [altstrument.org](https://altstrument.org). Workers Builds runs `pnpm run build` on every push to `main`, then `wrangler deploy` uploads `dist/` as static assets and bundles one small Worker (see `wrangler.jsonc`). `SITE_URL` and `PUBLIC_TURNSTILE_SITEKEY` are set in the Workers Builds environment.
 
-The Worker (`worker/index.ts`) answers two addresses. `GET /api/catalog.json` is streamed from parts in `dist/api/catalog/`, because Cloudflare refuses static files over 25 MiB, so it does not exist under `pnpm dev`; use `/api/devices.json` and `/api/devices/<id>.json` there. `POST /api/request` is the [request form](https://altstrument.org/request): it checks Cloudflare Turnstile, then opens a GitHub issue ("Open public request") or emails the request privately to the maintainer through Cloudflare Email Service ("Email private request", sent from `requests@altstrument.org`). People without a GitHub account can ask for changes either way. Every other path is served from `dist/` without running it. It needs three secrets, set with `wrangler secret put`: `GITHUB_ISSUES_TOKEN` (a fine-grained token for this repository with Issues read/write), `TURNSTILE_SECRET`, and `PRIVATE_REQUEST_TO` (the inbox private requests go to; a verified Email Routing destination, kept out of the repository). To try it locally, copy `.dev.vars.example` to `.dev.vars` (Turnstile testing keys, dry run), then `pnpm build && npx wrangler dev`.
+The Worker (`worker/index.ts`) does three things. `GET /api/catalog.json` is streamed from parts in `dist/api/catalog/`, because Cloudflare refuses static files over 25 MiB, so it does not exist under `pnpm dev`; use `/api/devices.json` and `/api/devices/<id>.json` there. `POST /api/request` is the [request form](https://altstrument.org/request): it checks Cloudflare Turnstile, then opens a GitHub issue ("Open public request") or emails the request privately to the maintainer through Cloudflare Email Service ("Email private request", sent from `requests@altstrument.org`). People without a GitHub account can ask for changes either way. The home, recent, device, firmware and manufacturer pages also go through it, so that a request with `Accept: text/markdown` gets the page's Markdown version. Every other path is served from `dist/` without running it. The form needs three secrets, set with `wrangler secret put`: `GITHUB_ISSUES_TOKEN` (a fine-grained token for this repository with Issues read/write), `TURNSTILE_SECRET`, and `PRIVATE_REQUEST_TO` (the inbox private requests go to; a verified Email Routing destination, kept out of the repository). To try it locally, copy `.dev.vars.example` to `.dev.vars` (Turnstile testing keys, dry run), then `pnpm build && npx wrangler dev`.
+
+### For agents
+
+- **Markdown pages.** The build writes a Markdown version next to each of those pages (`/devices/<id>.md`, and `/index.md` for the home page) from the catalog data in `src/lib/markdown-pages.ts`. When you add a fact to one of these pages, add it there too. Entries hidden as stale, `/about` and `/request` have none and stay HTML.
+- **Skill.** `public/.well-known/agent-skills/altstrument-catalog/SKILL.md` explains the catalog's URLs, fields and safety notes to agents. Update it when the API or the schema enums change. `/.well-known/agent-skills/index.json` is built from it, digest included.
+- **AI catalog.** `/.well-known/ai-catalog.json` lists the skill and the JSON API.
+
+[isitagentready.com](https://isitagentready.com/) checks all three on the live site.
 
 ## Contributing
 
@@ -151,7 +161,7 @@ Each firmware's own code is governed by the license recorded in its entry, not b
 - [Mutable Instruments third-party firmware](https://pichenettes.github.io/mutable-instruments-documentation/third_party_firmware/)
 - [Maxhodges/noise-engineering-firmware-index](https://github.com/Maxhodges/noise-engineering-firmware-index): Noise Engineering alternate firmware
 - [KORG logue SDK unit index](https://korginc.github.io/logue-sdk/unit-index/) and the logue-sdk community: prologue, minilogue xd, NTS-1 and drumlogue units
-- [The FM-1 Firmware Hub](https://thefirmwarehub.com/) and [aroum/fm1-custom-fw](https://github.com/aroum/fm1-custom-fw): M-VAVE FM-1 and SMK-37 firmware
+- [The Firmware Hub](https://thefirmwarehub.com/) and [aroum/fm1-custom-fw](https://github.com/aroum/fm1-custom-fw): M-VAVE FM-1 and SMK-37 firmware. FM-1 entries take its fields where it has them, and firmware with no file here is added from its list ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), fields adapted) at build time
 - [Schwung module catalog](https://github.com/charlesvestal/schwung): Ableton Move modules
 - [Music Thing Modular Workshop Computer](https://github.com/TomWhitwell/Workshop_Computer): program cards, synced at build time (see CONTRIBUTING.md)
 - [themanro/ZoomMultistompZDL](https://github.com/themanro/ZoomMultistompZDL): Zoom MultiStomp tools

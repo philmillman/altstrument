@@ -1,16 +1,16 @@
 device: m-vave-fm-1
 name: URANUS 16
 summary: >-
-  Sixteen-voice analog-style polysynth with two oscillators, a resonant four-pole filter, two envelopes, chorus, delay, reverb, a low-end
+  Sixteen-voice analog-style polysynth with two oscillators, a resonant four-pole filter, three envelopes, flanger and phaser, chorus, delay, reverb, a low-end
   compressor, an arpeggiator, a step sequencer, split and dual modes, 256 sound slots and an analog-style drum machine.
 description: >-
   Installable as its own firmware or as a module dropped onto fm1-dock. VCO-1 and VCO-2 have sync and cross modulation, and the 16
   voices are split over both CPU cores, with an AUTO setting that drops voices when the processor cannot keep up. There are 256 sound
-  slots, 80 of them factory sounds. Key assign modes are POLY1, POLY2, UNISON, SOLO and CHORD with a voice depth setting. The effects
-  are a BBD-style stereo chorus, a tempo-synced delay, a reverb and LOW COMP, which lifts and holds the low end. Two sequence tracks
+  slots, 81 of them factory sounds. Key assign modes are POLY1, POLY2, UNISON, SOLO and CHORD (plus UNI TR and SOLO TR from 1.0.2) with a voice depth setting. The effects
+  are a stereo flanger and phaser, a BBD-style stereo chorus, a tempo-synced delay, a reverb and LOW COMP, which lifts and holds the low end. Two sequence tracks
   play from the keys, and the drum machine has eight voices and eight patterns. MIDI in covers notes, bend, aftertouch, program change,
   clock and a CC for every sound parameter, and channel 10 plays the drums. The README says it has been tested on a real FM-1, so far
-  only on units with the older flash chip. It was first called URANUS 88 and builds on fm1-dock and Dinghy.
+  only on units with the older flash chip. A sound editor on the project site edits sounds over USB and backs them up. It was first called URANUS 88 and builds on fm1-dock and Dinghy.
 status: active
 authors:
 - name: JollyBob66
@@ -23,15 +23,35 @@ license_notes: >-
 homepage: https://jollybob66.github.io/uranus16/
 distribution: download
 install_notes: >-
-  Back up first, then install uranus16-1.0.fwsc from the release with The Firmware Hub or M-Flasher, or with
+  Back up first, then install the newest uranus16 .fwsc from the release with The Firmware Hub or M-Flasher, or with
   fm1_install.py from an fm1-dock checkout. The project also builds a uranus88.dock module for fm1-dock. Holding OCT-
   at power-on starts the USB rescue, and the README names The Firmware Hub for returning to M-VAVE's V15, after which
   the factory voices may need restoring with M-VAVE's FM1 Workbench, which overwrites URANUS 16 sounds.
 brick_risk: false
 tags: [synth-engine, drums, arpeggiator, sequencer, chorus, delay, reverb, fork]
 versions:
+- version: v1.1.0
+  date: 2026-12-31
+  url: https://github.com/JollyBob66/uranus16/releases/tag/v1.1.0
+  notes: >-
+    Adds a stereo flanger and phaser, a third envelope for pitch and pulse width, a separate pulse width for VCO-2 and a full sound backup in the editor. Back up sounds first.
+- version: v1.0.3
+  date: 2026-12-30
+  url: https://github.com/JollyBob66/uranus16/releases/tag/v1.0.3
+  notes: >-
+    Adds a sound editor in the browser, the factory sound EYES BASS in slot 81 and a KEY wave for the LFO.
+- version: v1.0.2
+  date: 2026-12-29
+  url: https://github.com/JollyBob66/uranus16/releases/tag/v1.0.2
+  notes: >-
+    Adds UNI TR and SOLO TR key modes, which retrigger on overlapping keys. CC 112 values shift with seven modes.
+- version: v1.0.1
+  date: 2026-12-29
+  url: https://github.com/JollyBob66/uranus16/releases/tag/v1.0.1
+  notes: >-
+    UNISON is no longer far louder than the other modes.
 - version: v1.0
   date: 2026-12-28
   url: https://github.com/JollyBob66/uranus16/releases/tag/v1.0
   notes: >-
-    First release, with a uranus16-1.0.fwsc package.
+    First release, with a uranus16-1.0.2.fwsc package.

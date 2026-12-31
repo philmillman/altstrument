@@ -53,6 +53,8 @@ Every request goes through the same robots.txt and exclusion checks as the feeds
 
 Entries with no readable repo (closed or self-hosted projects such as Groove OS) can still be swept when they publish a release-notes page, changelog or release JSON. List it under `release_pages` in `config.yaml`: the gather fetches the page and adds a sweep row, with the page's host in the Repo column, for every version newer than the top row of the entry's `versions[]`. A "pattern matched no versions" problem means the page changed: fix the pattern. When a run adds an entry whose versions come from such a page, add a `release_pages` line for it in the same run.
 
+The gather does not read The Firmware Hub's FM-1 list. Take it from our daily snapshot, never from thefirmwarehub.com, which asks for at most one read a day: `pnpm hub:snapshot` downloads the newest one if needed and prints its path. The list is under `catalog` (`catalog.firmwares[].repo` is `owner/repo`), and `repos` gives each repo's current name and GitHub id, so renamed ones can be matched. Compare it with the catalog and the `ignore` list for new leads. An FM-1 firmware that has no file here is already on the site from that list, but still gets a researched file.
+
 ## 2. Triage
 
 Go through every row. For each one decide: new firmware, new device, update to an existing entry, or reject.
@@ -104,7 +106,7 @@ Dedupe once more by hand: grep `src/content` for the repository owner, the proje
 ## 4. Write the entries
 
 - Device first when it does not exist: `src/content/devices/<slug>.yaml` from the CONTRIBUTING device template. Slug is `manufacturer-device` in kebab-case. Set `added` to today's date. Fill `description` with two to four factual sentences, `platform` and `stock_firmware` when known, `links.manufacturer` and a community link or two.
-- A new device slug that isn't an ifw hardware registry id needs a row in `src/data/registry-map.yaml`, or `pnpm validate` fails. Search with `pnpm exec ifw hardware <name>`: add the slug under `mapped` with the registry ids it stands for, or under `unmapped` when the registry has no record.
+- A new device slug that isn't an ifw hardware registry id needs a row in `src/data/registry-map.yaml`, or `pnpm validate` fails. Search with `pnpm ifw hardware <name>`: add the slug under `mapped` with the registry ids it stands for, or under `unmapped` when the registry has no record.
 - Every new device gets an `image` whenever one can be sourced. The only exceptions are pseudo-devices that are not one product (the `*-tools` entries, `portmaster-compatible-handhelds`, `spin-fv-1`), which fall back to the manufacturer logo. Use the first source that works:
   1. the manufacturer's product page (`license: manufacturer product image`, `credit` the manufacturer's display name);
   2. the manufacturer's press kit (`manufacturer press kit`);

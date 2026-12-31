@@ -1,0 +1,33 @@
+device: noise-engineering-versio
+name: VestigiumVersio
+summary: >-
+  Stereo convolution reverb for the Versio that plays impulse responses up to 6 seconds long and reshapes them from the
+  panel; you build it with your own impulse response files.
+description: >-
+  Decay, size, bloom, pre-delay, tone and width can be changed, the tail can be gated or reversed, and a trigger at the
+  Gate jack sends a click into the reverb. Short presses of the button step through impulse response categories and a knob
+  picks one within a category. The WAV files are not in the repository: put them in the IRs folder and the build packs them
+  into the firmware image. The author reports it running on a Versio at about 67 percent CPU load with a 6-second impulse
+  response.
+status: active
+authors:
+  - name: VectorianFleet
+    url: https://github.com/VectorianFleet
+source: https://github.com/VectorianFleet/VestigiumVersio
+source_status: open
+license: MIT
+license_notes: >-
+  MIT covers the code. The README says impulse responses have their own terms, to be checked before sharing WAV files,
+  the packed bank or a built image.
+distribution: source-only
+install_notes: >-
+  Initialise the submodules, build libDaisy and DaisySP, add WAV files under IRs and run make. It runs from QSPI flash, so
+  install the Daisy bootloader once with make program-boot, then flash with make program-dfu. Installing Noise
+  Engineering firmware afterwards overwrites the bootloader and returns the module to stock.
+brick_risk: false
+tags: [reverb, convolution, fx, daisy-seed]
+versions:
+  - version: main @ a0dfdf1
+    date: 2026-12-31
+    url: https://github.com/VectorianFleet/VestigiumVersio/commit/a0dfdf1
+    notes: No tagged releases; this is the latest commit.

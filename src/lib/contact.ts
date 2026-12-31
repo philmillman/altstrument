@@ -4,7 +4,7 @@ export const REPO_URL = 'https://github.com/philmillman/altstrument';
 export const REQUEST_PATH = '/request';
 /** Instructions for authors: info.yaml and ifw. Linked from the announcement banner, /request and empty device pages. */
 export const ADD_LISTING_PATH = '/about/add-a-listing';
-/** The JSON API and feeds; the service-doc of the API catalog and the home page's Link header (public/_headers). */
+/** The JSON API, feeds and Markdown pages; what the API catalog, the AI catalog and the Link headers (public/_headers) give as documentation. */
 export const DATA_PATH = '/about/data';
 /** User agent for every request this project makes to other sites (src/lib/polite-fetch.ts); explained at /about#crawling. */
 export const BOT_USER_AGENT = 'altstrument-bot/1.0 (+https://altstrument.org/about#crawling)';

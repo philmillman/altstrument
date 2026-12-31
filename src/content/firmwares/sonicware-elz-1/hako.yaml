@@ -1,0 +1,38 @@
+device: sonicware-elz-1
+name: Hako
+summary: >-
+  Open firmware platform for the original ELZ_1: a loader that replaces the system program, a launcher that starts apps from
+  the unit's disk or a USB stick, and a C SDK. It can also start your own copy of the stock firmware.
+description: >-
+  Hako is flashed once with the unit's own SYSTEM UPDATE. The loader reads the launcher from the unit's disk, and apps start
+  from the disk, a USB stick or over USB MIDI into RAM. The STOCK app runs Sonicware's firmware from your own file without
+  flashing. The SDK covers the screen, controls, audio, USB MIDI and the disk, with a patched GCC toolchain and command line
+  tools for building, running and testing apps. NOVE and Shuttle run on it. It is for the original ELZ_1, not the play or
+  core. It is at version 0.2.0, before its first release, and the author says it runs on the developer's unit.
+status: active
+authors:
+  - name: ChalkWalk
+    url: https://github.com/ChalkWalk
+source: https://github.com/ChalkWalk/hako
+source_status: open
+license: MIT
+license_notes: The vendored code under sdk/ext/ (TinyUSB, FatFs) keeps its own licences. No Sonicware firmware is included.
+homepage: https://hako.chalkwalkmusic.com
+distribution: source-only
+install_notes: >-
+  There is no release zip yet: build with make image disk. Hold OSCILLATOR at power-on, choose USB MSC, keep Sonicware's
+  ELZ_1.bin in a STOCK folder, copy Hako's files on and run SYSTEM UPDATE. The bootloader and boot menu are never written, so
+  SYSTEM UPDATE with Sonicware's file returns to stock. Back up presets first.
+brick_risk: false
+tags: [bootloader, sdk, usb-midi, reverse-engineering]
+image:
+  url: https://raw.githubusercontent.com/ChalkWalk/hako/main/website/static/img/screens/launcher.png
+  alt: The Hako 0.2.0 launcher menu on the ELZ_1 screen listing Shuttle as the default, STOCK and an app on a USB stick
+  credit: ChalkWalk
+  source_url: https://github.com/ChalkWalk/hako#readme
+  first_party: true
+versions:
+  - version: main @ 7d0400f
+    date: 2026-12-16
+    url: https://github.com/ChalkWalk/hako/commit/7d0400f
+    notes: No tagged releases; this is the latest commit. The loader reports 0.2.0.

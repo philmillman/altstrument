@@ -28,6 +28,8 @@ import type { Loader, LoaderContext } from 'astro/loaders';
 import { computeId, globMatch, ingest, parseInfo } from 'instrument-firmware/core';
 import { applyAuthorFacts, matchEntries, type Candidate, type FoundEntry, type Problem } from '../lib/ifw-ingest';
 import { repoIdFor } from '../lib/forge-ids';
+import { hardwareLists } from '../lib/registry';
+import { addedRepoIds } from './firmware-hub';
 import { politeFetch } from '../lib/polite-fetch';
 import repoList from '../data/info-yaml-repos.json';
 
@@ -167,7 +169,7 @@ function ingestRepo(repoId: string, inputs: RepoInputs) {
               releases: inputs.releases,
               entries: dirs.length,
             },
-            { files: (path: string) => all.has(`${prefix}${path}`.replace(/\/$/, '')) },
+            { hardware: hardwareLists(), files: (path: string) => all.has(`${prefix}${path}`.replace(/\/$/, '')) },
           )
         : undefined;
     const pinned = (result?.entry as any)?.id ?? result?.optedOut?.id;
@@ -203,12 +205,20 @@ async function claim(ctx: LoaderContext) {
   const byRepo = new Map<string, { id: string; data: any; dir: string }[]>();
   for (const [id, entry] of store.entries()) {
     const source = (entry.data as any).source as string | undefined;
-    const r = source && repoIdFor(source);
+    const hubId = source && addedRepoIds.get(source.toLowerCase());
+    const r = source ? (repoIdFor(source) ?? (hubId ? { forge: 'github', repoId: hubId, dir: '' } : undefined)) : undefined;
     if (!r || r.forge !== 'github') continue;
     byRepo.set(r.repoId, [...(byRepo.get(r.repoId) ?? []), { id, data: entry.data, dir: r.dir }]);
   }
 
-  for (const repo of repoList.repos as { url: string; forge: string; repoId: string; ref?: string }[]) {
+  // ifw:sync calls a repo unmatched when no file here points at it, which includes the
+  // firmware added from The Firmware Hub.
+  type Repo = { url: string; forge: string; repoId: string; ref?: string };
+  const hubRepos = (repoList.unmatched as { url: string }[]).flatMap(({ url }): Repo[] => {
+    const repoId = addedRepoIds.get(url);
+    return repoId ? [{ url, forge: 'github', repoId }] : [];
+  });
+  for (const repo of [...(repoList.repos as Repo[]), ...hubRepos]) {
     if (repo.forge !== 'github') {
       logger.warn(`${repo.url}: only GitHub repos are read for now`);
       continue;
@@ -281,6 +291,7 @@ async function claim(ctx: LoaderContext) {
       try {
         const applied = applyAuthorFacts(existing.data as any, result.entry as any, {
           repoUrl: inputs.htmlUrl,
+          rawBase: `${inputs.htmlUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${encodeURIComponent(inputs.ref)}/${full.dir ? `${full.dir}/` : ''}`,
           releases: result.releases,
           devices: DEVICES,
           device,
@@ -296,6 +307,7 @@ async function claim(ctx: LoaderContext) {
             file: `${inputs.htmlUrl}/blob/${encodeURIComponent(inputs.ref)}/${full.file}`,
             ...(result.version ? { version: result.version } : {}),
             ...((result.entry as any)['x-altstrument']?.maturity ? { maturity: (result.entry as any)['x-altstrument'].maturity } : {}),
+            ...(applied.links ? { links: applied.links } : {}),
             fields: applied.fields,
             dropped,
             unused: applied.unused,

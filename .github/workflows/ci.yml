@@ -65,6 +65,8 @@ jobs:
       # the daily run, where a link that rotted upstream is reported, not fatal.
       - run: pnpm validate
         env:
+          # For `ifw hardware update`, which gets the newest hardware lists.
+          GITHUB_TOKEN: ${{ github.token }}
           ALTSTRUMENT_MEDIA_CHECK: ${{ github.event_name == 'pull_request' && 'strict' || 'soft' }}
       - run: pnpm check
         env:

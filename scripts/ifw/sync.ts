@@ -313,7 +313,7 @@ if (reportFile) {
     ),
     ...section(
       'Need an entry first',
-      'No entry points at these repos, so nothing is listed from them. For each one, review the project and add an entry, or leave it. See "Facts from authors\' info.yaml files" in CONTRIBUTING.md.',
+      'No entry file points at these repos. Firmware that The Firmware Hub loader already lists takes its facts from the file once this is merged; nothing is listed from the others. For each of those, review the project and add an entry, or leave it. See "Facts from authors\' info.yaml files" in CONTRIBUTING.md.',
       report.unmatched,
     ),
     ...section('Dropped', 'These are on the exclusion list.', report.dropped),

@@ -4,7 +4,8 @@
  *
  * altstrument keeps its own slugs and URLs. Most are also registry device slugs;
  * the rest go through src/data/registry-map.yaml, which `pnpm validate` checks
- * against the registry in the pinned `instrument-firmware` package.
+ * against the registry. The registry itself is ifw's and no copy is kept in this repo:
+ * see `hardwareLists`.
  *
  * The stable surface is `toRegistryIds` and `fromRegistryId`. A "registry id" here
  * is what an author writes in `hosts`: the record's slug. Aliases and the
@@ -17,6 +18,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
+import {
+  compareVersions,
+  loadRegistry as loadHardwareLists,
+  registry as packagedLists,
+  type HardwareRecord,
+  type Registry as HardwareLists,
+} from 'instrument-firmware/core';
 
 export const REGISTRY_MAP_FILE = 'src/data/registry-map.yaml';
 
@@ -52,6 +60,8 @@ export type RegistryKind = 'device' | 'family' | 'platform';
 
 /** The registry's records, indexed for lookups. */
 export interface Registry {
+  /** The version of the lists. */
+  version: string;
   /** Canonical slug -> kind. A device and a platform may share a slug; the device wins. */
   kinds: Map<string, RegistryKind>;
   /** Alias -> canonical slug. */
@@ -60,35 +70,51 @@ export interface Registry {
   byUlid: Map<string, string>;
 }
 
-const KIND_DIRS: [string, RegistryKind][] = [
-  ['devices', 'device'],
-  ['families', 'family'],
-  ['platforms', 'platform'],
+const KINDS: [HardwareRecord['type'], RegistryKind][] = [
+  ['dev', 'device'],
+  ['fam', 'family'],
+  ['plt', 'platform'],
 ];
 
-/** The registry shipped in the pinned `instrument-firmware` devDependency. */
-export const REGISTRY_DIR = new URL('node_modules/instrument-firmware/registry/', ROOT);
+/** ifw's own folder for this checkout: `ifw hardware update` puts the lists in `registry/` there (scripts/ifw/hardware.ts). */
+export const IFW_HOME = `${process.cwd()}/node_modules/.cache/ifw`;
 
-export function loadRegistry(dir: URL = REGISTRY_DIR): Registry {
-  if (!existsSync(dir)) {
-    throw new Error(`hardware registry not found at ${dir.pathname}; run pnpm install (devDependency instrument-firmware)`);
+let lists: HardwareLists | undefined;
+
+/**
+ * ifw's hardware lists, as ifw reads them: the downloaded ones when they are newer than
+ * the `instrument-firmware` package's own copy and this version can read them, else that
+ * copy. The ifw command chooses the same way (and checks the file's hash); its library reads only the package's
+ * copy unless it is handed another. `IFW_REGISTRY` names other lists, as it does for ifw.
+ */
+export function hardwareLists(): HardwareLists {
+  if (lists) return lists;
+  const packaged = packagedLists();
+  if (!packaged.records.length) throw new Error(`no hardware lists in ${packaged.dir}; run pnpm install (devDependency instrument-firmware)`);
+  const dir = `${IFW_HOME}/registry`;
+  if (process.env.IFW_REGISTRY === undefined && existsSync(`${dir}/registry.json`)) {
+    const downloaded = loadHardwareLists(dir);
+    // A problem with the file itself: damaged, or for a newer ifw.
+    const usable = downloaded.records.length > 0 && !downloaded.problems.some((p) => p.file === 'registry.json');
+    if (usable && (compareVersions(downloaded.version ?? '', packaged.version ?? '0.0.0') ?? 0) > 0) return (lists = downloaded);
   }
+  return (lists = packaged);
+}
+
+export function loadRegistry(): Registry {
+  const { version = 'unknown', records } = hardwareLists();
   const kinds = new Map<string, RegistryKind>();
   const aliases = new Map<string, string>();
   const byUlid = new Map<string, string>();
-  for (const [sub, kind] of KIND_DIRS) {
-    const subdir = new URL(`${sub}/`, dir);
-    if (!existsSync(subdir)) continue;
-    for (const name of readdirSync(subdir).sort()) {
-      if (!name.endsWith('.yaml')) continue;
-      const rec = parse(readFileSync(new URL(name, subdir), 'utf8')) as { id?: string; slug?: string; aliases?: string[] } | null;
-      if (!rec?.slug) continue;
+  for (const [type, kind] of KINDS) {
+    for (const rec of records) {
+      if (rec.type !== type) continue;
       if (!kinds.has(rec.slug)) kinds.set(rec.slug, kind);
-      if (rec.id) byUlid.set(rec.id, rec.slug);
-      for (const a of rec.aliases ?? []) if (!aliases.has(a)) aliases.set(a, rec.slug);
+      byUlid.set(rec.id, rec.slug);
+      for (const a of rec.aliases) if (!aliases.has(a)) aliases.set(a, rec.slug);
     }
   }
-  return { kinds, aliases, byUlid };
+  return { version, kinds, aliases, byUlid };
 }
 
 /** The canonical slug a reference (slug, alias or ULID) resolves to, if the registry has it. */
@@ -113,6 +139,8 @@ function getState(): State {
   const registry = loadRegistry();
   const map = loadRegistryMap();
   const reverse = new Map<string, string>();
+  // A record renamed since its row was written keeps the old slug as an alias.
+  for (const [from, ids] of Object.entries(map.mapped)) map.mapped[from] = [...new Set(ids.map((id) => resolveRegistryRef(registry, id) ?? id))];
   for (const [from, ids] of Object.entries(map.mapped)) for (const id of ids) if (!reverse.has(id)) reverse.set(id, from);
   const devicesDir = new URL('src/content/devices/', ROOT);
   const devices = new Set(

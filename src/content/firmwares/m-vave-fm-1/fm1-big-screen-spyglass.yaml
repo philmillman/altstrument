@@ -1,17 +1,25 @@
 device: m-vave-fm-1
+also_devices: [m-vave-smk-37]
 name: FM-1 Big Screen + Spyglass
 kind: tool
 summary: >-
   Android app that shows the FM-1's screen on a tablet or phone over USB, Bluetooth MIDI or, with a Wi-Fi firmware, Wi-Fi, plays the unit from a USB
   keyboard, shows the played notes and chords in a spyglass overlay, and installs the Big Screen firmware.
 description: >-
-  This is the Android counterpart of FM-1 Big Screen (called FM-1 Mirror until 1.3.14) and merges it with the author's Synth Spyglass note display, because
-  Android lets only one app use the FM-1 at a time. It reads the screen from the Big Screen build of M-VAVE's open-source
-  firmware, plays notes from a USB keyboard on a chosen channel, passes MIDI clock through and never forwards SysEx. The
-  spyglass names the note or chord, draws it on a grand staff and shows key velocity, and can show the FM-1's own keys and the
-  sound name when the firmware reports it. The app installs and updates the firmware by a port of M-VAVE's updater and can
-  finish an interrupted install. It needs a USB hub to connect both the FM-1 and a keyboard. From 1.6.22 it plays a built-in piano when no synth is plugged in and also runs on an Amazon Fire TV Stick. The repository carries the Big Screen
-  firmware package it installs. From 1.6.4 the app is called FM-1 Big Screen + Spyglass, and from 1.6.7 it also reads the screen mirror that Charles Vestal's fm1-base has, so firmware built on fm1-base with that mirror turned on shows without a Big Screen build. From 1.6.42 it can also reach the FM-1 over a Wi-Fi network the unit makes itself, which needs a firmware built with Wi-Fi; the first is the author's test build BIG SCREEN CLASSICAL WI-FI 1.0.
+  This is the Android counterpart of FM-1 Big Screen (called FM-1 Mirror until 1.3.14) and merges it with the
+  author's Synth Spyglass note display, because Android lets only one app use the FM-1 at a time. It reads the
+  screen from the Big Screen build of M-VAVE's open-source firmware, plays notes from a USB keyboard on a chosen
+  channel, passes MIDI clock through and never forwards SysEx. The spyglass names the note or chord, draws it on
+  a grand staff and shows key velocity, and can show the FM-1's own keys and the sound name when the firmware
+  reports it. The app installs and updates the firmware by a port of M-VAVE's updater and can finish an
+  interrupted install. It needs a USB hub to connect both the FM-1 and a keyboard. From 1.6.22 it plays a
+  built-in piano when no synth is plugged in and also runs on an Amazon Fire TV Stick. The repository carries
+  the Big Screen firmware package it installs. From 1.6.4 the app is called FM-1 Big Screen + Spyglass, and from
+  1.6.7 it also reads the screen mirror that Charles Vestal's fm1-base has, so firmware built on fm1-base with
+  that mirror turned on shows without a Big Screen build. From 1.6.42 it can also reach the FM-1 over a Wi-Fi
+  network the unit makes itself, which needs a firmware built with Wi-Fi; the first is the author's test build
+  BIG SCREEN CLASSICAL WI-FI 1.0. The author ended support for SHRUB on 2026-12-30: version 1.7.20 is the last
+  to work on it, and SHRUB may still show but is no longer fixed or improved.
 status: active
 authors:
 - name: pfkellogg
@@ -24,6 +32,7 @@ license_notes: >-
   firmware/ package is a build of M-VAVE's open-source firmware plus the author's screen addition, not a stock image.
 distribution: download
 install_notes: >-
+  SMK-37 screen display is untested on real hardware, and the app installs nothing on that model.
   Download the APK from the releases page and allow installs from your browser on Android 11 or newer. A unit still on stock
   firmware first needs M-VAVE's Official Open firmware, put on with M-VAVE's FM1 Workbench page in Chrome, then the app offers
   Install Big Screen. The README says an interrupted install leaves the FM-1 waiting in its updater and the app can finish it.
@@ -79,6 +88,31 @@ videos:
   first_party: true
   found_via: https://github.com/pfkellogg/fm1-big-screen-android#readme
 versions:
+- version: 1.7.20
+  date: 2026-12-30
+  url: https://github.com/pfkellogg/fm1-big-screen-android/releases/tag/v1.7.20
+  notes: "SHRUB knobs, mono/poly and slot numbers move at once. The release ends support for SHRUB."
+- version: 1.7.19
+  date: 2026-12-30
+  url: https://github.com/pfkellogg/fm1-big-screen-android/releases/tag/v1.7.19
+  notes: >-
+    Shows the app version under More and on the help page.
+- version: 1.7.18
+  date: 2026-12-30
+  url: https://github.com/pfkellogg/fm1-big-screen-android/releases/tag/v1.7.18
+  notes: >-
+    Finds an M-VAVE SMK-37 over USB and shows its screen when its firmware sends one; the app installs
+    nothing on it. The release says it was not tested on a real SMK-37.
+- version: 1.7.17
+  date: 2026-12-29
+  url: https://github.com/pfkellogg/fm1-big-screen-android/releases/tag/v1.7.17
+  notes: >-
+    Adds a Mute FM-1 button that silences its speaker and headphones while sound still comes over USB.
+- version: 1.7.16
+  date: 2026-12-29
+  url: https://github.com/pfkellogg/fm1-big-screen-android/releases/tag/v1.7.16
+  notes: >-
+    Passes a controller's MIDI clock, start and stop through to the FM-1.
 - version: 1.7.15
   date: 2026-12-27
   url: https://github.com/pfkellogg/fm1-big-screen-android/releases/tag/v1.7.15

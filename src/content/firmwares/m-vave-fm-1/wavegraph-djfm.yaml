@@ -1,0 +1,51 @@
+device: m-vave-fm-1
+name: WaveGraph DJFM
+summary: >-
+  DJ firmware that turns the FM-1 into a two-deck mixer playing tracks from a USB drive, with key lock, tempo and
+  key sync, Beat FX, scratching and Bluetooth MIDI controller support.
+description: >-
+  DJFM plays MP3, AAC, FLAC, WAV and AIFF files from a read-only FAT32 drive on a powered USB OTG adapter and
+  shows scrolling waveforms for both decks. Each deck has gain, pitch of plus or minus 8 percent, key lock with a
+  transpose of up to two semitones, a filter, reverb and Echo, Spiral, Flanger or Slicer Beat FX, and the mix has
+  a limiter. The piano keys scrub and nudge the platters. A Bluetooth LE MIDI controller adds jog wheels, EQ, hot
+  cues and beat loops; the Hercules DJControl Mix Ultra has been tested on hardware and the mappings for the
+  Pioneer DDJ-200, AlphaTheta DDJ-FLX2 and Hercules DJControl Mix are untested. Hot cues are saved in the FM-1's
+  flash. It is written in Rust and lives in the same repository as the WaveGraph instrument rack, as a separate
+  firmware.
+status: active
+authors:
+  - name: FM-1 Rust Developers
+    url: https://github.com/fm1-rust
+source: https://github.com/wavegraph-audio/wavegraph/tree/main/wavegraph-djfm
+source_status: open
+license: MIT
+license_notes: >-
+  The application is offered under Apache-2.0 or MIT at the user's option (wavegraph-djfm/LICENSE-APACHE and
+  LICENSE-MIT). The package also carries the MPL-2.0 Felucca update loader and the first 16 KiB of flash.bin from
+  M-VAVE's FM-1_015.fwsc, taken from M-VAVE's Apache-2.0 fm1_open repository, with notices in the release.
+homepage: https://wavegraph.org/djfm/
+distribution: download
+requires_stock: Black FM-1 with WL82 chip ID 0x00006f01; a powered USB OTG adapter and a FAT32 drive for the library
+install_notes: >-
+  Back up the FM-1 first. The release's wavegraph-djfm .fwsc is the build with the Felucca loader and USB MIDI
+  installer; DJFM cannot read another instrument's projects. To change firmware again, disconnect the powered
+  adapter and plug the FM-1 directly into a computer. With M-Bootloader installed, holding REC at power-on enters
+  M-Flasher, and holding both OCT buttons for two seconds in DJFM returns to it.
+brick_risk: false
+tags: [fx, performance, controller, rust, usb-midi, ble-midi]
+video:
+  url: https://www.youtube.com/watch?v=QjNdy8WtNwI
+  title: "WaveGraph DJFM: full-featured DJ firmware for the M-VAVE FM-1"
+  credit: DJ Cryptologist
+  first_party: true
+  found_via: https://wavegraph.org/djfm/
+versions:
+  - version: 0.3.1
+    date: 2026-12-30
+    url: https://github.com/wavegraph-audio/wavegraph/releases/tag/wavegraph-djfm/v0.3.1
+    notes: >-
+      Adds key transposition and clearer panel feedback.
+  - version: 0.3.0
+    date: 2026-12-30
+    url: https://github.com/wavegraph-audio/wavegraph/releases/tag/wavegraph-djfm/v0.3.0
+    notes: First DJFM release.

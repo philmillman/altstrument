@@ -2,18 +2,21 @@ device: donner-pocket-x
 also_devices: [m-vave-blackbox]
 name: YAFX
 summary: >-
-  Guitar effects firmware forked from OpenPocket, without amp or cabinet blocks: pitch and octave effects, guitar-driven
-  synth voices, boosts and fuzz, ten reorderable blocks, scenes, a browser editor and a simulator.
+  Guitar effects firmware forked from OpenPocket: amps, cabinets and neural amp models, pitch and octave
+  effects, guitar-driven synth voices, drives and fuzz, delays, reverbs, scenes, a browser editor and a
+  simulator.
 description: >-
-  Independent fork of isod89's OpenPocket that takes the same hardware in a different direction. It leaves out amp
-  models, neural amps and delay and concentrates on pitch effects (poly octave, pitch shift, whammy, bass simulation),
-  synth voices that follow the guitar (organ, strings, choir, brass, a mono synth), boosts and fuzz, a talk box, filters
-  and modulation. There are ten effect blocks that can be reordered, two optional parallel effect paths (since 0.19.0), 29 factory sounds in 52 slots, and up to three
-  scenes per patch. Patch, Stomp and Scene footswitch modes, a leveller, a limiter and an optional output cabinet and room
-  are included. The pedal can be edited from a browser page, reached over USB MIDI (or, in alpha since 0.19.7, Bluetooth), and also appears as a USB sound card for
-  reamping. Version 0.17.0 adds Bluetooth MIDI input for Program and Control Change, marked alpha. Presets saved with
-  OpenPocket do not load in YAFX. The README says Pocket X hardware is still unverified.
-  The repository also contains a simulator that runs the pedal interface and engine on a computer.
+  Independent fork of isod89's OpenPocket that takes the same hardware in its own direction, with specialist
+  pitch effects (poly octave, pitch shift, whammy, bass simulation), synth voices that follow the guitar (organ,
+  strings, choir, brass, a mono synth), boosts, drives and fuzz, a talk box, filters and modulation. Versions up
+  to 0.19 left out amps, cabinets and delay; 0.20.0 brought back eight amps, seven cabinets, neural amp models
+  with 12 built in and 11 slots for your own captures, eight delays and eight reverbs. There are 14 reorderable
+  effect blocks, two optional parallel paths, 31 factory sounds in 52 slots and up to four scenes per patch,
+  though not every combination fits the processor and the editor marks what may not. Patch, Stomp and Scene
+  footswitch modes, a leveller and a limiter are included. The pedal can be edited from a browser page over USB
+  MIDI (or, in alpha, Bluetooth) and also appears as a USB sound card for reamping. Presets saved with
+  OpenPocket do not load in YAFX. The README says Pocket X hardware is still unverified. The repository also has
+  a simulator that runs the pedal interface and engine on a computer.
 status: active
 authors:
 - name: daverage
@@ -38,11 +41,47 @@ brick_risk: false
 tags: [fx, synth-engine, presets, editor, simulator, usb-midi, usb-audio, ble-midi, open-source, fork]
 image:
   url: https://raw.githubusercontent.com/daverage/yafx/main/docs/screenshots/editor-scenes.png
-  alt: "YAFX browser editor showing the Fuzz + wah preset: a chain of ten coloured effect blocks, the Fuzz Face drive page with Fuzz, Volume, Bias and Transistor settings, and a preset list on the left"
+  alt: "YAFX browser editor showing the Nam lead preset: a chain of fourteen effect blocks, the NAM amp page with Model, Gain, Bass, Mid and Treble settings, and a preset list on the left"
   credit: daverage
   source_url: https://github.com/daverage/yafx
   first_party: true
 versions:
+- version: 0.26.0
+  date: 2026-12-31
+  url: https://github.com/daverage/yafx/releases/tag/v0.26.0
+  notes: >-
+    Evens out the loudness of seven effects, ENSEMBLE voices and CHOIR vowels, moving LEVEL in saved
+    presets when updated through the web installer. Not tested on a real pedal.
+- version: 0.25.0
+  date: 2026-12-31
+  url: https://github.com/daverage/yafx/releases/tag/v0.25.0
+  notes: >-
+    Adds a learnable noise threshold so hum no longer triggers MONO SYNTH, and momentary footswitches in
+    MIDI Learn. Not tested on a real pedal.
+- version: 0.24.0
+  date: 2026-12-31
+  url: https://github.com/daverage/yafx/releases/tag/v0.24.0
+  notes: >-
+    Adds a fourth scene and a MIDI control change for selecting each scene. Older versions open such
+    patches with three. Not tested on a real pedal.
+- version: 0.23.0
+  date: 2026-12-31
+  url: https://github.com/daverage/yafx/releases/tag/v0.23.0
+  notes: >-
+    Adds freezing a drive and amp into one lighter fitted amp, four drives, a momentary foot wah and
+    parallel paths that no longer cost extra load. Includes the unpublished 0.22.0 level matching.
+- version: 0.21.0
+  date: 2026-12-30
+  url: https://github.com/daverage/yafx/releases/tag/v0.21.0
+  notes: >-
+    Seven new factory presets replace seven older ones, Fuzz Face gets a lighter model that sounds slightly
+    different, and heavy amp chains run on both cores at 1.5 ms extra latency. Not tested on a Pocket X.
+- version: 0.20.0
+  date: 2026-12-29
+  url: https://github.com/daverage/yafx/releases/tag/v0.20.0
+  notes: >-
+    Brings back amps, cabinets, NAM captures, delays and reverbs, removes the PA output and the CONTINUUM drive,
+    and lets a footswitch control any setting. The installer backs up and converts presets.
 - version: 0.19.15
   date: 2026-12-28
   url: https://github.com/daverage/yafx/releases/tag/v0.19.15

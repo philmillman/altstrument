@@ -1,0 +1,37 @@
+device: elektron-syntakt
+name: Syntakt Workbench
+kind: tool
+summary: >-
+  Python scripts and browser pages that collect tracks, patterns and sounds from Syntakt project backups, blend and rearrange them, and read and write projects on the unit over USB MIDI.
+description: >-
+  Rights warning: the repository includes a text extraction of Elektron's Syntakt user manual (OS 1.30, French, machine
+  translated) under docs/.
+
+  The scripts build a deduplicated bank of tracks, patterns and sounds from .stprj backups, generate in-between patterns
+  from two anchor patterns, lay them out on the 8 by 16 pattern grid and write a new project file. A local server with a
+  browser grid reads and writes a project on a connected Syntakt without Elektron Transfer, working only on a new project or
+  a versioned copy. There are also pages for editing and transposing patterns, deriving tracks and sounds, and levelling
+  pattern volumes. The project format and transfer protocol were reverse-engineered with help from SynPat and elektroid. The
+  author reports tests against a real Syntakt.
+status: active
+authors:
+  - name: bento909
+    url: https://github.com/bento909
+source: https://github.com/bento909/syntakt-workbench
+source_status: open
+license: unspecified
+license_notes: >-
+  No LICENSE file or licence statement. docs/syntakt-manual-os1.30-fr-extracted.txt holds text taken from Elektron's
+  copyrighted manual.
+distribution: source-only
+install_notes: >-
+  Run python re/live_server.py and open http://localhost:8787/ with the Syntakt on USB; the device link needs the mido and
+  python-rtmidi packages. The offline pages in web/ open in Chrome and work on a bank built from your own backups. Keep your
+  own backups of projects.
+brick_risk: false
+tags: [librarian, editor, sysex, python, backup, sequencer]
+versions:
+  - version: master @ 6315e48
+    date: 2026-12-30
+    url: https://github.com/bento909/syntakt-workbench/commit/6315e482856aff308c67999cd02ff78cf8eaaf29
+    notes: No tagged releases; this is the latest commit.

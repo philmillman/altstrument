@@ -1,0 +1,33 @@
+device: akai-mpc-live
+name: Live Library
+summary: >-
+  Add-in library that gives Gen2 MPC controller scripts what the script API lacks: routing, insert effects, meters, the
+  clip matrix, Q-Link mode and file access.
+description: >-
+  A shared library that MPC loads at start, with a Lua wrapper that a script author copies into their own controller
+  script. It reads and sets track outputs, inputs and Send To, works with insert effects, reads meters and notes,
+  controls clips and rows, switches Q-Link mode and LEARN, and reads and writes files. It does nothing until a script
+  asks. It relies on undocumented parts of the MPC software, checks each function before calling it, and is made for MPC
+  OS 3.10 and 3.11; it was tested on an MPC Live III with 3.11.0.12. The README warns that a script using it can change
+  any file and start any program as root, so only trusted scripts should be installed.
+status: active
+authors:
+  - name: JoeKays
+    url: https://github.com/JoeKays
+source: https://github.com/JoeKays/mpc-live-library
+source_status: open
+license: MIT
+distribution: download
+requires_stock: A Gen2 (64-bit) MPC on MPC OS 3.10 or 3.11 with root shell access
+install_notes: >-
+  Unzip the release on the MPC and run install.sh over SSH. It copies the library to /data/mpc-addins/live-library, adds
+  it to MPC's preload list and restarts MPC, so save the project first. uninstall.sh removes it. Run the installer again
+  after a firmware update.
+brick_risk: false
+tags: [sdk, platform, controller]
+versions:
+  - version: v0.1.0
+    date: 2026-12-29
+    url: https://github.com/JoeKays/mpc-live-library/releases/tag/v0.1.0
+    notes: >-
+      First release.

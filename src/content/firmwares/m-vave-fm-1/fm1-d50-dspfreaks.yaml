@@ -1,0 +1,57 @@
+device: m-vave-fm-1
+name: Fm1-D50 (DspFreaks)
+summary: >-
+  Modified version of mwedmark's fm1-d50 that plays Roland D-50 patches on the FM-1, with a release package and
+  web install page; you load sound data made from your own D-50 ROM dumps and banks.
+description: >-
+  Runs PicoFaceD5's engine on fm1-base with 16 voices at 32 kHz in stereo, chorus, EQ and reverb, every key mode,
+  Chase Play, up to six banks (384 patches) and D-50 SysEx. The repository holds no Roland data: without your own
+  data file the FM-1 says it has no sounds. The NOTICE file says it starts from mwedmark's fm1-d50 at commit
+  d282307 and has been modified since December 2026. Two separate web editors load the data: Lite is free, Pro
+  needs a paid licence, sound packs are also paid, and the editors' code is not in the repository.
+status: active
+authors:
+- name: DspFreaks
+  url: https://github.com/DspFreaks
+source: https://github.com/DspFreaks/Fm1-D50
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The README says the firmware as a whole is GPL-3.0-only: most files are GPL-3.0-or-later and
+  d50/resample_table.inc is GPL-3.0-only. PicoFaceD5 is GPL-3.0, fm1-base and felucca-bsp are MPL-2.0. No Roland
+  waves or patches are in the repository, the release package or the install page. The editors are closed and not
+  covered.
+homepage: https://dspfreaks.github.io/Fm1-D50/
+distribution: browser-installer
+install_notes: >-
+  The install page (Chrome or Edge, FM-1 on a USB cable) writes the firmware and, if you choose one, your D-50
+  data file; INSTALL.md shows how to make that file from your own ROM and bank dumps. The page can put M-VAVE's
+  firmware back, for which you download M-VAVE's FM-1.fwsc yourself. rescue_tools/fm1_rescue.py restores stock
+  firmware over USB from macOS or Linux if the unit does not start. Another fm1-base firmware installed later
+  overwrites the D-50 data.
+brick_risk: false
+based_on: m-vave-fm-1/fm1-d50
+tags: [synth-engine, emulator, sysex, midi, editor, fork]
+image:
+  url: https://raw.githubusercontent.com/DspFreaks/Fm1-D50/main/docs/img/screen.png
+  alt: "FM-1 screen showing Fm1-D50 playing patch I-11 Fantasia in DUAL mode, with meters for voices, CPU load, octave and voice limit"
+  credit: DspFreaks
+  source_url: https://github.com/DspFreaks/Fm1-D50
+  first_party: true
+versions:
+- version: v1.4
+  date: 2026-12-30
+  url: https://github.com/DspFreaks/Fm1-D50/releases/tag/v1.4
+  notes: "Starts on the saved sound with its name, and shows the version on the start-up screen."
+- version: v1.3
+  date: 2026-12-30
+  url: https://github.com/DspFreaks/Fm1-D50/releases/tag/v1.3
+  notes: High notes are calculated at twice the rate and filtered, which removes a faint digital noise in the top octaves.
+- version: v1.2
+  date: 2026-12-30
+  url: https://github.com/DspFreaks/Fm1-D50/releases/tag/v1.2
+  notes: An FM-1 receiving its first data says Data received instead of briefly showing Wrong data file.
+- version: v1.1
+  date: 2026-12-29
+  url: https://github.com/DspFreaks/Fm1-D50/releases/tag/v1.1
+  notes: First public release.

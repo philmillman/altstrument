@@ -1,0 +1,35 @@
+device: m-vave-fm-1
+name: M-Apps FM-1 SD Card Compatibility Edition
+summary: >-
+  Snapshot build of m-apps for FM-1 units whose microSD card drops out, with slower, simpler card handling, a favorites
+  launcher and slot overwrite.
+description: >-
+  A GitHub fork of m-apps that publishes one compiled bundle and its source patches. The author found that some
+  inexpensive 16 GB cards mounted and then failed as soon as an app was used. The build avoids the card's high-speed
+  mode, uses single-sector transfers and draws less. It holds a text launcher with a favorite picker, Slots with
+  overwrite and delete, USB Disk, reduced WiFi and Radio apps and Hello. Files and Card Share are left out. The author
+  reports three FM-1 units moved to the affected cards, and calls it a one-off snapshot with no support, a workaround
+  whose cause is not proven. It is not tested on the SMK-37.
+status: active
+authors:
+- name: zheyuzhu
+  url: https://github.com/zheyuzhu
+source: https://github.com/zheyuzhu/m-apps
+source_status: open
+license: MIT
+license_notes: >-
+  The repository keeps m-apps's MIT LICENSE. The bundle carries notices for its parts, among them Apache-2.0, MPL-2.0,
+  BearSSL and the OFL for the Barlow font. The changes are published as patches against upstream.
+distribution: download
+install_notes: >-
+  Needs m-bootloader with its SD CARD item and a card modification. Back up the card and the firmware first. Download the
+  ZIP from compatibility/downloads and copy its MBOOT folder to a FAT32 card; on an existing card keep MBOOT/SLOTS and
+  replace only the launcher files and APPS, following the ZIP's README. Do not use the upstream app update, which may
+  replace these binaries. Restoring a slot writes internal flash, so do not switch off while it runs.
+brick_risk: false
+tags: [loader, utility, usb, fork]
+versions:
+- version: fm1-compat-v2
+  date: 2026-12-29
+  url: https://github.com/zheyuzhu/m-apps/releases/tag/fm1-compat-v2
+  notes: Pre-release with the migration ZIP, assembled from the binaries the author tested.

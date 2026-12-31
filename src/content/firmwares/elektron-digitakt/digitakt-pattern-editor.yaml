@@ -3,20 +3,24 @@ name: Digitakt Pattern Editor
 kind: tool
 summary: Pattern editor for the original Digitakt, written with JUCE, as a desktop window, terminal program, local web server or VST3. It moves patterns over USB MIDI, edits trigs and sample locks, uploads samples to the +Drive and plays patterns offline.
 description: >-
-  Rights warning: the repository commits prebuilt Linux VST3 and CLAP plugin binaries for Dexed, Junior, Pivot,
-  Monomodule One, Sala and Sting, together with their guides, presets, tables and themes. These are other people's work and are not
-  covered by the BSD licence of the editor.
+  Rights warning: the repository commits prebuilt Linux VST3 and CLAP plugin binaries for Dexed, Junior,
+  Pivot, Monomodule One, Sala and Sting, together with their guides, presets, tables and themes. These are
+  other people's work and are not covered by the BSD licence of the editor.
 
-  The app asks the machine for a pattern or a whole project over SysEx, or listens while you start a dump on the device,
-  and sends edits back. It edits the step grid, imports a MIDI file onto it, and sets a different +Drive sample on any step
-  through sample parameter locks. A +Drive tab lists, creates folders, uploads converted audio to the machine and
-  downloads samples as WAV, and a sample pool of 127 slots so patterns play from the computer with no Digitakt connected.
-  A Remote tab makes the editor the clock master and plays the Digitakt's own samples with notes. The MIDI tracks
-  can drive hosted VST3 or LV2 instruments, and USB audio can resample them into the Digitakt. Its format layer is a C++ port
-  of the author's earlier Python tool, which derives from elk-herd, and a test checks that both write identical files. The terminal version and a local web server, digitakt-web, cover
-  much of the same ground without a desktop, and an OS update tab checks a .syx before sending it, which the README says
-  is not tested with a real OS file or instrument. It targets the first Digitakt on OS 1.52; the README says it was built for Linux
-  and also compiles on macOS and Windows, where sound, MIDI and a Digitakt have not been tried.
+  The app asks the machine for a pattern or a whole project over SysEx, or listens while you start a dump on
+  the device, and sends edits back. It edits the step grid, imports a MIDI file onto it, and sets a
+  different +Drive sample on any step through sample parameter locks. A +Drive tab lists, creates folders,
+  uploads converted audio to the machine and downloads samples as WAV, and a sample pool of 127 slots so
+  patterns play from the computer with no Digitakt connected. With no Digitakt connected it can also start
+  one emulated by the separate digiemu program, which needs Elektron's OS file (Linux and macOS). A Remote
+  tab makes the editor the clock master and plays the Digitakt's own samples with notes. The MIDI tracks can
+  drive hosted VST3 or LV2 instruments, and USB audio can resample them into the Digitakt. Its format layer
+  is a C++ port of the author's earlier Python tool, which derives from elk-herd, and a test checks that
+  both write identical files. The terminal version and a local web server, digitakt-web, cover much of the
+  same ground without a desktop, and an OS update tab checks a .syx before sending it, which the README says
+  is not tested with a real OS file or instrument. It targets the first Digitakt on OS 1.52; the README says
+  it was built for Linux and also compiles on macOS and Windows, where sound, MIDI and a Digitakt have not
+  been tried.
 status: active
 authors:
   - name: mk3stn3r
@@ -42,6 +46,13 @@ image:
   source_url: https://github.com/mk3stn3r/digitaktEditor#readme
   first_party: true
 versions:
+  - version: main @ d589fd6
+    date: 2026-12-30
+    url: https://github.com/mk3stn3r/digitaktEditor/commit/d589fd62cd27c70a20563261c9b2eed9fa22477d
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the editor can start an
+      emulated Digitakt when none is connected, on Linux and macOS with your own OS file, and track
+      assignment is adjusted.
   - version: main @ 105535e
     date: 2026-12-28
     url: https://github.com/mk3stn3r/digitaktEditor/commit/105535e0f0921f0eea69b0aee17075dd2f08238d

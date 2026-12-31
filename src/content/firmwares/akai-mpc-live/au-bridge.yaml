@@ -1,0 +1,49 @@
+device: akai-mpc-live
+name: AU Bridge
+summary: >-
+  Beta MPC plug-in and Mac app that play Audio Unit instruments hosted on a Mac from a Gen2 MPC, over Wi-Fi or over
+  USB-C with a separate network add-in.
+description: >-
+  The MPC plug-in sends MIDI and knob changes to the Mac app, which renders the instrument and returns stereo audio. The
+  Audio Unit's parameters appear on the Q-Link pages, and both sides share a searchable instrument list, favourites and
+  user presets. A second component, the USB Network add-in, is released from the same repository and creates a network
+  interface on the MPC's USB-C port so the link needs only a cable. The author tested it on an MPC Live III and an MPC
+  XL with MPC OS 3.11. A 32-bit build for first-generation models has never been run on one. There is no authentication
+  on the network ports, so the README says to use it on a trusted network only.
+status: active
+authors:
+  - name: violon76
+    url: https://github.com/violon76
+source: https://github.com/violon76/MPC-AU-Bridge
+source_status: open
+license: GPL-3.0-or-later
+license_notes: The LICENSE file is the GPL version 3 text and the README says GPL-3.0-or-later.
+distribution: download
+requires_stock: >-
+  A Gen2 MPC with External Plugin Support on (MPC OS 3.10.1 or later) and an Apple silicon Mac; the USB add-in needs root
+  access
+install_notes: >-
+  Back up the MPC first. Copy the plugin folder from the release zip into VST2 Plugins with the plug-in unloaded, then
+  restart the MPC. Build the Mac app with mac/build.sh. For USB, install the usbnet release over SSH into
+  /data/mpc-addins with its install.sh; it restarts MPC, runs as root and is disabled by a file named DISABLE in its
+  folder.
+brick_risk: false
+tags: [plug-in, platform, midi, synth, presets]
+image:
+  url: https://raw.githubusercontent.com/violon76/MPC-AU-Bridge/main/docs/screenshot.png
+  alt: "AU Bridge instrument list on the MPC screen with stars, maker names and a Load button, drawn as a preview with invented instrument names"
+  credit: violon76
+  source_url: https://github.com/violon76/MPC-AU-Bridge
+  first_party: true
+skip_releases: [usbnet-v0.1.0] # USB Network add-in, a component released from the same repository
+versions:
+  - version: au-bridge-v0.5.1
+    date: 2026-12-30
+    url: https://github.com/violon76/MPC-AU-Bridge/releases/tag/au-bridge-v0.5.1
+    notes: >-
+      Beta. Moves LOAD to Q-Link 9, recognises the MPC XL USB link as wired and reports a test on an MPC XL.
+  - version: au-bridge-v0.5.0
+    date: 2026-12-29
+    url: https://github.com/violon76/MPC-AU-Bridge/releases/tag/au-bridge-v0.5.0
+    notes: >-
+      First beta, tested on an MPC Live III.

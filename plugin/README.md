@@ -1,6 +1,6 @@
 # altstrument plugin for `ifw`
 
-What altstrument adds on top of the neutral [`ifw`](https://github.com/ifw-working-group/ifw-core) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
+What altstrument adds on top of the neutral [`ifw`](https://ifw-wg.org/reference/cli/) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
 
 Instructions for authors are on the site: [Add a listing](https://altstrument.org/about/add-a-listing) (`src/pages/about/add-a-listing.astro`). Keep that page in step with this file.
 
@@ -52,6 +52,8 @@ Never written by the author, and not in this schema (spec §3.3):
 ## Publishing
 
 `ifw publish altstrument` opens an issue on philmillman/altstrument through the author's own `gh` login. The issue is a pointer ("come look now"): altstrument reads the `info.yaml` from the repo itself, which is what shows the listing comes from the project.
+
+Since `ifw` 0.3.0 an author can send one request per entry, so each project in a monorepo gets its own issue; older versions refused a second one for the same repository. The issue gives the entry's id even when the file doesn't pin one.
 
 ## Seeds
 

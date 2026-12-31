@@ -3,7 +3,8 @@ import Base from '@/layouts/Base.astro';
 import AboutNav from '@/components/AboutNav.astro';
 import { CONTACT_EMAIL, REPO_URL, REQUEST_PATH } from '@/lib/contact';
 
-const IFW = 'https://github.com/ifw-working-group/ifw-core';
+const IFW = 'https://ifw-wg.org';
+const IFW_REPO = 'https://github.com/ifw-working-group/ifw-core';
 const pre = 'my-3 overflow-x-auto rounded border border-line bg-surface p-3 mono text-sm';
 const INSTALL = `npm install -g instrument-firmware
 ifw plugins add altstrument`;
@@ -39,7 +40,7 @@ listing: none`;
         accurate and up to date.
       </p>
       <p>
-        The format is an open one, kept by the <a href={IFW} rel="noopener">ifw working group</a> rather than by altstrument.
+        The format is an open one, kept by the <a href={`${IFW}/about/`} rel="noopener">ifw working group</a> rather than by altstrument.
         It is still a draft, so field names may change before version 1 is final.
       </p>
       <p>
@@ -67,8 +68,8 @@ listing: none`;
         </li>
         <li>
           Complete any <code>TODO</code> lines, then repeat <code>ifw check</code> until it reports no errors.
-          The <a href={`${IFW}/blob/main/packages/ifw/guide/author-guide.md`} rel="noopener">author guide</a> covers the fields
-          people get wrong, and the <a href={`${IFW}/blob/main/info-yaml-v1.md`} rel="noopener">spec</a> lists them all.
+          The <a href={`${IFW}/guides/writing-info-yaml/`} rel="noopener">author guide</a> covers the fields
+          people get wrong, and the <a href={`${IFW}/reference/spec/`} rel="noopener">spec</a> lists them all.
         </li>
       </ul>
       <p class="mt-3">Commit and push <code>info.yaml</code>, then tell us it's there:</p>
@@ -102,7 +103,8 @@ listing: none`;
       <h2 id="whose">What you decide, and what we do</h2>
       <p>
         <strong>From your file:</strong> name, summary, description, authors, license (if it's one we list), homepage, whether it is firmware or a
-        tool, whether the source is open, the devices it is for, a discussion link, and a YouTube video if the page doesn't have one yet.
+        tool, whether the source is open, the devices it is for, a discussion link, links to a browser player, web editor
+        and cheat sheet, and a YouTube video and a picture where we haven't chosen our own.
         Versions come from your GitHub releases. Anything you leave out keeps the value we have.
       </p>
       <p>
@@ -129,13 +131,14 @@ listing: none`;
       <ul class="flex list-disc flex-col gap-2 pl-5">
         <li>
           <strong>Several projects in one repository.</strong> Put an <code>info.yaml</code> in each project's folder, and
-          run <code>ifw init</code> and <code>ifw publish</code> from there. Give each one <code>release_tags</code>, the pattern its
-          release tags follow, so we know which GitHub releases are its own; without it, none are used. If <code>ifw</code> says there is already an open
-          issue for the repository, you don't need another: we look at every <code>info.yaml</code> in it.
+          run <code>ifw init</code> there. One <code>ifw publish altstrument</code> per repository is enough, because we look at
+          every <code>info.yaml</code> in it. Give each file <code>release_tags</code>, the pattern its project's
+          release tags follow, so we know which GitHub releases are its own; without it, none are used.
         </li>
         <li>
           <strong>Your device isn't recognised.</strong> <code>ifw hardware &lt;name&gt;</code> searches the shared
-          hardware list. If the device is missing, <a href={`${IFW}/issues/new?template=hardware-record.yml`} rel="noopener">ask for it to be added</a>.
+          hardware list. If the device is missing, get the newest list with <code>ifw hardware update</code> and search again.
+          If it still isn't there, <a href={`${IFW_REPO}/issues/new?template=hardware-record.yml`} rel="noopener">ask for it to be added</a>.
         </li>
         <li>
           <strong>Your code isn't on GitHub.</strong> altstrument only reads <code>info.yaml</code> from GitHub for now. Projects

@@ -1,11 +1,12 @@
 device: sonicware-elz-1-play
 name: EP1 OS
-summary: Replacement firmware for the ELZ_1 play that turns it into a groovebox with a four-track tape looper, an open-ended sequencer, a sample editor, a three-voice synth and a physically modelled string.
+summary: Replacement firmware for the ELZ_1 play that turns it into a groovebox with a four-track tape looper, an open-ended sequencer, a sample editor and drum slicer, a three-layer synth, a modelled string, wavetables, a multisampler and further synth engines.
 description: >-
   Rights warning: the released .bin is built from Sonicware's V3 system image and so carries Sonicware code, as the project's build
   script shows.
 
-  EP1 OS has four engines: a three-layer synth, a string model, a sampler and a drum slicer. A four-track tape recorder offers
+  EP1 OS has seven engines: a three-layer synth, a string model, a sampler, a drum slicer, a wavetable engine, a
+  multisampler that can sample on the unit or load SFZ instruments from the card, and a set of eight further synths. A four-track tape recorder offers
   non-destructive effects, and a sequencer appends notes and chords step by step. It adds project saving and WAV export to the SD
   card, USB audio and MIDI, 5-pin MIDI and analog clock sync. It replaces only the main system image, leaving the factory
   bootloader and preset flash alone. The repository also has a Windows desktop simulator.
@@ -23,7 +24,7 @@ license_notes: >-
 homepage: https://ep1.choi.kim
 distribution: download
 install_notes: >-
-  Keep a copy of Sonicware's stock ELZ_1 play.bin. Copy the release file to the root of a FAT32 SD card, hold 1 (SYNTH) while
+  Keep a copy of Sonicware's stock ELZ_1 play.bin. Unzip the release's ELZ_1.play.zip, copy its ELZ_1 play.bin to the root of a FAT32 SD card, hold 1 (SYNTH) while
   pressing POWER and press OK. To return to stock, do the same with Sonicware's official file; the factory bootloader is not
   touched.
 brick_risk: false
@@ -35,7 +36,23 @@ image:
   source_url: https://github.com/rockwillck/ep1
   first_party: true
 versions:
-  - version: Beta
+  - version: 1.2.5
+    date: 2026-12-30
+    url: https://github.com/rockwillck/ep1/releases/tag/1.2.5
+    notes: >-
+      Streams multisample instruments from the SD card in stereo, adds a chord and arpeggiator tab and fixes LED flicker under load.
+  - version: 1.2.1
+    date: 2026-12-30
+    url: https://github.com/rockwillck/ep1/releases/tag/1.2.1
+    notes: >-
+      Adds a multisampler with on-device sampling, eight more synth engines and a modulation effects bus, raises the wavetable limit to 512 and lights the buttons.
+  - version: 1.1.0
+    date: 2026-12-29
+    url: https://github.com/rockwillck/ep1/releases/tag/1.1.0
+    notes: >-
+      Adds loading Sonicware's wavetables from the maker's own update files on the SD card.
+  - version: 1.0.0
     date: 2026-12-27
-    url: https://github.com/rockwillck/ep1/releases/tag/Beta
-    notes: First release, labelled EP1 OS 1.0.0.
+    url: https://github.com/rockwillck/ep1/releases/tag/1.0.0
+    notes: >-
+      First release.

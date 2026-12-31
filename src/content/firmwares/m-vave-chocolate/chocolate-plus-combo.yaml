@@ -1,0 +1,35 @@
+device: m-vave-chocolate
+name: Chocolate Plus custom firmware (vicwomg fork)
+summary: >-
+  Fork of dtnprt's Chocolate Plus firmware that lets the footswitch combos be turned off, so each switch acts on its own
+  with lower press latency.
+description: >-
+  Rights warning: the release offers a complete patched copy of M-VAVE's Chocolate Plus firmware. A GitHub fork of
+  dtnprt's chocolate-plus-re, based on its build 142. With combos off, every switch sends its own press and release, so
+  pairs such as A+B work as independent momentary switches, and a press is sent in about 10 ms instead of about 45.
+  Combos are on by default. Holding D while powering on switches them and the choice is kept across power cycles; a
+  script can set it over Bluetooth. With combos off there is no bank up or down from the pedal in mode 3. Without the new
+  options the build script produces dtnprt's 142 unchanged. The changelog says build 153 was tested on hardware.
+status: active
+authors:
+  - name: vicwomg
+    url: https://github.com/vicwomg
+source: https://github.com/vicwomg/chocolate-plus-re
+source_status: patcher-only
+license: unspecified
+license_notes: >-
+  No license file or statement in the repository. The FootCtrlPlus_153-dtnprt.fwsc package on the release page is a
+  patched copy of M-VAVE's complete firmware; no permission from M-VAVE is stated. The parent repository publishes no
+  binaries.
+distribution: download
+install_notes: >-
+  Download FootCtrlPlus_153-dtnprt.fwsc from the release page, or run build.py --combo-switch --debounce 2 on your own
+  copy of the stock 012 package, and flash it with M-VAVE's SincoOTA app with the pedal not paired. Settings are kept. To
+  return to stock, flash the original 012 package the same way.
+brick_risk: false
+tags: [patch, ui, midi, fork]
+versions:
+  - version: v153
+    date: 2026-12-29
+    url: https://github.com/vicwomg/chocolate-plus-re/releases/tag/v153
+    notes: Combos can be switched off on the pedal or over Bluetooth, with a 10 ms debounce.

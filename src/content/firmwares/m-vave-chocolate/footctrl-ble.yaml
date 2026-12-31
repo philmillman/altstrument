@@ -1,0 +1,36 @@
+device: m-vave-chocolate
+name: footctrl (formesean fork)
+summary: >-
+  Fork of footctrl whose Chocolate display segments toggle on each footswitch press and follow feedback over Bluetooth
+  as well as USB MIDI.
+description: >-
+  A GitHub fork of dsrw's footctrl, a patch builder for the original Chocolate's stock FootCtrl 051 firmware. In
+  Manufacturer Control mode each switch now lights or clears its own display segment locally, so the pedal shows state
+  with nothing connected, and an incoming CC 20 to 23 on channel 1 sets the segment over Bluetooth LE MIDI or USB MIDI.
+  The upstream patch reads feedback over USB only. The build writes FootCtrl_103.fwsc from your copy of the stock file.
+  The author says the local toggling was tested on an original Chocolate paired over Bluetooth with an M-VAVE BlackBox.
+  It is not for the Chocolate Plus, and no M-VAVE firmware is in the repository.
+status: active
+authors:
+- name: formesean
+  url: https://github.com/formesean
+source: https://github.com/formesean/footctrl
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT License, and the README says it covers the code and notes in the repository and that
+  M-VAVE's firmware is not included and remains theirs.
+distribution: patch-your-own
+requires_stock: "051"
+install_notes: >-
+  Download FootCtrl_051.fwsc from M-VAVE, clone dtnprt/chocolate-plus-re for its container tools, run build.py and flash
+  FootCtrl_103.fwsc over Bluetooth with M-VAVE's SincoOTA app, keeping the file name. The update resets the pedal's
+  settings, so select Manufacturer Control again in CubeSuite. To return to stock, flash the original 051 file the same
+  way.
+brick_risk: false
+tags: [patch, midi, display, feedback, fork]
+versions:
+- version: "main @ 12ca343"
+  date: 2026-12-30
+  url: https://github.com/formesean/footctrl/commit/12ca34351a5cf0363e07bbfeee110570cd00e3d3
+  notes: No tagged releases; this is the latest commit.

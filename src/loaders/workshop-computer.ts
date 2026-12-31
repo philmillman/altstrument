@@ -120,13 +120,13 @@ function normalizeKeys(obj: unknown): Record<string, unknown> {
 const text = (v: unknown): string =>
   v === undefined || v === null || typeof v === 'object' ? '' : String(v).trim();
 
-function isoDate(v: unknown): string | undefined {
+export function isoDate(v: unknown): string | undefined {
   if (v instanceof Date && !Number.isNaN(v.getTime())) return v.toISOString().slice(0, 10);
   const m = /^(\d{4}-\d{2}-\d{2})/.exec(text(v));
   return m ? m[1] : undefined;
 }
 
-function httpUrl(v: unknown): string | undefined {
+export function httpUrl(v: unknown): string | undefined {
   const s = text(v);
   if (!s) return undefined;
   try {
@@ -143,7 +143,7 @@ function truthy(v: unknown): boolean {
 }
 
 /** Collapse all whitespace, cap at 280 chars on a word boundary, end with a sentence stop. */
-function toSummary(raw: string): string {
+export function toSummary(raw: string): string {
   let s = raw.replace(/\s+/g, ' ').trim();
   if (!s) return '';
   if (s.length > 280) {
@@ -230,7 +230,7 @@ addLicense('PolyForm-Noncommercial-1.0.0', 'PolyForm Noncommercial 1.0.0', 'Poly
 addLicense('Elastic-2.0', 'Elastic License 2.0', 'ELv2');
 addLicense('proprietary', 'Commercial', 'Proprietary', 'All rights reserved', 'Closed source');
 
-function mapLicense(raw: string): License | undefined {
+export function mapLicense(raw: string): License | undefined {
   if (!raw) return undefined;
   const hit = LICENSE_TABLE[licenseKey(raw)];
   return hit && (LICENSES as readonly string[]).includes(hit) ? hit : undefined;
@@ -256,7 +256,7 @@ function normalizeTags(raw: unknown): string[] {
 // ---- entry construction -----------------------------------------------------
 
 /** What oEmbed said about a card's demo-link. */
-type Demo =
+export type Demo =
   | { ok: true; url: string; title?: string; credit?: string }
   | { ok: false; url: string; why: string };
 
@@ -271,7 +271,7 @@ interface Card {
 }
 
 /** Checks a YouTube demo link with oEmbed. Non-YouTube links are reported, not embedded. */
-async function checkDemo(raw: unknown): Promise<Demo | undefined> {
+export async function checkDemo(raw: unknown): Promise<Demo | undefined> {
   const url = httpUrl(raw);
   if (!url) return undefined;
   if (!youtubeId(url)) return { ok: false, url, why: 'not a YouTube link' };

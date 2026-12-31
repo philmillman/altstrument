@@ -1,0 +1,42 @@
+device: elektron-model-cycles
+name: "model:re:cycles"
+summary: >-
+  Model:Cycles firmware mod with a configurable list of added machines from a 43-machine catalogue, a filter and insert effect
+  per track, a second LFO, an arpeggiator, sidechain, a master DJ EQ and 6-channel USB audio.
+description: >-
+  Based on Modded Cycles Techno Edition. A config file picks which machines go into a build and in what order, including five
+  Syntakt machines taken from your own Syntakt OS file, machines from model27, Supermodel and PPPCCC, a sampler and a MIDI
+  machine. Scripts run in Docker, patch your official OS 1.13 file and write a .syx; the repository holds no Elektron firmware
+  and there is no web flasher. The author calls it experimental and work in progress, says it has been tried in digiemu and on
+  a Model:Cycles, and warns that machine order and availability may change between versions and break projects.
+status: active
+authors:
+  - name: MarcAlx
+    url: https://github.com/MarcAlx
+source: https://github.com/MarcAlx/model-re-cycles
+source_status: open
+license: Apache-2.0
+license_notes: >-
+  Apache-2.0 for the repository's own files; the machines and tools taken from other projects keep their MIT licences. No
+  Elektron firmware or manuals are committed; the setup script downloads them from Elektron.
+based_on: elektron-model-cycles/modded-cycles-techno-edition
+distribution: patch-your-own
+requires_stock: "1.13"
+install_notes: >-
+  Run scripts/init.sh, build.sh and patch.sh (needs Docker), then send output/syx/model-re-cycles.syx with Elektron Transfer
+  after backing up projects. To return to stock, set tracks to stock machines and send the official file. A unit that will not
+  start can be recovered from the startup menu over MIDI IN. The README notes that test.sh may report a failure and to check
+  that the bootloader tests pass.
+brick_risk: false
+tags: [machines, drums, synth-engine, sampler, fx, filter, lfo, arpeggiator, usb-audio]
+versions:
+  - version: v1.1.0b
+    date: 2026-12-31
+    url: https://github.com/MarcAlx/model-re-cycles/tree/v1.1.0b
+    notes: >-
+      Git tag; no GitHub release page. The changelog adds an icon per machine with an icon designer, moves
+      two settings into the Mods menu and fixes the Monom and Vlvt machines.
+  - version: v1.0.0a
+    date: 2026-12-28
+    url: https://github.com/MarcAlx/model-re-cycles/tree/v1.0.0a
+    notes: Git tag; no GitHub release page.

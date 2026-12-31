@@ -245,7 +245,7 @@ quality:
   rating: foundational
   reason: The library every Daisy project builds on; projects using it as a library are not tracked as building on it.
 
-# OPTIONAL. One of: download | browser-installer | patch-your-own | commercial | source-only
+# OPTIONAL. One of: download | browser-installer | file-export | patch-your-own | commercial | source-only
 distribution: source-only
 
 # OPTIONAL. Stock firmware version(s) this targets, if specific.
@@ -382,13 +382,14 @@ The served device lists it under Tools, and each `runs_on` device lists it under
 
 ### distribution
 
-| Value               | Meaning                                              |
-|---------------------|------------------------------------------------------|
-| `download`          | prebuilt image you flash yourself                    |
-| `browser-installer` | WebMIDI / WebUSB installer page                      |
-| `patch-your-own`    | tool patches a stock firmware file you supply        |
-| `commercial`        | paid                                                 |
-| `source-only`       | you must build it yourself                           |
+| Value               | Meaning                                                         |
+|---------------------|-----------------------------------------------------------------|
+| `download`          | prebuilt image you flash yourself                               |
+| `browser-installer` | WebMIDI / WebUSB installer page                                 |
+| `file-export`       | browser tool that saves files you load onto the device yourself |
+| `patch-your-own`    | tool patches a stock firmware file you supply                   |
+| `commercial`        | paid                                                            |
+| `source-only`       | you must build it yourself                                      |
 
 ### kind
 

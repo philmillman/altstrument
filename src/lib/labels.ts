@@ -37,6 +37,7 @@ export const SOURCE_INFO: Record<SourceStatus, { label: string; tone: Tone; desc
 export const DISTRIBUTION_LABELS: Record<Distribution, string> = {
   download: 'Prebuilt image you flash yourself',
   'browser-installer': 'Browser installer (WebMIDI / WebUSB)',
+  'file-export': 'Saves files you load onto the device yourself',
   'patch-your-own': 'Patches a stock file you supply',
   commercial: 'Commercial (paid)',
   'source-only': 'Build from source yourself',

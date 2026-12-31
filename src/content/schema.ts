@@ -56,6 +56,7 @@ export const SOURCE_STATUSES = [
 export const DISTRIBUTIONS = [
   'download', // prebuilt image you flash yourself
   'browser-installer', // WebMIDI / WebUSB installer page
+  'file-export', // browser tool that saves files you load onto the device yourself
   'patch-your-own', // tool patches a stock firmware file you supply
   'commercial', // paid
   'source-only', // you must build it yourself

@@ -1,0 +1,44 @@
+device: meng-qi-karp
+name: Karp and DU-KRPLS firmware
+summary: >-
+  Meng Qi's precompiled firmware for the discontinued Karp and DU-KRPLS digital waveguide Eurorack modules, published as
+  hex files with an assembly and flashing guide.
+description: >-
+  The two modules share their hardware and differ in firmware and front panel, so either build runs on either module.
+  Both are Karplus-Strong waveguide voices on an ATmega328P, with knobs and CV for pitch, rate, depth and decay. Karp
+  modulates at audio rate with sine, square or saw waves; DU-KRPLS, a collaboration with Detroit Underground, runs a
+  wavetable-modulated firmware with four modes aimed at slow movement and granular glitches. Holding the button at
+  power-up quantises pitch to a D major pentatonic scale. The repository also holds the bill of materials, panel drill
+  positions and a trigger input fix for early 2016 boards. Firmware source code, schematics and gerbers are not included.
+status: active
+authors:
+  - name: Meng Qi
+    url: https://github.com/mengqimusic
+source: https://github.com/mengqimusic/Karp-DU-KRPLS-DIY-Guide
+source_status: binary-only
+license: MIT
+license_notes: >-
+  The README releases the documentation, bill of materials and precompiled firmware under the MIT License, which grants
+  no trademark or artwork rights. No firmware source is published.
+homepage: https://www.mengqimusic.com
+distribution: download
+install_notes: >-
+  Take the ATmega328P out of its socket. Flash a blank chip with the with_bootloader .hex using an ISP programmer and
+  avrdude, setting the Arduino Uno fuses, or upload the standard .hex to a bootloaded chip seated in an Arduino Uno. The
+  module has no programming header. A failed write can be repeated the same way.
+# The chip has to come out of the module and needs external programming hardware.
+brick_risk: true
+tags: [official, karplus-strong, synth, drone]
+image:
+  url: https://raw.githubusercontent.com/mengqimusic/Karp-DU-KRPLS-DIY-Guide/main/docs/images/01-finished-modules.jpg
+  alt: >-
+    Three Eurorack panels side by side: a blue Karp, a black and gold Karp and a black and white DU-KRPLS, each with four
+    knobs, CV jacks, a button, green LEDs, trigger and output
+  credit: Meng Qi
+  source_url: https://github.com/mengqimusic/Karp-DU-KRPLS-DIY-Guide
+  first_party: true
+versions:
+  - version: main @ 4374785
+    date: 2026-12-31
+    url: https://github.com/mengqimusic/Karp-DU-KRPLS-DIY-Guide/commit/4374785
+    notes: No tagged releases; this is the latest commit.

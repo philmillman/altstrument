@@ -1,0 +1,76 @@
+device: akai-mpc-live
+also_devices: [oxi-instruments-e16]
+name: OXI E16 for MPC
+summary: >-
+  Turns an OXI E16 running the e16-launcher firmware into a 16-encoder mixer and Q-Link controller for the MPC Live III,
+  with names, colours and meters on the E16.
+description: >-
+  A controller script and add-in on the MPC and a matching script on the E16 give pages for volume, pan and sends of 16
+  tracks, and for all 16 Q-Links with names and values on the E16's screen and LED rings. Since 2.0.0 the browser layout
+  editor, web mixer and clip matrix, recorders, library and web server are projects of their own that find each other,
+  and the OXIE16Setup package installs them together. The E16 side needs Charles Vestal's e16-launcher custom firmware,
+  and the mixer pages need the author's fork of its repository. The MPC checks a controller script against a checksum made
+  with a salt that belongs to inMusic and is not in the repository: the full release zip carries a signed copy, while the
+  add-in zip is unsigned and needs Unverified Controller Scripts. Tested on an MPC Live III.
+status: active
+authors:
+  - name: JoeKays
+    url: https://github.com/JoeKays
+source: https://github.com/JoeKays/mpc-oxi-e16
+source_status: open
+license: MIT
+distribution: download
+requires_stock: >-
+  MPC Live III on MPC OS 3.10 or 3.11 (one-tap setup needs 3.11), and an OXI E16 running the e16-launcher firmware
+install_notes: >-
+  Save the project. On MPC OS 3.11 turn on Enable Enhancements, copy the OXIE16Setup folder from the release zip to the
+  Launchers folder and press its tile; MPC restarts, and restarts once more after each power-on. Copy e16mixer.lua to
+  the E16's scripts folder in disk mode. The add-in can instead be installed over SSH on a unit with root access, with Unverified Controller Scripts on.
+  OXIE16Uninstall removes it. The web pages the full setup opens have no password, so use a trusted network.
+brick_risk: false
+tags: [controller, midi, mixer, platform]
+image:
+  url: https://raw.githubusercontent.com/JoeKays/mpc-oxi-e16/main/docs/images/editor.png
+  alt: "Browser layout editor showing a drawing of the E16 with sixteen track volume encoders, a page list on the left and encoder settings on the right"
+  credit: JoeKays
+  source_url: https://github.com/JoeKays/mpc-oxi-e16
+  first_party: true
+versions:
+  - version: v2.1.1
+    date: 2026-12-30
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v2.1.1
+    notes: >-
+      MPC Sidekick is no longer needed, and a lost tap in the web mixer is fixed.
+  - version: v2.1.0
+    date: 2026-12-30
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v2.1.0
+    notes: >-
+      The MPC asks on screen before opening its web pages to the network.
+  - version: v2.0.0
+    date: 2026-12-29
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v2.0.0
+    notes: >-
+      Splits the parts into separate projects.
+  - version: v1.9.0
+    date: 2026-12-28
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v1.9.0
+    notes: >-
+      Adds a clip matrix in the browser and insert effects in the mixer.
+  - version: v1.8.0
+    date: 2026-12-27
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v1.8.0
+    notes: >-
+      Adds a mixer in the browser.
+  - version: v1.7.0
+    date: 2026-12-27
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v1.7.0
+    notes: >-
+      Adds a browser mapping editor and quick learn.
+  - version: v1.5.0
+    date: 2026-12-14
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v1.5.0
+  - version: v1.0.0
+    date: 2026-12-04
+    url: https://github.com/JoeKays/mpc-oxi-e16/releases/tag/v1.0.0
+    notes: >-
+      First public release: an eight-page mixer remote for 16 tracks.

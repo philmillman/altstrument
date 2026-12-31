@@ -13,6 +13,7 @@
  */
 import type { APIContext } from 'astro';
 import { CATEGORY_LABELS } from '@/content/schema';
+import { hubCredit, toolLinks } from '@/lib/firmware-hub';
 import {
   compareFirmwaresByQuality,
   firmwareUpdated,
@@ -214,6 +215,7 @@ export function deviceMarkdown(abs: Abs, device: DeviceItem, devices: DeviceItem
 
 export function firmwareMarkdown(abs: Abs, fw: FirmwareItem, targets: DeviceItem[]): string {
   const d = fw.data;
+  const credit = hubCredit(d);
   const names = (ts: DeviceItem[]) => listNames(ts.map((t) => link(t.data.name, abs(t.url))));
   const served = targets.filter((t) => !fw.runsOn.includes(t.id));
   const hosts = targets.filter((t) => fw.runsOn.includes(t.id));
@@ -227,6 +229,7 @@ export function firmwareMarkdown(abs: Abs, fw: FirmwareItem, targets: DeviceItem
       `Status: ${STATUS_INFO[d.status].label}. ${STATUS_INFO[d.status].desc}`,
       `Source: ${SOURCE_INFO[d.source_status].label}${d.source ? `, <${d.source}>` : ''}`,
       d.homepage && `Homepage: <${d.homepage}>`,
+      ...toolLinks(d).map((l) => `${l.label}: <${l.url}>`),
       `License: ${d.license}${d.license_notes ? ` (${inline(d.license_notes)})` : ''}`,
       d.distribution && `Distribution: ${DISTRIBUTION_LABELS[d.distribution]}`,
       d.requires_stock && `Requires stock firmware: ${inline(d.requires_stock)}`,
@@ -234,7 +237,8 @@ export function firmwareMarkdown(abs: Abs, fw: FirmwareItem, targets: DeviceItem
       d.community.length > 0 && `Community: ${d.community.map((l) => link(l.label, l.url)).join(', ')}`,
       d.video && `Video: ${link(d.video.title ?? 'demo', d.video.url)}`,
       d.tags.length > 0 && `Tags: ${d.tags.join(', ')}`,
-      d.generated_from && `Synced from: <${d.generated_from}>`,
+      credit && `Sources: ${credit.what} The Firmware Hub <${credit.page}>${credit.file ? `, with the text written by the maker in <${credit.file}>` : ''}.`,
+      d.generated_from && !credit && `Synced from: <${d.generated_from}>`,
     ]),
     d.description && `## Description\n\n${d.ifw?.fields.includes('description') ? demoteHeadings(d.description) : prose(d.description)}`,
     d.install_notes && `## Install notes\n\n${prose(d.install_notes)}`,

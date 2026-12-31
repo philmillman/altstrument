@@ -53,6 +53,8 @@ Every request goes through the same robots.txt and exclusion checks as the feeds
 
 Entries with no readable repo (closed or self-hosted projects such as Groove OS) can still be swept when they publish a release-notes page, changelog or release JSON. List it under `release_pages` in `config.yaml`: the gather fetches the page and adds a sweep row, with the page's host in the Repo column, for every version newer than the top row of the entry's `versions[]`. A "pattern matched no versions" problem means the page changed: fix the pattern. When a run adds an entry whose versions come from such a page, add a `release_pages` line for it in the same run.
 
+The gather does not read The Firmware Hub's FM-1 list. Take it from our daily snapshot, never from thefirmwarehub.com, which asks for at most one read a day: `pnpm hub:snapshot` downloads the newest one if needed and prints its path. The list is under `catalog` (`catalog.firmwares[].repo` is `owner/repo`), and `repos` gives each repo's current name and GitHub id, so renamed ones can be matched. Compare it with the catalog and the `ignore` list for new leads. An FM-1 firmware that has no file here is already on the site from that list, but still gets a researched file.
+
 ## 2. Triage
 
 Go through every row. For each one decide: new firmware, new device, update to an existing entry, or reject.

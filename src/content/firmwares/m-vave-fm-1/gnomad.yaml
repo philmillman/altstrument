@@ -1,18 +1,9 @@
 device: m-vave-fm-1
 name: Gnomad
 summary: >-
-  Firmware aimed at children and first-time synth players: a picture picker with ten sound families, four coloured
-  knobs per sound, a singing Gnome voice, factory grooves and a four-track looper, with the full synth behind an advanced mode.
+  Synth firmware for children: a cartoon Gnome sings the keys in each note's color, with ten sound families, four knobs per sound, five songs with their notes on a staff and a four-part looper.
 description: >-
-  EASY mode is the default. One knob picks a picture (the Gnome, organ, bells, laser, whale, choir, cloud, piano, funny
-  sounds, drums) and each of the 57 sounds gives the four coloured knobs their own jobs, named on screen in the knob's
-  colour. A help band at the bottom of each screen says what the buttons do on that page. The Gnome voice gives each key a
-  syllable. Five factory grooves are on keys 1 to 5 and four user songs on keys 6 to 9. A loop is recorded after a count-in,
-  restarted or stopped on the bar, and undone with SAVE. Holding HOME and SAVE for two seconds switches to the advanced
-  mode with four tracks, a step sequencer, effects, USB and TRS MIDI and every synth page. The sound core was written for
-  the project, with an FM kernel adapted from Google's msfa and drum models adapted from Mutable Instruments code, on top of
-  Felucca 1.0.1; FORK.md in the repository records every change to Felucca. Lessons are planned in a separate iPhone and iPad
-  app that is not released yet, and the firmware itself has none.
+  A Gnome on the screen sings every key in the note's color and shows its letter; chords give him stripes and extra eyes, up to five. ALGORITHM picks one of ten sound families (gnome, organ, bells, laser, whale, choir, cloud, piano, funny sounds and drums), PRESETS steps through the 57 sounds, and the four knobs change both the sound and his body. Five built-in songs play with their notes on a staff, each in four parts, and a loop can be recorded after a count-in, undone and kept in one of four places. It takes MIDI over USB, with channels 1 to 4 playing the four parts. The sound core was written for the project, with an FM kernel adapted from Google's msfa and drum models adapted from Mutable Instruments code, on top of Felucca 1.0.1. The advanced mode of version 1, with its synth pages and effects, is gone in 2.0. The README says 2.0 was tested on one FM-1 with the newer flash chip and not on the older one. An iPhone and iPad app is not released yet.
 status: active
 authors:
 - name: Kyle Palaniuk (kpalaniuk)
@@ -28,20 +19,20 @@ license_notes: >-
 homepage: https://gnomad.cc
 distribution: download
 install_notes: >-
-  Download the .fwsc from the release, check it against SHA256SUMS and install it over USB with tools/fm1_install.py
-  (Python 3 with mido and python-rtmidi); add --port Gnomad when updating from an earlier Gnomad build. Installing from a
-  Mac is the only tested route. INSTALL.md warns that going back to M-VAVE's V15 or to Felucca has not been proven on real
-  hardware, and that going back erases the songs, user sounds, projects and sample slots saved by Gnomad. The project
-  states that no M-VAVE firmware is bundled. Felucca's web installer cannot load it.
+  Download gnomad-2.0.fwsc and the source archive from the release, check the package against SHA256SUMS and install it over USB with tools/gn_install.py from the source (Python 3 with mido and python-rtmidi). Installing from a Mac is the only tested route. INSTALL.md says going back to M-VAVE's V15 or to Felucca has not been done with 2.0, and that going back erases saved songs, sounds and settings. If SAVE always says NOT SAVED, read the project's issue 5 first. The project states that no M-VAVE firmware is bundled.
 brick_risk: false
 tags: [synth-engine, sequencer, drums, voice, looper, performance, ui, midi, usb-midi]
 image:
-  url: https://raw.githubusercontent.com/kpalaniuk/gnomad-firmware/main/tests/gn_screens/easy-3c-pick.png
-  alt: "Gnomad picture picker: a Gnome in the centre of a row of sound icons, with the label GNOME, 4 SOUNDS and the names organ, bells, laser, whale, choir, cloud, piano, funny, drums"
+  url: https://raw.githubusercontent.com/kpalaniuk/gnomad-firmware/main/docs/gnomad/release-2.png
+  alt: "Three Gnomad 2.0 screens: a striped three-eyed Gnome singing AH beside the notes G, E and C, an orange pixel character on the whoopee cushion sound, and a dark red Gnome under notes on a staff"
   credit: "Kyle Palaniuk"
   source_url: https://github.com/kpalaniuk/gnomad-firmware
   first_party: true
 versions:
+- version: v2.0.0
+  date: 2026-12-31
+  url: https://github.com/kpalaniuk/gnomad-firmware/releases/tag/v2.0.0
+  notes: "Redraws the Gnome, who now sings chords, adds a color per note, five songs shown on a staff and new drum screens, and removes the advanced mode. Package identity FM-1_466623."
 - version: v1.0.0-r12
   date: 2026-10-20
   url: https://github.com/kpalaniuk/gnomad-firmware/releases/tag/v1.0.0-r12

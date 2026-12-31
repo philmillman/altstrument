@@ -1,0 +1,50 @@
+device: akai-mpc-sample
+name: Found OS
+summary: >-
+  Work-in-progress sampler and sequencer that runs on the MPC Sample from the microSD card in place of Akai's app,
+  with sixteen tracks, sequences, keygroups, a plug-in host and built-in groove and chord generators. Source only.
+description: >-
+  Found OS is a work in progress: every build before version 1.0.0 is a test build ending in -test, and there is no
+  download yet, so it has to be built from source. The author says test builds run day to day on one MPC Sample on
+  firmware 1.4.0.8, the only version it has been tested on. It is built around the older MPC way of working, with
+  sixteen tracks, one to a pad, recorded into sequences that a song arranges; the Song page is being rebuilt. Tracks
+  can hold drum kits, samples, keygroups, plug-ins or audio, with step editing, a note editor, effect chains, four
+  buses, a plug-in host, stem and MPC 3 project export, and Sample Found's Generate drum grooves and Render chords
+  built in. It started from keremimo's Melodee for the MPC Sample as it stood on 2026-11-25 and has been changed
+  from there; its runtime, found-os-base, and its engine, found-os-core, are forks of keremimo's sample-base and
+  ellic-core. It is not made or supported by Ellic Studio, Akai Professional or inMusic.
+status: active
+authors:
+- name: Sample Found
+  url: https://github.com/samplefound
+source: https://github.com/samplefound/found-os
+source_status: open
+license: AGPL-3.0-only
+license_notes: >-
+  AGPL-3.0-only (LICENSE). Each file keeps the licence its header names: Melodee's files are AGPL-3.0-only in src/
+  and base/ and MIT in core/. The Generate and Render engines were under PolyForm Shield 1.0.0 until 2026-12-14, and
+  the README says the AGPL covers those earlier commits too. JUCE, the plug-in SDKs and the fonts are listed in
+  THIRD_PARTY.md.
+homepage: https://github.com/samplefound/found-os#readme
+based_on: akai-mpc-sample/melodee-sample
+distribution: source-only
+requires_stock: MPC Sample firmware 1.3.0.12, 1.4.0.7 or 1.4.0.8, with Developer Mode on for 1.4
+install_notes: >-
+  Clone with submodules and run build.sh (Docker and Python 3), then use device.py over SSH: start runs it from the
+  MPC's memory, install-sd puts it on the card to start at power-on, uninstall-sd removes it and stock returns to
+  Akai's app. The README says to back up the card first, that it changes nothing inside the MPC and that Akai's app
+  comes back if it stops or fails to start. Developer Mode lets a computer on the USB-C port log in as root with no
+  password, and what using it means for a warranty is not known.
+brick_risk: false
+tags: [groovebox, sampler, sequencer, drums, chords, fx, platform, midi]
+image:
+  url: https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/seqownkey.png
+  alt: "Found OS Sequences page: sixteen pads with Intro, Verse, Chorus, Verse 2 and Outro, SEQ 3 Chorus playing, 8 bars in C major at 90.0 BPM"
+  credit: Sample Found
+  source_url: https://github.com/samplefound/found-os#readme
+  first_party: true
+versions:
+- version: main @ 9d62838
+  date: 2026-12-19
+  url: https://github.com/samplefound/found-os/commit/9d62838
+  notes: No tagged releases; this is the latest commit. Test builds only, with no download.

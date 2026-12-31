@@ -1,15 +1,17 @@
 device: roland-vs-840ex
 name: VS-840EX Rosetta OS
-summary: Early patch of the VS-840EX operating system, built from Roland's update file, that adds a boot animation and a Rosetta home menu, with a looper, sampler and synth planned. Menu entries for those are placeholders so far.
+summary: Early patch of the VS-840EX operating system, built from Roland's update file, that adds a boot animation, a Rosetta home menu and an early sampler page. A looper and synth are planned.
 description: >-
   Build scripts decode Roland's VS-840EX 2.05 update, patch your copy of the OS
   image and write a $SYSPRO2.VS1 file for a disk update or a set of MIDI SysEx
   files. The patched OS shows a picture and a 45-frame boot animation, then a
   home menu with folder tabs, controlled by the keys and dial, and RECORDER
   returns to the stock recorder. The code runs after the OS's own update-file
-  check, so a disk update stays reachable. Version 0.07 is reported as running on
-  hardware; a sound test and a MIDI remote are built but only emulator-tested or
-  being debugged. The repository also holds a decoder and encoder for Roland's
+  check, so a disk update stays reachable. The README reports the
+  boot menu, sound output, a MIDI remote and the sampler engine working on
+  hardware; build 0.15, with a SAMPLER page of up to 1.47 second takes played at
+  several pitches or from MIDI notes and with firmware updates over MIDI, has so
+  far only passed the emulator and DSP simulator. The repository also holds a decoder and encoder for Roland's
   update files that reproduces them byte for byte, tools to check and write VS
   cards without Windows damaging them, and an H8S assembler, disassembler and
   emulator. The README says the goal is a looper, sampler and synth, ported from
@@ -30,8 +32,8 @@ install_notes: >-
   repository's card tool rather than Windows Explorer, and power on and answer
   YES to Version up. The MIDI route holds MODE, INPUT and ENTER at power-on.
   Rosetta code starts after the OS's update-file check, so a disk update with
-  Roland's own files returns the unit to stock.
-brick_risk: false
+  Roland's own files returns the unit to stock. Never cut the power while build 0.15 writes a block during an update over MIDI; the README says the unit might not start again.
+brick_risk: true
 tags: [looper, sampler, ui, research, synth-engine]
 image:
   url: https://raw.githubusercontent.com/yuyoi/vs-840ex-sampler-conversion-Rosetta-OS/main/assets/rosetta_vs840_boot.gif
@@ -40,6 +42,11 @@ image:
   source_url: https://github.com/yuyoi/vs-840ex-sampler-conversion-Rosetta-OS#readme
   first_party: true
 versions:
+  - version: "main @ 781fbed"
+    date: 2026-12-30
+    url: https://github.com/yuyoi/vs-840ex-sampler-conversion-Rosetta-OS/commit/781fbed
+    notes: >-
+      No tagged releases; this is the latest commit, build 0.15. It adds a SAMPLER page played from MIDI and firmware updates over MIDI, tested in the emulator only.
   - version: main @ b81450e
     date: 2026-10-22
     url: https://github.com/yuyoi/vs-840ex-sampler-conversion-Rosetta-OS/commit/b81450e

@@ -1,0 +1,53 @@
+device: m-vave-fm-1
+runs_on: [trimui-brick, trimui-brick-pro]
+name: FM-1 for the TrimUI Brick
+kind: tool
+summary: >-
+  KNULLI port that runs FM-1 firmware packages in real time on a TrimUI Brick, Brick Pro or Smart Pro, with an ARM64
+  translating engine, a firmware picker with a Firmware Hub tab, the panel mapped to the buttons and USB MIDI and audio.
+description: >-
+  Built on Joakim Eriksson's fm1-emu, with an engine that translates FM-1 code to ARM64 and a port that draws the FM-1's
+  screen and panel and maps the handheld's buttons to it (L2 for the function buttons, R2 for the knobs, both for the keys).
+  The same download covers the Brick, the Brick Pro and, since 1.2.0, the TrimUI Smart Pro, whose layout comes from
+  nullband's fork. A picker lists local packages and the Firmware Hub's catalogue, downloading from the makers' GitHub
+  releases with a size and SHA-256 check. A USB MIDI keyboard or controller plays the firmware, including an FM-1 running
+  CTL-1, and a connected computer sees the handheld as a MIDI and audio device. The README says ten of the eleven firmwares
+  tested run at full speed; Melodee does not keep up yet. It includes no firmware. It replaces the author's earlier port in
+  a fork of fm1-emu.
+status: active
+authors:
+- name: Allan Noer (noerdk)
+  url: https://github.com/noerdk
+source: https://github.com/noerdk/fm1-brick
+source_status: open
+license: MIT
+license_notes: >-
+  MIT, © Allan Noer, with parts from Joakim Eriksson's fm1-emu under its own MIT notice (licenses/fm1-emu-LICENSE); both
+  must stay with copies and binaries. The Smart Pro smoothing follows AMD's MIT-licensed FSR 1, and the Barlow and Press
+  Start 2P fonts are SIL OFL 1.1. No firmware is in the repository.
+distribution: download
+install_notes: >-
+  Unzip FM-1-Brick-v1.2.1.zip onto the SD card's roms/ share so that you get roms/ports/FM-1.sh and roms/ports/fm1/. Put
+  .fwsc packages in ports/fm1/firmware/ or use the HUB tab, update the game lists and open FM-1 under Ports. Nothing is
+  written to a real FM-1.
+brick_risk: false
+tags: [emulator, handheld, usb-midi, usb-audio]
+image:
+  url: https://raw.githubusercontent.com/noerdk/fm1-brick/main/docs/images/banner.jpg
+  alt: Banner reading FM-1, synth firmwares on the TrimUI Brick, with rendered white and black handhelds showing the port's play screen
+  credit: Allan Noer
+  source_url: https://github.com/noerdk/fm1-brick
+  first_party: true
+versions:
+- version: 1.2.1
+  date: 2026-12-31
+  url: https://github.com/noerdk/fm1-brick/releases/tag/v1.2.1
+  notes: "The port can now update itself from its picker and go back to the previous version. Fixes clicks with some firmwares, and keeps the latency setting per firmware."
+- version: 1.2.0
+  date: 2026-12-31
+  url: https://github.com/noerdk/fm1-brick/releases/tag/v1.2.0
+  notes: Adds the TrimUI Smart Pro, MIDI CC mapping with a MIDI view, an FM-1 running CTL-1 as controller, and picks up new packages while running.
+- version: 1.1.1
+  date: 2026-12-30
+  url: https://github.com/noerdk/fm1-brick/releases/tag/v1.1.1
+  notes: First release from this repository.

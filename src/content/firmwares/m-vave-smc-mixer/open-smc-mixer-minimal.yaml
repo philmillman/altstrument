@@ -1,0 +1,33 @@
+device: m-vave-smc-mixer
+name: open-smc-mixer minimal
+summary: >-
+  Fork of open-smc-mixer that cuts the application down to a USB MIDI bridge: the controls send fixed messages and the host drives the LEDs, with brightness levels.
+description: >-
+  A fork of blen2r's open-smc-mixer that replaces its application, with the DAW and CC modes, pages and mappings, by a short
+  one. Buttons send notes, encoders send relative values as CC 16 and up, and faders send pitch bend on channels 1 to 8. The
+  host lights the LEDs with notes or SysEx bulk messages, and the LED driver now has PWM dimming with three brightness levels
+  plus off. The commit that introduces it calls it a minimal RP2040 USB-MIDI bridge. Holding Shift, Bluetooth and Play for
+  two seconds, or a SysEx command, restarts into the bootloader. The README is unchanged from the parent and still describes
+  the parent's features. Compiled images are committed to the repository; there are no releases.
+status: active
+authors:
+  - name: madias123
+    url: https://github.com/madias123
+source: https://github.com/madias123/open-smc-mixer_minimal
+source_status: open
+license: MIT
+license_notes: Parts derived from the JieLi SDK are Apache-2.0 (fw/NOTICE).
+distribution: source-only
+requires_stock: Factory firmware, installed from over USB-MIDI
+install_notes: >-
+  Installation follows the parent project: host/install_from_stock.py with the mixer board replaces the stock firmware with a
+  USB DFU bootloader, and later updates keep it. The parent's package for going back to stock has only been checked in
+  simulation, and losing power at the wrong moment of the install needs a Raspberry Pi Pico wired to the USB data lines to
+  recover. A built image is in work/flash/mixer/.
+brick_risk: true
+tags: [controller-mode, midi, usb-midi, bootloader]
+versions:
+  - version: main @ da8b782
+    date: 2026-12-30
+    url: https://github.com/madias123/open-smc-mixer_minimal/commit/da8b782a8f208529b5a73f312c5e82988852e64a
+    notes: No tagged releases; this is the latest commit.

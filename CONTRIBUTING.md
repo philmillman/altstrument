@@ -11,7 +11,7 @@ Wrote the firmware yourself? You don't need to add YAML here. Keep an `info.yaml
 1. Create `src/content/devices/<slug>.yaml`.
 2. The slug is lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), built as `manufacturer-device`, for example `elektron-digitakt`.
 3. Fill in the template below. A device with no firmware entries needs a `notes` value explaining why.
-4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://github.com/ifw-working-group/ifw-core/tree/main/registry) has no record of it. `pnpm ifw hardware <name>` searches the registry, in the same lists the site uses.
+4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://ifw-wg.org/hardware/) has no record of it. `pnpm ifw hardware <name>` searches the registry, in the same lists the site uses.
 
 The registry is ifw's, and this repository keeps no copy of it. `pnpm validate`, and so `pnpm build`, first runs `ifw hardware update` to get the newest lists into `node_modules/.cache/ifw/`; when it can't, the site uses the last download or the copy in the `instrument-firmware` package, whichever is newer. A new release of the lists never fails a build. When one adds or renames a device that `registry-map.yaml` has a row for, `pnpm validate` ends with the rows to tidy, and the site already uses the new record.
 
@@ -33,7 +33,7 @@ Some entries are not files in this repository. They are fetched from an upstream
 
 ### Facts from authors' info.yaml files
 
-Hand-written entries can also take facts from their author. When the repository an entry's `source` points at holds an [ifw](https://github.com/ifw-working-group/ifw-core) `info.yaml`, the loader in `src/loaders/info-yaml.ts` puts the author's facts in place of the hand-written ones at build time. Which fields it replaces is in `src/lib/ifw-ingest.ts`; status, `brick_risk`, quality, tags, install notes and distribution always stay ours. The YAML file here is not changed, and is what the page shows if the author's file can't be used.
+Hand-written entries can also take facts from their author. When the repository an entry's `source` points at holds an [ifw](https://ifw-wg.org/) `info.yaml`, the loader in `src/loaders/info-yaml.ts` puts the author's facts in place of the hand-written ones at build time. Which fields it replaces is in `src/lib/ifw-ingest.ts`; status, `brick_risk`, quality, tags, install notes and distribution always stay ours. The YAML file here is not changed, and is what the page shows if the author's file can't be used.
 
 - Only GitHub repositories listed in `src/data/info-yaml-repos.json` are read. `pnpm ifw:sync` looks for new ones (GitHub code search, the `instrument-firmware` topic, and `ifw publish altstrument` issues) and reports them; `--write` saves the list. `pnpm ifw:sync --add <repo-url> --write` adds one by hand.
 - **New repositories arrive as a pull request.** `.github/workflows/ifw-sync.yml` runs the sync every day, and as soon as an author sends an `ifw publish:` issue, and opens a pull request from the `ifw-sync` branch when the list changes. Nothing is read from a new repository until you merge it.

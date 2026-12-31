@@ -28,7 +28,7 @@ altstrument is a read-only directory of custom firmware and tools for music hard
 
 ## For firmware authors
 
-Did you write something that is listed here, or should be? Keep an [`info.yaml`](https://github.com/ifw-working-group/ifw-core) in your own GitHub repository and altstrument takes the project's facts from it. With Node 22 or later, in your project's folder:
+Did you write something that is listed here, or should be? Keep an [`info.yaml`](https://ifw-wg.org/) in your own GitHub repository and altstrument takes the project's facts from it. With Node 22 or later, in your project's folder:
 
 ```sh
 npm install -g instrument-firmware   # installs the ifw command

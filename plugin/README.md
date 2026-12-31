@@ -1,6 +1,6 @@
 # altstrument plugin for `ifw`
 
-What altstrument adds on top of the neutral [`ifw`](https://github.com/ifw-working-group/ifw-core) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
+What altstrument adds on top of the neutral [`ifw`](https://ifw-wg.org/reference/cli/) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
 
 Instructions for authors are on the site: [Add a listing](https://altstrument.org/about/add-a-listing) (`src/pages/about/add-a-listing.astro`). Keep that page in step with this file.
 

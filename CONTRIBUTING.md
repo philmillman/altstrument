@@ -384,7 +384,7 @@ The served device lists it under Tools, and each `runs_on` device lists it under
 
 | Value               | Meaning                                                         |
 |---------------------|-----------------------------------------------------------------|
-| `download`          | prebuilt image you flash yourself                               |
+| `download`          | prebuilt file you install yourself                              |
 | `browser-installer` | WebMIDI / WebUSB installer page                                 |
 | `file-export`       | browser tool that saves files you load onto the device yourself |
 | `patch-your-own`    | tool patches a stock firmware file you supply                   |

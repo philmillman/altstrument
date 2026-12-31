@@ -12,24 +12,21 @@ description: >-
   so do not take it from an older commit. Build your own image from the configurator.
 
   The main route is the configurator, an offline HTML page. You load your own unmodified
-  BIN, tick the mods you want and download a ZIP with the generated firmware and a manifest. The mods are a
+  BIN, choose the options you want and either download the generated firmware or, from version 0.8.5, install it over USB from Chrome or Edge. The mods are a
   DSP load percentage at the top of the screen, a Dual Chain mode with two paths, a blend control, sample
   alignment and a polarity switch for the second path, a Scenes mode with four snapshots per preset on top
   of the saved preset, trails when switching patches, universal blocks that can each hold an effect from a
   family chosen on the pedal, replacement effects, SnapTone replacements, replacement IRs and native NAM A2
-  Lite amp models. A separate page, GP200_Load_NAM_EN.html, loads up to 32 NAM A2 models into a pedal that
-  runs the modified firmware, over MIDI. The custom features are edited only on the pedal, because
-  Valeton's editor does not support them, and a NAM model takes about 55% of the DSP budget, so the author
+  Lite amp models. Up to 32 NAM A2 models can be put on the pedal from the same page. Valeton's editor does not support the custom features, so they are edited on the pedal or with the author's Custom Editor, and a NAM model takes about 55% of the DSP budget, so the author
   lists effects to leave out of a patch that uses one.
 
-  Version 0.8.1 improves the looper (recording start and stop synced to the bar or beat, a better undo and redo flow and an automatic sync mode that works out the tempo of a recorded loop), adds a grid editor for drum patterns, fixes scene switching after moving the chain split and improves delay selection from the available memory. Version 0.8 adds individual pan on each chain, an option to use the chains together with the FX loop, and a button that reads the NAM files already on the pedal into the new image. Version 0.7.5 corrects global tap tempo and adds a footswitch colour option (Global, Footswitch, LED Colors). Version 0.7.4 corrects the expression pedal behaviour, including toggling effects on and off from it, and fixes the NO CAB OFF and chain mod settings. Version 0.7.3 changes the stock module buttons so a press opens the module's settings menu, a hold switches the module on or off and short presses cycle through the blocks of that type. Version 0.7.2 changes the effect block buttons to open the block's configuration menu by position in the chain rather than by block type. Version 0.7.1 fixes a bug in the scenes mod. Version 0.7 shortens the gap when switching presets that use a universal block and reduces the pop when changing between NAM files; 0.6.3 made scene changes keep the live values of parameters driven by an active expression pedal. Version 0.8.4, described in the README, was added on 2026-12-25 and its file
-  deleted on 2026-12-26 and added back the same day as a revised file, GP200_Custom_0.8.4_R1.html; version 0.8.2 and
-  earlier ones, with the NAM loader page, are in the _OLD folder. The page says it is experimental and
+  Version 0.8.5 adds a choice of Classic or Modern screen style, a Play View that shows the eight footswitch assignments, Scene names and separate on and off LED colours per footswitch, and ships FX Lab Open SDK 1.2 for writing effects. Version 0.8.1 improves the looper (recording start and stop synced to the bar or beat, a better undo and redo flow and an automatic sync mode that works out the tempo of a recorded loop), adds a grid editor for drum patterns, fixes scene switching after moving the chain split and improves delay selection from the available memory. Version 0.8 adds individual pan on each chain, an option to use the chains together with the FX loop, and a button that reads the NAM files already on the pedal into the new image. Version 0.7.5 corrects global tap tempo and adds a footswitch colour option (Global, Footswitch, LED Colors). Version 0.7.4 corrects the expression pedal behaviour, including toggling effects on and off from it, and fixes the NO CAB OFF and chain mod settings. Version 0.7.3 changes the stock module buttons so a press opens the module's settings menu, a hold switches the module on or off and short presses cycle through the blocks of that type. Version 0.7.2 changes the effect block buttons to open the block's configuration menu by position in the chain rather than by block type. Version 0.7.1 fixes a bug in the scenes mod. Version 0.7 shortens the gap when switching presets that use a universal block and reduces the pop when changing between NAM files; 0.6.3 made scene changes keep the live values of parameters driven by an active expression pedal. Version 0.8.4, described in the README, was added on 2026-12-25 and its file
+  deleted on 2026-12-26 and added back the same day as a revised file, GP200_Custom_0.8.4_R1.html. That file and earlier versions are now in the _OLD folder. The page says it is experimental and
   unofficial.
 
   The README credits tntexplosivesltd, author of gp200-patcher, for the reverse engineering it builds on.
   The configurator is a single bundled HTML file, not readable source, and the repository holds no
-  separate source for the patches. It targets the GP-200 only; the GP-200LT is not mentioned.
+  separate source for the patches. It targets the GP-200 only; the README says the GP-200LT and GP-200JR are not supported.
 status: active
 authors:
 - name: Goaltoday
@@ -44,31 +41,26 @@ license_notes: >-
 distribution: patch-your-own
 requires_stock: GP-200 (also GP-200R and GP-200X) V1.8.0 or V1.8.2, or an image the configurator already modified
 install_notes: >-
-  Open the configurator HTML in a desktop browser (GP200_Custom_0.8.4_R1.html in the repository root; earlier versions are in the _OLD folder), load your own unmodified
-  firmware BIN, choose and configure the mods, and build. Unzip the result, read the manifest and flash
-  the BIN with Valeton's official update procedure for your version; do not interrupt the update. Copy the
-  replacement files listed in the ZIP into Valeton's editor only if the manifest says to, after backing
-  up the originals. Back up your presets first. The author calls the project experimental and beta.
+  Back up your presets and drum patterns and keep a stock firmware file. Download GP200_Custom_0.8.5.html from the
+  repository (earlier versions are in the _OLD folder), open it in Chrome or Edge on a computer and load your own
+  unmodified firmware BIN. Connect the pedal by USB and click Update, or download the BIN and flash it with
+  Valeton's official updater. Keep power and USB connected until the pedal restarts. The README documents recovery
+  from an interrupted update and the return to stock with the official updater. The author calls the project
+  experimental.
 brick_risk: false
 tags: [fx, patch, web, nam, ir, scenes, routing]
-video:
-  url: https://www.youtube.com/watch?v=Xp4BGLzOvZw
-  title: BLOCKS
-  credit: goaltoday
+image:
+  url: https://raw.githubusercontent.com/Goaltoday/GP-200-FIRMWARE-MODS/main/assets/banner-modern-085.png
+  alt: "Banner reading GP-200 Custom Firmware 0.8.5 beside a pedal screen where the effect chain splits into paths A and B and rejoins before three more blocks"
+  credit: Goaltoday
+  source_url: https://github.com/Goaltoday/GP-200-FIRMWARE-MODS#readme
   first_party: true
-  found_via: https://github.com/Goaltoday/GP-200-FIRMWARE-MODS#readme
-videos:
-- url: https://www.youtube.com/watch?v=goAHSmzvuvo
-  title: DUAL CHAIN
-  credit: goaltoday
-  first_party: true
-  found_via: https://github.com/Goaltoday/GP-200-FIRMWARE-MODS#readme
-- url: https://www.youtube.com/watch?v=Mxq6-KZChpg
-  title: SCENES 0 3
-  credit: goaltoday
-  first_party: true
-  found_via: https://github.com/Goaltoday/GP-200-FIRMWARE-MODS#readme
 versions:
+- version: "main @ 3ba4cb0"
+  date: 2026-12-31
+  url: https://github.com/Goaltoday/GP-200-FIRMWARE-MODS/commit/3ba4cb0c44c43ed0ffa019eced6b4f74988e495f
+  notes: >-
+    Configurator version 0.8.5 adds installation over USB from the browser, a choice of Classic or Modern screen style, a Play View, Scene names, footswitch LED colours and FX Lab SDK 1.2.
 - version: "main @ dd3daec"
   date: 2026-12-26
   url: https://github.com/Goaltoday/GP-200-FIRMWARE-MODS/commit/dd3daecd4e4930e19cc6cc8fb92778c7009c037f

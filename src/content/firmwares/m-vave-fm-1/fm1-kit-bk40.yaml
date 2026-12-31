@@ -5,16 +5,7 @@ summary: >-
   Shared code for one author's FM-1 firmwares: a patch-library page that edits banks and sends them to the unit, a Web MIDI
   firmware installer page, the common themes, and drop-in firmware modules for Bluetooth MIDI and key velocity and pressure.
 description: >-
-  The library page opens .sy1 files, folders, zip banks and exported libraries, searches by category, tag, colour and bank, and shows each
-  bank whole. Patches are dragged onto slots, moved or copied inside a bank, taken from the device, edited in new banks of
-  the user's own, and undone. Send writes only the slots that changed, with each write acknowledged and read back, and Restore puts a
-  bank back as it was before the first send. A firmware supplies an adapter and a mock device, and the page refuses a unit
-  running another firmware. The firmware page is a line-for-line ES module port of Felucca's fm1_install.py, with a page that
-  finds the unit, picks the latest release or a .fwsc file, installs it and explains failures, tested against a pretend FM-1.
-  A build script produces one self-contained HTML file per firmware. The README says the folder is meant to
-  become a submodule in M-Vsynth2 and M-vance and still holds a screen kit that has not been split out. Two C modules for
-  Dinghy-based firmware sit under firmware/: fk_ble adds Bluetooth MIDI peripheral support on fm1-base's own BLE stack (no JieLi
-  library), and fk_touch adds velocity on all 27 keys and pressure on the 20 analog keys, using fm1-base's sensing code unchanged.
+  The library page opens .sy1 files, folders, zip banks and exported libraries, searches by category, tag, colour and bank, and shows each bank whole. Patches are dragged onto slots, moved or copied inside a bank, taken from the device, edited in new banks of the user's own, and undone. Send writes only the slots that changed, with each write acknowledged and read back, and Restore puts a bank back as it was before the first send. A firmware supplies an adapter and a mock device, and the page refuses a unit running another firmware. The firmware page is a line-for-line ES module port of Felucca's fm1_install.py, with a page that finds the unit, picks the latest release or a .fwsc file, installs it and explains failures, tested against a pretend FM-1. A build script produces one self-contained HTML file per firmware. The README says the folder is meant to become a submodule in M-Vsynth2 and M-vance and still holds a screen kit that has not been split out. Two C modules for Dinghy-based firmware sit under firmware/: fk_ble adds Bluetooth MIDI peripheral support on fm1-base's own BLE stack (no JieLi library), and fk_touch adds velocity on all 27 keys and pressure on the 20 analog keys, using fm1-base's sensing code unchanged. From 0.5.0 a third module, fk_base, builds a firmware written for Dinghy on fm1-base from the same source.
 status: active
 authors:
 - name: Kris (bk40-home)
@@ -33,6 +24,10 @@ install_notes: >-
 brick_risk: false
 tags: [librarian, editor, flasher, web-midi, library, usb-midi]
 versions:
+- version: "main @ ca371d6"
+  date: 2026-12-30
+  url: https://github.com/bk40-home/fm1-kit/commit/ca371d67bc1f5a8af6bbee6cf0750a06b5e8bde1
+  notes: "No tagged releases; this is the latest commit. Since the previous row, 0.4.1 adds hooks for a library page hosted by a plugin and 0.5.0 adds fk_base, a module that builds a Dinghy firmware on fm1-base."
 - version: main @ 9ad0a6d
   date: 2026-12-02
   url: https://github.com/bk40-home/fm1-kit/commit/9ad0a6d57ffbf90d3c2cd971fec487c001b7b62a

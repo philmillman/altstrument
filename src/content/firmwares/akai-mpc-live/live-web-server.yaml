@@ -1,0 +1,33 @@
+device: akai-mpc-live
+name: Live Web Server
+summary: >-
+  MPC add-in that runs one small web server on port 8616 for the browser pages of controller scripts and other add-ins.
+description: >-
+  Any add-in folder with a web.conf file becomes an app with its own address. The server delivers its page files, reads and replaces the JSON files the configuration names and passes messages between the page and a controller script, using Live Library on the script side. It serves Live Web Mixer and Live Web E16. It runs as root and has no password; after installation only the MPC itself can open the pages until network access is allowed on its screen or in its configuration file.
+status: active
+authors:
+  - name: JoeKays
+    url: https://github.com/JoeKays
+source: https://github.com/JoeKays/mpc-live-web-server
+source_status: open
+license: MIT
+distribution: download
+requires_stock: A Gen2 (64-bit) MPC with root shell access
+install_notes: >-
+  Unzip the release on the MPC and run install.sh over SSH. It puts the add-in under /data/mpc-addins, adds it to MPC's preload list and restarts MPC, so save the project first; uninstall.sh removes it. An upgrade keeps the settings file. Do not run it beside OXI E16 for MPC 1.9.3 or older, which use the same port.
+brick_risk: false
+tags: [web, sdk, platform]
+versions:
+  - version: v0.2.0
+    date: 2026-12-30
+    url: https://github.com/JoeKays/mpc-live-web-server/releases/tag/v0.2.0
+    notes: >-
+      The MPC asks on screen whether the network may open the pages.
+  - version: v0.1.1
+    date: 2026-12-29
+    url: https://github.com/JoeKays/mpc-live-web-server/releases/tag/v0.1.1
+  - version: v0.1.0
+    date: 2026-12-29
+    url: https://github.com/JoeKays/mpc-live-web-server/releases/tag/v0.1.0
+    notes: >-
+      First release.

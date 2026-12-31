@@ -1,5 +1,5 @@
 device: valeton-gp-150
-also_devices: [valeton-gp-180, valeton-gp-50, sonicake-pocket-master, sonicake-matribox-ii-pro]
+also_devices: [valeton-gp-180, valeton-gp-200, valeton-gp-50, sonicake-pocket-master, sonicake-matribox-ii-pro]
 kind: tool
 name: ToneFX VFX Effects SDK
 summary: Python SDK that builds guitar effects written once in C for several multi-effects pedals, tests them against a pedal emulator, previews them as audio and installs them over USB MIDI on pedals running unofficial VFX-capable firmware. Alpha.
@@ -8,7 +8,7 @@ description: >-
   marketplace. Support differs by unit, and every build needs unofficial firmware to load it. The GP-150 is the only
   unit where effects are reported proven on hardware; the GP-180 shares its target but no test on one is recorded. For the GP-50 (V1.1.0 with
   a VFX patch) the target is experimental: builds pass a module emulator but have not been tested on a pedal, and only an
-  empty slot 1 in the MOD block can be written. For the Pocket Master with custom firmware CFW1.1 it only builds, with no
+  empty slot 1 in the MOD block can be written. The GP-200, GP-200LT and GP-200JR target is experimental and build only: the firmware it needs has run in an emulator, never on a pedal, and the install command does not offer it. For the Pocket Master with custom firmware CFW1.1 it only builds, with no
   emulator. For the Matribox II Pro running waveod it builds and emulates, but nothing can be installed yet, because the
   needed protocol is in no waveod release. It also targets an aarch64 TV box running waveOD, which
   has no page in this catalog. Native
@@ -17,7 +17,7 @@ status: active
 authors:
   - name: ricardojlrufino
     url: https://github.com/ricardojlrufino
-source: https://github.com/ricardojlrufino/tonefx-vfx-effects-sdk
+source: https://github.com/tonefx-hub/tonefx-vfx-effects-sdk
 source_status: open
 license: MIT
 license_notes: >-
@@ -31,12 +31,17 @@ install_notes: >-
 brick_risk: true
 tags: [sdk, dsp, effects, emulator, usb-midi, guitar]
 versions:
+  - version: "main @ 0ff61a8"
+    date: 2026-12-31
+    url: https://github.com/tonefx-hub/tonefx-vfx-effects-sdk/commit/0ff61a80747628bba900dcce37256a0858e2c137
+    notes: >-
+      Adds an experimental GP-200 target with an emulator and templates for every effect block, and the repository moves to the tonefx-hub organisation.
   - version: "main @ 0797314"
     date: 2026-12-30
-    url: https://github.com/ricardojlrufino/tonefx-vfx-effects-sdk/commit/0797314d2af33a248edcb935099d9ef562a94335
+    url: https://github.com/tonefx-hub/tonefx-vfx-effects-sdk/commit/0797314d2af33a248edcb935099d9ef562a94335
     notes: >-
       Documentation changes for adding new pedal targets, and the marketplace limit on listed community effects drops from 20 to 5 per account.
   - version: main @ 3d442de
     date: 2026-12-24
-    url: https://github.com/ricardojlrufino/tonefx-vfx-effects-sdk/commit/3d442decb1fe12f2aaf275b3cde6c2d26848e48e
+    url: https://github.com/tonefx-hub/tonefx-vfx-effects-sdk/commit/3d442decb1fe12f2aaf275b3cde6c2d26848e48e
     notes: No tagged releases; this is the latest commit.

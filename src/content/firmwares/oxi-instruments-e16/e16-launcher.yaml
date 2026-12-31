@@ -1,0 +1,43 @@
+device: oxi-instruments-e16
+name: e16-launcher
+summary: >-
+  Custom firmware for the OXI E16 that runs Lua scripts written for the stock scripting API, loads native C apps into
+  RAM and adds disk, webcam and browser mirror modes.
+description: >-
+  The launcher embeds Lua 5.4 and starts scripts from a menu, among them a Euclidean drum sequencer, 16 LFOs, chord pads,
+  step sequencers and an acid line generator. It adds APIs for drawing on the screen, lighting single ring LEDs and an
+  internal synth heard over USB audio. Native apps include x0x-lite, an 808 and 303 groovebox, a drone synth and a GIF
+  player. Disk mode shows the E16 as a USB drive, and the mirror shows and controls it from a browser. OXI E16 for MPC
+  runs on this firmware, using JoeKays's fork of the repository for extra scene pages.
+status: active
+authors:
+  - name: Charles Vestal
+    url: https://github.com/charlesvestal
+source: https://github.com/charlesvestal/e16-sdk-examples
+source_status: open
+license: MIT
+license_notes: >-
+  MIT, except apps/x0x, which is GPL-3.0-only. The firmware image embeds scripts from oxi-e16-lua, among them
+  tb3po.lua, which the NOTICE file says is GPL-3.0. Lua, TLSF, FatFs and OXI's E16 SDK keep their own licences.
+homepage: https://charlesvestal.github.io/e16-sdk-examples/
+distribution: browser-installer
+install_notes: >-
+  Switch the E16 off, hold encoders 15 and 16 and press Shift to power on, then flash the launcher from the installer
+  page in Chrome or Edge and copy the apps to the E16's drive in disk mode. To return to the official firmware, start
+  the bootloader the same way and install OXI's official update file. The build refuses code that writes internal flash,
+  where the bootloader and calibration live. Native apps run with full control of the hardware, so install only apps you
+  trust.
+brick_risk: false
+tags: [platform, scripting, midi, usb-audio, sequencer, synth-engine]
+image:
+  url: https://raw.githubusercontent.com/charlesvestal/e16-sdk-examples/main/docs/images/x0x.png
+  alt: "E16 shown on the browser mirror running x0x-lite, with a drum step grid on the screen and red and white LED rings around the sixteen encoders"
+  credit: Charles Vestal
+  source_url: https://github.com/charlesvestal/e16-sdk-examples
+  first_party: true
+versions:
+  - version: v1.0.0
+    date: 2026-12-06
+    url: https://github.com/charlesvestal/e16-sdk-examples/releases/tag/v1.0.0
+    notes: >-
+      First prebuilt release, with the browser installer.

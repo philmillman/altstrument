@@ -3,17 +3,15 @@ name: dub+special
 summary: C firmware that turns the SP-1 into dub tools, with a four-band isolator preamp, a four-stem deck, dub siren, Synare and sample pads with tape echo and phaser, and two USB and TRS MIDI controller modes.
 description: >-
   One binary with modes chosen by a button chord at power-on. The default is a preamp that switches between audio from the eMMC and
-  USB audio input and splits it into four isolator bands with pre-fader echo sends, a siren, a Synare voice and a phaser. Another
-  mode plays four-stem albums in the stock eMMC format with the faders and sends MIDI clock, a third offers the siren, Synare and a
-  synthesized sample bank through varispeed echo, and two more are MIDI controller layouts. The stock bootloader and the eMMC layout
-  are left as they are. The repository has source and host tests only, with no prebuilt binary.
+  USB audio input and splits it into four isolator bands with pre-fader echo sends, a siren, a Synare voice and a phaser. Another mode plays four-stem tracks with the faders, from FAT32 folders of WAV, QOA or FLAC files or from albums in the stock eMMC format, and sends MIDI clock, a third offers the siren, Synare and a
+  synthesized sample bank through varispeed echo, and two more are MIDI controller layouts. A USB drive mode shows the eMMC to a computer and can reformat it as FAT32. The stock bootloader is left as it is. The repository holds source, host tests, an emulator and a converter, with no prebuilt binary.
 status: active
 authors:
   - name: roots-operator
     url: https://github.com/roots-operator
 source: https://github.com/roots-operator/dub-special-firmware
 source_status: open
-license: MPL-2.0
+license: MIT
 distribution: source-only
 install_notes: >-
   Build dub_special.bin with the arm-none-eabi toolchain and make firmware, then flash it through the SP-1's USB bootloader (hold T1
@@ -23,6 +21,11 @@ install_notes: >-
 brick_risk: false
 tags: [fx, delay, synth-engine, drums, midi, usb-audio, controller-mode]
 versions:
+  - version: "main @ 60ee018"
+    date: 2026-12-31
+    url: https://github.com/roots-operator/dub-special-firmware/commit/60ee01815d7c497a05bf86f1c6df8bec448b9a8c
+    notes: >-
+      Adds a USB drive mode with FAT32 track and stem folders, WAV, QOA and FLAC playback, a browser converter and an emulator, and changes the licence to MIT.
   - version: main @ a3dc45c
     date: 2026-12-27
     url: https://github.com/roots-operator/dub-special-firmware/commit/a3dc45c

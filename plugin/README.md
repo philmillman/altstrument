@@ -1,11 +1,14 @@
 # altstrument plugin for `ifw`
 
-What altstrument adds on top of the neutral [`ifw`](https://github.com/ifw-working-group/ifw-core) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
+What altstrument adds on top of the neutral [`ifw`](https://ifw-wg.org/reference/cli/) tool: the public schema of the `x-altstrument` block, and how `ifw publish altstrument` asks altstrument to read a project's `info.yaml`.
+
+Instructions for authors are on the site: [Add a listing](https://altstrument.org/about/add-a-listing) (`src/pages/about/add-a-listing.astro`). Keep that page in step with this file.
 
 The plugin is released from ifw-core. Its source is [`plugins/altstrument/`](https://github.com/ifw-working-group/ifw-core/tree/main/plugins/altstrument) there: `plugin.json`, the manifest, and `x-altstrument.v1.json`, the schema. Each change is a pull request on ifw-core with a bump file, and bumpy publishes it as the `ifw-plugin-altstrument@<version>` GitHub release of ifw-core. Authors install it with:
 
 ```bash
-npx instrument-firmware plugins add altstrument
+npm install -g instrument-firmware   # installs the ifw command
+ifw plugins add altstrument
 ```
 
 The first release is [`ifw-plugin-altstrument@0.1.0`](https://github.com/ifw-working-group/ifw-core/releases/tag/ifw-plugin-altstrument%400.1.0) (ifw-working-group/ifw-core#42), for `ifw` 0.2.0 or newer. `ifw plugins update` installs later releases.
@@ -30,7 +33,7 @@ x-altstrument:
   slug: my-firmware       # preferred page slug, for a new page only
 ```
 
-- **`maturity`** is shown as the author's statement next to altstrument's activity status, never in place of it.
+- **`maturity`** is recorded as the author's statement, separate from altstrument's activity status. Pages don't show it yet.
 - **`featured_video`** picks the embedded video and card thumbnail.
 - **`slug`** names a new page. An entry that already has a page keeps its URL.
 
@@ -49,6 +52,8 @@ Never written by the author, and not in this schema (spec §3.3):
 ## Publishing
 
 `ifw publish altstrument` opens an issue on philmillman/altstrument through the author's own `gh` login. The issue is a pointer ("come look now"): altstrument reads the `info.yaml` from the repo itself, which is what shows the listing comes from the project.
+
+Since `ifw` 0.3.0 an author can send one request per entry, so each project in a monorepo gets its own issue; older versions refused a second one for the same repository. The issue gives the entry's id even when the file doesn't pin one.
 
 ## Seeds
 

@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import { CONTACT_EMAIL, REPO_URL, TURNSTILE_SITEKEY, TURNSTILE_TEST_SITEKEY } from '@/lib/contact';
+import { ADD_LISTING_PATH, CONTACT_EMAIL, REPO_URL, TURNSTILE_SITEKEY, TURNSTILE_TEST_SITEKEY } from '@/lib/contact';
 
 // The sitekey is public. `astro dev` uses Cloudflare's testing key; PUBLIC_TURNSTILE_SITEKEY overrides both.
 const SITEKEY = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || (import.meta.env.DEV ? TURNSTILE_TEST_SITEKEY : TURNSTILE_SITEKEY);
@@ -17,6 +17,10 @@ const field = 'mt-1 w-full rounded border border-line-strong bg-surface px-3 py-
       Ask for a device or firmware to be added, an entry to be corrected, or your own work to be removed or left out for
       good. You don't need a GitHub account: the form opens a public issue for you, or sends the same request privately
       by email.
+    </p>
+    <p>
+      Did you write the firmware or tool? You can also <a href={ADD_LISTING_PATH}>keep its page up to date from your own
+      repository</a>.
     </p>
     <p class="text-sm text-muted">
       Everything you write here is posted publicly on GitHub, unless you use "Email private request", which sends it

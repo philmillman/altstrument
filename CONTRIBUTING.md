@@ -4,12 +4,16 @@ Thanks for adding to the catalog. Every entry is a YAML file checked against the
 
 Not writing YAML? Use the [request form](https://altstrument.org/request), which needs no GitHub account, or email [hello@altstrument.org](mailto:hello@altstrument.org). If you use GitHub, [open an issue](https://github.com/philmillman/altstrument/issues/new/choose): there are forms for suggesting a new device or firmware, requesting an update or removal, and reporting a bug on the site.
 
+Wrote the firmware yourself? You don't need to add YAML here. Keep an `info.yaml` in your own repository instead: [Add a listing](https://altstrument.org/about/add-a-listing) explains how.
+
 ## Adding a device
 
 1. Create `src/content/devices/<slug>.yaml`.
 2. The slug is lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), built as `manufacturer-device`, for example `elektron-digitakt`.
 3. Fill in the template below. A device with no firmware entries needs a `notes` value explaining why.
-4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://github.com/ifw-working-group/ifw-core/tree/main/registry) has no record of it. `pnpm exec ifw hardware <name>` searches the registry.
+4. Run `pnpm validate`. If it says the slug isn't a hardware registry id, add the slug to `src/data/registry-map.yaml`: under `mapped` with the registry ids it stands for, or under `unmapped` when the [ifw hardware registry](https://ifw-wg.org/hardware/) has no record of it. `pnpm ifw hardware <name>` searches the registry, in the same lists the site uses.
+
+The registry is ifw's, and this repository keeps no copy of it. `pnpm validate`, and so `pnpm build`, first runs `ifw hardware update` to get the newest lists into `node_modules/.cache/ifw/`; when it can't, the site uses the last download or the copy in the `instrument-firmware` package, whichever is newer. A new release of the lists never fails a build. When one adds or renames a device that `registry-map.yaml` has a row for, `pnpm validate` ends with the rows to tidy, and the site already uses the new record.
 
 ## Adding a firmware
 
@@ -30,7 +34,7 @@ Some entries are not files in this repository. They are fetched from an upstream
 - A repo filed only under another device, such as an SMK-37 firmware with an FM-1 build, does get an FM-1 entry, as on The Firmware Hub.
 - Repos on the `/discover` `ignore` list or in `src/data/exclusions.yaml` are never added.
 - On a file entry, The Firmware Hub's fields are the default on the site: summary, homepage, picture, YouTube video, plus the name and author when the maker set them in `fmhub.json`. Links to a browser player, web editor and cheat sheet are added as `hub_play`, `hub_editor` and `hub_cheat_sheet`; the `hub_` fields are inherited, so never write them in a file. The page says which fields these are and links The Firmware Hub. Everything else is the file's, including the license unless it is `unspecified`. To correct one of these fields, the maker edits `fmhub.json`.
-- A maker's `info.yaml` takes precedence over The Firmware Hub for every field it sets, on file entries and on those added from The Firmware Hub. It is read only when the build sets `IFW_INFO_YAML=1`.
+- A maker's `info.yaml` takes precedence over The Firmware Hub for every field it sets, on file entries and on those added from The Firmware Hub. `IFW_INFO_YAML=0` leaves those files out.
 - A file entry whose `versions` lacks The Firmware Hub's newest release gets a row for it on the site, by the same rules as `pnpm releases:sync`. Once the file lists that release, its own row is used.
 - The Firmware Hub asks for at most one read a day, so builds never request it. `.github/workflows/firmware-hub.yml` reads it once a day, looks up the GitHub repo ids and YouTube titles its entries need, and uploads the result to the `firmware-hub` release as `firmware-hub-v1-<date>.json`. Builds, worktrees and `/discover` download the newest one (no token needed) and keep it in `node_modules/.astro/firmware-hub/`; if they can't, they use the copy they have, or our files alone. A new snapshot reaches the site at its next build.
 - `pnpm hub:snapshot` prints the path of the newest snapshot. `pnpm hub:publish` makes and uploads today's, for when the workflow failed; once today's (UTC) is on the release it does nothing. Don't fetch `catalog.json` any other way.
@@ -38,11 +42,27 @@ Some entries are not files in this repository. They are fetched from an upstream
 
 For both:
 
-
 - Such entries carry a `generated_from` field with the URL of the upstream file they were built from, and their pages show a "Synced from" row.
 - To correct one, fix it upstream (the card's `info.yaml`, or the maker's `fmhub.json`); a later build picks it up. There is nothing to edit here.
 - To change how fields are mapped (status, license, tags), edit the loader.
 - Builds need network access for these entries. The Workshop Computer loader caches on the directory listing's ETag, so an unchanged upstream costs one request. Set `GITHUB_TOKEN` to raise the GitHub API rate limit, or `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store.
+
+### Facts from authors' info.yaml files
+
+Hand-written entries can also take facts from their author. When the repository an entry's `source` points at holds an [ifw](https://ifw-wg.org/) `info.yaml`, the loader in `src/loaders/info-yaml.ts` puts the author's facts in place of the hand-written ones at build time. Which fields it replaces is in `src/lib/ifw-ingest.ts`; status, `brick_risk`, quality, tags, install notes and distribution always stay ours. The YAML file here is not changed, and is what the page shows if the author's file can't be used.
+
+- Only GitHub repositories listed in `src/data/info-yaml-repos.json` are read. `pnpm ifw:sync` looks for new ones (GitHub code search, the `instrument-firmware` topic, and `ifw publish altstrument` issues) and reports them; `--write` saves the list. `pnpm ifw:sync --add <repo-url> --write` adds one by hand.
+- **New repositories arrive as a pull request.** `.github/workflows/ifw-sync.yml` runs the sync every day, and as soon as an author sends an `ifw publish:` issue, and opens a pull request from the `ifw-sync` branch when the list changes. Nothing is read from a new repository until you merge it.
+  - Repositories under "Now read by the site" have an entry here. Merge to start reading them.
+  - Repositories under "Need an entry first" have no file here, and merging adds no page. If The Firmware Hub loader already lists the firmware, merging does start reading its `info.yaml` for that page. Otherwise review the project and write its entry as usual, in this pull request or another; a pull request that touches an entry also records its repo id. The next run after it is merged then moves the repository to the ones that are read.
+  - The workflow leaves the pull request alone once someone else has committed to it, and doesn't reopen one you closed until the list changes again. To refuse a project for good, add it to `src/data/exclusions.yaml`.
+  - A request for another project in a repository that is already listed changes nothing in the list, so it brings no pull request. Its `ifw publish:` issue is the only notice: write the project's entry from there.
+  - The run fails when a search fails or finds nothing at all. It never removes a repository because of that; rerun it from the Actions tab.
+- An author's later edits need no pull request, but they only show after the next build, and only a push to `main` starts one.
+- Device names in an author's file are looked up in the newest ifw hardware lists, so a device added there is recognised from the next build, without a change here.
+- The build log says which entries were claimed, why a file wasn't used, and how many of its values weren't. The reasons for those are in the entry's `ifw` field (`dropped` and `unused`) in `/api/devices/<id>.json`.
+- To correct an author's fact, ask the author to change their `info.yaml`; editing the entry here has no effect on a field they state.
+- `IFW_INFO_YAML=0` builds with the hand-written facts only.
 
 ## Build cache
 

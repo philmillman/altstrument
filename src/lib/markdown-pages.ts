@@ -30,6 +30,7 @@ import {
   type Manufacturer,
   type RecentVersion,
 } from '@/lib/catalog';
+import { DATA_PATH } from '@/lib/contact';
 import { DISTRIBUTION_LABELS, KIND_LABELS, SOURCE_INFO, STATUS_INFO } from '@/lib/labels';
 import { RATING_LABELS } from '@/lib/quality';
 
@@ -130,7 +131,7 @@ export function homeMarkdown(abs: Abs, devices: DeviceItem[]): string {
       facts([
         `Device, firmware, manufacturer and recent-versions pages are also Markdown: send \`Accept: text/markdown\`, or add \`.md\` to the URL.`,
         `${link('How to use this catalog', abs(SKILL_PATH))}: a skill covering lookups, field meanings and safety.`,
-        `${link('devices.json', abs('/api/devices.json'))}: every device, each with a \`data_url\` for its entries. ${link('All endpoints', abs('/about#api'))}.`,
+        `${link('devices.json', abs('/api/devices.json'))}: every device, each with a \`data_url\` for its entries. ${link('All endpoints', abs(DATA_PATH))}.`,
         `${link('Recent versions', abs('/recent'))}, also as ${link('RSS', abs('/feed.xml'))}.`,
       ]),
       '## Latest',

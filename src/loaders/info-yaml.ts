@@ -3,7 +3,8 @@
  * repos listed in src/data/info-yaml-repos.json (`pnpm ifw:sync`) and puts each
  * author's core facts in place of the hand-written ones on the matching entry.
  *
- * Off unless IFW_INFO_YAML=1, until the open questions on #77 are settled.
+ * On by default; IFW_INFO_YAML=0 leaves every entry hand-written. With
+ * ALTSTRUMENT_SKIP_REMOTE set nothing is requested: each repo's last copy is used.
  *
  * - Reading the files is ifw-core's: `parseInfo` and `ingest` (resolution against
  *   the `.ifw.yaml` chain and the release list, then the consumer error rules). This
@@ -12,7 +13,8 @@
  *   transferred repo keeps working. GITHUB_TOKEN raises the rate limit.
  * - Each repo's fetched files and releases are kept in the loader meta store with
  *   their ETags. An unchanged repo answers 304; a failed fetch reuses the last copy,
- *   or leaves the entry hand-written. It never fails the build.
+ *   or leaves the entry hand-written. A file that can't be read or mapped is reported
+ *   and its entries stay hand-written. An author's file never fails the build.
  * - An info.yaml no entry matches is reported, not listed (listing them is for later).
  * - `listing: none` (spec §4.6) takes down every entry its file matches, hand-written
  *   or not, for as long as the file says so. Nothing about the project is kept.
@@ -26,6 +28,7 @@ import type { Loader, LoaderContext } from 'astro/loaders';
 import { computeId, globMatch, ingest, parseInfo } from 'instrument-firmware/core';
 import { applyAuthorFacts, matchEntries, type Candidate, type FoundEntry, type Problem } from '../lib/ifw-ingest';
 import { repoIdFor } from '../lib/forge-ids';
+import { hardwareLists } from '../lib/registry';
 import { addedRepoIds } from './firmware-hub';
 import { politeFetch } from '../lib/polite-fetch';
 import repoList from '../data/info-yaml-repos.json';
@@ -166,7 +169,7 @@ function ingestRepo(repoId: string, inputs: RepoInputs) {
               releases: inputs.releases,
               entries: dirs.length,
             },
-            { files: (path: string) => all.has(`${prefix}${path}`.replace(/\/$/, '')) },
+            { hardware: hardwareLists(), files: (path: string) => all.has(`${prefix}${path}`.replace(/\/$/, '')) },
           )
         : undefined;
     const pinned = (result?.entry as any)?.id ?? result?.optedOut?.id;
@@ -224,20 +227,37 @@ async function claim(ctx: LoaderContext) {
     const cachedText = meta.get(key);
     const cached = cachedText ? (JSON.parse(cachedText) as RepoInputs) : undefined;
     let inputs: RepoInputs | undefined;
-    try {
-      inputs = await fetchRepo(repo.repoId, repo.ref, cached);
-      meta.set(key, JSON.stringify(inputs));
-    } catch (error) {
+    const restore = (why: string) => {
       inputs = cached?.version === CACHE_VERSION ? cached : undefined;
-      logger.warn(`${repo.url}: ${(error as Error).message}; ${inputs ? 'using the last copy' : 'entries stay hand-written'}`);
+      logger.warn(`${repo.url}: ${why}; ${inputs ? 'using the last copy' : 'entries stay hand-written'}`);
+    };
+    if (process.env.ALTSTRUMENT_SKIP_REMOTE) {
+      restore('ALTSTRUMENT_SKIP_REMOTE set');
+    } else {
+      try {
+        inputs = await fetchRepo(repo.repoId, repo.ref, cached);
+        meta.set(key, JSON.stringify(inputs));
+      } catch (error) {
+        restore((error as Error).message);
+      }
     }
     if (!inputs) continue;
 
-    const found = ingestRepo(repo.repoId, inputs);
     const entries = byRepo.get(repo.repoId) ?? [];
     const candidates: Candidate[] = entries.map((c) => ({ id: c.id, dir: c.dir, name: c.data.name }));
-    const foundEntries: FoundEntry[] = found.map((f) => ({ id: f.id, dir: f.dir, entry: (f.result?.entry ?? f.matchOn) as any }));
-    const { pairs, unmatchedFound, unmatchedCandidates } = matchEntries(foundEntries, candidates);
+    const read = (text: RepoInputs) => {
+      try {
+        const found = ingestRepo(repo.repoId, text);
+        const foundEntries: FoundEntry[] = found.map((f) => ({ id: f.id, dir: f.dir, entry: (f.result?.entry ?? f.matchOn) as any }));
+        return { found, ...matchEntries(foundEntries, candidates) };
+      } catch (error) {
+        logger.warn(`${repo.url}: its info.yaml files could not be read, entries stay hand-written: ${(error as Error).message.split('\n')[0]}`);
+        return undefined;
+      }
+    };
+    const matched = read(inputs);
+    if (!matched) continue;
+    const { found, pairs, unmatchedFound, unmatchedCandidates } = matched;
 
     for (const f of unmatchedFound) {
       if (found.find((x) => x.dir === f.dir)?.result?.optedOut) continue;
@@ -268,36 +288,36 @@ async function claim(ctx: LoaderContext) {
       }
       const existing = store.get(candidate.id)!;
       const device = deviceOf(existing.data);
-      const applied = applyAuthorFacts(existing.data as any, result.entry as any, {
-        repoUrl: inputs.htmlUrl,
-        rawBase: `${inputs.htmlUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${encodeURIComponent(inputs.ref)}/${full.dir ? `${full.dir}/` : ''}`,
-        releases: result.releases,
-        devices: DEVICES,
-        device,
-        siblings: together.filter((id) => id !== candidate.id).map((id) => listing.get(id)!),
-        takesNew: together[0] === candidate.id,
-      });
-      const dropped: Problem[] = result.dropped.map((d) => ({ pointer: d.at ?? d.pointer, reason: d.reason }));
-      const data = {
-        ...applied.data,
-        device,
-        ifw: {
-          id: full.id,
-          file: `${inputs.htmlUrl}/blob/${encodeURIComponent(inputs.ref)}/${full.file}`,
-          ...(result.version ? { version: result.version } : {}),
-          ...((result.entry as any)['x-altstrument']?.maturity ? { maturity: (result.entry as any)['x-altstrument'].maturity } : {}),
-          ...(applied.links ? { links: applied.links } : {}),
-          fields: applied.fields,
-          dropped,
-          unused: applied.unused,
-        },
-      };
       try {
+        const applied = applyAuthorFacts(existing.data as any, result.entry as any, {
+          repoUrl: inputs.htmlUrl,
+          rawBase: `${inputs.htmlUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${encodeURIComponent(inputs.ref)}/${full.dir ? `${full.dir}/` : ''}`,
+          releases: result.releases,
+          devices: DEVICES,
+          device,
+          siblings: together.filter((id) => id !== candidate.id).map((id) => listing.get(id)!),
+          takesNew: together[0] === candidate.id,
+        });
+        const dropped: Problem[] = result.dropped.map((d) => ({ pointer: d.at ?? d.pointer, reason: d.reason }));
+        const data = {
+          ...applied.data,
+          device,
+          ifw: {
+            id: full.id,
+            file: `${inputs.htmlUrl}/blob/${encodeURIComponent(inputs.ref)}/${full.file}`,
+            ...(result.version ? { version: result.version } : {}),
+            ...((result.entry as any)['x-altstrument']?.maturity ? { maturity: (result.entry as any)['x-altstrument'].maturity } : {}),
+            ...(applied.links ? { links: applied.links } : {}),
+            fields: applied.fields,
+            dropped,
+            unused: applied.unused,
+          },
+        };
         const parsed = await parseData({ id: candidate.id, data });
         store.set({ ...existing, data: parsed, digest: generateDigest(data) });
         logger.info(`${candidate.id}: claimed by ${full.file} (${applied.fields.length} field(s) from the author, ${dropped.length} dropped, ${applied.unused.length} unused)`);
       } catch (error) {
-        logger.warn(`${candidate.id}: author facts don't fit the entry schema, kept hand-written: ${(error as Error).message.split('\n')[0]}`);
+        logger.warn(`${candidate.id}: author facts could not be used, kept hand-written: ${(error as Error).message.split('\n')[0]}`);
       }
     }
   }
@@ -308,7 +328,7 @@ export function withInfoYaml(inner: Loader): Loader {
     name: inner.name,
     async load(ctx) {
       await inner.load(ctx);
-      if (process.env.IFW_INFO_YAML !== '1') return;
+      if (process.env.IFW_INFO_YAML === '0') return;
       await claim(ctx);
     },
   };

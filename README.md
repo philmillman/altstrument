@@ -26,6 +26,23 @@
 
 altstrument is a read-only directory of custom firmware and tools for music hardware, including grooveboxes, synths, samplers, controllers, pedals, Eurorack modules and vintage gear. Each device has a page listing the firmware built for it, and each firmware entry records its authors, a source or homepage link, its license, version history and status. The site links to where firmware lives. It does not host firmware files.
 
+## For firmware authors
+
+Did you write something that is listed here, or should be? Keep an [`info.yaml`](https://ifw-wg.org/) in your own GitHub repository and altstrument takes the project's facts from it. With Node 22 or later, in your project's folder:
+
+```sh
+npm install -g instrument-firmware   # installs the ifw command
+ifw plugins add altstrument
+ifw init --for altstrument           # writes info.yaml, starting from your altstrument entry if there is one
+ifw check
+# commit and push info.yaml, then ask altstrument to read it:
+ifw publish altstrument
+```
+
+To skip the install, write `npx instrument-firmware` in place of `ifw` (not `npx ifw`, which is an unrelated package).
+
+`ifw publish` opens an issue here through the GitHub CLI. A maintainer then adds your repository to the ones the site reads, or creates the entry first if the project is new. [Add a listing](https://altstrument.org/about/add-a-listing) has the full instructions, and the ways that need no file or GitHub account.
+
 ## What is recorded
 
 For each firmware:
@@ -65,7 +82,8 @@ src/
   data/repo-metrics.lock.json which GitHub metrics snapshot (a `metrics` release asset) the quality scores use
   data/exclusions.yaml        projects and sites that opted out; enforced by the validator and every fetcher
   lib/polite-fetch.ts         the only way the project requests other sites (robots.txt, Crawl-delay, exclusions)
-  loaders/                    content loaders for entries fetched at build time
+  data/info-yaml-repos.json   repos whose authors' `info.yaml` the build reads (`pnpm ifw:sync`)
+  loaders/                    content loaders for entries and author facts fetched at build time
   pages/                      Astro pages and endpoints (/api/*.json, /feed.xml, /robots.txt, /.well-known/*, /request, and <page>.md for agents)
 worker/index.ts               Worker for POST /api/request: Turnstile check, then a GitHub issue
 worker/catalog.ts             Worker for GET /api/catalog.json: joins the parts the build writes
@@ -76,12 +94,16 @@ scripts/
   robots-check.ts             `pnpm robots:check <url>`, and the WebFetch hook in .claude/settings.json
   build-icons.ts              rasterizes the favicon (`pnpm icons`)
   metrics/                    GitHub metrics fetch, publish, report and based_on proposals
+  ifw/sync.ts                 `pnpm ifw:sync`: finds repos with an ifw `info.yaml`
+  ifw/hardware.ts             gets the newest ifw hardware lists; run by validate.ts
   releases/sync.ts            `pnpm releases:sync`: adds new GitHub releases to the entries a branch changes
+plugin/                       schema of the `x-altstrument` block, and notes on the ifw plugin and seeds
 .github/
   ISSUE_TEMPLATE/             issue forms: bug report, new entry, entry update, removal request
   workflows/ci.yml            validate, type check and build on every push and PR
   workflows/metrics-*.yml     metrics top-up for new entries, and the weekly metrics refresh PR
   workflows/releases-sync.yml adds new releases to the entries a PR or merge changes
+  workflows/ifw-sync.yml      daily PR with newly found repos that hold an author's `info.yaml`
 .claude/skills/discover/      /discover skill: gather script, config and prompt
 ```
 
@@ -98,7 +120,7 @@ pnpm build      # validates, then builds the static site
 pnpm preview    # serve the built site
 ```
 
-Building fetches the Music Thing Workshop Computer card entries from the upstream repository, and M-VAVE FM-1 firmware and fields from our daily snapshot of The Firmware Hub's list, on the `firmware-hub` release (see CONTRIBUTING.md, "Entries fetched at build time"). It also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store and metrics.
+Building fetches the Music Thing Workshop Computer card entries from the upstream repository, M-VAVE FM-1 firmware and fields from our daily snapshot of The Firmware Hub's list, on the `firmware-hub` release (see CONTRIBUTING.md, "Entries fetched at build time"), and the `info.yaml` files of the repositories in `src/data/info-yaml-repos.json`; set `IFW_INFO_YAML=0` to leave those files out. `pnpm validate` and `pnpm build` get the newest ifw hardware lists with `ifw hardware update`, into `node_modules/.cache/ifw/`. Building also downloads the GitHub metrics snapshot that `src/data/repo-metrics.lock.json` names from the `metrics` release (see CONTRIBUTING.md, "Quality ratings") into `node_modules/.cache/metrics/`. Set `ALTSTRUMENT_SKIP_REMOTE=1` to build offline from the cached data store, metrics and hardware lists.
 
 Builds need `SITE_URL` set to the public base URL the site is deployed to (for example `SITE_URL=https://altstrument.org pnpm build`). It makes canonical, social-image and RSS feed links absolute; the RSS feed refuses to build without it. `pnpm dev` doesn't need it and uses the local server's address.
 
@@ -119,6 +141,8 @@ The Worker (`worker/index.ts`) does three things. `GET /api/catalog.json` is str
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a device or firmware, the field reference, and the pull request checklist.
+
+Firmware authors can keep their entry up to date from their own repository: see [For firmware authors](#for-firmware-authors).
 
 Not writing YAML? Use the [request form](https://altstrument.org/request) (no GitHub account needed), email [hello@altstrument.org](mailto:hello@altstrument.org), or [open an issue](https://github.com/philmillman/altstrument/issues/new/choose) to suggest a new device or firmware, request an update or removal, or report a bug on the site.
 

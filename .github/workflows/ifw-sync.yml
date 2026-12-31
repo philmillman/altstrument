@@ -1,0 +1,155 @@
+name: ifw sync
+
+# Finds repos whose authors added an ifw info.yaml (scripts/ifw/sync.ts) and opens a PR
+# that adds them to src/data/info-yaml-repos.json, the list the build reads. Runs daily,
+# by hand, and when `ifw publish altstrument` opens an issue. Nothing is merged
+# automatically: the site reads a new repo only once a maintainer merges the PR.
+#
+# Issues can be opened by anyone. The issue's text is never used in this file beyond the
+# title check below; the script reads it only for a URL that parses as a repo.
+#
+# The PR branch is rebuilt from main on each run, but not when
+#   - it already has the same list,
+#   - someone else has committed to it (an entry for a new project, say), or
+#   - the last PR from it was closed without merging and had the same list.
+#
+# The tokens: searches and issues are read with GITHUB_TOKEN. The branch and PR use a
+# one-hour token from the metrics GitHub App when vars.METRICS_APP_ID and
+# secrets.METRICS_APP_PRIVATE_KEY are set, else GITHUB_TOKEN; a PR opened with
+# GITHUB_TOKEN gets no CI run. Neither is handed to install steps or stored in
+# .git/config. Actions are pinned to commit SHAs.
+
+on:
+  schedule:
+    - cron: '43 5 * * *'
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'ifw publish:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # On the job, so an unrelated issue never takes the place of a waiting run.
+    concurrency:
+      group: ifw-sync
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    env:
+      BRANCH: ifw-sync
+      BASE: ${{ github.event.repository.default_branch }}
+      LIST: src/data/info-yaml-repos.json
+    steps:
+      - id: app-token
+        if: vars.METRICS_APP_ID != ''
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        with:
+          app-id: ${{ vars.METRICS_APP_ID }}
+          private-key: ${{ secrets.METRICS_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          # Telling whose commits are on the PR branch needs its history.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          check-latest: true
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Exits 1 when a search failed, after saving what the others found. The PR step
+      # still runs then, and the last step fails the run.
+      - name: Look for info.yaml repos
+        id: sync
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm -s ifw:sync --write --report "$RUNNER_TEMP/body.md"
+
+      - name: Summary
+        run: |
+          if [ -s "$RUNNER_TEMP/body.md" ]; then
+            cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The sync stopped before writing a report; see its log." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open or update the PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          if git diff --quiet -- "$LIST"; then
+            echo "No change to the list; no PR."
+            exit 0
+          fi
+          skip() {
+            echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          }
+          # The newest PR from this repo's own branch (a fork may use the same name): "<number> <commit>".
+          newest_pr() {
+            gh pr list --head "$BRANCH" --state "$1" --json number,headRefOid,isCrossRepository,mergedAt \
+              --jq '[.[] | select((.isCrossRepository | not) and .mergedAt == null)][0] | if . then "\(.number) \(.headRefOid)" else "" end'
+          }
+          # Commit as the app's bot user when the app token is in use.
+          if [ -n "$APP_SLUG" ]; then
+            bot="${APP_SLUG}[bot]"
+            git config user.name "$bot"
+            git config user.email "$(gh api "users/$bot" --jq .id)+$bot@users.noreply.github.com"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fi
+
+          read -r pr head <<< "$(newest_pr open)"
+          if [ -n "$pr" ]; then
+            git fetch --no-tags origin "refs/heads/$BRANCH"
+            if git diff --quiet "$head" -- "$LIST"; then
+              skip "PR #$pr already has this list."
+            fi
+            if git log --format=%ae "origin/$BASE..$head" | grep -qvxF "$(git config user.email)"; then
+              skip "PR #$pr has commits by someone else, so it was not updated. Merge it, and the next run adds the rest."
+            fi
+          else
+            read -r closed head <<< "$(newest_pr closed)"
+            if [ -n "$closed" ]; then
+              git fetch --no-tags origin "refs/pull/$closed/head"
+              if git diff --quiet "$head" -- "$LIST"; then
+                skip "PR #$closed had this list and was closed, so no new PR was opened."
+              fi
+            fi
+          fi
+
+          title="Add repos with an author's info.yaml"
+          git switch -C "$BRANCH"
+          git add "$LIST"
+          git commit -m "$title" -m "Found by scripts/ifw/sync.ts."
+          # Authenticate this push only (checkout kept no credentials).
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')" \
+            push --force origin "HEAD:refs/heads/$BRANCH"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "$BASE" --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: Report a failed search
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::A search failed, so some repos may be missing; see the summary. Nothing was removed. Rerun this workflow to try again."
+          exit 1

@@ -32,7 +32,16 @@ export async function getStaticPaths() {
     }),
     card('about', {
       title: 'About',
-      summary: 'What altstrument lists, how to reach the maintainer, how data is gathered, and how to contribute.',
+      summary: 'What altstrument lists, how to reach the maintainer, how data is gathered, and how to read the badges.',
+    }),
+    card('about/add-a-listing', {
+      eyebrow: 'For authors',
+      title: 'Add a listing',
+      summary: 'Add your firmware or tool to altstrument, or keep its page up to date, with an info.yaml in your own repository.',
+    }),
+    card('about/data', {
+      title: 'Data and API',
+      summary: 'The whole catalog as JSON files, with an RSS feed of new versions. Free to reuse under CC-BY-4.0.',
     }),
     card('recent', {
       title: 'Recent versions',

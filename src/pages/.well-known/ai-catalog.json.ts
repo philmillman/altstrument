@@ -1,5 +1,6 @@
 import type { APIContext } from 'astro';
 import { getAgentSkills } from '@/lib/agent-skills';
+import { DATA_PATH } from '@/lib/contact';
 
 // AI Catalog (https://agenticresourcediscovery.org): what an agent can use here.
 // Linked from the home page's Link header; public/_headers sets its media type and CORS.
@@ -13,7 +14,7 @@ export function GET(context: APIContext) {
 
   const catalog = {
     specVersion: '0.9',
-    host: { displayName: 'altstrument', identifier: site.hostname, documentationUrl: abs('/about#api') },
+    host: { displayName: 'altstrument', identifier: site.hostname, documentationUrl: abs(DATA_PATH) },
     entries: [
       ...getAgentSkills().map((s) => ({
         identifier: urn(`${s.name}:skill`),

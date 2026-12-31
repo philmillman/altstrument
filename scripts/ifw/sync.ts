@@ -29,8 +29,9 @@
  * A search that fails, or code search finding nothing while repos are already listed,
  * never removes anything: what the other sources found is still saved, the problem is
  * reported, and the exit code is 1.
- * Uses the `gh` CLI, which follows GH_TOKEN / GITHUB_TOKEN. Code search allows 10
- * requests a minute, so a refused request waits a minute and is tried once more.
+ * Uses the `gh` CLI, which follows GH_TOKEN / GITHUB_TOKEN. GitHub limits code search
+ * tightly, more so for the token in a workflow, so a refused request waits as long as
+ * GitHub asks and is tried again (see `attempt`).
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -84,16 +85,31 @@ function ghJson<T>(argv: string[]): T {
 /** Sources that could not be read, for the report and the exit code. */
 const problems: string[] = [];
 
+const MAX_RETRIES = 4;
+/** GitHub sometimes asks for many minutes and is ready much sooner, so ask again after this long. */
+const MAX_WAIT_MS = 150_000;
+/** For all requests together. Leaves room in the workflow's 20-minute limit. */
+let waitLeftMs = 12 * 60_000;
+
+/** How long to wait after a refusal: what GitHub asks ("try again in 1m20.5s") and a little more, or a minute when it doesn't say. */
+function retryDelayMs(message: string): number {
+  const [, h, m, s] = /try again in (?=\d)(?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i.exec(message) ?? [];
+  const asked = (Number(h ?? 0) * 3600 + Number(m ?? 0) * 60 + Number(s ?? 0)) * 1000;
+  return Math.min(asked ? Math.ceil(asked) + 2_000 : 65_000, MAX_WAIT_MS);
+}
+
 function attempt<T>(what: string, run: () => T[]): T[] {
-  for (let left = 1; ; left--) {
+  for (let left = MAX_RETRIES; ; left--) {
     try {
       return run();
     } catch (error) {
       const e = error as Error & { stderr?: string };
       const why = (e.stderr?.trim() || e.message).split('\n')[0];
-      if (left > 0 && /rate limit|HTTP (403|429|5\d\d)/i.test(why)) {
-        console.warn(`${what}: ${why}; trying again in a minute`);
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 65_000);
+      const wait = retryDelayMs(why);
+      if (left > 0 && wait <= waitLeftMs && /rate limit|HTTP (403|429|5\d\d)/i.test(why)) {
+        console.warn(`${what}: ${why}; trying again in ${Math.round(wait / 1000)} seconds`);
+        waitLeftMs -= wait;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, wait);
         continue;
       }
       problems.push(`${what} failed: ${why}`);

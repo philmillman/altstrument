@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { deviceSchema, firmwareBaseSchema, manufacturerSchema, refineFirmware } from './content/schema';
+import { withFirmwareHub } from './loaders/firmware-hub';
 import { withInfoYaml } from './loaders/info-yaml';
 import { withWorkshopComputerCards } from './loaders/workshop-computer';
 
@@ -9,7 +10,8 @@ import { withWorkshopComputerCards } from './loaders/workshop-computer';
  * firmwares/<device-slug>/<fw>.yaml    -> id "<device-slug>/<fw>"
  *
  * The firmwares collection also pulls the Music Thing Workshop Computer
- * program cards from the upstream repo at build time, and with IFW_INFO_YAML=1
+ * program cards from the upstream repo and the FM-1 firmware The Firmware Hub
+ * lists that has no file here, both at build time, and with IFW_INFO_YAML=1
  * overlays authors' info.yaml facts on the entries they claim (see src/loaders).
  */
 const devices = defineCollection({
@@ -18,10 +20,11 @@ const devices = defineCollection({
 });
 
 const firmwares = defineCollection({
-  // Hand-written entries, then the Workshop Computer cards, then authors' info.yaml
-  // facts over the entries they claim (off unless IFW_INFO_YAML=1, see src/loaders).
+  // Hand-written entries, then the Workshop Computer cards, then The Firmware Hub's
+  // firmware with no file here, then authors' info.yaml facts over the entries they
+  // claim (off unless IFW_INFO_YAML=1, see src/loaders).
   loader: withInfoYaml(
-    withWorkshopComputerCards(glob({ pattern: '*/*.yaml', base: './src/content/firmwares' })),
+    withFirmwareHub(withWorkshopComputerCards(glob({ pattern: '*/*.yaml', base: './src/content/firmwares' }))),
   ),
   schema: refineFirmware(
     firmwareBaseSchema.extend({

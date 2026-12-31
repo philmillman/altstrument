@@ -233,7 +233,8 @@ function newestCached(root: string): { asset: string; buf: Buffer } | undefined 
   return undefined;
 }
 
-async function download(url: string): Promise<{ status: number; buf?: Buffer }> {
+/** A release asset's bytes; `buf` is unset when the answer is not 2xx. 5xx and 429 are retried, then throw. */
+export async function downloadAsset(url: string): Promise<{ status: number; buf?: Buffer }> {
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt > 0) await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
@@ -294,7 +295,7 @@ export async function loadSnapshotForLock(
 
   let res: { status: number; buf?: Buffer };
   try {
-    res = await download(assetUrl(lock.asset));
+    res = await downloadAsset(assetUrl(lock.asset));
   } catch (e) {
     const r = fallback(`download failed (${(e as Error).message})`);
     if (r) return r;

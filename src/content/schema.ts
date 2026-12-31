@@ -336,12 +336,24 @@ export const ifwProvenanceSchema = z.object({
   version: z.string().optional(),
   /** The author's own readiness label (x-altstrument.maturity). */
   maturity: z.enum(['experimental', 'beta', 'stable']).optional(),
+  /** The author's own links of the kinds The Firmware Hub also has (`hub_play` and so on). */
+  links: z.object({ play: url.optional(), editor: url.optional(), cheat_sheet: url.optional() }).optional(),
   /** altstrument fields the author's facts replaced. */
   fields: z.array(z.string()).default([]),
   /** Values ifw's rules dropped from the file, and why (spec: consumer behaviour on errors). */
   dropped: z.array(ifwProblemSchema).default([]),
   /** Author values altstrument could not use, and why (no device page for a registry id, a licence it doesn't list…). */
   unused: z.array(ifwProblemSchema).default([]),
+});
+
+/** Which of an entry's fields come from The Firmware Hub (src/loaders/firmware-hub.ts). */
+export const hubProvenanceSchema = z.object({
+  /** The firmware's page on The Firmware Hub. */
+  page: url,
+  /** The maker's fmhub.json, when The Firmware Hub's text comes from it. */
+  file: url.optional(),
+  /** altstrument fields The Firmware Hub's took the place of, or filled. */
+  fields: z.array(z.string()).default([]),
 });
 
 export const firmwareBaseSchema = z.object({
@@ -374,6 +386,14 @@ export const firmwareBaseSchema = z.object({
   license_notes: z.string().optional(),
   /** Primary non-repo link: project site, forum thread, installer page. */
   homepage: url.optional(),
+  /**
+   * Links inherited from The Firmware Hub (src/loaders/firmware-hub.ts): the firmware
+   * running in the browser, its web editor, and its cheat sheet. Never written by hand.
+   * A maker's own, from info.yaml, are in `ifw.links` and replace these.
+   */
+  hub_play: url.optional(),
+  hub_editor: url.optional(),
+  hub_cheat_sheet: url.optional(),
   /**
    * The entry this one derives from when that is not visible as a GitHub fork
    * (copied code, a port, a hard fork re-uploaded as a new repo). Either a
@@ -429,6 +449,8 @@ export const firmwareBaseSchema = z.object({
    * Never written by hand.
    */
   ifw: ifwProvenanceSchema.optional(),
+  /** Set by the Firmware Hub loader on entries that show The Firmware Hub's fields. Never written by hand. */
+  hub: hubProvenanceSchema.optional(),
 });
 
 /**

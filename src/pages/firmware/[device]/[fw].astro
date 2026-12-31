@@ -14,6 +14,7 @@ import FirmwareMedia from '@/components/FirmwareMedia.astro';
 import DevicePhoto from '@/components/DevicePhoto.astro';
 import { KIND_LABELS, DISTRIBUTION_LABELS } from '@/lib/labels';
 import { cacheKeyOf } from '@/lib/cache-key';
+import { hubCredit, toolLinks } from '@/lib/firmware-hub';
 import { loadMetrics } from '@/lib/repo-metrics';
 import { getDevicesWithFirmwares, githubEditUrl, hostOf, listNames, plural, type DeviceItem, type FirmwareItem } from '@/lib/catalog';
 
@@ -60,14 +61,19 @@ const d = fw.data;
 const links = [
   d.source && { label: 'Source', url: d.source },
   d.homepage && { label: 'Homepage', url: d.homepage },
+  ...toolLinks(d),
 ].filter(Boolean) as { label: string; url: string }[];
+const credit = hubCredit(d);
 const communityLinks = d.community;
 const hasMedia = Boolean(d.video || d.image);
 // Without its own media, the firmware page borrows the device photo.
 const devicePhoto = hasMedia ? undefined : device.data.image;
 // Synced entries are corrected upstream (see CONTRIBUTING.md, "Entries fetched at build time").
 const edit = d.generated_from
-  ? { editUrl: githubEditUrl(d.generated_from), editLabel: 'Edit upstream on GitHub' }
+  ? {
+      editUrl: githubEditUrl(d.generated_from),
+      editLabel: hostOf(githubEditUrl(d.generated_from)) === 'github.com' ? 'Edit upstream on GitHub' : `Synced from ${hostOf(d.generated_from)}`,
+    }
   : { editPath: `src/content/firmwares/${fw.id}.yaml` };
 // A tool's runs_on boards are named apart: "Tool for <served>, running as firmware on <hosts>".
 const served = targets.filter((t) => !fw.runsOn.includes(t.id));
@@ -131,7 +137,10 @@ const hosts = targets.filter((t) => fw.runsOn.includes(t.id));
         </dd>
       </>
     )}
-    {d.generated_from && (
+    {credit && (
+      <><dt class="text-muted">Sources</dt><dd>{credit.what} <a href={credit.page} rel="noopener">The Firmware Hub</a>{credit.file && <>, with the text written by the maker in their <a href={credit.file} rel="noopener">fmhub.json</a></>}.</dd></>
+    )}
+    {d.generated_from && !credit && (
       <><dt class="text-muted">Synced from</dt><dd>upstream metadata, <a href={d.generated_from} rel="noopener">{hostOf(d.generated_from)}</a> <span class="mono break-all text-xs text-muted">{d.generated_from}</span>. Corrections belong upstream.</dd></>
     )}
   </dl>

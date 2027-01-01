@@ -1,0 +1,45 @@
+device: behringer-grind
+kind: firmware
+name: Grind engine SDK
+summary: Write sound engines in C for the Behringer Grind and put one into an empty slot of its yellow bank. The tools patch a stock 1.0.7 firmware that you fetch yourself, test it in an emulator and write it over USB from a Mac.
+description: >-
+  The kit has a small C interface for engines and two engines to start from: a two-voice drone modelled on the Stylophone
+  DS-2, and a sine that turns into a saw. A browser panel plays an engine live while it is being written, and an emulator
+  runs the patched firmware before it goes to the synth. The stock engines, knobs, patch sockets and MIDI keep working. One
+  engine fits at a time, in 2,128 bytes, and goes to yellow slot 5 unless told otherwise.
+
+  The author has written the stock firmware and both engines to one Grind, always in slot 5; the other slots have only been
+  tried in the emulator. The repository holds no Behringer code. Its fetch command downloads firmware 1.0.7 from Behringer's
+  update server with a login secret read from the user's own copy of the SynthTribe app. Built firmware contains Behringer's
+  code, and the README asks people not to share it.
+status: active
+authors:
+  - name: Luk Pe
+    url: https://github.com/lukpe
+source: https://github.com/lukpe/grind-sdk
+source_status: open
+license: MIT
+license_notes: >-
+  The LICENSE file is the MIT text. The project builds on Helge Sverre's jt4000-sdk, also MIT, whose licence is in the
+  LICENSES folder. Neither covers Behringer's firmware, which is not included.
+distribution: patch-your-own
+requires_stock: 1.0.7
+install_notes: >-
+  Needs a Mac with the Xcode command line tools, Python 3.13 or later and Behringer's SynthTribe app. Connect the Grind by
+  USB, close SynthTribe and run ./grind flash with an engine name; ./grind flash stock writes the original firmware again. The
+  README says that recovery from an interrupted write has not been tested and that no button combination is known that
+  forces update mode at power-on, so do not unplug or switch off anything during the write. If it stops with an error, leave
+  the synth switched on and flash the stock firmware.
+brick_risk: true
+tags: [sdk, firmware-patching, synth, drone, emulator, macos, experimental]
+image:
+  url: https://raw.githubusercontent.com/lukpe/grind-sdk/main/docs/images/web-panel.png
+  alt: The Grind SDK's browser panel playing the drone engine, with knobs, an engine list, a scope and a keyboard
+  credit: Luk Pe
+  source_url: https://github.com/lukpe/grind-sdk#readme
+  first_party: true
+versions:
+  - version: main @ 92cdd42
+    date: 2027-01-01
+    url: https://github.com/lukpe/grind-sdk/commit/92cdd42c7899854bca9e0d5394b2d50bc7ea0e4f
+    notes: No tagged releases; this is the latest commit. It adds the browser panel that plays engines live.

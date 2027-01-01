@@ -3,13 +3,13 @@ name: Dream Synth OS
 summary: >-
   Experimental standalone firmware that turns the Blackbox into a guitar-driven synthesizer with six synthesis engines, derived from COMPUTE, with its own USB installer and matching desktop plugins.
 description: >-
-  The firmware processes the direct guitar signal, without converting notes to MIDI, through a chain of synthesis,
-  freeze, modulation, delay and reverb, with no amp or cabinet stage. The six engines are Bowed Strings, Harmonic
-  Synth, Velvet Reed, Broken Glass, Deep Resonance and Vintage Poly; the installer seeds 11 modules and 16 presets.
-  COMPUTE does not need to be installed first. A Windows VST3 and an Apple silicon Audio Unit share the preset
-  format, and presets reach the pedal through the USB editor. The current firmware is on the alpha-0.7.0 branch; the
-  main branch holds an earlier source snapshot. The author states that the build has passed offline checks only: it
-  has not been flashed to a physical pedal, and latency, processor load and restoring stock are untested.
+  The firmware processes the direct guitar signal, without converting notes to MIDI, through a chain of
+  synthesis, freeze, modulation, delay and reverb, with no amp or cabinet stage. The six engines are Bowed
+  Strings, Harmonic Synth, Velvet Reed, Broken Glass, Deep Resonance and Vintage Poly; the installer seeds ten
+  modules and thirteen presets. COMPUTE does not need to be installed first. A Windows VST3 and an Apple silicon
+  Audio Unit share the preset format, and the plugins read and send presets and banks over USB MIDI. The release
+  is a controlled public beta: the author states that the firmware builds passed offline checks, and that
+  processor load, latency, sustained playing and USB sync still need testing on a physical pedal.
 status: active
 authors:
 - name: konradsobotadha-coder
@@ -25,17 +25,18 @@ based_on: m-vave-blackbox/compute
 distribution: download
 requires_stock: Blackbox with the Legacy or Modern flash layout; the installer backs up the pedal before writing
 install_notes: >-
-  Download the installer artifact from the GitHub Actions run linked in the README (GitHub asks for a sign-in), extract
-  it, run the macOS or Windows launcher (Python 3 required) and use Chrome or Edge. Create the full backup before any
-  write and keep USB and power connected. Factory sounds and settings are replaced. The author intends it for controlled
-  testing on a pedal that can be recovered, not for live use.
+  Download the BlackBox installer zip from the release, extract it completely, launch it with Python 3 and use
+  Chrome or Edge. Create the full backup before any write and keep USB and power connected. Factory sounds and
+  settings are replaced. The author calls it a controlled beta for a pedal that can be recovered, not for stage
+  use.
 brick_risk: false
 tags: [synth-engine, guitar-synth, fx, presets, editor, plugin]
 skip_releases: [v0.4.4-alpha-au]
 versions:
-- version: alpha-0.7.0 @ efa0c81
-  date: 2026-12-30
-  url: https://github.com/konradsobotadha-coder/dream-synth-os/commit/efa0c81d0473bbf9e36b5c384f311fee9e75842c
+- version: 0.9.0-beta.1
+  date: 2027-01-01
+  url: https://github.com/konradsobotadha-coder/dream-synth-os/releases/tag/v0.9.0-beta.1
   notes: >-
-    No tagged firmware release; this is the latest commit of the development branch. The one GitHub release is an
-    Audio Unit plugin build, not the firmware.
+    First public beta of the firmware, with the Blackbox installer for Legacy and Modern, a Windows VST3 and
+    an Apple silicon Audio Unit, with preset and bank transfer from the plugins over USB MIDI. The
+    release notes say load, latency and USB sync are untested on a pedal.

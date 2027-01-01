@@ -1,0 +1,33 @@
+device: m-vave-fm-1
+name: Math Vid
+summary: >-
+  Firmware that turns the FM-1 into a small video display: a web page sends video with sound as cosine-wave tiles, and
+  the unit rebuilds the pictures and adds colour-tube effects set by its knobs.
+description: >-
+  The page cuts each frame into 8 x 8 tiles, describes each as a sum of a few cosine waves and sends only the tiles
+  that changed. The source can be a demo, a video file, a browser tab, the camera or a YouTube link, over USB from
+  Chrome or Edge, or more slowly over Bluetooth. Knobs set glow, colour scheme, scan lines and an audio filter, PLAY
+  freezes the picture and SAVE keeps the knob settings. The README calls it early work with about 15 pictures a second
+  over USB from a Mac, and says Bluetooth speed and sound are not measured. An MCP server bundle in the repository lets
+  the Claude desktop app read, set and test the unit. It is built on fm1-base and felucca-bsp.
+status: active
+authors:
+- name: BestChickCorea
+  url: https://github.com/BestChickCorea
+source: https://github.com/BestChickCorea/math-vid
+source_status: open
+license: MPL-2.0
+license_notes: The LICENSE file is MPL-2.0.
+homepage: https://bestchickcorea.github.io/math-vid/
+distribution: source-only
+install_notes: >-
+  Back up the whole FM-1 with M-Flasher first; SAVE writes to a flash area that other firmwares use for their own
+  sounds or settings. Build with build.sh, which needs the open pi32v2 compiler and three JieLi SDK files, then open
+  site/Math Vid Installer.html in Chrome or Edge and press Install.
+brick_risk: false
+tags: [web, usb-midi, ble-midi, experimental]
+versions:
+- version: main @ 19ff002
+  date: 2027-01-01
+  url: https://github.com/BestChickCorea/math-vid/commit/19ff002
+  notes: No tagged releases; this is the latest commit, marked 0.4-dev.

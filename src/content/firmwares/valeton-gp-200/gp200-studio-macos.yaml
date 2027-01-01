@@ -1,0 +1,30 @@
+device: valeton-gp-200
+kind: tool
+name: GP200 Studio for macOS
+summary: >-
+  macOS port of Goaltoday's GP-200 Custom Editor with an MCP gateway that lets AI agents read and edit the pedal after you approve each write.
+description: >-
+  Rights warning: the repository commits Valeton's editor images under app/Editor/Data/OfficialImages and effect catalogs derived from Valeton's algorithm XML files. No permission from Valeton is stated.
+
+  An Avalonia version of Goaltoday's Windows editor for a GP-200 on the Custom 0.8.4 firmware, with scenes, NAM and the other Custom features; most reading also works on stock firmware. It detects what the connected firmware supports, and 0.8.5 features such as scene names are covered by tests but not yet tried on a pedal. The MCP gateway can write presets, scenes, drums, IRs, SnapTones, footswitches and settings, each after a macOS approval dialog, with read-back and undo of the last write. The repository also has tools that build .prst song presets from a JSON file or draft them with an AI model. The app does not write firmware.
+status: active
+authors:
+- name: javier545dev
+  url: https://github.com/javier545dev
+source: https://github.com/javier545dev/gp200-studio
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  The LICENSE file is the GPL version 3 text; the README says GPL-3.0, following Preset Forge, from which the .prst layout and effect catalog come, and Goaltoday's editor, which is GPL-3.0-only. The Valeton images and derived catalog files are not covered by that licence.
+based_on: valeton-gp-200/gp200-custom-editor
+distribution: source-only
+requires_stock: GP-200 on Goaltoday's Custom 0.8.4 or 0.8.5 firmware (stock 1.8.x for basic editing)
+install_notes: >-
+  Needs macOS and the .NET 10 SDK: clone the repository and run app/scripts/run-studio.sh, or app/scripts/make-app.sh for an unsigned app. Make a full backup of the 256 presets before writing to the pedal.
+brick_risk: false
+tags: [editor, usb-midi, midi, presets, nam, ir, scenes, macos]
+versions:
+- version: main @ a74baf5
+  date: 2027-01-01
+  url: https://github.com/javier545dev/gp200-studio/commit/a74baf5
+  notes: No tagged releases; this is the latest commit.

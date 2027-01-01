@@ -1,0 +1,73 @@
+device: teenage-engineering-op-xy
+name: XY Forever
+summary: >-
+  Firmware manager and boot menu for the OP-XY that keeps official OS versions, Open-XY builds and custom images in a
+  library on the device and picks which one starts, without replacing the bootloader.
+description: >-
+  A second-stage os.ldr that Teenage Engineering's own 1.2.1 bootloader loads in place of the OS. Holding PLAY at
+  power-on opens a menu; otherwise the chosen firmware starts. The library holds official .tfw releases, Open-XY build
+  zips and bare os.ldr images, each with the content it needs and its own workspace, and sound packs stay installed
+  whichever one boots. Open-XY machines and extensions shipped as .xymod files can be turned on and off. A website
+  installs, updates and uninstalls it and manages firmware, packs, mods, settings and files over USB, and an xyf
+  command line with Python and TypeScript clients sends development builds to the unit. The images are downloaded by
+  the owner or taken from the device; no stock firmware is in the repository.
+status: active
+authors:
+  - name: trappar
+    url: https://github.com/trappar
+source: https://github.com/trappar/xy-forever
+source_status: open
+license: MIT
+license_notes: Libraries under third_party/ and web/src/vendor/ keep their own license files.
+homepage: https://xy-forever.trappar.com
+distribution: browser-installer
+requires_stock: "1.2.1"
+install_notes: >-
+  Back up projects first. Needs OS 1.2.1 and its bootloader, desktop Chrome or Edge and a USB data cable. The website
+  switches on the dev menu, copies os.ldr to the OP-XY, and the write is confirmed by hand in TE Boot. The bootloader
+  is not written, so holding COM at power-on still reaches Teenage Engineering's recovery menu to reinstall OS 1.2.1,
+  and uninstall is available on the device and the website. Never install OS 1.2.5 or later with TE Boot: it replaces
+  the bootloader for good. Add newer versions through XY Forever instead.
+brick_risk: false
+tags: [multiboot, launcher, platform, utility]
+image:
+  url: https://raw.githubusercontent.com/trappar/xy-forever/main/web/src/assets/menu-open-xy.png
+  alt: "XY Forever menu on the OP-XY screen, listing firmware set to Open-XY 0.0.8, sound packs with 3 of 4 on, mods with 5 of 9 on, and settings"
+  credit: trappar
+  source_url: https://github.com/trappar/xy-forever
+  first_party: true
+# A pre-release asset used to build the website, not an XY Forever release.
+skip_releases: [open-xy-kit-0.0.7]
+versions:
+  - version: "0.7.1"
+    date: 2026-12-26
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.7.1
+    notes: Rewrites the on-device messages for failed installs, uninstalls and crashes in plainer, larger text.
+  - version: "0.7.0"
+    date: 2026-12-26
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.7.0
+    notes: Open-XY machines and extensions become mods that can be turned on and off on the device and the website; adds a battery readout and a cleaner uninstall.
+  - version: "0.6.0"
+    date: 2026-12-23
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.6.0
+    notes: Adds official OS versions from their .tfw files beside 1.2.1, faster sound pack import and a checked way back to stock.
+  - version: "0.5.0"
+    date: 2026-12-21
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.5.0
+    notes: Adds access to projects and samples over USB, a separate workspace for each firmware and settings on the website.
+  - version: "0.4.0"
+    date: 2026-12-18
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.4.0
+    notes: Redesigned website with drag and drop, and more reliable behaviour when changes come quickly.
+  - version: "0.3.0"
+    date: 2026-12-18
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.3.0
+    notes: Adds bare os.ldr images as custom firmware and management of sound packs installed by other means.
+  - version: "0.2.0"
+    date: 2026-12-11
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.2.0
+    notes: Described by the project as the first public release; install, update and uninstall over USB, with sound pack management.
+  - version: "0.1.0"
+    date: 2026-11-24
+    url: https://github.com/trappar/xy-forever/releases/tag/v0.1.0
+    notes: Preview with the boot menu and mod and file management.

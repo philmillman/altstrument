@@ -1,0 +1,36 @@
+device: elektron-digitone-ii
+kind: firmware
+name: BeatSync
+summary: >-
+  DigiKit module that listens to music on the Digitone II audio inputs, estimates the beat and makes the internal sequencer follow it.
+description: >-
+  Feed a track into INPUT L/R, open BeatSync with FUNC + TEMPO, check the detected BPM and press up to lock the sequencer to it. Sync keeps
+  running while you edit sounds or mute tracks, and the module holds the last tempo through breaks. Tempo ranges from 80 to 210 BPM and
+  three tracking modes (auto, steady and vinyl) select one of 15 builds. A web page previews the detection on a local audio file before you
+  install. The author calls 0.8.2 an experimental release candidate: its fix for a tempo reset on quick pattern mutes has passed emulator
+  tests and wants checking on your own pattern before a performance.
+status: active
+authors:
+  - name: Cartasiane
+    url: https://github.com/Cartasiane
+source: https://github.com/Cartasiane/BeatSync
+source_status: open
+license: AGPL-3.0-or-later
+license_notes: >-
+  NOTICE states AGPL-3.0 or later. The USB transfer code and device packages are derived from DigiKit, with its additional attribution terms
+  in NOTICE.digikit. The repository includes no Elektron firmware.
+homepage: https://cartasiane.github.io/BeatSync/
+based_on: elektron-tools/digikit
+distribution: browser-installer
+requires_stock: Digitone II OS 1.12 with DigiKit 0.17.3 and the Shortcuts 0.11.1 service
+install_notes: >-
+  Save the project, lower the volume and stop playback. Enable USB MIDI, open the installer page in desktop Chrome or Edge, connect and
+  choose Install. It writes one module file and leaves the firmware, projects and startup settings unchanged. You can also download the
+  .dkm and use the DigiKit uploader. While BeatSync is loaded, FUNC + TEMPO replaces Tap Tempo.
+brick_risk: false
+tags: [clock, sync, sequencer, performance, web-midi]
+versions:
+  - version: main @ c51554c
+    date: 2026-12-31
+    url: https://github.com/Cartasiane/BeatSync/commit/c51554c
+    notes: No tagged releases; this is the latest commit, which the project labels 0.8.2.

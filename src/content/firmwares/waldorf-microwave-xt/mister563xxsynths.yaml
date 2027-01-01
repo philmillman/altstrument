@@ -1,0 +1,33 @@
+device: waldorf-microwave-xt
+kind: tool
+name: MiSTer563xxSynths
+summary: >-
+  MiSTer FPGA cores for the Waldorf Microwave II / XT and the Access Virus A that run each synth's original firmware, which you supply, on a hardware implementation of the Motorola DSP56303.
+description: >-
+  The Microwave core runs operating system 2.33 on its own CPU32 core and the DSP56303, with single and multi mode, 10 voices, the original LCD, front panel buttons mapped to a computer keyboard and saving of sounds to the SD card. The Virus A core runs OS 2.80 with 12 voices and stands in for the controller with its own logic. Both take MIDI over USB or the user port and show a waveform and spectrum. No SDRAM module is needed. The README says the DSP was compared with the gearmulator emulator instruction by instruction, and that user-port MIDI, Microwave MIDI out, receiving SysEx and Virus multi editing were tested in simulation only. The project says it was written by Claude.
+status: active
+authors:
+- name: sonic74
+  url: https://github.com/sonic74
+source: https://github.com/sonic74/MiSTer563xxSynths
+source_status: open
+license: GPL-3.0-only
+license_notes: >-
+  README and LICENSE give GPL version 3 with no "or later" statement for the project; some file headers from the MiSTer template carry GPL 2 or later. The instruction table and LCD font are taken from gearmulator, and sys/ is the MiSTer framework. No Waldorf or Access firmware is included.
+distribution: download
+requires_stock: Waldorf OS 2.33 as two 128 KB flash dumps (Microwave core) or Access Virus A OS 2.80 as two .mid files, supplied by you
+install_notes: >-
+  Copy the .rbf core from the release to _Other/ on the MiSTer SD card, put the firmware files in games/MicrowaveXT/ or games/VirusA/ and select them in the OSD. Nothing is written to a hardware synth.
+brick_risk: false
+tags: [emulator, synth-engine, fpga, midi]
+image:
+  url: https://raw.githubusercontent.com/sonic74/MiSTer563xxSynths/main/docs/microwave_demo.png
+  alt: "Microwave core screen: a green LCD reading Waldorf Microwave 2/XT/XTk Demo Song, red LEDs, level meters, a two-colour waveform and a spectrum display"
+  credit: sonic74
+  source_url: https://github.com/sonic74/MiSTer563xxSynths
+  first_party: true
+versions:
+- version: '1.0'
+  date: 2026-12-31
+  url: https://github.com/sonic74/MiSTer563xxSynths/releases/tag/v1.0
+  notes: First release, with the VirusA and MicrowaveXT cores.

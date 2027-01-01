@@ -1,11 +1,11 @@
 device: korg-monotribe
 name: acidtribe
-summary: Modification of Korg's monotribe firmware 2.11 that adds slides and accents in the style of the TB-303, eight chainable pages, live repeat and remix, swing and updates over MIDI.
+summary: Modification of Korg's monotribe firmware 2.11 that adds slides and accents in the style of the TB-303, eight chainable pages, live repeat and remix, swing and installation over the audio input.
 description: >-
   The mod keeps Korg's features and extends the sequencer. Slides tie notes together, and repeated accents open the filter
   further. A song holds eight pages of eight steps, chained in any order, and holding a step while touching the ribbon gives
   it a note silently. Repeat and remix rearrange a part while it plays and can be recorded. The drums gain ratchets, and
-  swing and half speed also follow external MIDI clock. The author has tested it on one monotribe.
+  swing and half speed also follow external MIDI clock. The author has tested it on one monotribe with a MIDI modification.
 status: active
 authors:
   - name: rikardrapp-art
@@ -15,14 +15,22 @@ source_status: open
 license: GPL-3.0-only
 license_notes: LICENSE is the GPL-3.0 text and the README names GNU GPL version 3. The repository holds only the mod's own code; Korg's firmware is not included or covered.
 distribution: patch-your-own
-requires_stock: "2.11, on a monotribe with a hardware MIDI input added"
+requires_stock: "2.11"
 install_notes: >-
-  Load Korg's own 2.11 update file into the generator page, served from a local web server, to make a .wav and a .syx in the
-  browser. Play the .wav into SYNC IN with Korg's normal audio update, then send the .syx over MIDI to install the rest. Korg's
-  audio updater is left alone, so playing the official 2.11 file restores the stock firmware.
+  Load Korg's own 2.11 update file into the generator page, served from a local web server, to make two .wav files and a
+  .syx in the browser. Play the two .wav files into SYNC IN one after the other with the audio update mode; no MIDI is
+  needed. A monotribe with a MIDI modification can take later updates as the .syx. The README says the audio files have
+  not been tested on a real monotribe. Playing Korg's official 2.11 file restores the stock firmware.
 brick_risk: false
 tags: [acid, sequencer, performance, midi, patch]
 versions:
+  - version: main @ 18197e8
+    date: 2027-01-01
+    url: https://github.com/rikardrapp-art/acidtribe/commit/18197e8fbc2fdb66298af8295691937695a3b934
+    notes: >-
+      No tagged releases; this is the latest commit. The mod can now be installed as two audio files, so
+      no MIDI modification is needed; the README says the audio files are untested on a real unit. Also
+      adds a problem report form.
   - version: main @ 1d6c061
     date: 2026-12-29
     url: https://github.com/rikardrapp-art/acidtribe/commit/1d6c061ee8b5d006ec9f6afc9261c13561c92ed2

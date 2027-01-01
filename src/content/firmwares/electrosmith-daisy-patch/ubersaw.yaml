@@ -2,20 +2,27 @@ device: electrosmith-daisy-patch
 name: Ubersaw
 summary: Supersaw oscillator for Patch.Init() that follows the reverse-engineered Roland JP-8000 algorithm with seven detuned saws, 24-bit fixed-point arithmetic and a pitch-tracked high-pass filter.
 description: >-
-  The oscillator runs at 96 kHz with the detune table from the reverse-engineering
-  talk the README cites. Knobs set pitch, detune, centre-to-side mix and filter
-  tone, CV inputs add to each, and a gate randomises the oscillator phases. A
-  toggle chooses between the 24-bit integer mode and a floating-point mode, and
-  the button works as a trigger when nothing is patched. The README marks the
-  second gate input as reserved. The repository has a roadmap and unit tests.
+  The oscillator runs at 96 kHz with the detune table from the
+  reverse-engineering talk the README cites. Knobs set pitch, detune,
+  centre-to-side mix and filter tone, CV inputs add to each, and a gate
+  randomises the oscillator phases. A toggle chooses between the 24-bit integer
+  mode and a floating-point mode, and the button works as a trigger when nothing
+  is patched. The README marks the second gate input as reserved. The README
+  calls the result close to the original but not identical, since the sample
+  rate, high-pass filter and parameter scaling differ or are the author's own.
+  The repository also holds the design of the author's own 12 HP control board
+  and panel, which adds fine tune and width knobs and stereo output, along with
+  unit tests.
 status: active
 authors:
-  - name: house-of-houses
-    url: https://github.com/house-of-houses
-source: https://github.com/house-of-houses/ubersaw
+  - name: Butter Anvil
+    url: https://github.com/butteranvil
+source: https://github.com/butteranvil/ubersaw
 source_status: open
 license: MIT
-license_notes: Copyright line reads "ÜBERSAW Contributors".
+license_notes: >-
+  Firmware, tests and docs are MIT, with a copyright line reading "ÜBERSAW Contributors". The control board and plain
+  panel are CERN-OHL-S-2.0, and the panel drawing, name and logo are reserved.
 distribution: source-only
 install_notes: >-
   Clone with submodules, build with the Daisy toolchain and flash over USB DFU.
@@ -23,7 +30,14 @@ install_notes: >-
 brick_risk: false
 tags: [oscillator, supersaw, synth-engine, emulation, open-source]
 versions:
+  - version: master @ e61e178
+    date: 2027-01-01
+    url: https://github.com/butteranvil/ubersaw/commit/e61e178e966b573626d6f0ce5317c599f3506931
+    notes: >-
+      No tagged releases; this is the latest commit. Since the previous row the commits add a 12 HP
+      control board, panel and stereo firmware for it, switch to libDaisy 9.0.0 so 1V/Oct tracks, fix
+      width, detune curve and LED behaviour and license the board under CERN-OHL-S.
   - version: master @ 89c557a
     date: 2026-02-08
-    url: https://github.com/house-of-houses/ubersaw/commit/89c557a
+    url: https://github.com/butteranvil/ubersaw/commit/89c557a
     notes: No tagged releases; this is the latest commit.

@@ -1,0 +1,39 @@
+device: 1010music-bluebox
+kind: firmware
+name: Little Blue
+summary: >-
+  Firmware mod for the bluebox Eurorack edition that adds track effects, new delays and reverbs, kill switches, a performance page, a wider
+  CV map, level-following sidechain and reliability fixes, built from your own stock file.
+description: >-
+  A browser patcher or a Python script takes the stock 1.5.5 file and writes a modified one. Each track gets two effect slots (chorus,
+  phasers, drive, shifter, resonator, echo and octaver), the Main page gets an isolator, filter, width and a throw into delay and reverb,
+  and nine delays and five reverbs join the stock ones. The m11 release lets each CV input move up to ten controls, alongside MIDI CC,
+  and adds a sidechain that follows the level of another track or a CV. It also fixes a bug that could leave the Main output bit-crushed
+  after an overload. Much of the delay, drive and reverb code comes from the Cobalt mod for the desktop bluebox and from BlueLex. The author
+  says everything up to m11 has run on one real module, while opening mod projects on stock firmware and most of the power-cut protection
+  were only tested in an emulator, and that the mod is developed together with an AI model.
+status: active
+authors:
+  - name: Christopher Helle
+    url: https://github.com/chriisu
+source: https://github.com/chriisu/little-blue-bluebox
+source_status: open
+license: GPL-3.0-or-later
+license_notes: >-
+  NOTICE.md grants GPL version 3 or later; parts adapted from GPL-3.0-only code (Cobalt) make releases that contain them GPL-3.0. Ported code
+  keeps its own licences (MIT, GPL and public domain), and the web patcher's headphone picker uses AGPL-3.0 files from AutoDigiEQ. No
+  1010music firmware is included.
+homepage: https://chriisu.github.io/little-blue-bluebox/
+distribution: patch-your-own
+requires_stock: 1.5.5
+install_notes: >-
+  Back up the microSD card. Open the patcher page, add your own stock 1.5.5 BLUEEURO.BIN from 1010music and copy the result to the top of
+  the card under the same name. Hold A while powering on, then restart once more. Install the stock file the same way to go back; settings
+  added by the mod are dropped if you save a project on stock. For the Eurorack edition only.
+brick_risk: false
+tags: [fx, reverb, delay, sidechain, cv, performance, patcher, bugfixes]
+versions:
+  - version: m11-v1
+    date: 2026-12-28
+    url: https://github.com/chriisu/little-blue-bluebox/releases/tag/m11-v1
+    notes: Adds the CV map, CV relative to the knob position together with MIDI CC, a level-following sidechain and a headphone picker in the patcher.

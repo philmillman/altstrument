@@ -1,7 +1,7 @@
 device: akai-mpc-live
 also_devices: [akai-force]
 name: SurgeXXL
-summary: Native VST2 port of the Surge XT 1.3.4 synth engine for the Force and first-generation MPCs, with eight touch pages, Q-Links, 3008 Surge patches, 761 wavetables and all Surge effects except Spring Reverb.
+summary: Native VST2 port of the Surge XT 1.3.4 synth engine for the Force and first-generation MPCs, with eight touch pages, Q-Links, MPE, 3008 Surge patches, 761 wavetables and all Surge effects except Spring Reverb.
 description: >-
   Surge XT's sound engine, built headless for 32-bit ARM, as an MPC OS instrument. It keeps two scenes with three oscillators each,
   two filters per voice, the waveshaper, amp and filter envelopes, voice and scene LFOs, the modulation matrix, 16 effect slots and
@@ -11,8 +11,9 @@ description: >-
   SurgeXXL folder next to the Synths folder. Spring Reverb is left out because Surge flags it as not working on 32-bit Linux, so
   the 16 patches that use it load with that slot off. The package is about 450 MB unpacked, and the release notes ask you to install
   it on its own. The README says 0.1.0 to 0.1.3 could not create an instance on a Force because MPC runs plug-ins with no HOME, and
-  that 0.2.0 fixes it. The repository's tested.json records 0.2.0 on a Force with MPC OS 3.9.1; the README still says the polyphony
-  a Force can carry is to be measured.
+  that 0.2.0 fixes it. Version 0.3.0 has a new panel look and
+  patch browser, loads patches as you move through them and adds MPE with up to 15 notes, from an MPE controller or the
+  sunskiefer Force Virtual Controller app. The repository's tested.json records 0.3.0 on a Force with MPC OS 3.9.1.
 status: active
 authors:
   - name: L'Cronx
@@ -27,27 +28,31 @@ license_notes: >-
   Instruments eurorack code, libsamplerate, pffft, tuning-library, sqlite and JUCE 7 modules) under their licences. The zip's
   data folder carries Surge's factory and third-party patch folders by many named authors and the wavetables, which the README says
   are Surge's, by their authors, distributed with Surge under its licence; the zip has no separate licence file for them.
-  Artwork comes from Valley Audio (GPL-3.0-or-later, with Rogan knobs that are CC BY-NC 4.0) and VCV's CKSS switch (CC BY-NC 4.0),
-  so the README says SurgeXXL is free and must not be sold. The wrapper is sd88me's mpc-vst-plugins. The README says it is not
+  The README says the panel, keys and knobs since 0.3.0 are the author's own, GPL-3.0-or-later, with Roboto lettering (SIL OFL 1.1),
+  and that the Valley Audio and VCV artwork of 0.1.0 to 0.2.0, some of it CC BY-NC 4.0, stays in the repository but not in the plug-in. The wrapper is sd88me's mpc-vst-plugins. The README says it is not
   affiliated with or endorsed by the Surge Synth Team or Akai.
 distribution: download
 requires_stock: MPC OS 3.x on a first-generation (32-bit ARM) unit
 install_notes: >-
-  One armv7 zip, about 309 MB, for the Force and the other first-generation units (MPC Live, Live II, One, X, Key 61), per the
+  One armv7 zip, about 293 MB, for the Force and the other first-generation units (MPC Live, Live II, One, X, Key 61), per the
   release notes. It needs root shell access, which the release notes call unofficial; they advise backing up first. Install it
   alone, with about 450 MB free on /sdcard: unzip, copy the folder to the card with scp, run install.sh over SSH, then delete the
   copied folder. The installer stops MPC, copies the plug-in folder into /sdcard/Synths, backs up MPC.settings, adds the plug-in to
-  MPC's list and restarts MPC; uninstall.sh removes it. Your own patches and wavetables in /sdcard/SurgeXXL are never touched. From
+  MPC's list and restarts MPC; uninstall.sh removes it. Your own patches and wavetables in /sdcard/SurgeXXL are never touched. Installing over 0.2.0 replaces it. From
   0.1.2 or older, run that version's uninstall.sh first.
 brick_risk: false
 tags: [plug-in, synth-engine, wavetable, modulation, fx, presets, open-source]
 image:
   url: https://raw.githubusercontent.com/sunskiefer/SurgeXXL/main/docs/img/pages.png
-  alt: Montage of SurgeXXL's eight dark pages with orange controls for oscillators, mixer, filters, envelopes and LFOs, step sequencer, modulation, effect slots and patch browser
+  alt: Montage of SurgeXXL's black pages with amber screens and lit knobs for oscillators, mixer, filters, envelopes and LFOs, step sequencer, modulation, effect slots and patch browser
   credit: L'Cronx
   source_url: https://github.com/sunskiefer/SurgeXXL#readme
   first_party: true
 versions:
+  - version: v0.3.0
+    date: 2026-12-31
+    url: https://github.com/sunskiefer/SurgeXXL/releases/tag/v0.3.0
+    notes: New panel look, a new patch browser, patches that load as you move through them, and MPE.
   - version: v0.2.0
     date: 2026-10-24
     url: https://github.com/sunskiefer/SurgeXXL/releases/tag/v0.2.0

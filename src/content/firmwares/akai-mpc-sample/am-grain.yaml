@@ -1,0 +1,42 @@
+device: akai-mpc-sample
+name: AM Grain
+summary: >-
+  Stereo granular VST2 effect for an MPC Sample running Am MOD, with six modes, tempo sync, a four-second freeze
+  buffer and eight presets.
+description: >-
+  An insert effect for the Am MOD mixer that records the last four seconds of input, can freeze them, and plays them
+  back as grains. The modes are Classic, Stretch, Position, Cloud, Grain Delay and Stutter, with start and end
+  markers on the frozen audio, per-grain filtering, pitch quantized to a scale, an LFO and a plug-in screen drawn on
+  the device. It needs Am MOD and does not run on the stock MPC Sample software alone. The 0.4.0 release passed QEMU
+  and host tests; audio, CPU load and project recall on a physical MPC are still untested. The README is in English
+  and Russian.
+status: active
+authors:
+  - name: AlekseyMalykh
+    url: https://github.com/AlekseyMalykh
+source: https://github.com/AlekseyMalykh/AM-Grain
+source_status: open
+license: unspecified
+license_notes: >-
+  The repository has no license file for the plug-in itself. THIRD_PARTY.md gives MIT for the two included headers,
+  the Sample Plugin SDK screen header by Kerem Kilic and inMusic's ABI description.
+distribution: download
+requires_stock: Am MOD installed on an MPC Sample
+install_notes: >-
+  Back up first. Extract the ARM64 zip and merge its VST2 Plugins folder into the root of the SD card, keeping older
+  versions so saved projects still find them. Restart, open Am MOD, then add AM Grain to an empty effect slot in the
+  mixer. Removing the folder from the card removes the plug-in.
+brick_risk: false
+tags: [fx, plugin, sampler]
+image:
+  url: https://raw.githubusercontent.com/AlekseyMalykh/AM-Grain/main/docs/screens/drift.png
+  alt: "AM Grain screen on the MPC Sample showing Stretch mode with the Drift preset, a frozen waveform with loop markers and Pos, Pitch and Size controls"
+  credit: AlekseyMalykh
+  source_url: https://github.com/AlekseyMalykh/AM-Grain
+  first_party: true
+versions:
+  - version: 0.4.0
+    date: 2026-12-31
+    url: https://github.com/AlekseyMalykh/AM-Grain/releases/tag/v0.4.0
+    notes: >-
+      Adds eight presets, waveform zoom while frozen and pad shortcuts held with Loop. Not yet tried on a physical MPC.
